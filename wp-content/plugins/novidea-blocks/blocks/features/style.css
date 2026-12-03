@@ -26,36 +26,101 @@
   padding: var(--space-6);
   background-color: var(--card-bg, var(--card-a));
   border-radius: var(--radius-sm);
+  transition: background-color var(--duration-base) var(--ease-out);
 }
 
+/*
+ * Rows count visible cards only ("of :not([hidden])"), so the stripes stay right after a category
+ * filter hides some cards.
+ */
+
 /* Even rows. One column below md: every second card */
-.features > li:nth-child(even) .feature-card {
+.features > li:nth-child(even of :not([hidden])) .feature-card {
   --card-bg: var(--card-b);
 }
 
 /* Two columns from md: cards 3-4, 7-8, ... */
 @media (min-width: 768px) {
-  .features > li:nth-child(even) .feature-card {
+  .features > li:nth-child(even of :not([hidden])) .feature-card {
     --card-bg: var(--card-a);
   }
 
-  .features > li:nth-child(4n + 3) .feature-card,
-  .features > li:nth-child(4n + 4) .feature-card {
+  .features > li:nth-child(4n + 3 of :not([hidden])) .feature-card,
+  .features > li:nth-child(4n + 4 of :not([hidden])) .feature-card {
     --card-bg: var(--card-b);
   }
 }
 
 /* Three columns from lg: cards 4-6, 10-12, ... */
 @media (min-width: 992px) {
-  .features--3 > li:nth-child(n) .feature-card {
+  .features--3 > li:nth-child(n of :not([hidden])) .feature-card {
     --card-bg: var(--card-a);
   }
 
-  .features--3 > li:nth-child(6n + 4) .feature-card,
-  .features--3 > li:nth-child(6n + 5) .feature-card,
-  .features--3 > li:nth-child(6n + 6) .feature-card {
+  .features--3 > li:nth-child(6n + 4 of :not([hidden])) .feature-card,
+  .features--3 > li:nth-child(6n + 5 of :not([hidden])) .feature-card,
+  .features--3 > li:nth-child(6n + 6 of :not([hidden])) .feature-card {
     --card-bg: var(--card-b);
   }
+}
+
+/* ---------- Category filter: toggle buttons above the cards (outline off, filled on) ----------
+ * ".nv-filters .nv-filter" outweighs Bootstrap's ".btn", which loads after this file. */
+.nv-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block-end: var(--space-6);
+}
+
+.nv-filters[hidden] {
+  display: none;
+}
+
+.nv-filters .nv-filter {
+  --bs-btn-color: var(--color-navy);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--color-navy);
+  --bs-btn-hover-color: var(--color-navy);
+  --bs-btn-hover-bg: var(--color-navy-200);
+  --bs-btn-hover-border-color: var(--color-navy);
+  --bs-btn-active-color: var(--color-navy);
+  --bs-btn-active-bg: var(--color-navy-200);
+  --bs-btn-active-border-color: var(--color-navy);
+}
+
+.nv-filters .nv-filter[aria-pressed="true"] {
+  --bs-btn-color: var(--color-white);
+  --bs-btn-bg: var(--color-navy);
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-navy-800);
+  --bs-btn-hover-border-color: var(--color-navy-800);
+  --bs-btn-active-color: var(--color-white);
+  --bs-btn-active-bg: var(--color-navy-800);
+  --bs-btn-active-border-color: var(--color-navy-800);
+}
+
+.nv-features.surface-navy .nv-filters .nv-filter {
+  --bs-btn-color: var(--color-white);
+  --bs-btn-border-color: var(--color-white);
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-hover-bg: rgb(255 255 255 / 0.1);
+  --bs-btn-hover-border-color: var(--color-white);
+  --bs-btn-active-color: var(--color-white);
+  --bs-btn-active-bg: rgb(255 255 255 / 0.1);
+  --bs-btn-active-border-color: var(--color-white);
+}
+
+.nv-features.surface-navy .nv-filters .nv-filter[aria-pressed="true"] {
+  --bs-btn-color: var(--color-navy);
+  --bs-btn-bg: var(--color-yellow);
+  --bs-btn-border-color: var(--color-yellow);
+  --bs-btn-hover-color: var(--color-navy);
+  --bs-btn-hover-bg: var(--color-yellow-600);
+  --bs-btn-hover-border-color: var(--color-yellow-600);
+  --bs-btn-active-color: var(--color-navy);
+  --bs-btn-active-bg: var(--color-yellow-600);
+  --bs-btn-active-border-color: var(--color-yellow-600);
 }
 
 /* The section header's own margin (32 px) is the gap under the title bar, as in other sections */
