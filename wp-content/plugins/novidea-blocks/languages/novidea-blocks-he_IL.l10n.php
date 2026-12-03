@@ -26,6 +26,12 @@ return array(
 		'Quote %1$d of %2$d'             => 'ציטוט %1$d מתוך %2$d',
 		'Previous quote'                 => 'הציטוט הקודם',
 		'Next quote'                     => 'הציטוט הבא',
+		// Feature cards: category filter
+		'All'                            => 'הכל',
+		'Filter by category'             => 'סינון לפי קטגוריה',
+		'Filter: %s'                     => 'סינון: %s',
+		// Plural: singular and plural forms joined by "\0".
+		'%1$s: %2$d item shown'          => '%1$s: מוצג פריט אחד' . "\0" . '%1$s: מוצגים %2$d פריטים',
 		'More about Novidea'             => 'עוד על נובידאה',
 		'Navigate with Waze'             => 'ניווט ב-Waze',
 		'Open in Google Maps'            => 'פתיחה ב-Google Maps',
@@ -90,7 +96,7 @@ return array(
 		"block description\4Big opening section for the home page and landing pages: picture and slanted yellow panel with the page title and buttons." => 'מקטע פתיחה גדול לעמוד הבית ולדפי נחיתה: תמונה ופאנל צהוב משופע עם כותרת העמוד וכפתורים.',
 		"block description\4Opening section for internal pages: picture and slanted yellow panel with the page title (h1) and intro." => 'מקטע פתיחה לעמודים פנימיים: תמונה ופאנל צהוב משופע עם כותרת העמוד (h1) ופתיח.',
 		"block description\4Title and paragraphs, with an optional picture or video beside them." => 'כותרת ופסקאות, ולצידן תמונה או סרטון (לא חובה).',
-		"block description\4Cards with a brand icon, title and text, in 2 or 3 columns. Cards can be marked \"coming soon\"." => 'כרטיסים עם אייקון, כותרת וטקסט, ב-2 או 3 עמודות. אפשר לסמן כרטיס כ"בקרוב".',
+		"block description\4Cards with a brand icon, title and text, in 2 or 3 columns. Cards can be marked \"coming soon\" and sorted into categories that visitors filter by." => 'כרטיסים עם אייקון, כותרת וטקסט, ב-2 או 3 עמודות. אפשר לסמן כרטיס כ"בקרוב" ולשייך כרטיסים לקטגוריות שהגולשים מסננים לפיהן.',
 		"block description\4A strip of customers: each shows its logo, or its name as text when there's no logo." => 'שורת לקוחות: לכל לקוח הלוגו שלו, או שמו כטקסט כשאין לוגו.',
 		"block description\4Cards that each link to a page: icon, title, short summary and an arrow. 4 per row on desktop." => 'כרטיסים שכל אחד מהם מקשר לעמוד: אייקון, כותרת, תקציר וחץ. 4 בשורה במחשב.',
 		"block description\4A carousel of customer quotes with name, role and company. Quotation marks are added automatically." => 'קרוסלת ציטוטי לקוחות עם שם, תפקיד וחברה. המירכאות נוספות אוטומטית.',

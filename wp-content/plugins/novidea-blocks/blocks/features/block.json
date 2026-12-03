@@ -5,7 +5,7 @@
 	"title": "Feature cards",
 	"category": "novidea",
 	"icon": "grid-view",
-	"description": "Cards with a brand icon, title and text, in 2 or 3 columns. Cards can be marked \"coming soon\".",
+	"description": "Cards with a brand icon, title and text, in 2 or 3 columns. Cards can be marked \"coming soon\" and sorted into categories that visitors filter by.",
 	"keywords": [ "cards", "features", "icons" ],
 	"textdomain": "novidea-blocks",
 	"supports": {
@@ -20,6 +20,7 @@
 		"columns": { "type": "number", "enum": [ 2, 3 ], "default": 3 },
 		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy" ], "default": "light" },
 		"picture": { "type": "object", "default": {} },
+		"filters": { "type": "array", "default": [] },
 		"items": { "type": "array", "default": [] }
 	},
 	"render": "file:./render.php",

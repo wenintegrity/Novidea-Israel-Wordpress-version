@@ -5,6 +5,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import {
 	BaseControl,
 	Button,
+	CheckboxControl,
 	ComboboxControl,
 	PanelBody,
 	SelectControl,
@@ -90,7 +91,7 @@ function StringsField( { field, value, onChange } ) {
 }
 
 /** A list of objects, each with its own sub-form, collapsible. */
-function RepeaterField( { field, value, onChange } ) {
+function RepeaterField( { field, value, onChange, root } ) {
 	const list = Array.isArray( value ) ? value : [];
 	return (
 		<BaseControl __nextHasNoMarginBottom label={ field.label } help={ field.help }>
@@ -104,6 +105,7 @@ function RepeaterField( { field, value, onChange } ) {
 							<Fields
 								fields={ field.fields }
 								values={ item }
+								root={ root }
 								onChange={ ( patch ) =>
 									onChange( list.map( ( it, j ) => ( j === i ? { ...it, ...patch } : it ) ) )
 								}
@@ -119,7 +121,10 @@ function RepeaterField( { field, value, onChange } ) {
 				) ) }
 				<Button
 					variant="secondary"
-					onClick={ () => onChange( [ ...list, { ...( field.newItem || {} ) } ] ) }
+					onClick={ () => {
+						const fresh = typeof field.newItem === 'function' ? field.newItem() : field.newItem;
+						onChange( [ ...list, { ...( fresh || {} ) } ] );
+					} }
 				>
 					{ field.addLabel || __( 'Add', 'novidea-blocks' ) }
 				</Button>
@@ -267,6 +272,42 @@ function VideoField( { field, value, onChange } ) {
 	);
 }
 
+/**
+ * Checkboxes for the categories a repeater item belongs to. The choices are another attribute of the
+ * block (field.source, a list of { id, label }); the value is the list of ticked ids.
+ */
+function CategoriesField( { field, value, onChange, root } ) {
+	const choices = ( Array.isArray( root?.[ field.source ] ) ? root[ field.source ] : [] ).filter(
+		( choice ) => choice?.id
+	);
+	const ticked = Array.isArray( value ) ? value : [];
+	if ( ! choices.length ) {
+		return null;
+	}
+	return (
+		<fieldset className="nv-link nv-categories">
+			<legend>{ field.label }</legend>
+			{ choices.map( ( choice ) => (
+				<CheckboxControl
+					__nextHasNoMarginBottom
+					key={ choice.id }
+					label={ choice.label || __( '(empty)', 'novidea-blocks' ) }
+					checked={ ticked.includes( choice.id ) }
+					onChange={ ( on ) =>
+						onChange(
+							// Keep the block's category order, and drop ids of deleted categories.
+							choices
+								.map( ( c ) => c.id )
+								.filter( ( id ) => ( id === choice.id ? on : ticked.includes( id ) ) )
+						)
+					}
+				/>
+			) ) }
+			{ field.help && <p className="nv-help">{ field.help }</p> }
+		</fieldset>
+	);
+}
+
 function IconField( { field, value, onChange } ) {
 	return (
 		<div className="nv-icon">
@@ -287,7 +328,7 @@ function IconField( { field, value, onChange } ) {
 	);
 }
 
-function Field( { field, value, onChange } ) {
+function Field( { field, value, onChange, root } ) {
 	switch ( field.type ) {
 		case 'textarea':
 			return (
@@ -325,7 +366,9 @@ function Field( { field, value, onChange } ) {
 		case 'strings':
 			return <StringsField field={ field } value={ value } onChange={ onChange } />;
 		case 'repeater':
-			return <RepeaterField field={ field } value={ value } onChange={ onChange } />;
+			return <RepeaterField field={ field } value={ value } onChange={ onChange } root={ root } />;
+		case 'categories':
+			return <CategoriesField field={ field } value={ value } onChange={ onChange } root={ root } />;
 		case 'image':
 			return <ImageField field={ field } value={ value } onChange={ onChange } />;
 		case 'video':
@@ -346,8 +389,11 @@ function Field( { field, value, onChange } ) {
 	}
 }
 
-/** The fields of a block (or of one repeater item). onChange receives a partial update. */
-export function Fields( { fields, values, onChange } ) {
+/**
+ * The fields of a block (or of one repeater item). onChange receives a partial update. root is the
+ * block's attributes, for fields of a repeater item that depend on another block field.
+ */
+export function Fields( { fields, values, onChange, root = values } ) {
 	return (
 		<div className="nv-fields">
 			{ fields.map( ( field ) => (
@@ -355,6 +401,7 @@ export function Fields( { fields, values, onChange } ) {
 					key={ field.key }
 					field={ field }
 					value={ values?.[ field.key ] }
+					root={ root }
 					onChange={ ( v ) => onChange( { [ field.key ]: v } ) }
 				/>
 			) ) }

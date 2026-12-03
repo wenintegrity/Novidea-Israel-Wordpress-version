@@ -5,6 +5,11 @@
  * colors, picked from the section surface. Item headings are h3 under a block title, h2 when the block
  * has none (keeps the heading order intact).
  *
+ * Optional category filter: the block's `filters` ({id, label}) become toggle buttons above the cards,
+ * and each card lists its category ids in `categories`. The buttons are hidden until the view script
+ * (assets/js/features-filter.js) runs, so without JavaScript every card is shown. Categories without
+ * cards get no button.
+ *
  * @var array $attributes
  * @package novidea-blocks
  */
@@ -22,6 +27,27 @@ $heading_id = $anchor ? "{$anchor}-title" : null;
 $item_tag   = $title ? 'h3' : 'h2';
 $icon_var   = 'navy' === $surface ? 'dark' : 'light';
 $items      = array_filter( is_array( $attributes['items'] ?? null ) ? $attributes['items'] : array(), static fn ( $i ) => is_array( $i ) && ( ! empty( $i['title'] ) || ! empty( $i['body'] ) ) );
+$filters    = array();
+foreach ( is_array( $attributes['filters'] ?? null ) ? $attributes['filters'] : array() as $filter ) {
+	$filter_id    = is_array( $filter ) ? sanitize_key( (string) ( $filter['id'] ?? '' ) ) : '';
+	$filter_label = is_array( $filter ) ? trim( (string) ( $filter['label'] ?? '' ) ) : '';
+	if ( $filter_id && $filter_label && ! isset( $filters[ $filter_id ] ) ) {
+		$filters[ $filter_id ] = array(
+			'label' => $filter_label,
+			'count' => 0,
+		);
+	}
+}
+$item_cats = array();
+foreach ( $items as $key => $item ) {
+	$cats              = is_array( $item['categories'] ?? null ) ? array_map( static fn ( $c ) => sanitize_key( (string) $c ), $item['categories'] ) : array();
+	$item_cats[ $key ] = array_values( array_unique( array_filter( $cats, static fn ( $c ) => isset( $filters[ $c ] ) ) ) );
+	foreach ( $item_cats[ $key ] as $cat ) {
+		++$filters[ $cat ]['count'];
+	}
+}
+$filters    = array_filter( $filters, static fn ( $f ) => $f['count'] > 0 );
+$total      = count( $items );
 $soon_badge = '<span class="badge-soon">' . novidea_ui_icon( 'rocket', 'badge-soon__icon' ) . esc_html__( 'Coming soon', 'novidea-blocks' ) . '</span>';
 
 printf(
@@ -64,10 +90,25 @@ printf(
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>
+		<?php
+		if ( $filters ) :
+			wp_enqueue_script( 'novidea-features-filter' );
+			/* translators: 1: category name (or "All"), 2: number of cards shown. Read out by screen readers after a filter is chosen. */
+			$announce = static fn ( string $label, int $count ) => sprintf( _n( '%1$s: %2$d item shown', '%1$s: %2$d items shown', $count, 'novidea-blocks' ), $label, $count );
+			$all      = __( 'All', 'novidea-blocks' );
+			?>
+			<div class="nv-filters" role="group" aria-label="<?php echo esc_attr( $title ? sprintf( /* translators: %s: section title. */ __( 'Filter: %s', 'novidea-blocks' ), $title ) : __( 'Filter by category', 'novidea-blocks' ) ); ?>" data-nv-filters hidden>
+				<button type="button" class="btn btn-sm nv-filter" aria-pressed="true" data-filter="" data-announce="<?php echo esc_attr( $announce( $all, $total ) ); ?>"><?php echo esc_html( $all ); ?></button>
+				<?php foreach ( $filters as $filter_id => $filter ) : ?>
+					<button type="button" class="btn btn-sm nv-filter" aria-pressed="false" data-filter="<?php echo esc_attr( $filter_id ); ?>" data-announce="<?php echo esc_attr( $announce( $filter['label'], $filter['count'] ) ); ?>"><?php echo esc_html( $filter['label'] ); ?></button>
+				<?php endforeach; ?>
+			</div>
+			<p class="visually-hidden" role="status" data-nv-filter-status></p>
+		<?php endif; ?>
 		<?php // gx-4 matches the container padding; a larger horizontal gutter overflows on mobile. ?>
 		<ul class="features row row-cols-1 row-cols-md-2 gx-4 gy-4 list-unstyled mb-0<?php echo $three ? ' row-cols-lg-3 features--3' : ''; ?>" data-animate-children="fade-up">
-			<?php foreach ( $items as $item ) : ?>
-				<li class="col">
+			<?php foreach ( $items as $key => $item ) : ?>
+				<li class="col"<?php echo $filters ? ' data-categories="' . esc_attr( implode( ' ', $item_cats[ $key ] ) ) . '"' : ''; ?>>
 					<div class="feature-card">
 						<?php
 						if ( ! empty( $item['icon'] ) ) {

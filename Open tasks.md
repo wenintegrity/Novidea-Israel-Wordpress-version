@@ -120,6 +120,7 @@ Priority: **P1** before staging (now) · **P2** before launch · **P3** after la
 ### Content
 - [ ] **P1 Editor UI in Hebrew:** check every label, help text and message in the block forms, the "Novidea: search and page" panel and the Customizer section reads naturally for Novidea marketing.
 - [ ] **P1 Migrated text check:** Hebrew punctuation (gershayim, geresh), LTR isolates around numbers (`⁦360°⁩`, `⁦100+⁩`), inline links in legal text, quotes without quotation marks, line breaks.
+- [ ] **P1 /solution module categories (03/12/2026):** in wp-admin, in the "Feature cards" block of `/solution`, add the categories אלמנטרי, חיים, הסדרים under "Filter categories" and tick each card's categories (the code shipped 03/12/2026). Novidea marketing confirms which modules belong to which category, including the 15th module added in the database. English name of "הסדרים" (for the English site later) still to be decided.
 - [ ] **P2 Short Hebrew editor guide** for Novidea marketing (how to edit a page, menus, banner, SEO fields; the glossary and verification rules), with Code. Base it on `docs/wordpress.md` §5.
 
 ### SEO

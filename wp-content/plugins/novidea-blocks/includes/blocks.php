@@ -46,6 +46,15 @@ add_action(
 			array( 'strategy' => 'defer', 'in_footer' => true )
 		);
 
+		// Category filter of the feature cards: enqueued by the block's render.php only when it shows a filter.
+		wp_register_script(
+			'novidea-features-filter',
+			NOVIDEA_BLOCKS_URL . 'assets/js/features-filter.js',
+			array(),
+			novidea_blocks_version( 'assets/js/features-filter.js' ),
+			array( 'strategy' => 'defer', 'in_footer' => true )
+		);
+
 		foreach ( novidea_block_names() as $name ) {
 			register_block_type( NOVIDEA_BLOCKS_DIR . '/blocks/' . $name );
 		}

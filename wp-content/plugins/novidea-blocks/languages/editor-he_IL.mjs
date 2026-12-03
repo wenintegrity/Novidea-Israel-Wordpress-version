@@ -9,8 +9,10 @@ const messages = {
 	'A page address (/contact) or a section on this page (#lead-form).': 'כתובת עמוד (‎/contact) או מקטע בעמוד הזה (‎#lead-form).',
 	'A page address, e.g. /solution': 'כתובת עמוד, למשל ‎/solution',
 	'A picture or a video beside the text, not both.': 'תמונה או סרטון ליד הטקסט, לא שניהם.',
+	'A card can be in several categories. Categories are added under "Filter categories" above.': 'כרטיס יכול להיות ביותר מקטגוריה אחת. את הקטגוריות מוסיפים למעלה, ב"קטגוריות לסינון".',
 	'A video with speech needs captions (Israeli Standard 5568, WCAG 1.2.2).': 'סרטון עם דיבור צריך כתוביות (תקן ישראלי 5568, WCAG 1.2.2).',
 	Add: 'הוספה',
+	'Add category': 'הוספת קטגוריה',
 	'Add bullet': 'הוספת סעיף ברשימה',
 	'Add card': 'הוספת כרטיס',
 	'Add customer': 'הוספת לקוח',
@@ -26,10 +28,13 @@ const messages = {
 	Background: 'רקע',
 	Building: 'בניין',
 	'Bullet list': 'רשימה',
+	'Button label': 'תווית הכפתור',
 	'Button text': 'טקסט הכפתור',
+	"Buttons above the cards that show only the cards of one category. Tick each card's categories in the card itself. Leave empty for no filter.": 'כפתורים מעל הכרטיסים שמציגים רק את הכרטיסים של קטגוריה אחת. את הקטגוריות של כל כרטיס מסמנים בכרטיס עצמו. השאירו ריק כדי לא להציג סינון.',
 	'Captions (WebVTT .vtt file)': 'כתוביות (קובץ WebVTT ‏.vtt)',
 	Cards: 'כרטיסים',
 	'Cards per row on desktop': 'כרטיסים בשורה במחשב',
+	Categories: 'קטגוריות',
 	'Choose from the media library': 'בחירה מספריית המדיה',
 	'Coming soon addition (optional)': 'תוספת "בקרוב" (לא חובה)',
 	Company: 'חברה',
@@ -39,6 +44,7 @@ const messages = {
 	Done: 'סיום',
 	'Double-click to edit': 'לחיצה כפולה לעריכה',
 	'Edit content': 'עריכת התוכן',
+	'Filter categories (optional)': 'קטגוריות לסינון (לא חובה)',
 	'For campaign landing pages. Also left out of sitemap.xml.': 'לדפי נחיתה של קמפיינים. העמוד גם לא ייכלל ב-sitemap.xml.',
 	'For pages that already have the form. The banner text is edited in Appearance → Customize.': 'לעמודים שכבר יש בהם טופס. את טקסט הבאנר עורכים בעיצוב ← התאמה אישית.',
 	'Hide the lead banner at the bottom': 'הסתרת באנר השארת הפרטים בתחתית',
@@ -108,7 +114,7 @@ const messages = {
 };
 
 const jed = {
-	'translation-revision-date': '2026-11-22',
+	'translation-revision-date': '2026-12-03',
 	generator: 'novidea editor-he_IL.mjs',
 	domain: 'messages',
 	locale_data: {

@@ -1,6 +1,8 @@
 /**
  * The editing form of each block: which fields it has, in what order, with what controls.
- * Field types: text, textarea, select, toggle, link, strings, image, video, icon, repeater.
+ * Field types: text, textarea, select, toggle, link, strings, image, video, icon, repeater, and
+ * categories (checkboxes whose choices are another block field, named by `source`).
+ * A repeater's newItem is an object, or a function that returns one (for generated ids).
  * Attribute names and defaults live in each blocks/<name>/block.json.
  */
 import { __ } from '@wordpress/i18n';
@@ -151,12 +153,35 @@ export const SCHEMAS = {
 				],
 			},
 			{
+				key: 'filters',
+				type: 'repeater',
+				label: __( 'Filter categories (optional)', 'novidea-blocks' ),
+				help: __(
+					'Buttons above the cards that show only the cards of one category. Tick each card\'s categories in the card itself. Leave empty for no filter.',
+					'novidea-blocks'
+				),
+				addLabel: __( 'Add category', 'novidea-blocks' ),
+				itemLabel: ( item ) => item.label,
+				// The id links cards to the category, so renaming a category keeps its cards.
+				newItem: () => ( {
+					id: `cat-${ Date.now().toString( 36 ) }`,
+					label: '',
+				} ),
+				fields: [
+					{
+						key: 'label',
+						type: 'text',
+						label: __( 'Button label', 'novidea-blocks' ),
+					},
+				],
+			},
+			{
 				key: 'items',
 				type: 'repeater',
 				label: __( 'Cards', 'novidea-blocks' ),
 				addLabel: __( 'Add card', 'novidea-blocks' ),
 				itemLabel: ( item ) => item.title || item.body,
-				newItem: { icon: '', title: '', body: '', soon: false, soonNote: '' },
+				newItem: { icon: '', title: '', body: '', soon: false, soonNote: '', categories: [] },
 				fields: [
 					icon,
 					title(),
@@ -175,6 +200,13 @@ export const SCHEMAS = {
 						type: 'text',
 						label: __( 'Coming soon addition (optional)', 'novidea-blocks' ),
 						help: __( 'An upcoming addition to an available feature, shown with a "coming soon" label.', 'novidea-blocks' ),
+					},
+					{
+						key: 'categories',
+						type: 'categories',
+						source: 'filters',
+						label: __( 'Categories', 'novidea-blocks' ),
+						help: __( 'A card can be in several categories. Categories are added under "Filter categories" above.', 'novidea-blocks' ),
 					},
 				],
 			},
