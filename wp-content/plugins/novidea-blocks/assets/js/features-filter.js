@@ -15,10 +15,11 @@
 (function () {
 	'use strict';
 
-	var OUT = 180; // ms, cards leaving
-	var MOVE = 420; // ms, cards moving and entering
-	var STAGGER = 40; // ms between entering cards
-	var EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)'; // = --ease-out token
+	var OUT = 280; // ms, cards leaving
+	var MOVE = 650; // ms, cards moving and entering
+	var STAGGER = 60; // ms between entering cards
+	var EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)'; // = --ease-out token: fades
+	var GLIDE = 'cubic-bezier(0.45, 0, 0.2, 1)'; // soft start and landing for cards changing place
 	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 	function matches(card, filter) {
@@ -101,7 +102,7 @@
 						if (!dx && !dy) return;
 						animate(card, [{ transform: 'translate(' + dx + 'px, ' + dy + 'px)' }, { transform: 'none' }], {
 							duration: MOVE,
-							easing: EASE,
+							easing: GLIDE,
 						});
 					});
 
