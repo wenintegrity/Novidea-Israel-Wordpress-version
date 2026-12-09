@@ -29,7 +29,7 @@ return array(
 		// Customizer: animated dog
 		'Novidea: animated dog'          => 'נובידאה: הכלב המונפש',
 		'Show the animated dog'          => 'להציג את הכלב המונפש',
-		'Desktop screens only. The dog peeks out from behind the yellow panel at the top of the page, then runs in behind the video of a text section and sits next to it, watching along while it plays. Visitors who turn off animations see it sitting still beside the video.' => 'במסכי מחשב בלבד. הכלב מציץ מאחורי הפאנל הצהוב בראש העמוד, ואחר כך רץ מאחורי הסרטון של מקטע טקסט ומתיישב לידו, וצופה יחד עם הגולשים כשהסרטון פועל. גולשים שביטלו אנימציות יראו אותו יושב ליד הסרטון בלי לזוז.',
+		'Desktop screens only. The dog walks out from behind the video of a text section and sits next to it, with its tongue out while the video plays. When the video ends it walks back behind the player. Visitors who turn off animations see it sitting still beside the video.' => 'במסכי מחשב בלבד. הכלב יוצא מאחורי הסרטון של מקטע טקסט ומתיישב לידו, עם לשון בחוץ כשהסרטון פועל. כשהסרטון נגמר הוא חוזר אל מאחורי הנגן. גולשים שביטלו אנימציות יראו אותו יושב ליד הסרטון בלי לזוז.',
 		// Feature cards: category filter
 		'All'                            => 'הכל',
 		'Filter by category'             => 'סינון לפי קטגוריה',

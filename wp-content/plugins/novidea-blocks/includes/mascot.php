@@ -1,8 +1,8 @@
 <?php
 /**
- * Animated dog mascot (a Border Collie): a decorative figure that peeks out of the hero's yellow panel
- * and sits next to the video of a text section (assets/js/mascot.js, assets/css/mascot.css). Desktop only.
- * Loaded only on pages with a hero or a text section. Switched on or off in
+ * Animated dog mascot (a Border Collie): a decorative figure that walks out from behind
+ * the video of a text section and sits next to it (assets/js/mascot.js, assets/css/mascot.css). Desktop only.
+ * Loaded only on pages with a text section. Switched on or off in
  * Appearance → Customize → "Novidea: animated dog".
  *
  * @package novidea-blocks
@@ -28,7 +28,7 @@ add_action(
 		if ( ! is_singular() || ! novidea_mascot_enabled() ) {
 			return;
 		}
-		if ( ! has_block( 'novidea/hero' ) && ! has_block( 'novidea/text' ) ) {
+		if ( ! has_block( 'novidea/text' ) ) {
 			return;
 		}
 
@@ -77,7 +77,7 @@ add_action(
 				'type'        => 'checkbox',
 				'section'     => 'novidea_mascot',
 				'label'       => __( 'Show the animated dog', 'novidea-blocks' ),
-				'description' => __( 'Desktop screens only. The dog peeks out from behind the yellow panel at the top of the page, then runs in behind the video of a text section and sits next to it, watching along while it plays. Visitors who turn off animations see it sitting still beside the video.', 'novidea-blocks' ),
+				'description' => __( 'Desktop screens only. The dog walks out from behind the video of a text section and sits next to it, with its tongue out while the video plays. When the video ends it walks back behind the player. Visitors who turn off animations see it sitting still beside the video.', 'novidea-blocks' ),
 			)
 		);
 	}
