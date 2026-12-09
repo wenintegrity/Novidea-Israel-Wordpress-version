@@ -2,7 +2,9 @@
  * Animated owl mascot (decorative, aria-hidden). Desktop layout only (≥ 992px). Two scenes:
  *
  * 1. Hero: the owl hides behind the yellow panel, peeks out past its slanted edge, waddles 4 steps,
- *    pauses with a head tilt, turns and waddles back behind the panel. Once per page view.
+ *    pauses with a head tilt, turns and waddles back behind the panel. Once per page view, about 5
+ *    seconds. It hurries back early when the hero scrolls out of view or the video owl is coming:
+ *    there's only ever one owl on the page.
  * 2. Text section with a video: when the video comes into view the owl waddles in from the screen
  *    edge on the video's side and points at it with a wing until the visitor plays it, then leaves.
  *    Beside the video when the margin allows (smaller, wing tip just over its edge, on narrower
@@ -69,6 +71,14 @@
 		this.x = 0;
 		this.alive = true;
 		this.anim = null;
+		this.pace = 1; // < 1: faster
+
+		// interrupt() rejects this, which ends whatever step the scene is waiting on.
+		var self = this;
+		this.breaker = new Promise( function ( resolve, reject ) {
+			self.breakNow = reject;
+		} );
+		this.breaker.catch( function () {} );
 
 		var el = document.createElement( 'div' );
 		el.className = 'nv-mascot';
@@ -110,8 +120,9 @@
 		var self = this;
 		var from = this.offset( this.x );
 		var to = this.offset( cx );
-		var duration = walking ? ( Math.abs( cx - this.x ) / ( STEP * this.h ) ) * STEP_MS : ms;
+		var duration = ( walking ? ( Math.abs( cx - this.x ) / ( STEP * this.h ) ) * STEP_MS : ms ) * this.pace;
 
+		this.el.style.setProperty( '--nv-mascot-cycle', STEP_MS * 2 * this.pace + 'ms' );
 		this.x = cx;
 		this.el.style.transform = to;
 		this.pose( 'walking', walking );
@@ -127,6 +138,18 @@
 			} );
 	};
 
+	/** Stops the scene's current step and freezes the figure where it is now (even mid-walk). */
+	Mascot.prototype.interrupt = function () {
+		var now = new window.DOMMatrixReadOnly( window.getComputedStyle( this.el ).transform );
+		if ( this.anim ) {
+			this.anim.cancel();
+		}
+		this.x = now.m41 + CENTER * this.s;
+		this.el.style.transform = this.offset( this.x );
+		this.pose( 'walking', false );
+		this.breakNow( new Error( 'interrupted' ) );
+	};
+
 	Mascot.prototype.remove = function () {
 		this.alive = false;
 		if ( this.anim ) {
@@ -135,9 +158,12 @@
 		this.el.remove();
 	};
 
-	/** Rejects once the figure was removed (resize, video played), so a scene stops mid-way. */
+	/**
+	 * Waits for one step of a scene. Rejects once the figure was removed (resize, video played) or
+	 * interrupted, so the scene stops mid-way.
+	 */
 	function step( mascot, promise ) {
-		return Promise.resolve( promise ).then( function () {
+		return Promise.race( [ promise, mascot.breaker ] ).then( function () {
 			if ( ! mascot.alive ) {
 				throw new Error( 'stopped' );
 			}
@@ -171,7 +197,19 @@
 			};
 		}
 
+		var started = false;
+		var hurrying = false;
+		var finished;
+		// Resolves once the owl is back behind the panel (or never came out), so the video owl can wait for it.
+		var done = new Promise( function ( resolve ) {
+			finished = resolve;
+		} );
+
 		async function run() {
+			if ( hurrying ) {
+				finished(); // sent back before it even came out
+				return;
+			}
 			var geo = geometry();
 			mascot = new Mascot( grid, geo.h );
 			var a = mascot;
@@ -184,30 +222,55 @@
 			a.place( hidden, geo.feet );
 
 			try {
-				await step( a, wait( 300 ) );
+				await step( a, wait( 200 ) );
 				a.pose( 'leaning', true ); // head first
-				await step( a, a.moveTo( peek, false, 900 ) );
-				await step( a, wait( 1100 ) );
+				await step( a, a.moveTo( peek, false, 700 ) );
+				await step( a, wait( 700 ) );
 				a.pose( 'leaning', false );
-				await step( a, wait( 450 ) );
+				await step( a, wait( 350 ) );
 				await step( a, a.moveTo( out, true ) ); // 4 steps
 				a.pose( 'idle', true );
-				await step( a, wait( 2200 ) );
-				a.pose( 'idle', false );
-				a.face( -geo.out );
-				await step( a, wait( 300 ) );
-				await step( a, a.moveTo( hidden, true ) );
-				a.remove();
+				await step( a, wait( 1200 ) );
 			} catch {
-				// Stopped by a resize: nothing to do.
+				if ( ! a.alive ) {
+					finished(); // removed by a resize
+					return;
+				}
+				a.pace = 0.5; // interrupted: hurry back from wherever it is
+			}
+
+			// Back behind the panel.
+			a.pose( 'leaning', false );
+			a.pose( 'idle', false );
+			a.face( -geo.out );
+			await wait( 250 * a.pace );
+			if ( a.alive ) {
+				await a.moveTo( hidden, true );
+				a.remove();
+			}
+			finished();
+		}
+
+		/** Sends the owl back behind the panel now (the video owl is coming, or the hero scrolled away). */
+		function hurry() {
+			if ( hurrying ) {
+				return;
+			}
+			hurrying = true;
+			if ( ! started ) {
+				finished();
+			} else if ( mascot && mascot.alive ) {
+				mascot.interrupt();
 			}
 		}
 
 		var io = new window.IntersectionObserver(
 			function ( entries ) {
-				if ( entries[ 0 ].isIntersecting ) {
-					io.disconnect();
-					window.setTimeout( run, 1200 ); // after the panel's entrance animation
+				if ( entries[ 0 ].isIntersecting && ! started ) {
+					started = true;
+					window.setTimeout( run, 1000 ); // after the panel's entrance animation
+				} else if ( ! entries[ 0 ].isIntersecting && started ) {
+					hurry();
 				}
 			},
 			{ threshold: 0.5 }
@@ -215,9 +278,12 @@
 		io.observe( panel );
 
 		return {
+			hurry: hurry,
+			done: done,
 			relayout: function () {
 				if ( mascot && mascot.alive ) {
 					mascot.remove(); // the panel moved: end the scene rather than walk through it
+					finished();
 				}
 			},
 		};
@@ -225,7 +291,11 @@
 
 	// ---------- 2. Video: walk in, point, wait ----------
 
-	function videoScene( video ) {
+	/**
+	 * @param {HTMLVideoElement} video
+	 * @param {?Object}          hero  The hero scene, if any (to wait for its owl).
+	 */
+	function videoScene( video, hero ) {
 		var section = video.closest( '.nv-text' );
 		if ( ! section ) {
 			return null;
@@ -312,7 +382,11 @@
 		}
 
 		async function enter() {
-			await wait( 900 ); // the video column's own entrance animation
+			// One owl at a time: the hero owl hurries back behind its panel before this one comes in.
+			if ( hero ) {
+				hero.hurry();
+			}
+			await Promise.all( [ wait( 900 ), hero ? hero.done : null ] ); // + the video column's entrance
 			if ( state !== 'waiting' ) {
 				return;
 			}
@@ -395,9 +469,10 @@
 
 	// ---------- Start ----------
 
-	var scenes = [ heroScene() ];
+	var hero = heroScene();
+	var scenes = [ hero ];
 	document.querySelectorAll( '.nv-text .text-block__video video' ).forEach( function ( video ) {
-		scenes.push( videoScene( video ) );
+		scenes.push( videoScene( video, hero ) );
 	} );
 	scenes = scenes.filter( Boolean );
 
