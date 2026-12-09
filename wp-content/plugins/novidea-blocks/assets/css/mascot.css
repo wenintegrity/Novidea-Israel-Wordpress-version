@@ -1,0 +1,138 @@
+/*
+ * Animated owl mascot (decorative, aria-hidden). Inserted by assets/js/mascot.js on desktop only:
+ * 1. Hero: it peeks out from behind the yellow panel, waddles 4 steps, pauses and waddles back.
+ * 2. Text section with a video: it waddles in from the screen edge and points at the video with a
+ *    wing until the video plays.
+ * The figure is an inline SVG (viewBox 160 × 180, body centered on x = 64, feet on y = 176), so the
+ * head, wings, feet and eyelids move on their own. No layout impact: absolute, pointer-events: none.
+ */
+
+.nv-mascot-host {
+  position: relative;
+}
+
+/* It walks in from outside the screen: clip sideways overflow so it never adds a horizontal scroll. */
+.nv-mascot-host--clip {
+  overflow-x: clip;
+}
+
+.nv-mascot {
+  position: absolute;
+  /* Physical top/left on purpose: JS positions it from getBoundingClientRect(), which is physical. */
+  top: 0;
+  left: 0;
+  z-index: 0; /* in the hero: above the picture, below the yellow panel (z-index 1) */
+  inline-size: calc(var(--nv-mascot-h, 200px) * 160 / 180);
+  block-size: var(--nv-mascot-h, 200px);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+.nv-mascot__flip {
+  inline-size: 100%;
+  block-size: 100%;
+  transform-origin: 40% 100%; /* body center (x = 64 of 160) */
+  transition: transform 0.28s var(--ease-out, ease);
+}
+
+.nv-mascot.is-mirrored .nv-mascot__flip {
+  transform: scaleX(-1);
+}
+
+.nv-mascot__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+  transform-origin: 40% 98%;
+  transition: transform 0.6s var(--ease-out, ease);
+}
+
+/* Peeking: leans out from the feet, so the head comes out first. */
+.nv-mascot.is-leaning .nv-mascot__svg {
+  transform: rotate(13deg);
+}
+
+/* ---------- Parts (SVG user units) ---------- */
+
+.nv-mascot [data-part] {
+  transform-box: view-box;
+}
+
+.nv-mascot [data-part="bob"] { transform-origin: 64px 176px; }
+.nv-mascot [data-part="head"] { transform-origin: 66px 92px; transition: transform 0.4s var(--ease-out, ease); }
+.nv-mascot [data-part="wing-front"] { transform-origin: 90px 90px; transition: transform 0.45s var(--ease-out, ease); }
+.nv-mascot [data-part="wing-back"] { transform-origin: 38px 90px; }
+
+/* Blinks every few seconds, whatever else it's doing. */
+.nv-mascot [data-part="lids"] {
+  transform-origin: 70px 48px;
+  transform: scaleY(0);
+  animation: nv-mascot-blink 4.2s ease-in-out 1s infinite;
+}
+
+/* Waddling: one cycle = 2 steps. The body rocks and bobs; each foot lifts and swings forward. */
+.nv-mascot.is-walking [data-part="bob"] { animation: nv-mascot-waddle var(--nv-mascot-cycle, 0.64s) ease-in-out infinite; }
+.nv-mascot.is-walking [data-part="foot-front"] { animation: nv-mascot-step var(--nv-mascot-cycle, 0.64s) linear infinite; }
+.nv-mascot.is-walking [data-part="foot-back"] { animation: nv-mascot-step var(--nv-mascot-cycle, 0.64s) linear calc(var(--nv-mascot-cycle, 0.64s) / -2) infinite; }
+.nv-mascot.is-walking [data-part="wing-front"] { animation: nv-mascot-flap var(--nv-mascot-cycle, 0.64s) ease-in-out infinite; }
+.nv-mascot.is-walking [data-part="wing-back"] { animation: nv-mascot-flap var(--nv-mascot-cycle, 0.64s) ease-in-out calc(var(--nv-mascot-cycle, 0.64s) / -2) infinite; }
+
+/* Pausing: the curious owl head tilt. */
+.nv-mascot.is-idle [data-part="head"] { animation: nv-mascot-tilt 2.4s ease-in-out infinite; }
+
+/* Pointing at the video with its wing, with a light "go on, click" nudge while it waits. */
+.nv-mascot.is-pointing [data-part="wing-front"] {
+  transform: rotate(var(--nv-mascot-point, -100deg));
+  animation: nv-mascot-nudge 1.6s ease-in-out 0.5s infinite;
+}
+
+.nv-mascot.is-pointing [data-part="head"] { transform: rotate(-8deg); }
+
+@keyframes nv-mascot-blink {
+  0%, 90%, 100% { transform: scaleY(0); }
+  94% { transform: scaleY(1); }
+}
+
+@keyframes nv-mascot-waddle {
+  0%, 100% { transform: rotate(-5deg); }
+  25%, 75% { transform: translateY(-4px); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes nv-mascot-step {
+  0%, 100% { transform: translate(-5px, 0); }
+  25% { transform: translate(0, -7px); }
+  50% { transform: translate(5px, 0); }
+}
+
+@keyframes nv-mascot-flap {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(6deg); }
+}
+
+@keyframes nv-mascot-tilt {
+  0%, 100% { transform: rotate(0); }
+  30%, 55% { transform: rotate(-14deg); }
+}
+
+@keyframes nv-mascot-nudge {
+  0%, 100% { transform: rotate(var(--nv-mascot-point, -100deg)); }
+  50% { transform: rotate(calc(var(--nv-mascot-point, -100deg) + 7deg)); }
+}
+
+/* Below the desktop layout (992px) the hero and video stack, and there's no room for it. */
+@media (max-width: 991.98px) {
+  .nv-mascot {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-mascot,
+  .nv-mascot * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
