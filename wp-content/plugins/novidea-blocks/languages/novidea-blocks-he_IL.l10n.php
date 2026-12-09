@@ -26,6 +26,10 @@ return array(
 		'Quote %1$d of %2$d'             => 'ציטוט %1$d מתוך %2$d',
 		'Previous quote'                 => 'הציטוט הקודם',
 		'Next quote'                     => 'הציטוט הבא',
+		// Customizer: animated agent
+		'Novidea: animated agent'        => 'נובידאה: הנציגה המונפשת',
+		'Show the animated agent'        => 'להציג את הנציגה המונפשת',
+		'Desktop screens only. She peeks out from behind the yellow panel at the top of the page, and points at the video of a text section until it is played. Visitors who turn off animations see her standing still beside the video.' => 'במסכי מחשב בלבד. היא מציצה מאחורי הפאנל הצהוב בראש העמוד, ומצביעה על הסרטון של מקטע טקסט עד שמפעילים אותו. גולשים שביטלו אנימציות יראו אותה עומדת ליד הסרטון בלי לזוז.',
 		// Feature cards: category filter
 		'All'                            => 'הכל',
 		'Filter by category'             => 'סינון לפי קטגוריה',

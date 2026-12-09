@@ -86,6 +86,7 @@ The video is on the home page (media library; Astro: `src/assets/videos/Novidea-
 - [ ] **Duplicate picture files** in the Astro project's `src/assets/brand/`: `Group 1013.png`, `Group 1013 2.png` and `Group 1274.png` are identical; keep one. In WordPress: check the media library after migration and keep one copy. *(Content)*
 - [ ] **New:** where the WordPress repo lives (GitHub organisation and name) and who gets access. *(Owner)*
 - [ ] **New:** what happens to the Astro site and its Vercel project after launch (keep it only as the redirect to the final domain, docs/seo.md §6). *(Owner, WordPress ops)*
+- [ ] **Animated agent (09/12/2026):** a vector agent that peeks out of the home hero's yellow panel and points at the home video (`novidea-blocks`: `includes/agent-guide.php`, `assets/js/agent-guide.js`, `assets/css/agent-guide.css`; on/off in Appearance → Customize → "Novidea: animated agent", on by default). To approve before staging: the character and its look as a brand element (Design, Novidea marketing), the Hebrew Customizer strings (Content), and whether she stays on by default. The earlier PNG-sprite plugin (`wp-content/plugins/novidea-agent-guide/`, not in git) is replaced by this and can be deleted. *(Owner, Design, Content)*
 
 ## 6. Later (roadmap)
 

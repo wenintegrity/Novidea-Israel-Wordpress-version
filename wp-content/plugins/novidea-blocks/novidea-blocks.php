@@ -26,6 +26,7 @@ require __DIR__ . '/includes/seo.php';
 require __DIR__ . '/includes/consent.php';
 require __DIR__ . '/includes/media.php';
 require __DIR__ . '/includes/patterns.php';
+require __DIR__ . '/includes/agent-guide.php';
 
 add_action(
 	'init',
