@@ -1,9 +1,9 @@
 <?php
 /**
- * Animated owl mascot: a decorative figure that peeks out of the hero's yellow panel and points at
- * the video of a text section (assets/js/mascot.js, assets/css/mascot.css). Desktop only.
+ * Animated dog mascot (a Border Collie): a decorative figure that peeks out of the hero's yellow panel
+ * and sits next to the video of a text section (assets/js/mascot.js, assets/css/mascot.css). Desktop only.
  * Loaded only on pages with a hero or a text section. Switched on or off in
- * Appearance → Customize → "Novidea: animated owl".
+ * Appearance → Customize → "Novidea: animated dog".
  *
  * @package novidea-blocks
  */
@@ -58,7 +58,7 @@ add_action(
 		$wp_customize->add_section(
 			'novidea_mascot',
 			array(
-				'title'    => __( 'Novidea: animated owl', 'novidea-blocks' ),
+				'title'    => __( 'Novidea: animated dog', 'novidea-blocks' ),
 				'priority' => 160,
 			)
 		);
@@ -76,8 +76,8 @@ add_action(
 			array(
 				'type'        => 'checkbox',
 				'section'     => 'novidea_mascot',
-				'label'       => __( 'Show the animated owl', 'novidea-blocks' ),
-				'description' => __( 'Desktop screens only. The owl peeks out from behind the yellow panel at the top of the page, and points at the video of a text section until it is played. Visitors who turn off animations see it standing still beside the video.', 'novidea-blocks' ),
+				'label'       => __( 'Show the animated dog', 'novidea-blocks' ),
+				'description' => __( 'Desktop screens only. The dog peeks out from behind the yellow panel at the top of the page, then runs in behind the video of a text section and sits next to it, watching along while it plays. Visitors who turn off animations see it sitting still beside the video.', 'novidea-blocks' ),
 			)
 		);
 	}

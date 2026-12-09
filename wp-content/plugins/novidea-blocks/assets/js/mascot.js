@@ -1,17 +1,19 @@
 /**
- * Animated owl mascot (decorative, aria-hidden). Desktop layout only (≥ 992px). Two scenes:
+ * Animated dog mascot, a Border Collie (decorative, aria-hidden). Desktop layout only (≥ 992px).
+ * Two scenes on the page:
  *
- * 1. Hero: the owl hides behind the yellow panel, peeks out past its slanted edge, waddles 4 steps,
- *    pauses with a head tilt, turns and waddles back behind the panel. Once per page view, about 5
- *    seconds. It hurries back early when the hero scrolls out of view or the video owl is coming:
- *    there's only ever one owl on the page.
- * 2. Text section with a video: when the video comes into view the owl waddles in from the screen
- *    edge on the video's side and points at it with a wing until the visitor plays it, then leaves.
- *    Beside the video when the margin allows (smaller, wing tip just over its edge, on narrower
- *    screens), otherwise under it, otherwise not at all.
+ * 1. Hero: the dog creeps out from behind the yellow panel, crouched, head first; looks around,
+ *    trots a few steps out, stands wagging its tail, then trots back behind the panel. Once per page
+ *    view, about 7 seconds. It hurries back early when the hero scrolls out of view or the video dog
+ *    is coming: there's only ever one dog on the page.
+ * 2. Text section with a video: when the video comes into view the dog runs in from the screen edge,
+ *    behind the player (only its paws show under it), comes out on the text side and sits next to
+ *    the player, partly tucked behind it. While it sits: tail wags, head tilts, the collar tag swings.
+ *    While the video plays it watches along, tongue out, panting and wagging faster.
  *
- * Visitors who reduce motion: no hero scene; the owl stands still beside the video, pointing.
- * Styles: assets/css/mascot.css. Figure: inline SVG below (viewBox 160 × 180).
+ * Visitors who reduce motion: no hero scene; the dog sits still next to the video.
+ * Styles: assets/css/mascot.css. Poses: assets/mascot/koli-*.svg (one inline SVG per pose; each has
+ * its moving parts as .koli-tail, .koli-head, .koli-tag, .koli-paw with their pivots set).
  */
 ( function () {
 	'use strict';
@@ -21,22 +23,28 @@
 	}
 
 	var reduced = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	var script = document.currentScript;
+	var BASE = script ? script.src.replace( /assets\/js\/mascot\.js.*$/, 'assets/mascot/' ) : '';
+	var VERSION = script ? ( script.src.split( '?ver=' )[ 1 ] || '' ) : '';
 
-	var SVG = '<svg class="nv-mascot__svg" viewBox="0 0 160 180" xmlns="http://www.w3.org/2000/svg" focusable="false"><defs><radialGradient id="nvm-body" cx=".42" cy=".32" r=".75"><stop offset="0" stop-color="#2d3580"/><stop offset=".6" stop-color="#1b1f4a"/><stop offset="1" stop-color="#0c0f30"/></radialGradient><linearGradient id="nvm-belly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4396"/><stop offset="1" stop-color="#262d6c"/></linearGradient><linearGradient id="nvm-wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f2457"/><stop offset="1" stop-color="#0b0e2c"/></linearGradient><radialGradient id="nvm-disc" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#e3f3fc"/><stop offset="1" stop-color="#a9dcf5"/></radialGradient><radialGradient id="nvm-iris" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#fff07a"/><stop offset=".55" stop-color="#fdd011"/><stop offset="1" stop-color="#e09a00"/></radialGradient></defs><ellipse cx="64" cy="176.5" rx="38" ry="3.6" fill="#101338" opacity=".16"/><g data-part="bob"><g data-part="foot-back"><path d="M50 167 C50 172 48.6 175 47 176.4 M55 167 L55 176.8 M60 167 C60 172 61.4 175 63 176.4" stroke="#d99a00" stroke-width="3.8" stroke-linecap="round" fill="none"/></g><g data-part="wing-back"><path d="M37 86 C24 94 19 118 23 140 C25 151 31.4 155 36 151 C40.6 137 42.6 110 41 90 Z" fill="url(#nvm-wing)"/></g><path d="M64 58 C96 58 108 90 106 121 C104 150 88 169 64 169 C40 169 24 150 22 121 C20 90 32 58 64 58 Z" fill="url(#nvm-body)"/><path d="M66 92 C88 92 96 112 95 131 C94 151 82 163 66 163 C50 163 38 151 37 131 C36 112 44 92 66 92 Z" fill="url(#nvm-belly)"/><path d="M50 110 q4 5 8 0 M60 110 q4 5 8 0 M70 110 q4 5 8 0 M80 110 q4 5 8 0 M45 122 q4 5 8 0 M55 122 q4 5 8 0 M65 122 q4 5 8 0 M75 122 q4 5 8 0 M85 122 q4 5 8 0 M45 134 q4 5 8 0 M55 134 q4 5 8 0 M65 134 q4 5 8 0 M75 134 q4 5 8 0 M85 134 q4 5 8 0 M50 146 q4 5 8 0 M60 146 q4 5 8 0 M70 146 q4 5 8 0 M80 146 q4 5 8 0" stroke="#61c2ee" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".6"/><g data-part="foot-front"><path d="M70 167 C70 172 68.6 175 67 176.4 M75 167 L75 176.8 M80 167 C80 172 81.4 175 83 176.4" stroke="#f5b400" stroke-width="3.8" stroke-linecap="round" fill="none"/></g><g data-part="head"><path d="M35 36 L27 10 L50 27 Z" fill="#0c0f30"/><path d="M97 36 L107 10 L82 27 Z" fill="#0c0f30"/><path d="M66 20 C95 20 108 40 106 64 C104 87 88 99 66 99 C44 99 27 87 25 64 C23 40 37 20 66 20 Z" fill="url(#nvm-body)"/><path d="M50 28 q3 -3 6 0 M60 26 q3 -3 6 0 M70 26 q3 -3 6 0 M80 28 q3 -3 6 0" stroke="#3d4699" stroke-width="1.2" stroke-linecap="round" fill="none"/><circle cx="54" cy="59" r="17" fill="url(#nvm-disc)"/><circle cx="83" cy="59" r="17" fill="url(#nvm-disc)"/><circle cx="55" cy="59.5" r="10.5" fill="url(#nvm-iris)" stroke="#101338" stroke-width="1.4"/><circle cx="84" cy="59.5" r="10.5" fill="url(#nvm-iris)" stroke="#101338" stroke-width="1.4"/><circle cx="57.4" cy="59.8" r="5.6" fill="#0a0c26"/><circle cx="86.4" cy="59.8" r="5.6" fill="#0a0c26"/><circle cx="59.6" cy="56.8" r="2.1" fill="#fff"/><circle cx="88.6" cy="56.8" r="2.1" fill="#fff"/><circle cx="55.6" cy="62.4" r=".9" fill="#fff" opacity=".7"/><circle cx="84.6" cy="62.4" r=".9" fill="#fff" opacity=".7"/><g data-part="lids"><circle cx="55" cy="59.5" r="12" fill="#d6edf9"/><circle cx="84" cy="59.5" r="12" fill="#d6edf9"/><path d="M46 59 Q55 66 64 59 M75 59 Q84 66 93 59" stroke="#101338" stroke-width="2.2" stroke-linecap="round" fill="none"/></g><path d="M38 44 C47 38 59 40 69.5 50 C79 40 91 38 100 44" stroke="#0c0f30" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M64.6 66 C68 63.4 73.6 63.6 75.6 66.4 C74.2 71 72 75.6 69.6 79.6 C67.4 75.4 65.4 71 64.6 66 Z" fill="#fdd011"/><path d="M69.6 79.6 C71.6 75.8 73.6 71.6 75.6 66.4 C75 70.8 72.8 76 69.6 79.6 Z" fill="#d99a00"/><ellipse cx="44" cy="76" rx="5" ry="2.6" fill="#ec8f86" opacity=".28"/><ellipse cx="94" cy="76" rx="5" ry="2.6" fill="#ec8f86" opacity=".28"/></g><g data-part="wing-front"><path d="M90 86 C104 94 109 118 105 140 C103 151 97 156 92 152 C87.4 138 85.6 110 86.6 90 Z" fill="url(#nvm-wing)"/><path d="M92 100 C96 112 97 126 95.6 140 M97.6 104 C101 116 101.6 128 100.4 140" stroke="#3d4699" stroke-width="1.1" stroke-linecap="round" fill="none"/><path d="M95 148 C97 151 99 152 101 150" stroke="#61c2ee" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".8"/></g></g></svg>';
+	/**
+	 * The poses. Each file is drawn at its own scale, so `m` evens them out (the head stays the same
+	 * size from pose to pose). Every pose faces right. Its pivot (the .koli-dog transform-origin) is
+	 * on the ground line, between the front and back paws: that's the dog's anchor.
+	 */
+	var POSES = {
+		walk: { file: 'koli-walk.svg', m: 0.9 },
+		stand: { file: 'koli-stand-tail-out.svg', m: 1 },
+		sit: { file: 'koli-sit.svg', m: 1 },
+		tongue: { file: 'koli-sit-tongue.svg', m: 1 },
+		crouch: { file: 'koli-crouch.svg', m: 1.45 },
+	};
+	var UNITS = 182; // a standing dog's height, in its file's units (m = 1): `h` below is this, in px
 
-	// Figure geometry, in SVG user units.
-	var VB_H = 180;
-	var CENTER = 64; // body center (x)
-	var BODY = 42; // half the body's width
-	var TOP = 12; // tips of the ear tufts (y)
-	var FEET = 176; // ground line (y)
-	var SHOULDER_X = 26; // front wing joint, ahead of the body center
-	var SHOULDER_Y = 90;
-	var REACH = SHOULDER_X + 64; // body center to wing tip, wing level
+	var RUN = 3; // running speed, in dog heights per second
+	var STRIDE_MS = 300; // one bound while running
 
-	var STEP = 0.2; // step length, as a share of its height
-	var STEP_MS = 320;
-
+	var cache = {};
 	var count = 0;
 
 	function clamp( value, min, max ) {
@@ -59,22 +67,50 @@
 		return px;
 	}
 
+	/** Fetches the pose files once (they're only loaded when a scene is about to start). */
+	function load( names ) {
+		return Promise.all(
+			names.map( function ( name ) {
+				if ( ! cache[ name ] ) {
+					cache[ name ] = window
+						.fetch( BASE + POSES[ name ].file + ( VERSION ? '?ver=' + VERSION : '' ) )
+						.then( function ( response ) {
+							if ( ! response.ok ) {
+								throw new Error( response.status );
+							}
+							return response.text();
+						} );
+				}
+				return cache[ name ];
+			} )
+		).then( function ( texts ) {
+			var out = {};
+			names.forEach( function ( name, i ) {
+				out[ name ] = texts[ i ];
+			} );
+			return out;
+		} );
+	}
+
 	/**
-	 * One figure inside `host`. Positions are in host px: `cx` = body center, `feet` = ground line.
+	 * One dog inside `host`, made of the given poses (only one shows at a time). Positions are in
+	 * host px: `x` = anchor (between the paws), `feet` = ground line. `h` = its standing height.
 	 *
 	 * @param {HTMLElement} host
-	 * @param {number}      height
+	 * @param {number}      h
+	 * @param {Object}      svgs Pose name => SVG source.
 	 */
-	function Mascot( host, height ) {
-		this.h = height;
-		this.s = height / VB_H;
+	function Dog( host, h, svgs ) {
+		var self = this;
+		this.h = h;
 		this.x = 0;
 		this.alive = true;
 		this.anim = null;
 		this.pace = 1; // < 1: faster
+		this.poses = {};
+		this.current = null;
 
 		// interrupt() rejects this, which ends whatever step the scene is waiting on.
-		var self = this;
 		this.breaker = new Promise( function ( resolve, reject ) {
 			self.breakNow = reject;
 		} );
@@ -83,74 +119,140 @@
 		var el = document.createElement( 'div' );
 		el.className = 'nv-mascot';
 		el.setAttribute( 'aria-hidden', 'true' );
-		el.style.setProperty( '--nv-mascot-h', height + 'px' );
-		el.style.setProperty( '--nv-mascot-cycle', STEP_MS * 2 + 'ms' );
-		// Gradient ids must be unique on the page (the hero and a video can each show one).
-		el.innerHTML = '<div class="nv-mascot__flip">' + SVG.replace( /nvm-/g, 'nvm' + ++count + '-' ) + '</div>';
+		el.style.setProperty( '--nv-mascot-stride', STRIDE_MS + 'ms' );
+		var flip = document.createElement( 'div' );
+		flip.className = 'nv-mascot__flip';
+		el.appendChild( flip );
+
+		var n = ++count;
+		Object.keys( svgs ).forEach( function ( name ) {
+			// Ids and class names must be unique on the page (two dogs can briefly share it).
+			var source = svgs[ name ].replace( /\b(kwalk|kstandt|kstand|ksitton|ksit|kcrouch)-/g, 'nvd' + n + '$1-' );
+			var svg = new window.DOMParser().parseFromString( source, 'image/svg+xml' ).documentElement;
+			if ( svg.nodeName !== 'svg' ) {
+				return;
+			}
+			svg = document.importNode( svg, true );
+			svg.removeAttribute( 'role' );
+			svg.removeAttribute( 'aria-label' );
+			svg.setAttribute( 'focusable', 'false' );
+			// The parts loop on their own (inline styles); mascot.css decides what moves, and when.
+			svg.querySelectorAll( '[style]' ).forEach( function ( part ) {
+				part.style.animation = '';
+			} );
+
+			var vb = svg.viewBox.baseVal;
+			var origin = ( svg.querySelector( '.koli-dog' ).style.transformOrigin || '' ).split( ' ' );
+			var ax = parseFloat( origin[ 0 ] );
+			var ay = parseFloat( origin[ 1 ] );
+			var k = ( h / UNITS ) * POSES[ name ].m; // px per unit
+			var pad = -vb.x; // the files have empty space around the drawing, as much on each side
+
+			var box = document.createElement( 'div' );
+			box.className = 'nv-mascot__pose';
+			box.hidden = true;
+			box.style.cssText =
+				'left:' + ( ( vb.x - ax ) * k ).toFixed( 1 ) + 'px;top:' + ( ( vb.y - ay ) * k ).toFixed( 1 ) + 'px;' +
+				'width:' + ( vb.width * k ).toFixed( 1 ) + 'px;height:' + ( vb.height * k ).toFixed( 1 ) + 'px';
+			box.appendChild( svg );
+			flip.appendChild( box );
+			self.poses[ name ] = {
+				box: box,
+				front: ( vb.x + vb.width - pad - ax ) * k, // anchor to nose, px
+				back: ( ax - vb.x - pad ) * k, // anchor to tail tip, px
+				width: ( vb.width - 2 * pad ) * k,
+				k: k,
+				ax: ax,
+			};
+		} );
+
 		host.classList.add( 'nv-mascot-host' );
 		host.appendChild( el );
 		this.el = el;
+		this.dir = 1;
 	}
 
-	Mascot.prototype.offset = function ( cx ) {
-		return 'translateX(' + ( cx - CENTER * this.s ).toFixed( 1 ) + 'px)';
+	Dog.prototype.offset = function ( x ) {
+		return 'translateX(' + x.toFixed( 1 ) + 'px)';
 	};
 
-	Mascot.prototype.place = function ( cx, feet ) {
-		this.x = cx;
-		this.el.style.top = ( feet - FEET * this.s ).toFixed( 1 ) + 'px';
-		this.el.style.transform = this.offset( cx );
+	Dog.prototype.place = function ( x, feet ) {
+		this.x = x;
+		this.el.style.top = feet.toFixed( 1 ) + 'px';
+		this.el.style.transform = this.offset( x );
 	};
 
 	/** +1: faces right (as drawn), -1: faces left. */
-	Mascot.prototype.face = function ( dir ) {
+	Dog.prototype.face = function ( dir ) {
+		this.dir = dir;
 		this.el.classList.toggle( 'is-mirrored', dir < 0 );
 	};
 
-	Mascot.prototype.pose = function ( name, on ) {
+	/**
+	 * Shows one pose. `keepNose`: shifts the dog so its nose stays where it was (from crouching to
+	 * standing up, say), rather than its paws.
+	 */
+	Dog.prototype.show = function ( name, keepNose ) {
+		var next = this.poses[ name ];
+		if ( ! next ) {
+			return;
+		}
+		if ( keepNose && this.current ) {
+			var shift = this.dir * ( this.poses[ this.current ].front - next.front );
+			this.x += shift;
+			this.el.style.transform = this.offset( this.x );
+		}
+		Object.keys( this.poses ).forEach( function ( key ) {
+			this.poses[ key ].box.hidden = key !== name;
+		}, this );
+		this.current = name;
+		this.el.dataset.pose = name;
+	};
+
+	Dog.prototype.mood = function ( name, on ) {
 		this.el.classList.toggle( 'is-' + name, on );
 	};
 
 	/**
-	 * Moves to `cx`. Walking: at step pace, legs moving. Otherwise a glide of `ms`.
+	 * Moves to `x`. Running: at running speed, bounding. Otherwise a glide of `ms` (creeping).
 	 *
 	 * @return {Promise<void>}
 	 */
-	Mascot.prototype.moveTo = function ( cx, walking, ms ) {
+	Dog.prototype.moveTo = function ( x, running, ms ) {
 		var self = this;
 		var from = this.offset( this.x );
-		var to = this.offset( cx );
-		var duration = ( walking ? ( Math.abs( cx - this.x ) / ( STEP * this.h ) ) * STEP_MS : ms ) * this.pace;
+		var to = this.offset( x );
+		var duration = ( running ? ( Math.abs( x - this.x ) / ( RUN * this.h ) ) * 1000 : ms ) * this.pace;
 
-		this.el.style.setProperty( '--nv-mascot-cycle', STEP_MS * 2 * this.pace + 'ms' );
-		this.x = cx;
+		this.el.style.setProperty( '--nv-mascot-stride', STRIDE_MS * Math.max( 0.6, this.pace ) + 'ms' );
+		this.x = x;
 		this.el.style.transform = to;
-		this.pose( 'walking', walking );
+		this.mood( 'running', running );
 		this.anim = this.el.animate( [ { transform: from }, { transform: to } ], {
 			duration: Math.max( 1, duration ),
-			easing: walking ? 'linear' : 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+			easing: running ? 'cubic-bezier(0.3, 0, 0.7, 1)' : 'cubic-bezier(0.4, 0, 0.3, 1)',
 		} );
 
 		return this.anim.finished
 			.catch( function () {} )
 			.then( function () {
-				self.pose( 'walking', false );
+				self.mood( 'running', false );
 			} );
 	};
 
-	/** Stops the scene's current step and freezes the figure where it is now (even mid-walk). */
-	Mascot.prototype.interrupt = function () {
+	/** Stops the scene's current step and freezes the dog where it is now (even mid-run). */
+	Dog.prototype.interrupt = function () {
 		var now = new window.DOMMatrixReadOnly( window.getComputedStyle( this.el ).transform );
 		if ( this.anim ) {
 			this.anim.cancel();
 		}
-		this.x = now.m41 + CENTER * this.s;
+		this.x = now.m41;
 		this.el.style.transform = this.offset( this.x );
-		this.pose( 'walking', false );
+		this.mood( 'running', false );
 		this.breakNow( new Error( 'interrupted' ) );
 	};
 
-	Mascot.prototype.remove = function () {
+	Dog.prototype.remove = function () {
 		this.alive = false;
 		if ( this.anim ) {
 			this.anim.cancel();
@@ -159,18 +261,18 @@
 	};
 
 	/**
-	 * Waits for one step of a scene. Rejects once the figure was removed (resize, video played) or
-	 * interrupted, so the scene stops mid-way.
+	 * Waits for one step of a scene. Rejects once the dog was removed (resize) or interrupted, so the
+	 * scene stops mid-way.
 	 */
-	function step( mascot, promise ) {
-		return Promise.race( [ promise, mascot.breaker ] ).then( function () {
-			if ( ! mascot.alive ) {
+	function step( dog, promise ) {
+		return Promise.race( [ promise, dog.breaker ] ).then( function () {
+			if ( ! dog.alive ) {
 				throw new Error( 'stopped' );
 			}
 		} );
 	}
 
-	// ---------- 1. Hero: peek, 3 steps, pause, back ----------
+	// ---------- 1. Hero: creep out, look, trot out, wag, trot back ----------
 
 	function heroScene() {
 		var grid = document.querySelector( '.hero .hero__grid' );
@@ -179,12 +281,12 @@
 			return null;
 		}
 
-		var mascot = null;
+		var dog = null;
 
 		function geometry() {
 			var g = grid.getBoundingClientRect();
 			var p = panel.getBoundingClientRect();
-			// RTL: the panel is on the left and its slanted edge on its right, so the owl comes out to the right.
+			// RTL: the panel is on the left and its slanted edge on its right, so the dog comes out to the right.
 			var out = window.getComputedStyle( panel ).direction === 'rtl' ? 1 : -1;
 			var slant = lengthPx( window.getComputedStyle( panel ).getPropertyValue( '--slant' ), panel );
 			return {
@@ -193,65 +295,86 @@
 				edge: ( out > 0 ? p.right - slant : p.left + slant ) - g.left,
 				feet: p.bottom - g.top,
 				width: g.width,
-				h: clamp( p.height * 0.3, 150, 220 ),
+				h: clamp( p.height * 0.3, 130, 190 ),
 			};
 		}
 
 		var started = false;
 		var hurrying = false;
 		var finished;
-		// Resolves once the owl is back behind the panel (or never came out), so the video owl can wait for it.
+		// Resolves once the dog is back behind the panel (or never came out), so the video dog can wait for it.
 		var done = new Promise( function ( resolve ) {
 			finished = resolve;
 		} );
+
+		/** Anchor x that keeps the whole dog (current pose) behind the panel. */
+		function hiddenAt( a, geo ) {
+			var pose = a.poses[ a.current ];
+			return geo.edge - geo.out * ( Math.max( pose.front, pose.back ) + 6 );
+		}
 
 		async function run() {
 			if ( hurrying ) {
 				finished(); // sent back before it even came out
 				return;
 			}
+			var svgs;
+			try {
+				svgs = await load( [ 'crouch', 'walk', 'stand' ] );
+			} catch {
+				finished();
+				return;
+			}
+			if ( hurrying ) {
+				finished();
+				return;
+			}
 			var geo = geometry();
-			mascot = new Mascot( grid, geo.h );
-			var a = mascot;
-			var s = a.s;
-			var hidden = geo.edge - geo.out * ( BODY * s + 6 );
-			var peek = geo.edge - geo.out * 40 * s; // leaning, only the head clears the edge
-			var out = clamp( peek + geo.out * 4 * STEP * geo.h, BODY * s, geo.width - BODY * s );
+			dog = new Dog( grid, geo.h, svgs );
+			var a = dog;
 
 			a.face( geo.out );
-			a.place( hidden, geo.feet );
+			a.show( 'crouch' );
+			a.place( hiddenAt( a, geo ), geo.feet );
+			var crouch = a.poses.crouch;
+			// Only the head clears the edge.
+			var peek = geo.edge - geo.out * ( crouch.front - crouch.width * 0.3 );
 
 			try {
-				await step( a, wait( 200 ) );
-				a.pose( 'leaning', true ); // head first
-				await step( a, a.moveTo( peek, false, 700 ) );
-				await step( a, wait( 700 ) );
-				a.pose( 'leaning', false );
-				await step( a, wait( 350 ) );
-				await step( a, a.moveTo( out, true ) ); // 4 steps
-				a.pose( 'idle', true );
-				await step( a, wait( 1200 ) );
+				await step( a, wait( 150 ) );
+				a.mood( 'sneaking', true );
+				await step( a, a.moveTo( peek, false, 1300 ) ); // creeps out, head first
+				await step( a, wait( 1100 ) ); // looks around
+				a.mood( 'sneaking', false );
+				a.show( 'walk', true );
+				var walk = a.poses.walk;
+				var out = clamp( geo.edge + geo.out * ( walk.back + geo.h * 0.5 ), walk.back, geo.width - walk.front );
+				await step( a, a.moveTo( out, true ) );
+				a.show( 'stand' );
+				a.mood( 'happy', true );
+				await step( a, wait( 1700 ) );
 			} catch {
 				if ( ! a.alive ) {
 					finished(); // removed by a resize
 					return;
 				}
-				a.pace = 0.5; // interrupted: hurry back from wherever it is
+				a.pace = 0.6; // interrupted: hurry back from wherever it is
 			}
 
 			// Back behind the panel.
-			a.pose( 'leaning', false );
-			a.pose( 'idle', false );
+			a.mood( 'sneaking', false );
+			a.mood( 'happy', false );
 			a.face( -geo.out );
-			await wait( 250 * a.pace );
+			a.show( 'walk' );
+			await wait( 200 * a.pace );
 			if ( a.alive ) {
-				await a.moveTo( hidden, true );
+				await a.moveTo( hiddenAt( a, geo ), true );
 				a.remove();
 			}
 			finished();
 		}
 
-		/** Sends the owl back behind the panel now (the video owl is coming, or the hero scrolled away). */
+		/** Sends the dog back behind the panel now (the video dog is coming, or the hero scrolled away). */
 		function hurry() {
 			if ( hurrying ) {
 				return;
@@ -259,8 +382,8 @@
 			hurrying = true;
 			if ( ! started ) {
 				finished();
-			} else if ( mascot && mascot.alive ) {
-				mascot.interrupt();
+			} else if ( dog && dog.alive ) {
+				dog.interrupt();
 			}
 		}
 
@@ -268,6 +391,7 @@
 			function ( entries ) {
 				if ( entries[ 0 ].isIntersecting && ! started ) {
 					started = true;
+					load( [ 'crouch', 'walk', 'stand' ] ).catch( function () {} );
 					window.setTimeout( run, 1000 ); // after the panel's entrance animation
 				} else if ( ! entries[ 0 ].isIntersecting && started ) {
 					hurry();
@@ -281,118 +405,115 @@
 			hurry: hurry,
 			done: done,
 			relayout: function () {
-				if ( mascot && mascot.alive ) {
-					mascot.remove(); // the panel moved: end the scene rather than walk through it
+				if ( dog && dog.alive ) {
+					dog.remove(); // the panel moved: end the scene rather than walk through it
 					finished();
 				}
 			},
 		};
 	}
 
-	// ---------- 2. Video: walk in, point, wait ----------
+	// ---------- 2. Video: run in behind the player, sit next to it, watch along ----------
 
 	/**
 	 * @param {HTMLVideoElement} video
-	 * @param {?Object}          hero  The hero scene, if any (to wait for its owl).
+	 * @param {?Object}          hero  The hero scene, if any (to wait for its dog).
 	 */
 	function videoScene( video, hero ) {
 		var section = video.closest( '.nv-text' );
-		if ( ! section ) {
+		var player = video.closest( '.text-block__video' );
+		var body = section && section.querySelector( '.nv-text__body' );
+		if ( ! section || ! player ) {
 			return null;
 		}
 
-		var mascot = null;
-		var state = 'waiting'; // waiting → entering → pointing → leaving / done
+		var dog = null;
+		var svgs = null;
+		var state = 'waiting'; // waiting → entering → sitting
 		var geo = null;
+		var POSES_USED = [ 'walk', 'sit', 'tongue' ];
 
 		function geometry() {
 			var s = section.getBoundingClientRect();
-			var v = video.getBoundingClientRect();
+			var v = player.getBoundingClientRect();
 			var vw = document.documentElement.clientWidth;
-			// It stands on the side of the video that faces the nearer screen edge, facing the video.
+			// It runs in from the nearer screen edge, behind the player, towards the text.
 			var dir = ( v.left + v.right ) / 2 < vw / 2 ? 1 : -1;
-			var edge = ( dir > 0 ? v.left : v.right ) - s.left;
+			var inner = ( dir > 0 ? v.right : v.left ) - s.left;
 			var screenEdge = ( dir > 0 ? 0 : vw ) - s.left;
-			var feet = v.bottom - s.top;
-			var h, sc, cx;
 
-			/** Beside the video, wing tip `gap` px before its edge (negative: inside it, at mid-height). */
-			function beside( height, gap ) {
-				h = height;
-				sc = h / VB_H;
-				cx = edge - dir * ( REACH * sc + gap );
-				return ( cx - screenEdge ) * dir >= BODY * sc + 8;
+			// Room between the player and the text.
+			var gap = 160;
+			if ( body ) {
+				var b = body.getBoundingClientRect();
+				var cs = window.getComputedStyle( body );
+				var padStart = parseFloat( dir > 0 ? cs.paddingLeft : cs.paddingRight ) || 0;
+				gap = ( dir > 0 ? b.left + padStart - v.right : v.left - ( b.right - padStart ) ) - 8;
 			}
 
-			// 1. Beside the video, clear of it. 2. Smaller (two sizes), the wing tip just over its edge
-			// (above the controls). 3. Under its outer corner, head clear of the controls. Otherwise not at all.
-			if (
-				! beside( clamp( v.height * 0.42, 150, 210 ), 12 ) &&
-				! beside( 130, -16 ) &&
-				! beside( 110, -22 )
-			) {
-				var room = s.bottom - v.bottom - 20;
-				sc = Math.min( 190 / VB_H, room / ( FEET - TOP ) );
-				h = sc * VB_H;
-				if ( h < 110 ) {
-					return null;
-				}
-				cx = edge + dir * ( BODY * sc + 16 );
-				feet = v.bottom - s.top + 12 + ( FEET - TOP ) * sc;
+			// Sitting, its tail (from x = 58 of the sit pose, 72 being the anchor) tucks behind the player.
+			var TUCK = 58;
+			var SIT_FRONT = 144 - TUCK; // tail base to chest, in sit units
+			var h = clamp( v.height * 0.42, 110, 175 );
+			h = Math.min( h, ( ( gap - 6 ) / SIT_FRONT ) * UNITS );
+			if ( h < 100 ) {
+				return null;
 			}
-
-			// Wing angle: from its wing joint to a point inside the video (the wing hangs down at 0deg).
-			var sx = cx + dir * SHOULDER_X * sc;
-			var sy = feet - ( FEET - SHOULDER_Y ) * sc;
-			var tx = edge + dir * v.width * 0.3;
-			var ty = v.top - s.top + v.height * 0.45;
-			var angle = ( Math.atan2( -( tx - sx ) * dir, ty - sy ) * 180 ) / Math.PI;
+			var k = h / UNITS;
+			// Ground a little below the player, so its paws show under it as it runs behind.
+			var below = s.bottom - v.bottom;
+			var feet = v.bottom - s.top + Math.min( h * 0.1, Math.max( 0, below - 8 ) );
 
 			return {
 				dir: dir,
 				h: h,
-				cx: cx,
+				x: inner + dir * ( 72 - TUCK ) * k,
 				feet: feet,
-				start: screenEdge - dir * ( BODY + 12 ) * sc, // just outside the screen
-				angle: clamp( angle, -165, -35 ),
+				start: screenEdge - dir * ( h * 1.2 ), // just outside the screen
 			};
 		}
 
-		function point() {
-			mascot.el.style.setProperty( '--nv-mascot-point', geo.angle.toFixed( 1 ) + 'deg' );
-			mascot.pose( 'pointing', true );
-			state = 'pointing';
+		function sit() {
+			dog.show( video.paused ? 'sit' : 'tongue' );
+			dog.mood( 'watching', ! video.paused );
+			state = 'sitting';
 		}
 
-		/** Puts it straight into the final pose (reduced motion, or after a resize). */
-		function showPointing() {
-			if ( mascot ) {
-				mascot.remove();
+		/** Puts it straight into the sitting pose (reduced motion, or after a resize). */
+		function showSitting() {
+			if ( dog ) {
+				dog.remove();
 			}
-			mascot = null;
+			dog = null;
 			geo = geometry();
 			if ( ! geo ) {
 				state = 'done';
 				return;
 			}
-			mascot = new Mascot( section, geo.h );
-			mascot.face( geo.dir );
-			mascot.place( geo.cx, geo.feet );
-			point();
+			dog = new Dog( section, geo.h, svgs );
+			dog.face( geo.dir );
+			dog.place( geo.x, geo.feet );
+			sit();
 		}
 
 		async function enter() {
-			// One owl at a time: the hero owl hurries back behind its panel before this one comes in.
+			// One dog at a time: the hero dog hurries back behind its panel before this one comes in.
 			if ( hero ) {
 				hero.hurry();
 			}
-			await Promise.all( [ wait( 900 ), hero ? hero.done : null ] ); // + the video column's entrance
+			try {
+				var loaded = await Promise.all( [ load( POSES_USED ), wait( 900 ), hero ? hero.done : null ] );
+				svgs = loaded[ 0 ];
+			} catch {
+				state = 'done';
+				return;
+			}
 			if ( state !== 'waiting' ) {
 				return;
 			}
 			section.classList.add( 'nv-mascot-host--clip' );
 			if ( reduced ) {
-				showPointing();
+				showSitting();
 				return;
 			}
 			geo = geometry();
@@ -401,55 +522,35 @@
 				return;
 			}
 			state = 'entering';
-			mascot = new Mascot( section, geo.h );
-			var a = mascot;
+			dog = new Dog( section, geo.h, svgs );
+			var a = dog;
 			a.face( geo.dir );
+			a.show( 'walk' );
 			a.place( geo.start, geo.feet );
 			try {
-				await step( a, a.moveTo( geo.cx, true ) );
-				point();
+				await step( a, a.moveTo( geo.x, true ) );
+				sit();
 			} catch {
 				// Replaced by a resize.
 			}
 		}
 
-		async function leave() {
-			var previous = state;
-			state = 'leaving';
-			if ( ! mascot || ( previous !== 'pointing' && previous !== 'entering' ) ) {
-				state = 'done';
-				return;
+		function update() {
+			if ( state === 'sitting' && dog ) {
+				sit();
 			}
-			var a = mascot;
-			if ( reduced ) {
-				a.remove();
-				return;
-			}
-			try {
-				if ( a.anim ) {
-					a.anim.finish();
-				}
-				a.pose( 'pointing', false );
-				await step( a, wait( 350 ) );
-				a.face( -geo.dir );
-				await step( a, wait( 250 ) );
-				await step( a, a.moveTo( geo.start, true ) );
-				a.remove();
-			} catch {
-				// Removed already.
-			}
-			state = 'done';
 		}
 
-		video.addEventListener( 'play', leave, { once: true } );
+		video.addEventListener( 'play', update );
+		video.addEventListener( 'pause', update );
+		video.addEventListener( 'ended', update );
 
 		var io = new window.IntersectionObserver(
 			function ( entries ) {
 				if ( entries[ 0 ].isIntersecting ) {
 					io.disconnect();
-					if ( video.paused && video.currentTime === 0 ) {
-						enter();
-					}
+					load( POSES_USED ).catch( function () {} );
+					enter();
 				}
 			},
 			{ threshold: 0.6 }
@@ -458,10 +559,8 @@
 
 		return {
 			relayout: function () {
-				if ( state === 'entering' || state === 'pointing' ) {
-					showPointing();
-				} else if ( state === 'leaving' && mascot ) {
-					mascot.remove();
+				if ( svgs && ( state === 'entering' || state === 'sitting' ) ) {
+					showSitting();
 				}
 			},
 		};

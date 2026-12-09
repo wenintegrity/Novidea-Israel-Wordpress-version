@@ -26,10 +26,10 @@ return array(
 		'Quote %1$d of %2$d'             => 'ציטוט %1$d מתוך %2$d',
 		'Previous quote'                 => 'הציטוט הקודם',
 		'Next quote'                     => 'הציטוט הבא',
-		// Customizer: animated owl
-		'Novidea: animated owl'          => 'נובידאה: הינשוף המונפש',
-		'Show the animated owl'          => 'להציג את הינשוף המונפש',
-		'Desktop screens only. The owl peeks out from behind the yellow panel at the top of the page, and points at the video of a text section until it is played. Visitors who turn off animations see it standing still beside the video.' => 'במסכי מחשב בלבד. הינשוף מציץ מאחורי הפאנל הצהוב בראש העמוד, ומצביע על הסרטון של מקטע טקסט עד שמפעילים אותו. גולשים שביטלו אנימציות יראו אותו עומד ליד הסרטון בלי לזוז.',
+		// Customizer: animated dog
+		'Novidea: animated dog'          => 'נובידאה: הכלב המונפש',
+		'Show the animated dog'          => 'להציג את הכלב המונפש',
+		'Desktop screens only. The dog peeks out from behind the yellow panel at the top of the page, then runs in behind the video of a text section and sits next to it, watching along while it plays. Visitors who turn off animations see it sitting still beside the video.' => 'במסכי מחשב בלבד. הכלב מציץ מאחורי הפאנל הצהוב בראש העמוד, ואחר כך רץ מאחורי הסרטון של מקטע טקסט ומתיישב לידו, וצופה יחד עם הגולשים כשהסרטון פועל. גולשים שביטלו אנימציות יראו אותו יושב ליד הסרטון בלי לזוז.',
 		// Feature cards: category filter
 		'All'                            => 'הכל',
 		'Filter by category'             => 'סינון לפי קטגוריה',
