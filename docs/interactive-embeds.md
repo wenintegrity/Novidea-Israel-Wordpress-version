@@ -94,6 +94,14 @@ Decisions and the rules behind them:
     `npm run build:frame-fonts` (about 59 KB, Hebrew and Latin): the sandboxed frame has an opaque origin, and
     browsers refuse cross-origin font files without CORS headers. **CSP:** the frame needs `font-src data:` and
     `style-src 'self'` (WordPress ops, with Rule E). Rerun the build script if the theme's font files change.
+15. **Never before the page's load event.** On this site the demos sit just under the hero, within the 250 px
+    margin, so they would start loading with the page and compete with the hero picture (LCP). `interactive.js`
+    sets the iframe's `src` only after `load`, even when the demo is already near the screen. The pause button
+    is rendered invisible (`is-pending`, `visibility: hidden`) instead of `hidden`, so it keeps its space and
+    showing it moves nothing (CLS); Bootstrap's `[hidden] { display: none !important }` would remove the space.
+    Measured 18/12/2026 (local, 1440 and 375px, Home, Capabilities, Platform): the frame is requested right
+    after `load`; no layout shift from the demo; `interactive.js` is `defer`, in the footer, and only on pages
+    with a demo (none on /contact).
 
 ---
 

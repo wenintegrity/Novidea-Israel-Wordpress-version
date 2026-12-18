@@ -78,7 +78,7 @@ printf(
 					?>
 				</div>
 				<?php if ( ! $in_editor ) : ?>
-					<button type="button" class="nv-interactive__toggle" data-nv-interactive-toggle data-label-pause="<?php esc_attr_e( 'Pause animation', 'novidea-blocks' ); ?>" data-label-play="<?php esc_attr_e( 'Play animation', 'novidea-blocks' ); ?>" hidden>
+					<button type="button" class="nv-interactive__toggle is-pending" data-nv-interactive-toggle data-label-pause="<?php esc_attr_e( 'Pause animation', 'novidea-blocks' ); ?>" data-label-play="<?php esc_attr_e( 'Play animation', 'novidea-blocks' ); ?>">
 						<?php echo novidea_ui_icon( 'pause', 'nv-interactive__icon-pause' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 						<?php echo novidea_ui_icon( 'play', 'nv-interactive__icon-play' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 						<span data-nv-interactive-label><?php esc_html_e( 'Pause animation', 'novidea-blocks' ); ?></span>

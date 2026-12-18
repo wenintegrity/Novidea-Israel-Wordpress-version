@@ -3,11 +3,12 @@
  *
  * Markup API:
  *   [data-nv-interactive]          the frame wrapper; its iframe has data-src until mounted
- *   [data-nv-interactive-toggle]   the pause / play button after the wrapper (hidden until this runs),
- *                                  with data-label-pause / data-label-play and a [data-nv-interactive-label]
+ *   [data-nv-interactive-toggle]   the pause / play button after the wrapper, invisible (class is-pending)
+ *                                  until this runs; data-label-pause / data-label-play, a [data-nv-interactive-label]
  *
  * - Lazy mount: the iframe gets its src only when it comes within 250 px of the viewport, so p5.js and
- *   the sketch aren't downloaded for demos the visitor never reaches.
+ *   the sketch aren't downloaded for demos the visitor never reaches; and never before the page's load
+ *   event, so a demo near the first screen doesn't compete with the hero picture (LCP).
  * - Off-screen pause: the frame is told when it leaves or enters the viewport (NOVIDEA_SET_ACTIVE).
  * - Pause button (WCAG 2.2.2): NOVIDEA_SET_PAUSED. With "reduce motion" on, demos start paused.
  * The frame is sandboxed without allow-same-origin, so messages use targetOrigin '*'; they carry no data.
@@ -16,6 +17,15 @@
 	'use strict';
 
 	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	// Runs fn once the page has loaded (hero picture, styles, fonts), right away if it already has.
+	function afterLoad(fn) {
+		if (document.readyState === 'complete') {
+			fn();
+		} else {
+			window.addEventListener('load', fn, { once: true });
+		}
+	}
 
 	function setup(wrap) {
 		var frame = wrap.querySelector('iframe[data-src]');
@@ -49,7 +59,7 @@
 		frame.addEventListener('load', sync);
 
 		if (toggle) {
-			toggle.hidden = false;
+			toggle.classList.remove('is-pending');
 			showToggle();
 			toggle.addEventListener('click', function () {
 				paused = !paused;
@@ -67,7 +77,7 @@
 
 		if (!('IntersectionObserver' in window)) {
 			active = true;
-			mount();
+			afterLoad(mount);
 			return;
 		}
 
@@ -75,7 +85,7 @@
 			function (entries) {
 				if (entries.some(function (e) { return e.isIntersecting; })) {
 					mountObserver.disconnect();
-					mount();
+					afterLoad(mount);
 				}
 			},
 			{ rootMargin: '250px 0px' }
