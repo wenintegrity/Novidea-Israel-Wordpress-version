@@ -11,7 +11,26 @@ defined( 'ABSPATH' ) || exit;
 
 /** Names of the blocks in blocks/, in inserter order. */
 function novidea_block_names(): array {
-	return array( 'hero', 'page-header', 'text', 'features', 'names', 'links', 'quotes', 'location', 'prose', 'lead-form' );
+	return array( 'hero', 'page-header', 'text', 'interactive', 'features', 'names', 'links', 'quotes', 'location', 'prose', 'lead-form' );
+}
+
+/**
+ * Interactive demos (novidea/interactive, docs/interactive-embeds.md): id => frame shape and default
+ * accessible name. Each id has a sketch in assets/interactive/sketches/<id>.js and is listed in
+ * assets/interactive/frame.js too; its frame shape (aspect-ratio) is in blocks/interactive/style.css.
+ */
+function novidea_interactive_assets(): array {
+	return array(
+		'pension-portfolio' => array(
+			'title' => __( 'Interactive demo: a client\'s pension portfolio in real time', 'novidea-blocks' ),
+		),
+		'novi-assistant'    => array(
+			'title' => __( 'Interactive demo: a conversation with Novi', 'novidea-blocks' ),
+		),
+		'product-flow'      => array(
+			'title' => __( 'Interactive demo: from the client record to an email written with AI', 'novidea-blocks' ),
+		),
+	);
 }
 
 function novidea_blocks_version( string $relative_path ): string {
@@ -52,6 +71,15 @@ add_action(
 			NOVIDEA_BLOCKS_URL . 'assets/js/features-filter.js',
 			array(),
 			novidea_blocks_version( 'assets/js/features-filter.js' ),
+			array( 'strategy' => 'defer', 'in_footer' => true )
+		);
+
+		// Interactive demos: lazy mount, off-screen pause and the pause button. Enqueued by the block's render.php.
+		wp_register_script(
+			'novidea-interactive',
+			NOVIDEA_BLOCKS_URL . 'assets/js/interactive.js',
+			array(),
+			novidea_blocks_version( 'assets/js/interactive.js' ),
 			array( 'strategy' => 'defer', 'in_footer' => true )
 		);
 

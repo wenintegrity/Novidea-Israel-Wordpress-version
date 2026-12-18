@@ -87,6 +87,7 @@ function novidea_ui_icon( string $name, string $class = '' ): string {
 		'arrow' => '<path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>',
 		'check' => '<path d="M20 6 9 17l-5-5"/>',
 		'play'  => '<path d="M6 3.5v17L20 12z"/>',
+		'pause' => '<path d="M8 5v14"/><path d="M16 5v14"/>',
 		'menu'  => '<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
 	);
 	$filled = array(

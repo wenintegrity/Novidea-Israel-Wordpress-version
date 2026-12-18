@@ -17,6 +17,9 @@ Do not edit templates, PHP, JavaScript or content. Write specs that the Code age
 ## Bootstrap reference
 The site uses Bootstrap **5.3.9** from a CDN and stays on it (ADR 0001). Check component markup, CSS variables and utilities against the official docs for LLMs, https://getbootstrap.com/llms-full.txt, and the Bootstrap skills in `.claude/skills/`. Skills and docs about Bootstrap 6 or bundlers (Sass builds, Vite, Webpack, Parcel) are reference only, not a migration plan; where 5.3 and 6 differ, getbootstrap.com/docs/5.3 is the authority.
 
+## Modern web guidance
+Base component specs (dialogs, popovers, forms, tables, focus states, motion and reduced motion, scroll effects) on current platform patterns from the modern-web-guidance skill (`AGENTS.md` §4.8). You can't run commands: ask Code or the main session to retrieve the guides (`npx -y modern-web-guidance@latest search "<query>"`, then `retrieve "<id>"`), and name them in your spec. Brand, tokens and Bootstrap 5.3.9 still decide the look.
+
 ## Principles
 - **Same brand, local voice.** Inherit Novidea's global identity (logo, palette, imagery style). Don't invent a new brand.
 - **Hebrew first.** Design every component in RTL first, then check it in LTR.

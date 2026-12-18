@@ -111,6 +111,20 @@ const messages = {
 	'With a title but no file, a "video coming soon" placeholder is shown.': 'עם שם וללא קובץ, מוצג מקום שמור "הסרטון יעלה בקרוב".',
 	'Without a picture, a navy block with yellow stripes is shown on desktop.': 'בלי תמונה, במחשב מוצג משטח כחול כהה עם פסים צהובים.',
 	'Without quotation marks: they are added automatically.': 'בלי מירכאות: הן נוספות אוטומטית.',
+	// Interactive demo block (17/12/2026)
+	'An interactive product demo. It loads when the visitor scrolls near it and pauses off screen. Use at most two on a page.':
+		'הדגמת מוצר אינטראקטיבית. היא נטענת כשהגולשים מתקרבים אליה בגלילה ונעצרת כשהיא מחוץ למסך. לכל היותר שתיים בעמוד.',
+	'Beside the demo, or above it at full width. Optional.': 'לצד ההדגמה, או מעליה ברוחב מלא. לא חובה.',
+	'Client record and AI email (2 steps)': 'כרטיס לקוח ומייל AI (2 שלבים)',
+	Demo: 'הדגמה',
+	'Description for screen readers': 'תיאור לקוראי מסך',
+	'Full width': 'רוחב מלא',
+	Layout: 'פריסה',
+	'Novi assistant (4 steps)': 'נובי (4 שלבים)',
+	'Pension portfolio (3 steps)': 'תיק פנסיוני (3 שלבים)',
+	'Title beside the demo (1/3 and 2/3)': 'כותרת לצד ההדגמה (1/3 ו-2/3)',
+	'What the demo shows, in a few words. Empty: a default description of the chosen demo.':
+		'מה ההדגמה מציגה, בכמה מילים. אם ריק: תיאור ברירת המחדל של ההדגמה שנבחרה.',
 };
 
 const jed = {
