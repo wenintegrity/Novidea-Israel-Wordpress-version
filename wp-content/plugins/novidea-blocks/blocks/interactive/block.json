@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "novidea/interactive",
+	"title": "Interactive demo",
+	"category": "novidea",
+	"icon": "laptop",
+	"description": "An interactive product demo (Novidea Asset Studio), with a title beside it (1/3 and 2/3) or at full width.",
+	"keywords": [ "demo", "animation", "embed" ],
+	"textdomain": "novidea-blocks",
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false
+	},
+	"attributes": {
+		"anchor": { "type": "string", "default": "" },
+		"asset": { "type": "string", "enum": [ "pension-portfolio", "novi-assistant", "product-flow" ], "default": "pension-portfolio" },
+		"layout": { "type": "string", "enum": [ "split", "full" ], "default": "split" },
+		"title": { "type": "string", "default": "" },
+		"frameTitle": { "type": "string", "default": "" },
+		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy" ], "default": "light" }
+	},
+	"render": "file:./render.php",
+	"style": [ "novidea-blocks-common", "file:./style.css" ],
+	"editorStyle": "novidea-blocks-editor-ui"
+}
