@@ -1,7 +1,8 @@
 /**
  * Interactive demo "product-flow" (novidea/interactive block), Platform page.
  * Source: Novidea Asset Studio export "novdiea-israel3-js" (from the owner, 17/12/2026).
- * One change: the two email addresses in the composer are now example.com placeholders
+ * Two changes: textFont() uses the site font (Rubik Variable) set by ../frame.js, with sans-serif as
+ * fallback; the two email addresses in the composer are now example.com placeholders
  * (no real or personal addresses on the site). Loaded by ../frame.js after p5.js 1.9.4.
  *
  * NOVIDEA INTERACTIVE PRODUCT FLOW ASSET (RTL — LIGHT MODE)
@@ -115,7 +116,7 @@ let L = {};
 function setup() {
   createCanvas(windowWidth, windowHeight);
   pixelDensity(min(window.devicePixelRatio || 1, 2));
-  textFont('sans-serif');
+  textFont(window.NOVIDEA_FONT || 'sans-serif'); // the site font, set by ../frame.js once loaded
   startTime = millis();
   autoTimerMs = startTime;
   computeLayout();
