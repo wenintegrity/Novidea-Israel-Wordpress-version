@@ -109,6 +109,7 @@ Priority: **P1** before staging (now) · **P2** before launch · **P3** after la
 - [ ] **P2 Lean WordPress:** turn off what the site doesn't use and could leak or be indexed: comments, feeds, author and date archives, attachment pages (redirect to the file or parent), `?p=` / `?page_id=` duplicates (docs/seo.md T-5), the REST users endpoint for visitors, XML-RPC. Check none of them appear in `/wp-sitemap.xml`.
 - [ ] **P2 Page-specific share image** (page meta, falls back to the default) (docs/seo.md T-8, with Structure).
 - [ ] **P2 Icon preparation:** port the Astro `npm run icons` script (trim, centre, 88% fill) or document the manual steps; check `assets/icons/` holds only catalogued icons.
+- [ ] **P1 Cookie banner layout shift on phones** (with Design): at 375px the consent banner moves when the font arrives (CLS 0.13 on every page, budget < 0.1; measured locally 18/12/2026). Reserve its size or keep it from reflowing when Rubik swaps in.
 - [ ] **P3 Inline links in the text block** (docs/seo.md §4.3, optional, with Structure) and an editor helper for LTR isolates (`docs/content-model.md`).
 
 ### Testing
