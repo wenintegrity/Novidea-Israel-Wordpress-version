@@ -41,9 +41,10 @@ Stack changes go through an Architecture Decision Record (ADR) in `docs/decision
 ├── migration/                ← one-time import from the Astro YAML (npm run migrate)
 ├── .claude/
 │   ├── agents/               ← subagent definitions (one per role below)
-│   └── skills/               ← Bootstrap skills (reference; the site stays on 5.3.9)
+│   └── skills/               ← Bootstrap skills (reference; the site stays on 5.3.9). modern-web-guidance is a user-level skill (§4.8)
 ├── docs/
 │   ├── wordpress.md          ← practical guide: run, where things are, add a block, editing, deploy
+│   ├── interactive-embeds.md ← rules for interactive embeds (Asset Studio, p5.js) and heavy JavaScript
 │   ├── sitemap.md            ← owned by Structure agent
 │   ├── content-model.md      ← owned by Structure agent
 │   ├── design-system.md      ← owned by Design agent
@@ -62,7 +63,7 @@ Stack changes go through an Architecture Decision Record (ADR) in `docs/decision
 │   │   ├── assets/fonts/, assets/images/
 │   │   └── languages/        ← Hebrew translations (text domain novidea-israel)
 │   └── plugins/novidea-blocks/       ← content structure and functionality
-│       ├── blocks/<name>/    ← block.json + render.php + style.css (10 blocks)
+│       ├── blocks/<name>/    ← block.json + render.php + style.css (11 blocks)
 │       ├── src/ → build/     ← editor UI (npm run build / watch)
 │       ├── includes/         ← blocks, helpers, meta, seo, consent, media
 │       ├── assets/           ← css, js (consent, HubSpot), icons (+ icons.json)
@@ -133,6 +134,7 @@ Each handoff is a file in the repo, not a chat message. If it isn't written down
   - Mixed Hebrew/English text (product names like *Novidea*, *Salesforce*) must render correctly. Use `<bdi>` or `dir="auto"` where needed.
 - Meet contrast and focus-state requirements (see Accessibility, §4.3).
 - Check Bootstrap 5.3 behaviour against [getbootstrap.com/llms-full.txt](https://getbootstrap.com/llms-full.txt) and `.claude/skills/` (reference only; we stay on 5.3.9).
+- Base component specs (dialogs, popovers, forms, tables, motion, focus) on current platform patterns from the **modern-web-guidance** skill (§4.8). Design can't run commands: ask Code or the main session to retrieve the guides, and name them in the spec.
 
 **Done when:** every component used in the sitemap has a spec with RTL and LTR states, mobile and desktop layouts, and hover, focus and disabled states.
 
@@ -152,10 +154,11 @@ Each handoff is a file in the repo, not a chat message. If it isn't written down
 - Use CSS logical properties everywhere. A physical direction (`left`, `margin-right`, `text-align: left`) needs a comment explaining why.
 - No hard-coded user-facing strings: English source strings through WordPress i18n functions with the right text domain (§4.7); Hebrew values come from the translation files.
 - Format dates, numbers and currency for `he_IL` (`wp_date()`, `number_format_i18n()`, or `Intl` in JavaScript): dates as DD/MM/YYYY, ₪ for currency, `+972` phone numbers.
-- Ship minimal JavaScript: vanilla scripts enqueued only where needed, with `defer`.
+- Ship minimal JavaScript: vanilla scripts enqueued only where needed, with `defer`. Before adding an interactive embed (Novidea Asset Studio, p5.js), an animation or any heavy or third-party script, read `docs/interactive-embeds.md` (page budget of 1–2 embeds, lazy mounting, LCP and CLS, CSP, sandbox).
 - Images through the media library and `wp_get_attachment_image()` (srcset, explicit width and height, WebP sizes). Self-host fonts.
 - Follow the WordPress security and coding rules in §4.7.
 - Check Bootstrap 5.3 markup and utilities against [getbootstrap.com/llms-full.txt](https://getbootstrap.com/llms-full.txt) and `.claude/skills/` (reference only; we stay on 5.3.9).
+- Before writing or changing front-end HTML, CSS or browser JavaScript, look up the current pattern with the **modern-web-guidance** skill (§4.8).
 
 **Done when:** `npm run build` succeeds, PHP lint and PHPCS pass, the change works on `npm start` and matches the design spec, and the tests the Testing agent asked for exist.
 
@@ -176,6 +179,7 @@ Each handoff is a file in the repo, not a chat message. If it isn't written down
 - **Content checks:** no empty alt on meaningful pictures, no `[לעדכון: …]` placeholder left before launch, titles ≤ 60 and descriptions ≤ 155 characters (WordPress doesn't enforce them).
 - **Code checks:** PHP lint and PHPCS (WordPress Coding Standards), `@wordpress/scripts` lint for JavaScript and CSS.
 - **Performance budget (Lighthouse, mobile):** Performance ≥ 90, Accessibility = 100, SEO = 100, Best Practices ≥ 95. LCP < 2.5s, CLS < 0.1.
+- **Modern web practice:** when reviewing front-end changes, check them against the guides Code used (§4.8) and flag outdated patterns.
 
 **Done when:** all gates pass. A failure is reported with the failing page, locale, viewport and a reproduction step. "Tests pass" is never claimed without running them.
 
@@ -307,6 +311,20 @@ Each handoff is a file in the repo, not a chat message. If it isn't written down
 - **Coding standards:** PHP follows the WordPress Coding Standards (PHPCS with `WordPress` rules), JavaScript and CSS the `@wordpress/scripts` lint rules. A `phpcs:ignore` needs a reason in the comment.
 - **Environment:** `WP_DEBUG` on locally (from `blueprint.json`), off on production with no error display. `DISALLOW_FILE_EDIT` on staging and production.
 - **Database changes** on staging or production go through WordPress (wp-admin, WP-CLI, the REST API), never raw SQL edits. Domain changes use a serialization-safe search-replace (`wp search-replace`).
+
+### 4.8 Modern web guidance (front-end HTML, CSS and JavaScript)
+Browser features change faster than an agent's training data. Before writing or changing front-end code, look up the current practice with the **modern-web-guidance** skill (Google Chrome team, installed per user in `~/.claude/skills/`) instead of writing from memory.
+
+- **When:** any HTML, CSS or browser JavaScript work: block `render.php` markup, block `style.css`, `assets/js/`, theme templates and `assets/css/`, interactive embeds. Typical topics: dialogs and popovers, forms and validation, tables, focus and keyboard, motion and reduced motion, scroll effects, lazy loading, images, LCP, CLS and INP, sanitizing HTML, dates and numbers in `Intl`. **Not for** PHP logic, the database, WP-CLI, hosting, build or test tooling.
+- **How:**
+  1. Search with a short, generic 2–5 word query, one capability per search, no framework or project names: `npx -y modern-web-guidance@latest search "light dismiss dialog"`.
+  2. Retrieve the matching guides, plus the discipline guide that applies (`html`, `css`, `js`, `forms`, `accessibility`, `performance`, `security`): `npx -y modern-web-guidance@latest retrieve "<id>,<id>"`.
+  3. Implement, then check the change against the guides. In the report, say in one line that Modern Web Guidance was used and which topics.
+  If nothing matches after one rephrased search, go on without it. It needs network access; if offline, add `--offline`.
+- **Project rules win.** The guides are vanilla HTML, CSS and JavaScript: adapt them to PHP templates and WordPress APIs without dropping the modern feature. They don't override Bootstrap 5.3.9 (ADR 0001), logical CSS properties (§4.2), accessibility (§4.3), the WordPress rules (§4.7) or `docs/interactive-embeds.md`, and they are no reason to add a library or plugin (that still needs an ADR).
+- **Browser support policy:** Baseline **Widely available** features are used without fallbacks. A newer feature is used only with the fallback its guide gives (feature detection, graceful degradation). The owner can change this policy here.
+- **Audits:** `npx -y modern-web-guidance@latest legacy-scan <path> --json` only when a broad modernization audit is requested, never for a single change. It covers about 20% of the guides; verify each finding before acting on it.
+- **Permissions:** allow only `npx -y modern-web-guidance@latest *`, never a bare `npx *`. Agents without a shell (Design, Structure) ask Code or the main session to retrieve guides.
 
 ---
 

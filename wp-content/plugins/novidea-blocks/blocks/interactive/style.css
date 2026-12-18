@@ -1,0 +1,79 @@
+/* Interactive demo (novidea/interactive). Rules: docs/interactive-embeds.md. */
+
+.nv-interactive__body h2 {
+  margin-block-end: 0;
+}
+
+/*
+ * The frame keeps its size before the demo loads (no layout shift), and contain stops the demo's
+ * repaints from touching the rest of the page. Shapes follow each sketch's own layout.
+ */
+.nv-interactive__frame {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  contain: layout paint style;
+  background: var(--color-white);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
+.nv-interactive__frame--pension-portfolio {
+  aspect-ratio: 1232 / 792; /* the sketch draws 1200 x 760 plus 16 px around it */
+}
+
+.nv-interactive__frame--novi-assistant {
+  aspect-ratio: 5 / 3;
+}
+
+.nv-interactive__frame--product-flow {
+  aspect-ratio: 16 / 9;
+  min-block-size: 460px; /* the sketch needs about this much height for its header and product frame */
+}
+
+.nv-interactive__frame iframe {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+/* Pause / play: under the frame, at the inline end */
+.nv-interactive__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+  margin-inline-start: auto;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  cursor: pointer;
+}
+
+.nv-interactive__toggle[hidden] {
+  display: none;
+}
+
+.nv-interactive__toggle:hover {
+  text-decoration: underline;
+}
+
+.nv-interactive__toggle .icon {
+  inline-size: var(--icon-sm);
+  block-size: var(--icon-sm);
+}
+
+.nv-interactive__toggle .nv-interactive__icon-play,
+.nv-interactive__toggle.is-paused .nv-interactive__icon-pause {
+  display: none;
+}
+
+.nv-interactive__toggle.is-paused .nv-interactive__icon-play {
+  display: inline-block;
+}

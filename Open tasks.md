@@ -22,6 +22,7 @@ Every unverified item on the site. In the Astro project these were YAML comments
 | `/privacy` · legal text | Every "[לעדכון: …]" placeholder (highlighted on the page) must be filled in; legal review of the whole text; retention period; transfer-abroad wording | §1 |
 | Cookie banner and settings dialog (plugin strings) | Legal review of all consent wording (Privacy Protection Law, Amendment 13) | §1 |
 | Accessibility statement draft (`docs/drafts/accessibility.he.yaml`) | Every "[לעדכון: …]" placeholder (coordinator details are mandatory); a manual screen-reader and keyboard check | §1 |
+| `/capabilities` · interactive demo (Novi assistant) | The sketch shows the account "Mediterranean Shipping Co - General Servicing" with £ billing (from the Asset Studio export). A real company shown as an account reads as a customer claim: confirm it may appear, or replace it in the sketch with a fictional name | §5 |
 
 ---
 
@@ -85,6 +86,7 @@ The video is on the home page (media library; Astro: `src/assets/videos/Novidea-
 - [ ] **Old repo** `wenintegrity/novidea-israel-minisite` (not the deploy source; still a local remote named `minisite` in the Astro project): archive or delete. *(Owner)*
 - [ ] **Duplicate picture files** in the Astro project's `src/assets/brand/`: `Group 1013.png`, `Group 1013 2.png` and `Group 1274.png` are identical; keep one. In WordPress: check the media library after migration and keep one copy. *(Content)*
 - [ ] **New:** where the WordPress repo lives (GitHub organisation and name) and who gets access. *(Owner)*
+- [ ] **Interactive demos (18/12/2026):** accept ADR 0003 (block + self-hosted p5.js). Then, on the Cloudways site after the deploy, replace the three Custom HTML blocks with the "Interactive demo" block: Home = pension portfolio, split, title "תמונת מצב מלאה של התיק הפנסיוני בזמן אמת"; Capabilities = Novi assistant, split, title "ניהול ביטוח חכם יותר עם העוזר/ת האישי/ת נובי" (choose the form); Platform = client record and AI email, full width. *(Owner, Content)*
 - [ ] **New:** what happens to the Astro site and its Vercel project after launch (keep it only as the redirect to the final domain, docs/seo.md §6). *(Owner, WordPress ops)*
 
 ## 6. Later (roadmap)

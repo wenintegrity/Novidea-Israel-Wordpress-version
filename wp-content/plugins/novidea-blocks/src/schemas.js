@@ -133,6 +133,46 @@ export const SCHEMAS = {
 		],
 	},
 
+	'novidea/interactive': {
+		help: __(
+			'An interactive product demo. It loads when the visitor scrolls near it and pauses off screen. Use at most two on a page.',
+			'novidea-blocks'
+		),
+		fields: [
+			{
+				key: 'asset',
+				type: 'select',
+				label: __( 'Demo', 'novidea-blocks' ),
+				options: [
+					{ value: 'pension-portfolio', label: __( 'Pension portfolio (3 steps)', 'novidea-blocks' ) },
+					{ value: 'novi-assistant', label: __( 'Novi assistant (4 steps)', 'novidea-blocks' ) },
+					{ value: 'product-flow', label: __( 'Client record and AI email (2 steps)', 'novidea-blocks' ) },
+				],
+			},
+			{
+				key: 'layout',
+				type: 'select',
+				label: __( 'Layout', 'novidea-blocks' ),
+				options: [
+					{ value: 'split', label: __( 'Title beside the demo (1/3 and 2/3)', 'novidea-blocks' ) },
+					{ value: 'full', label: __( 'Full width', 'novidea-blocks' ) },
+				],
+			},
+			{
+				...title(),
+				help: __( 'Beside the demo, or above it at full width. Optional.', 'novidea-blocks' ),
+			},
+			{
+				key: 'frameTitle',
+				type: 'text',
+				label: __( 'Description for screen readers', 'novidea-blocks' ),
+				help: __( 'What the demo shows, in a few words. Empty: a default description of the chosen demo.', 'novidea-blocks' ),
+			},
+			surface(),
+			anchor,
+		],
+	},
+
 	'novidea/features': {
 		required: 'items',
 		fields: [

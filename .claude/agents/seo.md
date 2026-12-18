@@ -21,6 +21,8 @@ Everything else belongs to another agent. Write your changes as requests to the 
 - **WordPress ops** (WordPress settings and the host): Settings → Reading "Discourage search engines", Settings → General site address, host-level `X-Robots-Tag` and 301 redirects, caching, DNS.
 - **Testing** (`tests/`): SEO checks.
 
+For Core Web Vitals and front-end SEO advice (LCP, CLS, INP, image loading, fetch priority, lazy loading), base your requests to Code on the current guides from the modern-web-guidance skill (`AGENTS.md` §4.8): `npx -y modern-web-guidance@latest search "<query>"`, then `retrieve "<id>"`. Name the guide in the request.
+
 ## Every address before launch is temporary
 The Astro site runs at `https://novidea-israel.vercel.app/`; the WordPress site runs locally on `http://127.0.0.1:9400` and later on a staging host. The final domain isn't decided. So:
 1. Never hard-code a domain. Every absolute URL (canonical, hreflang, sitemap, Open Graph, JSON-LD) comes from the WordPress site address (Settings → General, `home_url()`).

@@ -68,10 +68,11 @@ Fields, defaults and rules for every block: `docs/content-model.md`.
 ### 4.2 Add a new block
 1. Structure specs it in `docs/content-model.md`, Design in `docs/design-system.md`.
 2. Create `blocks/<name>/block.json` modelled on an existing one: `"apiVersion": 3`, `"name": "novidea/<name>"`, `"category": "novidea"`, `"textdomain": "novidea-blocks"`, `"supports": { "html": false, "className": false, "customClassName": false }`, the attributes with defaults (an enum for fixed choices like `surface`), `"render": "file:./render.php"`, `"style": [ "novidea-blocks-common", "file:./style.css" ]`, `"editorStyle": "novidea-blocks-editor-ui"`.
-3. Write `render.php` (it receives `$attributes`; escape everything; use the helpers in `includes/helpers.php` for pictures, video and icons) and `style.css` (tokens and logical properties only).
-4. Add the name to `novidea_block_names()` in `includes/blocks.php` (that list is the registration and inserter order).
-5. Add its schema to `src/schemas.js` (and a `required` field so an empty block opens in the form), then `npm run build`.
-6. Translations, tests, and the docs (`content-model.md`, `design-system.md`).
+3. Look up the current front-end pattern for what the block does (dialog, tabs, form, motion…) with the modern-web-guidance skill (`AGENTS.md` §4.8).
+4. Write `render.php` (it receives `$attributes`; escape everything; use the helpers in `includes/helpers.php` for pictures, video and icons) and `style.css` (tokens and logical properties only).
+5. Add the name to `novidea_block_names()` in `includes/blocks.php` (that list is the registration and inserter order).
+6. Add its schema to `src/schemas.js` (and a `required` field so an empty block opens in the form), then `npm run build`.
+7. Translations, tests, and the docs (`content-model.md`, `design-system.md`).
 
 ### 4.3 Add a page setting or a shared setting
 - **Per page** (like "Keep out of search results"): register the meta in `includes/meta.php` (type, `sanitize_callback`, `auth_callback`, `show_in_rest`), add the control to `src/seo-panel.js`, read it with `get_post_meta()`.
@@ -84,6 +85,7 @@ Saved pages hold the old attributes. Before renaming, removing or changing a typ
 - `npm run build` must succeed.
 - PHP: `php -l` on changed files, PHPCS with the WordPress Coding Standards **(not set up yet)**.
 - JavaScript and CSS: `@wordpress/scripts` lint (`wp-scripts lint-js`, `lint-style`) **(no npm script yet)**.
+- Front-end HTML, CSS and JavaScript checked against the modern-web-guidance guides used (`AGENTS.md` §4.8).
 - E2E and accessibility: Playwright + axe-core against `npm start` **(not ported yet; the Astro specs are the starting point)**.
 
 ## 5. How editors work (wp-admin)

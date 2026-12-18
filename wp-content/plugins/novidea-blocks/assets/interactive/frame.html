@@ -1,0 +1,22 @@
+<!doctype html>
+<!--
+  Frame for the interactive demos (novidea/interactive block, docs/interactive-embeds.md).
+  Loaded only inside <iframe sandbox="allow-scripts"> as frame.html?asset=<id>&v=<version>.
+  frame.js loads p5.js (self-hosted, ADR 0003) and the sketch, and pauses it when told to.
+  dir="rtl" so Hebrew text drawn on the canvas keeps its punctuation and numbers in order.
+-->
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Novidea</title>
+<style>
+  html, body { margin: 0; block-size: 100%; overflow: hidden; background: #fff; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script src="frame.js"></script>
+</body>
+</html>
