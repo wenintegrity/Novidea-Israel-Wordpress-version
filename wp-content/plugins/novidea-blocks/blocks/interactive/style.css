@@ -56,8 +56,10 @@
   cursor: pointer;
 }
 
-.nv-interactive__toggle[hidden] {
-  display: none;
+/* Until the page script runs (class is-pending), the button keeps its space but is invisible (and out of the
+   accessibility tree), so showing it doesn't push the content below it (CLS). */
+.nv-interactive__toggle.is-pending {
+  visibility: hidden;
 }
 
 .nv-interactive__toggle:hover {
