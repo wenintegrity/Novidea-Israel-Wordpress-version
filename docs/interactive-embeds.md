@@ -86,6 +86,14 @@ Decisions and the rules behind them:
     sends with target `'*'` because a sandboxed frame has no origin to name; the messages carry no data.
     Native `loading="lazy"` isn't used for the iframe because the browser picks the distance (often well over
     1,000 px), and this guide needs no p5 request before the visitor scrolls near the demo.
+14. **The demos use the site font (Rubik Variable).** Asset Studio exports call `textFont('sans-serif')`; here they
+    call `textFont(window.NOVIDEA_FONT || 'sans-serif')` (a new sketch gets the same one-line change). p5 quotes
+    a name with a space, so pass **one family only**, never a list. `frame.js` waits for the font before it
+    starts the sketch (canvas text doesn't redraw when a font arrives) and falls back to `sans-serif` after 2 s.
+    The font is embedded as `data:` URLs in `vendor/rubik.css`, built from the theme's files by
+    `npm run build:frame-fonts` (about 59 KB, Hebrew and Latin): the sandboxed frame has an opaque origin, and
+    browsers refuse cross-origin font files without CORS headers. **CSP:** the frame needs `font-src data:` and
+    `style-src 'self'` (WordPress ops, with Rule E). Rerun the build script if the theme's font files change.
 
 ---
 

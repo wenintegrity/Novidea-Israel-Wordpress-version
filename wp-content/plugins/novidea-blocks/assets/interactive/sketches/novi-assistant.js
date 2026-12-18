@@ -1,6 +1,7 @@
 /**
  * Interactive demo "novi-assistant" (novidea/interactive block), Capabilities page.
- * Source: Novidea Asset Studio export "novidea-asset-100-v3.js" (from the owner, 18/12/2026), unchanged.
+ * Source: Novidea Asset Studio export "novidea-asset-100-v3.js" (from the owner, 18/12/2026).
+ * One change: textFont() uses the site font (Rubik Variable) set by ../frame.js, with sans-serif as fallback.
  * Replaces the 3-step version of 17/12/2026. Loaded by ../frame.js after p5.js 1.9.4; frame.js pauses it off screen.
  *
  * NOVIDEA — NOVI ASSISTANT INTERACTIVE PRODUCT WALKTHROUGH (RTL / HEBREW)
@@ -113,7 +114,7 @@ const AUTO_STEP_INTERVAL = 2600;
 function setup() {
   pixelDensity(min(window.devicePixelRatio || 1, 2));
   createCanvas(windowWidth, windowHeight);
-  textFont('sans-serif');
+  textFont(window.NOVIDEA_FONT || 'sans-serif'); // the site font, set by ../frame.js once loaded
   startTimeMs = millis();
   lastStepChangeMs = startTimeMs;
 }

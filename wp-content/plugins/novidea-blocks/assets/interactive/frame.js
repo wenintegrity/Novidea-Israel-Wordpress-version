@@ -3,7 +3,8 @@
  *
  * 1. Reads ?asset=<id>&v=<version>, accepts only the ids below (keep in step with
  *    novidea_interactive_assets() in blocks/interactive/render.php).
- * 2. Loads p5.js (vendor/, self-hosted, ADR 0003), then the sketch (sketches/<id>.js), in order.
+ * 2. Loads p5.js (vendor/, self-hosted, ADR 0003) and waits for the site font (vendor/rubik.css), then
+ *    loads the sketch (sketches/<id>.js).
  * 3. Runs the sketch only when it should, by stopping p5's draw loop (noLoop) otherwise:
  *    - the page says the frame is off screen:  { type: 'NOVIDEA_SET_ACTIVE', active: false }
  *    - the visitor pressed pause (or has "reduce motion" on): { type: 'NOVIDEA_SET_PAUSED', paused: true }
@@ -89,6 +90,52 @@
 		document.body.appendChild(script);
 	}
 
+	// The site font (vendor/rubik.css, embedded). Canvas text doesn't redraw when a font arrives, so the
+	// sketch starts only after Rubik has loaded (or failed, or 2 s passed): no swap from the fallback.
+	// The sketches call textFont(window.NOVIDEA_FONT || 'sans-serif'); p5 takes one family name only.
+	var FONT = 'Rubik Variable';
+	var FONT_SAMPLE = 'אבג abc 123';
+	var pending = 2;
+
+	function ready() {
+		pending -= 1;
+		if (pending === 0) {
+			startSketch();
+		}
+	}
+
+	function loadFont() {
+		var fonts = document.fonts;
+		var done = false;
+		function finish(ok) {
+			if (!done) {
+				done = true;
+				window.NOVIDEA_FONT = ok ? FONT : 'sans-serif';
+				ready();
+			}
+		}
+		if (!fonts || !fonts.load) {
+			finish(false);
+			return;
+		}
+		window.setTimeout(function () {
+			finish(false);
+		}, 2000);
+		Promise.all([
+			fonts.load('400 16px "' + FONT + '"', FONT_SAMPLE),
+			fonts.load('700 16px "' + FONT + '"', FONT_SAMPLE)
+		]).then(
+			function (faces) {
+				finish(faces[0].length > 0 && faces[1].length > 0);
+			},
+			function () {
+				finish(false);
+			}
+		);
+	}
+
+	loadFont();
+
 	load('vendor/p5.min.js', function () {
 		// The sketches don't use motion sensors. Without these handlers p5 adds no devicemotion /
 		// deviceorientation listeners, which the sandbox refuses with a console error.
@@ -104,11 +151,15 @@
 				this.noLoop();
 			}
 		});
+		ready();
+	});
+
+	function startSketch() {
 		load('sketches/' + asset + '.js', function () {
 			// p5 global mode starts on window load; start it here if load has already passed.
 			if (!window.p5.instance) {
 				new window.p5();
 			}
 		});
-	});
+	}
 })();
