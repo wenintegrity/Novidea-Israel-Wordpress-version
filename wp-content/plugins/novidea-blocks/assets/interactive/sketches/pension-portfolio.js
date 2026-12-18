@@ -1,6 +1,7 @@
 /*
  * Interactive demo "pension-portfolio" (novidea/interactive block), Home page.
- * Source: Novidea Asset Studio export "novdiea-israel2-js" (from the owner, 17/12/2026), unchanged.
+ * Source: Novidea Asset Studio export "novdiea-israel2-js" (from the owner, 17/12/2026).
+ * One change: textFont() uses the site font (Rubik Variable) set by ../frame.js, with sans-serif as fallback.
  * Loaded by ../frame.js after p5.js 1.9.4; frame.js pauses it off screen.
  *
  * NOVIDEA INTERACTIVE PRODUCT WALKTHROUGH (3-STEP RTL ENTERPRISE PENSION & INSURANCE SUITE)
@@ -160,7 +161,7 @@ let hitZones = [];
 function setup() {
   createCanvas(windowWidth, windowHeight);
   pixelDensity(min(window.devicePixelRatio || 1, 2));
-  textFont('sans-serif');
+  textFont(window.NOVIDEA_FONT || 'sans-serif'); // the site font, set by ../frame.js once loaded
   startTimeMs = millis();
   lastStepChangeMs = startTimeMs;
   computeViewportTransform();
