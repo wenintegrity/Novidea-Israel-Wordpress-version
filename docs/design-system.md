@@ -237,7 +237,7 @@ All spacing and positioning in our CSS uses logical properties: `margin-inline-s
 | `--z-skip-link` | 300 | Skip link |
 
 - Shadows have **no horizontal offset**, so they look the same in RTL and LTR.
-- Under `prefers-reduced-motion: reduce`, drop transforms and movement and keep only instant color changes. No parallax, autoplaying carousels or auto-advancing sliders anywhere.
+- Under `prefers-reduced-motion: reduce`, drop transforms and movement; short color, shadow and opacity transitions stay. Each moving effect is written inside `@media (prefers-reduced-motion: no-preference)` next to its rule, never as a site-wide override (no global `animation-duration: 0.01ms`; Modern Web Guidance, "motion", 19/12/2026). No parallax, autoplaying carousels or auto-advancing sliders anywhere.
 
 ### 6.1 Scroll and entrance animation
 
@@ -254,7 +254,7 @@ Built on the browser's own IntersectionObserver and Web Animations API (no libra
 
 Rules:
 - **Content is never hidden by CSS.** The script hides only elements still below the fold when it runs, then reveals them once. Without JavaScript, everything is visible.
-- **Reduced motion:** with "reduce motion" turned on, the script does nothing and CSS animations end instantly.
+- **Reduced motion:** with "reduce motion" turned on, the script does nothing and the CSS entrances (`nv-enter-up` in the hero and page header) don't run: the content is simply there.
 - **Duration** 0.6 s, easing `--ease-out`. Entrances only; no exit animations, parallax, looping or autoplay.
 - **Hero:** CSS-only entrance on load (the panel's content rises in, staggered). The hero picture doesn't animate, because it's the LCP element.
 - **Hover:** buttons lift 2 px; feature icons grow 8%; audience tiles lift 4 px **only when they're links**, since a lift on a static tile suggests it's clickable.
