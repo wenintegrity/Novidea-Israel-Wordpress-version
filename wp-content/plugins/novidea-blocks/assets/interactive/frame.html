@@ -5,6 +5,7 @@
   frame.js loads p5.js (self-hosted, ADR 0003) and the sketch, and pauses it when told to.
   dir="rtl" so Hebrew text drawn on the canvas keeps its punctuation and numbers in order.
   vendor/rubik.css: the site font, embedded (scripts/build-frame-fonts.mjs explains why).
+  No inline styles or scripts, so a strict CSP works (docs/interactive-embeds.md, item 14).
 -->
 <html lang="he" dir="rtl">
 <head>
@@ -12,11 +13,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Novidea</title>
+<link rel="stylesheet" href="frame.css">
 <link rel="stylesheet" href="vendor/rubik.css">
-<style>
-  html, body { margin: 0; block-size: 100%; overflow: hidden; background: #fff; }
-  canvas { display: block; }
-</style>
 </head>
 <body>
 <script src="frame.js"></script>

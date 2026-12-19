@@ -41,8 +41,12 @@ Decisions and the rules behind them:
    `<script>` in templates or content. Custom HTML blocks holding Asset Studio embeds are replaced by this block.
 2. **p5.js is self-hosted (ADR 0003).** Asset Studio exports load `p5.min.js` from `cdnjs.cloudflare.com`, but the
    CSP allows only jsDelivr and HubSpot (`AGENTS.md` §4.6), so p5 1.9.4 is served from the plugin (Rule C): no
-   new origin, no `preconnect`. WordPress ops: give `/wp-content/plugins/novidea-blocks/assets/interactive/`
-   long caching with compression (the files carry `?ver=`). Stay on 1.9.4, the version the sketches were made
+   new origin, no `preconnect`. WordPress ops: compress everything in
+   `/wp-content/plugins/novidea-blocks/assets/interactive/` (Brotli or gzip). Cache by URL: requests with a
+   version in the query (`frame.html?…&v=`, `vendor/p5.min.js?ver=`, `sketches/<id>.js?ver=`) may get
+   `Cache-Control: public, max-age=31536000, immutable`; `frame.js`, `frame.css` and `vendor/rubik.css` are
+   linked from the static `frame.html` without a version, so they must revalidate (`no-cache` with ETag or
+   Last-Modified), or an update would never reach visitors. Stay on 1.9.4, the version the sketches were made
    for; a newer p5 (Part 3 shows 1.11) is an upgrade to test, not a drop-in.
 3. **Budgets: use the stricter number.** The site's Lighthouse budget (`AGENTS.md` §3.4: Performance ≥ 90,
    Accessibility = 100, LCP < 2.5s) still applies on pages with embeds. For CLS use this guide's target
@@ -92,8 +96,14 @@ Decisions and the rules behind them:
     starts the sketch (canvas text doesn't redraw when a font arrives) and falls back to `sans-serif` after 2 s.
     The font is embedded as `data:` URLs in `vendor/rubik.css`, built from the theme's files by
     `npm run build:frame-fonts` (about 59 KB, Hebrew and Latin): the sandboxed frame has an opaque origin, and
-    browsers refuse cross-origin font files without CORS headers. **CSP:** the frame needs `font-src data:` and
-    `style-src 'self'` (WordPress ops, with Rule E). Rerun the build script if the theme's font files change.
+    browsers refuse cross-origin font files without CORS headers. Rerun the build script if the theme's font
+    files change.
+    **CSP (WordPress ops, with Rule E):** `frame.html` has no inline styles or scripts (`frame.css`, `frame.js`), so
+    the frame works under `default-src 'none'; script-src 'self'; style-src 'self'; font-src data:`, with no
+    `'unsafe-inline'` (tested 19/12/2026 with a temporary meta CSP: demo, styles and font all fine, no violations).
+    Without `font-src data:` only the font is refused and the demo falls back to `sans-serif`. The page needs
+    `frame-src 'self'`, and the frame must not get `X-Frame-Options: DENY` or `frame-ancestors 'none'`: use
+    `SAMEORIGIN` / `frame-ancestors 'self'` (Modern Web Guidance, "security" §1.4).
 15. **Never before the page's load event.** On this site the demos sit just under the hero, within the 250 px
     margin, so they would start loading with the page and compete with the hero picture (LCP). `interactive.js`
     sets the iframe's `src` only after `load`, even when the demo is already near the screen. The pause button

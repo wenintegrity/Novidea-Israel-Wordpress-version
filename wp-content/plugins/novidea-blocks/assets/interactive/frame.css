@@ -1,0 +1,12 @@
+/* Demo frame (frame.html). A file, not an inline <style>, so a strict CSP needs only style-src 'self'. */
+html,
+body {
+  margin: 0;
+  block-size: 100%;
+  overflow: hidden;
+  background: #fff; /* the sketches' canvas background; raw value: the frame doesn't load the theme's tokens */
+}
+
+canvas {
+  display: block;
+}
