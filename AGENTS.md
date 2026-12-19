@@ -41,7 +41,7 @@ Stack changes go through an Architecture Decision Record (ADR) in `docs/decision
 ├── migration/                ← one-time import from the Astro YAML (npm run migrate)
 ├── .claude/
 │   ├── agents/               ← subagent definitions (one per role below)
-│   └── skills/               ← Bootstrap skills (reference; the site stays on 5.3.9). modern-web-guidance is a user-level skill (§4.8)
+│   └── skills/               ← Bootstrap skills (reference; the site stays on 5.3.9). modern-web-guidance is a Claude Code plugin, installed per person (§4.8)
 ├── docs/
 │   ├── wordpress.md          ← practical guide: run, where things are, add a block, editing, deploy
 │   ├── interactive-embeds.md ← rules for interactive embeds (Asset Studio, p5.js) and heavy JavaScript
@@ -313,7 +313,9 @@ Each handoff is a file in the repo, not a chat message. If it isn't written down
 - **Database changes** on staging or production go through WordPress (wp-admin, WP-CLI, the REST API), never raw SQL edits. Domain changes use a serialization-safe search-replace (`wp search-replace`).
 
 ### 4.8 Modern web guidance (front-end HTML, CSS and JavaScript)
-Browser features change faster than an agent's training data. Before writing or changing front-end code, look up the current practice with the **modern-web-guidance** skill (Google Chrome team, installed per user in `~/.claude/skills/`) instead of writing from memory.
+Browser features change faster than an agent's training data. Before writing or changing front-end code, look up the current practice with the **modern-web-guidance** skill (Google Chrome team) instead of writing from memory.
+
+- **Install (once per person):** it's the Claude Code plugin `modern-web-guidance@googlechrome` (version 1.0.5 on 19/12/2026), not a copy in this repo. In Claude Code: `/plugin marketplace add GoogleChrome/modern-web-guidance`, then `/plugin install modern-web-guidance@googlechrome`; in `/plugin`, select the `googlechrome` marketplace and turn on auto-update, then `/reload-plugins`. Don't install the stale `claude-plugins-official` version, and don't add a project copy (`npx modern-web-guidance@latest install`), so there is one version to keep current. The commands below run from npm (`@latest`) whether or not the plugin is installed.
 
 - **When:** any HTML, CSS or browser JavaScript work: block `render.php` markup, block `style.css`, `assets/js/`, theme templates and `assets/css/`, interactive embeds. Typical topics: dialogs and popovers, forms and validation, tables, focus and keyboard, motion and reduced motion, scroll effects, lazy loading, images, LCP, CLS and INP, sanitizing HTML, dates and numbers in `Intl`. **Not for** PHP logic, the database, WP-CLI, hosting, build or test tooling.
 - **How:**
