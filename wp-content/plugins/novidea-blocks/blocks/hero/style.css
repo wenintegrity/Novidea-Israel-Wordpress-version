@@ -38,14 +38,17 @@
   padding: var(--space-8) var(--space-6);
 }
 
-/* Load entrance: the panel's content rises in, staggered. The picture stays static (it's the LCP). */
-.hero__panel > * {
-  animation: nv-enter-up 0.7s var(--ease-out) both;
-}
+/* Load entrance: the panel's content rises in, staggered. The picture stays static (it's the LCP).
+   Only without "reduce motion"; otherwise the content is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__panel > * {
+    animation: nv-enter-up 0.7s var(--ease-out) both;
+  }
 
-.hero__panel > :nth-child(2) { animation-delay: 0.08s; }
-.hero__panel > :nth-child(3) { animation-delay: 0.16s; }
-.hero__panel > :nth-child(4) { animation-delay: 0.24s; }
+  .hero__panel > :nth-child(2) { animation-delay: 0.08s; }
+  .hero__panel > :nth-child(3) { animation-delay: 0.16s; }
+  .hero__panel > :nth-child(4) { animation-delay: 0.24s; }
+}
 
 .hero h1 {
   margin-block-end: var(--space-4);

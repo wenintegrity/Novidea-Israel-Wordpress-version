@@ -290,8 +290,10 @@ body { overflow-x: clip; }
     border-color var(--duration-fast) var(--ease-out),
     transform var(--duration-fast) var(--ease-out);
 }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: none; }
+}
 
 /* Scroll-animated content must always print */
 @media print {
@@ -302,12 +304,8 @@ body { overflow-x: clip; }
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+/* Reduced motion: no site-wide override. Each effect that moves something (entrances, hover lifts,
+   nudges, the scroll progress bar) is applied only inside @media (prefers-reduced-motion: no-preference),
+   next to its rule; colour, shadow and opacity transitions stay. Bootstrap 5.3.9 turns off its own
+   transitions under reduce, and the scroll entrances (animate-on-scroll.js) and feature filter skip
+   their animations. Modern Web Guidance, "motion": don't set animation-duration: 0.01ms globally. */
