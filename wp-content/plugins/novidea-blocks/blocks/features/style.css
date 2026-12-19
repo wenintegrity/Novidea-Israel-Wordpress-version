@@ -145,13 +145,16 @@
   transition: transform var(--duration-base) var(--ease-out);
 }
 
-.feature-card:hover .feature-icon {
-  transform: scale(1.08);
-}
+/* Hover zoom on the icon, only without "reduce motion" */
+@media (prefers-reduced-motion: no-preference) {
+  .feature-card:hover .feature-icon {
+    transform: scale(1.08);
+  }
 
-/* Directional icons keep their RTL mirror while scaling */
-.feature-card:hover .feature-icon.icon-directional:dir(rtl) {
-  transform: scaleX(-1) scale(1.08);
+  /* Directional icons keep their RTL mirror while scaling */
+  .feature-card:hover .feature-icon.icon-directional:dir(rtl) {
+    transform: scaleX(-1) scale(1.08);
+  }
 }
 
 .feature__soon {

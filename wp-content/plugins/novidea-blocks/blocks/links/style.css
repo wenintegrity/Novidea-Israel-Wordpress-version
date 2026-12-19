@@ -17,7 +17,6 @@
 
 .link-card:hover {
   box-shadow: var(--shadow-md);
-  transform: translateY(-4px);
 }
 
 .link-card:focus-within {
@@ -43,11 +42,18 @@
   transition: transform var(--duration-base) var(--ease-out);
 }
 
-/* Arrow nudges toward the inline-end; the RTL mirror comes from .icon-directional */
-.link-card:hover .link-card__arrow {
-  transform: translateX(4px);
-}
+/* Hover lift and arrow nudge, only without "reduce motion" (the shadow stays for everyone).
+   The arrow nudges toward the inline-end; the RTL mirror comes from .icon-directional. */
+@media (prefers-reduced-motion: no-preference) {
+  .link-card:hover {
+    transform: translateY(-4px);
+  }
 
-.link-card:hover .link-card__arrow:dir(rtl) {
-  transform: scaleX(-1) translateX(4px);
+  .link-card:hover .link-card__arrow {
+    transform: translateX(4px);
+  }
+
+  .link-card:hover .link-card__arrow:dir(rtl) {
+    transform: scaleX(-1) translateX(4px);
+  }
 }
