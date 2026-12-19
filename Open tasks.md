@@ -1,6 +1,6 @@
 # Open tasks
 
-Everything still open on the Novidea Israel site, to be handled later. Last updated 22/11/2026.
+Everything still open on the Novidea Israel site, to be handled later. Last updated 19/12/2026.
 
 **WordPress port (22/11/2026):** the site is moving from Astro to WordPress (ADR 0002). Sections 1 to 6 are carried over from the Astro project's list (20/11/2026) with their wording kept; file references were changed to where things live in WordPress (Astro paths are kept in brackets where useful). Items that only made sense for Astro or Vercel are marked **Superseded** with the reason. Section 7 is new: what the WordPress site needs to reach launch. Each item names its owner role (`AGENTS.md` §3).
 
@@ -87,6 +87,9 @@ The video is on the home page (media library; Astro: `src/assets/videos/Novidea-
 - [ ] **Duplicate picture files** in the Astro project's `src/assets/brand/`: `Group 1013.png`, `Group 1013 2.png` and `Group 1274.png` are identical; keep one. In WordPress: check the media library after migration and keep one copy. *(Content)*
 - [ ] **New:** where the WordPress repo lives (GitHub organisation and name) and who gets access. *(Owner)*
 - [ ] **Interactive demos (18/12/2026):** accept ADR 0003 (block + self-hosted p5.js). Then, on the Cloudways site after the deploy, replace the three Custom HTML blocks with the "Interactive demo" block: Home = pension portfolio, split, title "תמונת מצב מלאה של התיק הפנסיוני בזמן אמת"; Capabilities = Novi assistant, split, title "ניהול ביטוח חכם יותר עם העוזר/ת האישי/ת נובי" (choose the form); Platform = client record and AI email, full width. *(Owner, Content)*
+  - Status 19/12/2026: the block and the three demos are on `main` and deployed to Cloudways (PRs #1–#5: site font, mounting after page load, reduced motion, strict-CSP frame). If the Custom HTML blocks are still on the Cloudways pages, swap them now.
+- [ ] **Docs branch `docs/modern-web-guidance-plugin`** (19/12/2026): the AGENTS.md §4.8 note that Modern Web Guidance is installed as the Claude Code plugin `modern-web-guidance@googlechrome`. Open the PR and merge it. *(Owner)*
+- [ ] **Interactive demos on phones:** at 375–390px the demos fit (no overflow), but small canvas text is hard to read. Decide whether phones keep the live demo or get a short video or a still picture instead (docs/interactive-embeds.md). *(Owner, Design)*
 - [ ] **New:** what happens to the Astro site and its Vercel project after launch (keep it only as the redirect to the final domain, docs/seo.md §6). *(Owner, WordPress ops)*
 
 ## 6. Later (roadmap)
@@ -110,6 +113,8 @@ Priority: **P1** before staging (now) · **P2** before launch · **P3** after la
 - [ ] **P2 Page-specific share image** (page meta, falls back to the default) (docs/seo.md T-8, with Structure).
 - [ ] **P2 Icon preparation:** port the Astro `npm run icons` script (trim, centre, 88% fill) or document the manual steps; check `assets/icons/` holds only catalogued icons.
 - [ ] **P1 Cookie banner layout shift on phones** (with Design): at 375px the consent banner moves when the font arrives (CLS 0.13 on every page, budget < 0.1; measured locally 18/12/2026). Reserve its size or keep it from reflowing when Rubik swaps in.
+- [ ] **P2 Deploy workflow robustness** (`.github/workflows/deploy-branch.yml`): a network error at `git ls-remote` (exit code 2 or other) is treated as "no deploy branch" and starts an empty one, so the push is rejected (happened once, 18/12/2026; a re-run fixed it). Create the branch only on a clean "not found" and fail with a clear message otherwise.
+- [ ] **P3 Modern Web Guidance findings to revisit** (legacy scan 19/12/2026; not worth changing yet): consent dialog close button → `command="close"` (`assets/js/consent.js`); hero and page-header nth-child delays → `sibling-index()` (Newly available); consent toggles → `switch` attribute (`includes/consent.php`, limited availability). Re-check when they are Baseline Widely available (AGENTS.md §4.8).
 - [ ] **P3 Inline links in the text block** (docs/seo.md §4.3, optional, with Structure) and an editor helper for LTR isolates (`docs/content-model.md`).
 
 ### Testing
@@ -117,7 +122,7 @@ Priority: **P1** before staging (now) · **P2** before launch · **P3** after la
 - [ ] **P1 Verify the migration page by page** against the Astro site: visual comparison in `he` at 375, 768 and 1440 px, plus text, links, alt text, headings, titles and descriptions. Report every difference to Code or Content.
 - [ ] **P2 SEO checks** (docs/seo.md T-17), including "Discourage search engines" on → `noindex` everywhere, and robots.txt without `Disallow: /`.
 - [ ] **P2 HubSpot form on WordPress:** consent gate, RTL styling inside the iframe, "השאירו פרטים" button, error states (§3).
-- [ ] **P2 Lighthouse** on staging with caching on, against the budget (§4).
+- [ ] **P2 Lighthouse** on staging with caching on, against the budget (§4). Include the three interactive-demo pages (Home, `/capabilities`, `/platform`) on mobile: LCP, TBT, INP, CLS (locally the demos add no layout shift and load after the page; not yet measured on a host).
 - [ ] **P2 Block editor checks:** every block can be added, edited and previewed; an empty block opens its form; editing doesn't change other pages.
 
 ### Content
@@ -137,6 +142,7 @@ Priority: **P1** before staging (now) · **P2** before launch · **P3** after la
 - [ ] **P2 Security hardening:** headers at the host (CSP allowing jsDelivr and HubSpot, HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`), login rate-limiting, 2FA for administrators, accounts and roles (Novidea marketing as Editor, few Administrators, no shared accounts), `DISALLOW_FILE_EDIT`, debug display off, XML-RPC off. Any plugin needed for this goes through the `AGENTS.md` §4.7 review.
 - [ ] **P2 Updates policy:** minor and security releases automatic; major core, plugin and PHP updates on staging first; who checks and how often.
 - [ ] **P2 Backups:** schedule, off-site copy, a tested restore before launch.
+- [ ] **P2 Interactive demo files on the host** (docs/interactive-embeds.md items 2 and 14): Brotli or gzip for `assets/interactive/` (p5 and sketches); long caching only for URLs with a version (`?v=`), revalidation for `frame.js`, `frame.css` and `vendor/rubik.css`; the CSP must allow `frame-src 'self'` on the pages and, for the frame, `script-src 'self'`, `style-src 'self'`, `font-src data:`; `frame-ancestors 'self'` / `X-Frame-Options: SAMEORIGIN` (never `DENY`, or the demos break). Verify on the live host.
 - [ ] **P2 Caching and CDN:** page caching for visitors (not for logged-in editors), static asset caching headers, compression. Check the consent banner and HubSpot form still work with caching on.
 - [ ] **P2 Image optimisation check on the host:** WebP sub-sizes are generated, `srcset` works, the hero picture stays small (§1 audit: 53 KB).
 - [ ] **P2 Email:** WordPress sends password resets and admin notices; make sure they're delivered (host mail or SMTP), from a Novidea address.
