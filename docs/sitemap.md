@@ -1,6 +1,6 @@
 # Sitemap
 
-**Owner:** Structure agent (`structure-architect`) · **Status:** v0.2 · **Last updated:** 19/11/2026
+**Owner:** Structure agent (`structure-architect`) · **Status:** v0.2 · **Last updated:** 21/12/2026
 
 > **Ported from the Astro project on 22/11/2026.** Pages, URLs and navigation are unchanged. Mapping: "Content file" `pages/he/<slug>.yaml` → a WordPress page with that slug, built from Novidea blocks and edited in wp-admin (the YAML was imported once by `npm run migrate`); `src/config/nav.ts` → the WordPress menus `primary` (header) and `footer` (Appearance → Menus); the lead banner text (`src/content/shared/he.yaml`) → Appearance → Customize → "Novidea: shared content"; `noindex` → the "Novidea: search and page" panel in the page editor; `SITE_URL` / `ALLOW_INDEXING` → Settings → General (site address) / Settings → Reading ("Discourage search engines"). "Status" is the Astro site's status; each page still has to be checked on the WordPress site after migration (`Open tasks.md`, WordPress section).
 
@@ -15,6 +15,7 @@ Hebrew pages are served at the root, English pages under `/en/`. Slugs are Engli
 | Home | `/` | the static front page (Settings → Reading → "Your homepage displays") · `pages/he/home.yaml` | כותרת ראשית, מסרים נוספים, טקסט מקוצר | **Built** |
 | The problem and the solution | `/solution` | `solution` · `pages/he/solution.yaml` | הבעיה והפתרון | **Built** |
 | Core capabilities | `/capabilities` | `capabilities` · `pages/he/capabilities.yaml` | יכולות ליבה: מקצה לקצה | **Built** |
+| AI capabilities | `/ai` | `ai` (page title יכולות AI) · new on WordPress, no Astro source | Text from the owner, 21/12/2026. Blocks: page header → text (Novi Assistant) → interactive demo (`novi-assistant`, split, title הדגמה אינטראקטיבית, surface subtle) → features (3 columns: the value for the team and the insured). Paste-ready block markup: `docs/drafts/ai-page.blocks.html` | **Built** locally 21/12/2026; to be created on Cloudways in wp-admin. Menu placement to be decided by the owner |
 | Why Novidea | `/why-novidea` | `why-novidea` · `pages/he/why-novidea.yaml` | למה נובידאה? | **Built** |
 | Headquarters in Israel | `/israel` | `israel` · `pages/he/israel.yaml` | המטה כאן בישראל – יחד איתכם בכל שלב | **Built** |
 | Contact (lead) | `/contact` | `contact` · `pages/he/contact.yaml` | פתיחת ליד; office location (docs/sources/office-location.he.md) | **Built**, HubSpot form loads after marketing-cookie consent; office address with Waze / Google Maps links. Lead banner hidden ("Hide the lead banner at the bottom" in the page panel) |
