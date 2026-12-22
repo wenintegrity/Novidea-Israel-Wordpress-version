@@ -8,9 +8,17 @@
  *   [data-nv-filter-status]    a visually hidden role="status" line
  *   li[data-categories="a b"]  each card's category ids
  *
- * Animation, Web Animations API only: cards that leave fade out, then the cards that stay glide to
- * their new places (FLIP) while new cards fade in. With "reduce motion" turned on, cards switch at once.
- * Without JavaScript the buttons stay hidden and every card is shown.
+ * Animation:
+ *   - Element-scoped view transition (Chrome and Edge 147+): list.startViewTransition() around the
+ *     change. Leaving, staying and entering cards, row colors and the list height all animate together;
+ *     the motion is in the block's style.css. The rest of the page, the filter buttons included, stays
+ *     usable during the transition. Modern Web Guidance: scoped-component-transitions,
+ *     group-element-transitions.
+ *   - Other browsers (Safari, Firefox), Web Animations API: cards that leave fade out, then the cards
+ *     that stay glide to their new places (FLIP) while new cards fade in. No document-wide view
+ *     transition as a fallback: it would draw the cards over the sticky header and block the page.
+ * With "reduce motion" turned on, cards switch at once. Without JavaScript the buttons stay hidden and
+ * every card is shown.
  */
 (function () {
 	'use strict';
@@ -21,6 +29,7 @@
 	var EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)'; // = --ease-out token: fades
 	var GLIDE = 'cubic-bezier(0.45, 0, 0.2, 1)'; // soft start and landing for cards changing place
 	var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+	var scoped = 'startViewTransition' in Element.prototype;
 
 	function matches(card, filter) {
 		return !filter || (' ' + (card.getAttribute('data-categories') || '') + ' ').indexOf(' ' + filter + ' ') >= 0;
@@ -50,14 +59,32 @@
 			running = [];
 		}
 
+		function apply(filter) {
+			cards.forEach(function (card) {
+				card.hidden = !matches(card, filter);
+			});
+		}
+
 		function show(filter) {
 			var token = ++run;
 			stopRunning();
 
-			if (reduce.matches || !Element.prototype.animate) {
-				cards.forEach(function (card) {
-					card.hidden = !matches(card, filter);
-				});
+			if (reduce.matches) {
+				apply(filter);
+				return;
+			}
+
+			if (scoped) {
+				// A newer choice skips this transition (its cards jump to their end state) and rejects
+				// `ready`; that choice takes over.
+				list.startViewTransition(function () {
+					apply(filter);
+				}).ready.catch(function () {});
+				return;
+			}
+
+			if (!Element.prototype.animate) {
+				apply(filter);
 				return;
 			}
 
