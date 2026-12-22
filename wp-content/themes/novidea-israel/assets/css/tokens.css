@@ -7,7 +7,7 @@
   /* Brand colors (brand book, July 2022) */
   --color-navy: #101338;
   --color-yellow: #fdd011;
-  --color-sky: #61c2ee;
+  --color-sky: #61c2ee; /* replaced by lilac on the site (owner, 22/12/2026); kept for reference */
   --color-red: #ed4443; /* pending confirmation, see design-system.md §3.1 */
   --color-grey: #a7a9ac; /* decorative only, never text or field borders */
 
@@ -27,6 +27,8 @@
   /* Lilac (owner, 22/12/2026): replaces pale yellow on feature cards and the hero glow. Navy text only
      on it (grey-700 is 2.9:1, too low). */
   --color-lilac: #afa3ff;
+  /* Hover and pressed lilac (buttons): navy text on it is 6.6:1 */
+  --color-lilac-600: #9a8cf7;
   /* Soft lilac for card backgrounds: 35% lilac on white. Grey-700 text on it is 5.1:1. */
   --color-lilac-100: color-mix(in srgb, var(--color-lilac) 35%, var(--color-white));
   --color-sky-600: #3fafe3;

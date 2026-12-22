@@ -17,7 +17,7 @@
  *      body with Novidea AI assist buttons ("תגובה בעזרת AI", "שפר טקסט"), and Send/Cancel.
  *    - Framing & Theme: Responsive 100% fill on crisp #FFFFFF Light Mode canvas,
  *      re-skinned in Novidea Deep Navy (#101338), Signature Yellow (#FDD011),
- *      Sky Blue (#61C2EE), and sparing Coral Red (#ED4443) accents.
+ *      Lilac (#AFA3FF, was Sky Blue #61C2EE), and sparing Coral Red (#ED4443) accents.
  *
  * 2. Internal Motion Strategy:
  *    - 0.0s–1.5s: easeOutExpo entrance locks the stationary outer browser/product shell
@@ -46,7 +46,7 @@ const COL = {
   navySoft: 'rgba(16, 19, 56, 0.06)',
   navyBorder: 'rgba(16, 19, 56, 0.10)',
   yellow: '#FDD011',
-  sky: '#61C2EE',
+  sky: '#AFA3FF',
   coral: '#ED4443',
   grey: '#A7A9AC',
   greyText: '#5A607F',

@@ -60,7 +60,8 @@ Don't stretch, recolor, rotate, outline or add effects to the logo, and don't tr
 |---|---|---|---|
 | `--color-navy` | `#101338` | Navy | 7463C |
 | `--color-yellow` | `#FDD011` | Yellow | 108C |
-| `--color-sky` | `#61C2EE` | Sky | 2985C |
+| `--color-sky` | `#61C2EE` | Sky (no longer used on the site: replaced by lilac, owner 22/12/2026) | 2985C |
+| `--color-lilac` | `#AFA3FF` | Lilac: header CTA, accent buttons, menu hover bar, sky surface, demo accents, the hero glow; soft lilac (`--color-lilac-100`, 35% on white) on feature cards | — |
 | `--color-red` | `#ED4443` | Red | 199C |
 | `--color-grey` | `#A7A9AC` | Grey | Cool Grey 4C |
 
@@ -79,7 +80,8 @@ None of these are in the brand book. Each one fills a gap the brand palette can'
 | `--color-navy-muted` | `#C3C4CD` | Secondary text on navy |
 | `--color-yellow-600` | `#E6BC00` | Hover for yellow buttons |
 | `--color-yellow-50` | `#FFF8D6` | Tinted section background |
-| `--color-sky-600` | `#3FAFE3` | Hover for sky buttons |
+| `--color-sky-600` | `#3FAFE3` | Hover for sky buttons (no longer used) |
+| `--color-lilac-600` | `#9A8CF7` | Hover and pressed for lilac buttons (navy text 6.6:1) |
 | `--color-red-700` | `#C22E2D` | Error text and error borders on light surfaces |
 | `--color-grey-700` | `#5E6066` | Secondary text and form-field borders on light surfaces |
 | `--color-grey-100` | `#ECEDEE` | Disabled backgrounds, decorative dividers |
@@ -385,7 +387,7 @@ Implemented as a Bootstrap `.navbar.navbar-expand-lg` with a responsive `.offcan
 | CTA | Inside the menu panel | Accent button, small size |
 
 - Surface: `light`. Sticky (`--z-header`). Gets `--shadow-sm` after scrolling.
-- **Desktop states:** hover = navy-50 background and a 3 px sky bar at the bottom; current page (`aria-current="page"`) = yellow-50 background, a 3 px yellow bar and weight 700.
+- **Desktop states:** hover = navy-50 background and a 3 px lilac bar at the bottom; current page (`aria-current="page"`) = yellow-50 background, a 3 px yellow bar and weight 700.
 - **Menu panel states (navy):** hover = navy-800 background; current page = yellow text, navy-800 background and a 4 px yellow bar at the inline-start.
 - **Dropdowns:** a disclosure button with `aria-expanded`. The chevron points down and doesn't mirror. Panel: white, `--shadow-md`, opens below the item and aligns to its inline-start. Opens on click and on Enter or Space, and closes on Esc or when focus leaves it. Don't open on hover only.
 - **Mobile menu:** the menu button sits at the inline-end, with a 44 px target, `aria-expanded` and `aria-controls`, and its name from i18n. The panel covers the screen on the `navy` surface, with white nav items at `--text-h4` size, the language switcher and the CTA (primary-on-dark) at the bottom. It traps focus while open, Esc closes it, and focus returns to the menu button.
@@ -404,7 +406,7 @@ Implemented as a Bootstrap `.navbar.navbar-expand-lg` with a responsive `.offcan
 |---|---|---|---|---|---|
 | `primary` | navy | white (17.91) | none | navy-800 | Main action on light, yellow, sky and red surfaces |
 | `primary-on-dark` | yellow | navy (12.12) | none | yellow-600 (9.86) | Main action on navy |
-| `accent` | sky | navy (8.92) | none | sky-600 (7.21) | Header CTA ("demo"), secondary emphasis on light |
+| `accent` | lilac | navy (8.1) | none | lilac-600 (6.6) | Header CTA ("demo"), secondary emphasis on light |
 | `outline` | transparent | navy | 1 px navy | navy background, white text | Secondary action on light, yellow, sky and red |
 | `outline-on-dark` | transparent | white | 1 px white | white background, navy text | Secondary action on navy |
 

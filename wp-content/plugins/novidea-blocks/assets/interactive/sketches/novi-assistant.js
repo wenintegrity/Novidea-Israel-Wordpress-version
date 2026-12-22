@@ -9,7 +9,7 @@
  * 1. UI Anatomy & Constraints:
  *    - Aspect Ratio: Responsive Fill (100% windowWidth x windowHeight) with proportional scaling.
  *    - Theme Mode: Light Mode (#FFFFFF canvas, #F8F9FA / #EEF2F6 surfaces, #101338 Deep Navy,
- *      #FDD011 Signature Yellow, #61C2EE Sky Blue, #ED4443 Coral Red).
+ *      #FDD011 Signature Yellow, #AFA3FF Lilac (was #61C2EE Sky Blue), #ED4443 Coral Red).
  *    - Direction: Strict RTL (Right-to-Left) with Hebrew copy preserved from the 4 screens.
  * 2. Motion Architecture:
  *    - 0.0s–1.5s: Choreographed easeOutExpo entrance from right-to-left into a locked shell.
@@ -32,7 +32,7 @@ const COL = {
   border: '#E2E8F0',
   navy: '#101338',
   yellow: '#FDD011',
-  sky: '#61C2EE',
+  sky: '#AFA3FF',
   coral: '#ED4443',
   grey: '#A7A9AC',
   textMuted: '#5A607F',
