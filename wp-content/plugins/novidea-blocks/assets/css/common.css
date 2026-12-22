@@ -55,6 +55,111 @@
   box-shadow: var(--shadow-md);
 }
 
+/* Frame around the video (owner's trial, 22/12/2026): a thin gold border 1rem off the player, with an
+   Art Deco ornament at each corner: a small square plus two short lines. Decorative only. Ported from
+   the owner's sample with logical properties, so start and end follow the page direction. */
+.nv-frame {
+  --nv-frame-color: var(--color-yellow);
+  position: relative;
+  padding: var(--space-4);
+  border: var(--border-thin) solid var(--nv-frame-color);
+}
+
+.nv-frame .video {
+  box-shadow: none;
+}
+
+.nv-frame__corner {
+  position: absolute;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border: var(--border-thin) solid var(--nv-frame-color);
+}
+
+.nv-frame__corner::before,
+.nv-frame__corner::after {
+  content: "";
+  position: absolute;
+}
+
+.nv-frame__corner::after {
+  inline-size: 2rem;
+  block-size: calc(1rem - 1px);
+}
+
+.nv-frame__corner::before {
+  inline-size: calc(1rem - 1px);
+  block-size: 2rem;
+}
+
+.nv-frame__corner--top-start,
+.nv-frame__corner--bottom-start {
+  inset-inline-start: -0.5rem;
+}
+
+.nv-frame__corner--top-start::after,
+.nv-frame__corner--bottom-start::after {
+  inset-inline-start: calc(1rem - 2px);
+  border-inline-start: var(--border-thin) solid var(--nv-frame-color);
+}
+
+.nv-frame__corner--top-start::before,
+.nv-frame__corner--bottom-start::before {
+  inset-inline-start: -1px;
+  border-inline-start: var(--border-thin) solid var(--nv-frame-color);
+}
+
+.nv-frame__corner--top-end,
+.nv-frame__corner--bottom-end {
+  inset-inline-end: -0.5rem;
+}
+
+.nv-frame__corner--top-end::after,
+.nv-frame__corner--bottom-end::after {
+  inset-inline-end: calc(1rem - 2px);
+  border-inline-end: var(--border-thin) solid var(--nv-frame-color);
+}
+
+.nv-frame__corner--top-end::before,
+.nv-frame__corner--bottom-end::before {
+  inset-inline-end: -1px;
+  border-inline-end: var(--border-thin) solid var(--nv-frame-color);
+}
+
+.nv-frame__corner--top-start,
+.nv-frame__corner--top-end {
+  inset-block-start: -0.5rem;
+}
+
+.nv-frame__corner--top-start::after,
+.nv-frame__corner--top-end::after {
+  inset-block-start: -1px;
+  border-block-start: var(--border-thin) solid var(--nv-frame-color);
+}
+
+.nv-frame__corner--top-start::before,
+.nv-frame__corner--top-end::before {
+  inset-block-start: calc(1rem - 2px);
+  border-block-start: var(--border-thin) solid var(--nv-frame-color);
+}
+
+.nv-frame__corner--bottom-start,
+.nv-frame__corner--bottom-end {
+  inset-block-end: -0.5rem;
+}
+
+.nv-frame__corner--bottom-start::after,
+.nv-frame__corner--bottom-end::after {
+  inset-block-end: -1px;
+  border-block-end: var(--border-thin) solid var(--nv-frame-color);
+}
+
+.nv-frame__corner--bottom-start::before,
+.nv-frame__corner--bottom-end::before {
+  inset-block-end: calc(1rem - 2px);
+  border-block-end: var(--border-thin) solid var(--nv-frame-color);
+}
+
 /* Captions in the site's Hebrew font, on a solid dark band for contrast over any frame */
 .video::cue {
   font-family: 'Rubik Variable', 'Rubik', system-ui, sans-serif;

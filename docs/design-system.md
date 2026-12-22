@@ -667,6 +667,8 @@ The plugin's `includes/consent.php` (markup) and `assets/js/consent.js` (logic).
 - Role and company are each wrapped in `<bdi>` and joined with a middle dot, so English titles and Hebrew company names don't reorder.
 - Quotation marks come from CSS `quotes` (straight in Hebrew). Quotes are verbatim, or a translation approved by the customer or Novidea marketing.
 
+- **Frame (owner's trial, 22/12/2026):** every video (and its placeholder) sits in `.nv-frame`: a 1 px gold border 16 px off the player, with an Art Deco ornament at each corner (an 8 px outlined square and two short lines). Decorative, `aria-hidden` corners, logical properties. The player's own shadow is dropped inside the frame. Built in `novidea_video_frame()` (plugin helpers) and `common.css`; to remove it, return the player unwrapped in `novidea_video()`.
+
 ### 10.26 Scroll progress
 
 A 4 px brand-red line on the header's bottom edge that fills as the page scrolls, in the reading direction (from the right in Hebrew). Inside the sticky header, so it needs no z-index of its own.
