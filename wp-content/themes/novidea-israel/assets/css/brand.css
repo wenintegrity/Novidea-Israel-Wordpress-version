@@ -62,14 +62,14 @@ h4, .h4 { font-size: var(--text-h4); line-height: var(--leading-h4); font-weight
 .text-sm-nv { font-size: var(--text-sm); line-height: var(--leading-sm); }
 .text-secondary-nv { color: var(--text-secondary); }
 .measure { max-inline-size: var(--measure); }
-/* Short yellow bar under a page or section title (design-system.md §7.6). Decorative. */
+/* Short brick-red bar under a page or section title (design-system.md §7.6; owner, 22/12/2026: was gold). Decorative. */
 .title-accent::after {
   content: "";
   display: block;
   inline-size: 3.5rem;
   block-size: 0.3125rem;
   margin-block-start: var(--space-4);
-  background-color: var(--color-yellow);
+  background-color: var(--color-red);
 }
 
 a { text-underline-offset: 0.2em; }
