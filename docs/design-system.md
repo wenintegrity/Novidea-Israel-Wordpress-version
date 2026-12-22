@@ -505,6 +505,7 @@ The colored tiles from the brand book (retail agencies, MGAs/MGUs, and so on). E
   - **Plain** (default): the alternating row colors above.
   - **Numbered, gradient border** (`outline`, used on /solution): white card, 3 px border fading dusty blue → lilac → soft gold top to bottom, `--radius-card` (20 px) corners, 32 px padding. A large number (01, 02…, 56–80 px, weight 700) filled with a lilac → soft gold gradient takes the icon's place, then 48 px of space before the title. The number is decorative (`aria-hidden`).
   - **Gradient background** (`gradient`, used on /capabilities): the card is filled dusty blue → soft lilac → soft gold, top to bottom, with `--radius-card` corners; icons stay. Text grey on it is 5.4:1 or better.
+  - **Gradient direction variants** (`gradient-across`, `gradient-diagonal`, owner 22/12/2026): the same fill, start side to end side (used on /why-novidea) or top-start corner to bottom-end corner (used on /israel). One direction per page, the same on all its cards; mirrored in LTR.
   - Both are always light cards with indigo and text-grey text, whatever the section surface.
 
 ### 10.9 Stats
@@ -614,7 +615,7 @@ A smaller version of the home hero (§10.6), so internal pages share its look. R
 
 **Anatomy:** brand icon (64 px) · title (a link to the page) · one-line summary · arrow (`icon-directional`, mirrored in RTL).
 
-- White cards with a thin navy-200 border and a 4 px yellow top border. Grid: 1 column on mobile, 2 on tablet, 4 on desktop.
+- White cards with the /solution look (§10.8): a 3 px gradient border, dusty blue → lilac → soft gold, running diagonally from the top-start corner to the bottom-end corner, and `--radius-card` corners (owner, 22/12/2026). Grid: 1 column on mobile, 2 on tablet, 4 on desktop.
 - The whole card is one link (stretched `::after`). Hover: `--shadow-md`, lift 4 px, and the arrow nudges toward the inline-end. Focus ring around the whole card.
 - Wrapped in a `<nav>` named "עוד על נובידאה" when the block has no title.
 

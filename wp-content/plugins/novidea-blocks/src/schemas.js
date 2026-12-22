@@ -196,6 +196,8 @@ export const SCHEMAS = {
 					{ value: 'plain', label: __( 'Plain (alternating colors)', 'novidea-blocks' ) },
 					{ value: 'outline', label: __( 'Numbered, gradient border', 'novidea-blocks' ) },
 					{ value: 'gradient', label: __( 'Gradient background', 'novidea-blocks' ) },
+					{ value: 'gradient-across', label: __( 'Gradient background, side to side', 'novidea-blocks' ) },
+					{ value: 'gradient-diagonal', label: __( 'Gradient background, diagonal', 'novidea-blocks' ) },
 				],
 			},
 			{

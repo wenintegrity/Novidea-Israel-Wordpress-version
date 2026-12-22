@@ -31,6 +31,8 @@ const messages = {
 	'Plain (alternating colors)': 'רגיל (צבעים מתחלפים)',
 	'Numbered, gradient border': 'ממוספר, מסגרת בגרדיאנט',
 	'Gradient background': 'רקע בגרדיאנט',
+	'Gradient background, side to side': 'רקע בגרדיאנט, מצד לצד',
+	'Gradient background, diagonal': 'רקע בגרדיאנט, באלכסון',
 	'Scrolling row (slider)': 'שורה נגללת (סליידר)',
 	'The logos move slowly in one row, with a pause button. Visitors who turn off motion see them as a still grid.': 'הלוגואים נעים לאט בשורה אחת, עם כפתור עצירה. מי שכיבה אנימציות במכשיר רואה אותם כרשת קבועה.',
 	Building: 'בניין',
