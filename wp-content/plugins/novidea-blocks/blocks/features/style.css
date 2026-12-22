@@ -3,19 +3,17 @@
 /* Row colors per surface: A for odd rows, B for even rows */
 .nv-features {
   --card-a: var(--color-navy-50);
-  --card-b: var(--color-lilac);
-  --card-b-text: var(--color-navy); /* grey text is too pale on lilac */
+  --card-b: var(--color-lilac-100);
 }
 
 .nv-features.surface-subtle {
   --card-a: var(--color-white);
-  --card-b: var(--color-lilac);
+  --card-b: var(--color-lilac-100);
 }
 
 .nv-features.surface-tint {
   --card-a: var(--color-white);
   --card-b: var(--color-navy-50);
-  --card-b-text: var(--text-secondary);
 }
 
 .nv-features.surface-navy {
@@ -59,20 +57,17 @@
 /* Even rows. One column below md: every second card */
 .features > li:nth-child(even of :not([hidden])) .feature-card {
   --card-bg: var(--card-b);
-  --card-text: var(--card-b-text);
 }
 
 /* Two columns from md: cards 3-4, 7-8, ... */
 @media (min-width: 768px) {
   .features > li:nth-child(even of :not([hidden])) .feature-card {
     --card-bg: var(--card-a);
-  --card-text: initial;
   }
 
   .features > li:nth-child(4n + 3 of :not([hidden])) .feature-card,
   .features > li:nth-child(4n + 4 of :not([hidden])) .feature-card {
     --card-bg: var(--card-b);
-  --card-text: var(--card-b-text);
   }
 }
 
@@ -80,14 +75,12 @@
 @media (min-width: 992px) {
   .features--3 > li:nth-child(n of :not([hidden])) .feature-card {
     --card-bg: var(--card-a);
-  --card-text: initial;
   }
 
   .features--3 > li:nth-child(6n + 4 of :not([hidden])) .feature-card,
   .features--3 > li:nth-child(6n + 5 of :not([hidden])) .feature-card,
   .features--3 > li:nth-child(6n + 6 of :not([hidden])) .feature-card {
     --card-bg: var(--card-b);
-  --card-text: var(--card-b-text);
   }
 }
 
@@ -214,7 +207,7 @@
 }
 
 .feature__body {
-  color: var(--card-text, var(--text-secondary));
+  color: var(--text-secondary);
 }
 
 .nv-features.surface-navy .feature__body {
