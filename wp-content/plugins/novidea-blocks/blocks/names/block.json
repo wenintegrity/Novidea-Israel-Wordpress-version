@@ -18,6 +18,7 @@
 		"title": { "type": "string", "default": "" },
 		"names": { "type": "array", "default": [] },
 		"more": { "type": "string", "default": "" },
+		"slider": { "type": "boolean", "default": false },
 		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy", "fade" ], "default": "subtle" }
 	},
 	"render": "file:./render.php",

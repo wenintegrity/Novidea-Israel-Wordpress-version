@@ -3,6 +3,9 @@
  * Customer logo strip (design-system.md §10.10). Each customer shows its logo when there is one,
  * otherwise its name as text. Logos are images of text, so the alt text is the customer's name.
  *
+ * With "slider" on, assets/js/names-slider.js turns the grid into a row that scrolls slowly, with a
+ * pause button (WCAG 2.2.2). Without the script, or with "reduce motion", it stays a still grid.
+ *
  * @var array $attributes
  * @package novidea-blocks
  */
@@ -12,6 +15,7 @@ defined( 'ABSPATH' ) || exit;
 $anchor     = novidea_anchor( $attributes['anchor'] ?? '' );
 $heading_id = ( $anchor ? $anchor : 'names' ) . '-title';
 $more       = trim( (string) ( $attributes['more'] ?? '' ) );
+$slider     = ! empty( $attributes['slider'] ) && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
 $names      = array_filter( is_array( $attributes['names'] ?? null ) ? $attributes['names'] : array(), static fn ( $n ) => is_array( $n ) && ! empty( $n['name'] ) );
 
 printf(
@@ -30,7 +34,15 @@ printf(
 		<header class="section-header" data-animate="fade-up">
 			<h2 id="<?php echo esc_attr( $heading_id ); ?>" class="title-accent"><?php echo esc_html( $attributes['title'] ?? '' ); ?></h2>
 		</header>
+		<?php
+		if ( $slider ) :
+			wp_enqueue_script( 'novidea-names-slider' );
+			?>
+			<div class="names-slider" data-nv-names-slider data-animate="fade-up">
+			<ul class="names list-unstyled mb-0">
+		<?php else : ?>
 		<ul class="names list-unstyled mb-0" data-animate-children="fade-in">
+		<?php endif; ?>
 			<?php foreach ( $names as $customer ) : ?>
 				<?php
 				$logo = is_array( $customer['logo'] ?? null ) ? $customer['logo'] : array();
@@ -57,5 +69,13 @@ printf(
 				<li class="name name--more"><?php echo esc_html( $more ); ?></li>
 			<?php endif; ?>
 		</ul>
+		<?php if ( $slider ) : ?>
+			</div>
+			<button type="button" class="names-slider__toggle" hidden data-nv-names-toggle data-label-pause="<?php esc_attr_e( 'Pause animation', 'novidea-blocks' ); ?>" data-label-play="<?php esc_attr_e( 'Play animation', 'novidea-blocks' ); ?>">
+				<?php echo novidea_ui_icon( 'pause', 'names-slider__icon-pause' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<?php echo novidea_ui_icon( 'play', 'names-slider__icon-play' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
+				<span data-nv-names-label><?php esc_html_e( 'Pause animation', 'novidea-blocks' ); ?></span>
+			</button>
+		<?php endif; ?>
 	</div>
 </section>
