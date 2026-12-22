@@ -15,3 +15,5 @@ Thumbs.db
 
 # Local credentials for Claude (WordPress application password). Never commit.
 /.claude/LLM-API-Access*
+# Google PageSpeed Insights API key (npm run speed). Never commit.
+/.claude/PageSpeed-API-Key*

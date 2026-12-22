@@ -166,6 +166,32 @@ Only code travels this way. Content (pages, menus, Customizer text, media) is in
 4. **Settings on the host:** permalinks `/%postname%`, site language `he_IL`, Privacy Policy page, "Discourage search engines" on (until launch), staging password-protected with `X-Robots-Tag: noindex`, `DISALLOW_FILE_EDIT`, debug display off.
 5. **Launch:** `docs/seo.md` §6 (site address, indexing on, 301s from the Vercel address and any temporary host, Search Console).
 
+## 8a. Page speed
+
+**Test:** `npm run speed` runs Google PageSpeed Insights (the test behind pagespeed.web.dev) on the live pages and prints scores, lab metrics and, once Google has enough visits, real-user field data. Options: `--desktop`, `--runs=3` (median of 3; lab results vary a lot run to run), page names (`npm run speed -- solution ai`, `home` for the home page), `--local` (Lighthouse on this computer, no key). PageSpeed Insights needs a free API key: Google Cloud console → APIs & Services → enable *PageSpeed Insights API* → Credentials → API key restricted to that API, saved in `.claude/PageSpeed-API-Key.txt` (git-ignored). Run it after each deploy that changes the front end.
+
+**What the site does for speed (22/12/2026):** Rubik fonts preloaded; Bootstrap CDN preconnected; scroll entrances measure once, then hide; the logo slider moves only while on screen, on its own compositor layer; interactive demos (p5.js, about 1 MB, ADR 0003) mount only near the viewport, after the load event, and then only at the visitor's first scroll, move, touch or key, or an idle moment about 3 s later; demos and hero pictures are not loaded on phones.
+
+**Breeze (Cloudways' cache plugin), recommended settings** (WordPress ops; set in wp-admin → Settings → Breeze, then purge all caches and re-run `npm run speed` and click through the pages):
+
+| Tab | Setting | Value | Why |
+|---|---|---|---|
+| Basic | Cache system | On | Page cache (already writing: `x-breeze-cache-write`) |
+| Basic | Browser cache | On | Long cache headers for static files |
+| Basic | Gzip | On | Cloudways already sends Brotli; harmless |
+| File optimization | Minify HTML | On | Smaller pages |
+| File optimization | Minify CSS, Combine CSS | On | Our 7 small stylesheets become one request; Bootstrap stays on the CDN (it isn't combined) |
+| File optimization | Include inline CSS | Off | Block styles stay per block |
+| File optimization | Minify JS | On | Smaller scripts |
+| File optimization | Combine JS, Include inline JS, Move JS to footer, Defer JS, Delay JS | Off | Our scripts already load with `defer`; delaying JS would break the cookie banner and the HubSpot form after consent |
+| Preload | Preload links | On (already) | Faster next page |
+| Preload | Preload fonts | Off | The theme preloads them |
+| Advanced | Lazy load images | Off | WordPress already adds native `loading="lazy"` |
+| Heartbeat | Front end | Disable | No front-end use |
+| Varnish | Auto purge | On | Cloudways Varnish in front |
+
+If a page looks wrong after a change, turn off the last option, purge, and check again.
+
 ## 9. Operations (not built yet)
 
 Owner: WordPress ops. To fill in when hosting exists: backup schedule and restore steps, update policy (minor and security automatic; major and plugin updates on staging first), accounts and roles (marketing as Editor, few Administrators, 2FA), security headers, monitoring (uptime, PHP errors), and who to call.

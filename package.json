@@ -11,6 +11,7 @@
     "migrate:bundle": "node migration/migrate.mjs --bundle",
     "migrate:bundle:no-video": "node migration/migrate.mjs --bundle --no-video",
     "build:frame-fonts": "node scripts/build-frame-fonts.mjs",
+    "speed": "node scripts/speed-test.mjs",
     "reset": "node -e \"require('fs').rmSync('wordpress',{recursive:true,force:true});console.log('Local WordPress removed (your theme and plugin in ./wp-content are untouched). Run npm start, then npm run migrate.')\""
   },
   "devDependencies": {
