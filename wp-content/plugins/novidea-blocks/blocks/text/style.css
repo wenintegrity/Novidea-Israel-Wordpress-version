@@ -23,3 +23,6 @@
   block-size: auto;
   box-shadow: var(--shadow-md);
 }
+
+/* Paragraphs keep a readable line length; the heading keeps the full column (design review D3) */
+.nv-text__body p { max-inline-size: var(--measure); }

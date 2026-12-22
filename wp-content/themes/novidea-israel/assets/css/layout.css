@@ -362,3 +362,6 @@
   min-block-size: 2.75rem;
   font-weight: 500;
 }
+
+/* Lead banner: room between the title and its text (design review D5) */
+.lead-cta h2 { margin-block-end: var(--space-3); }
