@@ -20,6 +20,7 @@ const surface = ( fallback ) => ( {
 		{ value: 'subtle', label: __( 'Light grey', 'novidea-blocks' ) },
 		{ value: 'tint', label: __( 'Light yellow', 'novidea-blocks' ) },
 		{ value: 'navy', label: __( 'Navy', 'novidea-blocks' ) },
+		{ value: 'fade', label: __( 'White to grey to white', 'novidea-blocks' ) },
 	],
 } );
 

@@ -8,11 +8,22 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Section surfaces (design-system.md §3.3) a block may use. */
-const NOVIDEA_SURFACES = array( 'light', 'subtle', 'tint', 'navy' );
+const NOVIDEA_SURFACES = array( 'light', 'subtle', 'tint', 'navy', 'fade' );
 
 /** A surface from block attributes, falling back to $default when unknown. */
 function novidea_surface( $value, string $default = 'light' ): string {
 	return in_array( $value, NOVIDEA_SURFACES, true ) ? $value : $default;
+}
+
+/**
+ * Wraps a picture's <img> in <picture> with an empty source below md (< 768 px), for pictures that are
+ * hidden on phones (hero and page header): the phone then downloads nothing.
+ */
+function novidea_desktop_only_picture( string $img ): string {
+	if ( '' === $img ) {
+		return '';
+	}
+	return '<picture class="nv-desktop-picture"><source media="(max-width: 767.98px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1" height="1">' . $img . '</picture>';
 }
 
 /** A safe HTML id from an editor-typed anchor ('' when empty). */

@@ -18,7 +18,7 @@
 		"title": { "type": "string", "default": "" },
 		"names": { "type": "array", "default": [] },
 		"more": { "type": "string", "default": "" },
-		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy" ], "default": "subtle" }
+		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy", "fade" ], "default": "subtle" }
 	},
 	"render": "file:./render.php",
 	"style": [ "novidea-blocks-common", "file:./style.css" ],

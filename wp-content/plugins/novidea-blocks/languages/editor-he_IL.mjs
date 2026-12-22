@@ -59,6 +59,7 @@ const messages = {
 	'Lets buttons jump to this section, e.g. #lead-form. English letters, numbers and dashes only.': 'מאפשר לכפתורים לקפוץ למקטע הזה, למשל ‎#lead-form. אותיות באנגלית, ספרות ומקפים בלבד.',
 	'Light grey': 'אפור בהיר',
 	'Light yellow': 'צהוב בהיר',
+	'White to grey to white': 'מעבר מלבן לאפור ובחזרה ללבן',
 	Link: 'קישור',
 	'Links: [text](/page) or [text](https://…). [text](#cookie-settings) opens the cookie settings. "[לעדכון: …]" is highlighted until filled in.': 'קישורים: [טקסט](/page) או [טקסט](https://…). ‏[טקסט](#cookie-settings) פותח את הגדרות העוגיות. "[לעדכון: …]" מודגש עד שממלאים אותו.',
 	'Logo (optional)': 'לוגו (לא חובה)',

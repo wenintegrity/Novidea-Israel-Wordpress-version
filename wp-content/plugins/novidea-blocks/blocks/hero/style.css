@@ -85,3 +85,11 @@
     min-block-size: 0;
   }
 }
+
+/* Phones: text only, the picture is hidden (owner, 22/12/2026). Its <picture> has an empty source
+   below md, so nothing is downloaded there (novidea_desktop_only_picture()). */
+@media (max-width: 767.98px) {
+  .hero__media--picture {
+    display: none;
+  }
+}

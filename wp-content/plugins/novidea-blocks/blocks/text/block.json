@@ -19,7 +19,7 @@
 		"paragraphs": { "type": "array", "default": [] },
 		"picture": { "type": "object", "default": {} },
 		"video": { "type": "object", "default": {} },
-		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy" ], "default": "light" }
+		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy", "fade" ], "default": "light" }
 	},
 	"render": "file:./render.php",
 	"style": [ "novidea-blocks-common", "file:./style.css" ],

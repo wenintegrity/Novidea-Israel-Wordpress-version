@@ -223,6 +223,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Surfaces (design-system.md §3.3) ---------- */
 .surface-light,
+.surface-fade,
 .surface-subtle,
 .surface-tint,
 .surface-yellow,
@@ -234,6 +235,8 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-link-hover-color-rgb: 16, 19, 56;
 }
 .surface-light { background-color: var(--color-white); --text-secondary: var(--color-grey-700); }
+/* White fading to light grey and back to white: separates a section from white neighbours softly (owner, 22/12/2026) */
+.surface-fade { background-color: var(--color-white); background-image: linear-gradient(to bottom, var(--color-white), var(--color-navy-50) 50%, var(--color-white)); --text-secondary: var(--color-grey-700); }
 .surface-subtle { background-color: var(--color-navy-50); --text-secondary: var(--color-grey-700); }
 .surface-tint { background-color: var(--color-yellow-50); --text-secondary: var(--color-navy); }
 .surface-yellow { background-color: var(--color-yellow); --text-secondary: var(--color-navy); }

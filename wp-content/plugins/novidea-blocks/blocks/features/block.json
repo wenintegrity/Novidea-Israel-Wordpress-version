@@ -18,7 +18,7 @@
 		"title": { "type": "string", "default": "" },
 		"intro": { "type": "string", "default": "" },
 		"columns": { "type": "number", "enum": [ 2, 3 ], "default": 3 },
-		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy" ], "default": "light" },
+		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy", "fade" ], "default": "light" },
 		"picture": { "type": "object", "default": {} },
 		"filters": { "type": "array", "default": [] },
 		"items": { "type": "array", "default": [] }
