@@ -194,13 +194,14 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-btn-disabled-border-color: var(--color-grey-100);
 }
 
-/* outline: brick red border and text (5.2:1 on white), fills red on hover. Owner, 22/12/2026: was indigo. */
+/* outline: brick red border and text (5.2:1 on white). Hover and press match btn-primary: dark red
+   #a83434 with white text (6.6:1), so both buttons react the same way. Owner, 22/12/2026. */
 .btn-outline-primary {
   --bs-btn-color: var(--color-red);
   --bs-btn-border-color: var(--color-red);
   --bs-btn-hover-color: var(--color-white);
-  --bs-btn-hover-bg: var(--color-red);
-  --bs-btn-hover-border-color: var(--color-red);
+  --bs-btn-hover-bg: var(--color-red-800);
+  --bs-btn-hover-border-color: var(--color-red-800);
   --bs-btn-active-color: var(--color-white);
   --bs-btn-active-bg: var(--color-red-800);
   --bs-btn-active-border-color: var(--color-red-800);
