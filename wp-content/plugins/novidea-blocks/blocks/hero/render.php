@@ -1,8 +1,11 @@
 <?php
 /**
- * Hero (design-system.md §10.6). Mobile/tablet: media then panel, stacked. Desktop (≥ lg): media on 7
- * columns at the inline-start, slanted yellow panel on 6 columns at the inline-end, overlapping by one
- * column. Without a picture the media is the stripe motif.
+ * Hero (design-system.md §10.6). Text (h1, lead, buttons) on the page background, then the picture.
+ * Mobile/tablet: stacked, text first. Desktop (≥ lg): text on 6 columns at the inline-start (the right
+ * in Hebrew), picture on 6 columns at the inline-end, on a soft yellow glow. Without a picture the
+ * media is the stripe motif.
+ *
+ * The `redLine` attribute is kept for saved content but no longer drawn (there's no panel to underline).
  *
  * @var array $attributes
  * @package novidea-blocks
@@ -13,30 +16,11 @@ defined( 'ABSPATH' ) || exit;
 $picture   = $attributes['picture'] ?? array();
 $primary   = $attributes['primaryCta'] ?? array();
 $secondary = $attributes['secondaryCta'] ?? array();
-$panel     = 'hero__panel surface-yellow' . ( ! empty( $attributes['redLine'] ) ? ' hero__panel--red-line' : '' );
 ?>
 <section class="hero" aria-labelledby="hero-title">
 	<div class="container">
 		<div class="hero__grid">
-			<?php if ( novidea_has_picture( $picture ) ) : ?>
-				<div class="hero__media hero__media--picture">
-					<?php
-					// Likely LCP element: load eagerly, high priority.
-					echo novidea_picture( // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
-						$picture,
-						array(
-							'class' => 'hero__picture',
-							'sizes' => '(min-width: 992px) 58vw, 100vw',
-							'eager' => true,
-						)
-					);
-					?>
-				</div>
-			<?php else : ?>
-				<div class="hero__media" aria-hidden="true"><?php echo novidea_stripe_motif( 'hero__stripes' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
-			<?php endif; ?>
-
-			<div class="<?php echo esc_attr( $panel ); ?>">
+			<div class="hero__text">
 				<h1 id="hero-title" class="display-nv">
 					<strong><?php echo esc_html( $attributes['titleStrong'] ?? '' ); ?></strong>
 					<span class="headline-rest"><?php echo esc_html( $attributes['titleRest'] ?? '' ); ?></span>
@@ -55,6 +39,24 @@ $panel     = 'hero__panel surface-yellow' . ( ! empty( $attributes['redLine'] ) 
 					</div>
 				<?php endif; ?>
 			</div>
+
+			<?php if ( novidea_has_picture( $picture ) ) : ?>
+				<div class="hero__media hero__media--picture">
+					<?php
+					// Likely LCP element: load eagerly, high priority.
+					echo novidea_picture( // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
+						$picture,
+						array(
+							'class' => 'hero__picture',
+							'sizes' => '(min-width: 992px) 58vw, 100vw',
+							'eager' => true,
+						)
+					);
+					?>
+				</div>
+			<?php else : ?>
+				<div class="hero__media" aria-hidden="true"><?php echo novidea_stripe_motif( 'hero__stripes' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+			<?php endif; ?>
 		</div>
 	</div>
 </section>

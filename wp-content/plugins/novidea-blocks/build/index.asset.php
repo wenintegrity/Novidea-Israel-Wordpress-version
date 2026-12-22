@@ -13,5 +13,5 @@
 		'wp-primitives',
 		'wp-server-side-render'
 	),
-	'version' => '544b085702281bc609fb'
+	'version' => '1a72d719415a63eb2c39'
 );
