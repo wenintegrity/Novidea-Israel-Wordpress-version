@@ -156,3 +156,12 @@ add_filter(
 		return $mimes;
 	}
 );
+
+// The core Separator block between Novidea sections: our sections are full width with their own
+// container, so put the line inside a container too, at the content width (common.css, .nv-separator).
+add_filter(
+	'render_block_core/separator',
+	static function ( string $html ): string {
+		return '<div class="container nv-separator">' . $html . '</div>';
+	}
+);

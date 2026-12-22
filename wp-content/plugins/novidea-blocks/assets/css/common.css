@@ -132,3 +132,12 @@
     transition: none;
   }
 }
+
+/* Core Separator block between sections (includes/blocks.php wraps it in a container): a thin line
+   at the content width, no extra space of its own; the sections around it keep their padding. */
+.nv-separator .wp-block-separator {
+  margin: 0;
+  border: 0;
+  border-block-start: 1px solid var(--color-navy-200);
+  opacity: 1;
+}
