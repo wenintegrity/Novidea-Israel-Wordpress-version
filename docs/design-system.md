@@ -256,8 +256,9 @@ All spacing and positioning in our CSS uses logical properties: `margin-inline-s
 
 | Token | Value | Use |
 |---|---|---|
-| `--radius-none` | 0 | Panels, tiles, images, section blocks (the brand is square-cornered) |
+| `--radius-none` | 0 | Sections, full-width bands and page backgrounds |
 | `--radius-sm` | 2 px | Buttons, form fields |
+| `--radius-card` | 20 px (1.25 rem) | Every card and framed media: feature, link, location, lead-form and logo cards, notices, demo frames, videos and section pictures (owner, 22/12/2026) |
 | `--radius-full` | 9999 px | Avatars, pills, icon buttons |
 | `--border-thin` | 1 px | Form fields, outline buttons, dividers |
 | `--shadow-sm` | `0 1px 2px rgb(16 19 56 / 0.08)` | Sticky header after scrolling |
@@ -485,7 +486,7 @@ The colored tiles from the brand book (retail agencies, MGAs/MGUs, and so on). E
 | 4 | `yellow` | navy | navy |
 
 - The whole tile is one link: the title is the link, and a stretched `::after` covers the tile. **One link per tile.** The brand book's separate "Learn more" button would create a second, duplicate link, so it's shown as a visual-only arrow (`aria-hidden`, `icon--directional`) instead.
-- Grid: 1 column on mobile, 2 on tablet, 4 on desktop, `--space-4` gap. Equal heights. `--radius-none`.
+- Grid: 1 column on mobile, 2 on tablet, 4 on desktop, `--space-4` gap. Equal heights. `--radius-card`.
 - Hover: `--shadow-md` and the arrow moves `--space-1` toward the inline-end (no movement under reduced motion). Focus: ring around the whole tile (`:focus-within`).
 - Color order follows the reading direction automatically, so it starts on the right in Hebrew.
 

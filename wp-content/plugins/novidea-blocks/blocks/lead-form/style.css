@@ -5,6 +5,7 @@
   padding: var(--space-8) var(--space-6);
   background-color: var(--color-white);
   border-block-start: 4px solid var(--color-red); /* separator line, red like the title bars (owner, 22/12/2026) */
+  border-radius: var(--radius-card); /* rounded cards site-wide, like /solution and /capabilities (owner, 22/12/2026) */
   box-shadow: var(--shadow-sm);
 }
 
@@ -26,6 +27,7 @@
   padding: var(--space-6);
   background-color: var(--color-navy-50);
   border-inline-start: 4px solid var(--color-yellow);
+  border-radius: var(--radius-card); /* rounded cards site-wide, like /solution and /capabilities (owner, 22/12/2026) */
 }
 
 .lead-form__notice p:last-of-type {
@@ -49,6 +51,7 @@
   padding: var(--space-8);
   border: 2px dashed var(--color-grey-700);
   background-color: var(--color-navy-50);
+  border-radius: var(--radius-card); /* rounded cards site-wide, like /solution and /capabilities (owner, 22/12/2026) */
 }
 
 .lead-card li + li {

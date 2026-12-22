@@ -53,6 +53,7 @@
   aspect-ratio: 16 / 9;
   background-color: var(--color-navy);
   box-shadow: var(--shadow-md);
+  border-radius: var(--radius-card); /* rounded cards site-wide, like /solution and /capabilities (owner, 22/12/2026) */
 }
 
 /* Captions in the site's Hebrew font, on a solid dark band for contrast over any frame */
