@@ -39,6 +39,7 @@
   --color-lilac-100: #eeebff;
   --color-sky-600: #5f9fc4;
   --color-red-700: #c23f3f; /* error text: 5.2:1 on white */
+  --color-red-800: #a83434; /* hover of red buttons: white text 6.6:1 */
   --color-grey-700: #55565f; /* body text grey: 7.3:1 on white, 6.7:1 on warm white */
   --color-grey-100: #ecedee;
 

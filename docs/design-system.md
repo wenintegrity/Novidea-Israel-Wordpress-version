@@ -76,7 +76,7 @@ The owner replaced the brand-book colors on the site with the lilac and gold pal
 
 The palette names are also defined as aliases (`--color-indigo`, `--color-gold`, `--color-warm-white` and so on) in tokens.css.
 
-- **Main button** (`btn-accent`, the header "לתיאום הדגמה"): gold with indigo text. Other buttons stay indigo (`btn-primary`) or outlined.
+- **Main button** (`btn-accent`, the header "לתיאום הדגמה"): gold with indigo text. Other buttons are brick red (owner, 22/12/2026, an exception to the palette's "red for errors only"): `btn-primary` red with white text (5.2:1), hover `--color-red-800` #A83434 (6.6:1); `btn-outline-primary` red border and text, filling red on hover; the HubSpot submit button matches.
 - **Links:** deep violet on light surfaces, indigo on hover; lilac on indigo.
 - **Lead banner** ("מוכנים להוביל…"): lilac (`surface-sky`), no longer yellow, so gold stays for small highlights.
 - **Icons** (`assets/icons/*.png`): recolored from yellow and navy to gold and indigo with an exact color map (anti-aliasing kept).

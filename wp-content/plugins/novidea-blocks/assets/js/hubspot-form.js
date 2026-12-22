@@ -30,8 +30,8 @@
 		'.hs-form .inputs-list { padding-inline-start: 0 !important; margin: 0; list-style: none; }',
 		'.hs-form .hs-error-msgs label, .hs-form .hs-error-msg, .hs-form .hs-main-font-element { color: #c22e2d !important; font-weight: 500 !important; }',
 		'.hs-form .hs_submit, .hs-form .actions { text-align: start !important; padding: 0 !important; }',
-		".hs-form .hs-button, .hs-form input[type='submit'] { min-block-size: 3rem; padding: 0.75rem 2rem !important; border: 1px solid #1a1440 !important; border-radius: 2px !important; background: #1a1440 !important; color: #fff !important; font-size: 1rem !important; font-weight: 500 !important; cursor: pointer; }",
-		".hs-form .hs-button:hover, .hs-form input[type='submit']:hover { background: #2b2366 !important; border-color: #2b2366 !important; }",
+		".hs-form .hs-button, .hs-form input[type='submit'] { min-block-size: 3rem; padding: 0.75rem 2rem !important; border: 1px solid #c23f3f !important; border-radius: 2px !important; background: #c23f3f !important; color: #fff !important; font-size: 1rem !important; font-weight: 500 !important; cursor: pointer; }",
+		".hs-form .hs-button:hover, .hs-form input[type='submit']:hover { background: #a83434 !important; border-color: #a83434 !important; }",
 		".hs-form .hs-button:focus-visible, .hs-form input[type='submit']:focus-visible { outline: 2px solid #1a1440 !important; outline-offset: 2px; }",
 	].join('\n');
 

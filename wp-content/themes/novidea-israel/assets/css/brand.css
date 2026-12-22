@@ -146,17 +146,17 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .btn .icon { inline-size: 1.25em; block-size: 1.25em; }
 
-/* primary: navy / white (17.91:1) */
+/* primary: brick red / white (5.2:1; hover 6.6:1). Owner, 22/12/2026: was indigo. */
 .btn-primary {
   --bs-btn-color: var(--color-white);
-  --bs-btn-bg: var(--color-navy);
-  --bs-btn-border-color: var(--color-navy);
+  --bs-btn-bg: var(--color-red);
+  --bs-btn-border-color: var(--color-red);
   --bs-btn-hover-color: var(--color-white);
-  --bs-btn-hover-bg: var(--color-navy-800);
-  --bs-btn-hover-border-color: var(--color-navy-800);
+  --bs-btn-hover-bg: var(--color-red-800);
+  --bs-btn-hover-border-color: var(--color-red-800);
   --bs-btn-active-color: var(--color-white);
-  --bs-btn-active-bg: var(--color-navy-800);
-  --bs-btn-active-border-color: var(--color-navy-800);
+  --bs-btn-active-bg: var(--color-red-800);
+  --bs-btn-active-border-color: var(--color-red-800);
   --bs-btn-disabled-color: var(--color-grey-700);
   --bs-btn-disabled-bg: var(--color-grey-100);
   --bs-btn-disabled-border-color: var(--color-grey-100);
@@ -194,16 +194,16 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-btn-disabled-border-color: var(--color-grey-100);
 }
 
-/* outline: navy border on light, yellow, sky and red surfaces */
+/* outline: brick red border and text (5.2:1 on white), fills red on hover. Owner, 22/12/2026: was indigo. */
 .btn-outline-primary {
-  --bs-btn-color: var(--color-navy);
-  --bs-btn-border-color: var(--color-navy);
+  --bs-btn-color: var(--color-red);
+  --bs-btn-border-color: var(--color-red);
   --bs-btn-hover-color: var(--color-white);
-  --bs-btn-hover-bg: var(--color-navy);
-  --bs-btn-hover-border-color: var(--color-navy);
+  --bs-btn-hover-bg: var(--color-red);
+  --bs-btn-hover-border-color: var(--color-red);
   --bs-btn-active-color: var(--color-white);
-  --bs-btn-active-bg: var(--color-navy);
-  --bs-btn-active-border-color: var(--color-navy);
+  --bs-btn-active-bg: var(--color-red-800);
+  --bs-btn-active-border-color: var(--color-red-800);
   --bs-btn-disabled-color: var(--color-grey-700);
   --bs-btn-disabled-bg: transparent;
   --bs-btn-disabled-border-color: var(--color-grey-700);
