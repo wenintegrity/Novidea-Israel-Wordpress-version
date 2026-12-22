@@ -263,7 +263,7 @@ One developer, one branch: work is committed straight to `main` (owner's decisio
 - Docs, notes and `Open tasks.md` don't deploy: commit them to `main` freely.
 - **Large or multi-day work** (a new block, a risky refactor, anything that would leave the site half-done) goes on a short-lived branch (`feat/…`, `fix/…`) so it never reaches `main` unfinished. When it works, squash-merge it locally (`git merge --squash`), commit and push, then delete the branch. A pull request is optional, for when a reviewable diff on GitHub helps.
 - Use [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `content:`, `docs:`, `test:`, `chore:`), one concern per commit. The message says what changed and why.
-- Agents commit; the owner pushes (VS Code Commit also syncs).
+- Agents commit and push to `main` right after each commit (owner's decision, 22/12/2026); the owner then pulls on Cloudways once the "Deploy to Cloudways" action is green.
 - Git holds code and docs only. WordPress core, `./wordpress/`, uploads, the database and secrets (`wp-config.php`) never go in git. Content changes are made in WordPress, not in git.
 
 ### 4.2 Localization and RTL
