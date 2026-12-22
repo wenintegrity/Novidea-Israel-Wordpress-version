@@ -7,7 +7,8 @@
  *
  * Card style (`cardStyle`): "plain" (alternating row colors), "outline" (white cards with a gradient
  * border and a large gradient number in place of the icon) or "gradient" (cards filled with a soft
- * gradient). Both new styles use the lilac and gold palette (design-system.md §10.8).
+ * gradient, top to bottom), with two variants of the fill direction: "gradient-across" (start side to end
+ * side) and "gradient-diagonal" (top-start corner to bottom-end corner). Both new styles use the lilac and gold palette (design-system.md §10.8).
  *
  * Optional category filter: the block's `filters` ({id, label}) become toggle buttons above the cards,
  * and each card lists its category ids in `categories`. The buttons are hidden until the view script
@@ -27,7 +28,7 @@ $picture    = $attributes['picture'] ?? array();
 $has_pic    = novidea_has_picture( $picture );
 $surface    = novidea_surface( $attributes['surface'] ?? '' );
 $three      = 2 !== (int) ( $attributes['columns'] ?? 3 );
-$card_style = in_array( $attributes['cardStyle'] ?? '', array( 'outline', 'gradient' ), true ) ? $attributes['cardStyle'] : 'plain';
+$card_style = in_array( $attributes['cardStyle'] ?? '', array( 'outline', 'gradient', 'gradient-across', 'gradient-diagonal' ), true ) ? $attributes['cardStyle'] : 'plain';
 $number     = 0;
 $heading_id = $anchor ? "{$anchor}-title" : null;
 $item_tag   = $title ? 'h3' : 'h2';
@@ -112,7 +113,7 @@ printf(
 			<p class="visually-hidden" role="status" data-nv-filter-status></p>
 		<?php endif; ?>
 		<?php // A CSS grid (style.css), not Bootstrap's row/col: each li is exactly one card box, so the filter's view transition moves the card itself. ?>
-		<ul class="features list-unstyled mb-0<?php echo $three ? ' features--3' : ''; ?> features--<?php echo esc_attr( $card_style ); ?>" data-animate-children="fade-up">
+		<ul class="features list-unstyled mb-0<?php echo $three ? ' features--3' : ''; ?> features--<?php echo esc_attr( $card_style ); ?><?php echo 0 === strpos( $card_style, 'gradient-' ) ? ' features--gradient' : ''; ?>" data-animate-children="fade-up">
 			<?php foreach ( $items as $key => $item ) : ?>
 				<li<?php echo $filters ? ' data-categories="' . esc_attr( implode( ' ', $item_cats[ $key ] ) ) . '"' : ''; ?>>
 					<div class="feature-card">
