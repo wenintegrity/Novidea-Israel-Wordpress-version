@@ -18,7 +18,7 @@
 		"title": { "type": "string", "default": "" },
 		"intro": { "type": "string", "default": "" },
 		"columns": { "type": "number", "enum": [ 2, 3 ], "default": 3 },
-		"cardStyle": { "type": "string", "enum": [ "plain", "outline", "gradient", "gradient-across", "gradient-diagonal" ], "default": "plain" },
+		"cardStyle": { "type": "string", "enum": [ "plain", "outline", "outline-plain", "gradient", "gradient-across", "gradient-diagonal" ], "default": "plain" },
 		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy", "fade" ], "default": "light" },
 		"picture": { "type": "object", "default": {} },
 		"filters": { "type": "array", "default": [] },

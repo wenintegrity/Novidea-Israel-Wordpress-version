@@ -30,6 +30,7 @@ const messages = {
 	'Numbered cards show 01, 02… instead of the icon.': 'בכרטיסים ממוספרים מופיע 01, 02… במקום האייקון.',
 	'Plain (alternating colors)': 'רגיל (צבעים מתחלפים)',
 	'Numbered, gradient border': 'ממוספר, מסגרת בגרדיאנט',
+	'Gradient border, no numbers': 'מסגרת גרדיאנט ללא מספור',
 	'Gradient background': 'רקע בגרדיאנט',
 	'Gradient background, side to side': 'רקע בגרדיאנט, מצד לצד',
 	'Gradient background, diagonal': 'רקע בגרדיאנט, באלכסון',
