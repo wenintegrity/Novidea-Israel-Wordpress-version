@@ -54,6 +54,35 @@ Don't stretch, recolor, rotate, outline or add effects to the logo, and don't tr
 
 ## 3. Color
 
+### 3.0 Lilac and gold palette (in use since 22/12/2026)
+
+The owner replaced the brand-book colors on the site with the lilac and gold palette ([design/lilac-gold-palette.md](design/lilac-gold-palette.md)). The token names stay, so components didn't change; only their values did. Where this section and §3.1 to §3.5 disagree, this section wins.
+
+| Token | Was | Now | Palette name |
+|---|---|---|---|
+| `--color-navy` | `#101338` | `#1A1440` | Deep indigo (text, dark surfaces) |
+| `--color-navy-800` | `#1B1F4A` | `#2B2366` | Indigo hover |
+| `--color-navy-200` | `#D5D7E3` | `#DCD8E6` | Borders |
+| `--color-navy-50` | `#F4F5F9` | `#F7F5F2` | Warm white (subtle surface, standard cards) |
+| `--color-navy-muted` | `#C3C4CD` | `#C4BFD9` | Secondary text on indigo (9.7:1) |
+| `--color-yellow` | `#FDD011` | `#DDA63A` | Gold (main button, title bars, icon fills) |
+| `--color-yellow-600` | `#E6BC00` | `#C8922A` | Gold hover (indigo text 6.2:1) |
+| `--color-yellow-50` | `#FFF8D6` | `#FAF0DA` | Soft gold (tint surface, notices) |
+| `--color-lilac-100` | 35% lilac on white | `#EEEBFF` | Soft lilac (highlighted cards) |
+| `--color-violet` | — | `#4F3FB8` | Deep violet (links on light surfaces) |
+| `--color-sky` | `#61C2EE` | `#7FB6D6` | Dusty blue (charts and demos only) |
+| `--color-red`, `--color-red-700` | `#ED4443`, `#C22E2D` | `#C23F3F` | Brick red (errors only) |
+| `--color-grey-700` | `#5E6066` | `#55565F` | Text grey |
+
+The palette names are also defined as aliases (`--color-indigo`, `--color-gold`, `--color-warm-white` and so on) in tokens.css.
+
+- **Main button** (`btn-accent`, the header "לתיאום הדגמה"): gold with indigo text. Other buttons stay indigo (`btn-primary`) or outlined.
+- **Links:** deep violet on light surfaces, indigo on hover; lilac on indigo.
+- **Lead banner** ("מוכנים להוביל…"): lilac (`surface-sky`), no longer yellow, so gold stays for small highlights.
+- **Icons** (`assets/icons/*.png`): recolored from yellow and navy to gold and indigo with an exact color map (anti-aliasing kept).
+- **Interactive demos and the HubSpot form:** the same hex values.
+- **Not changed:** the Novidea logo (yellow and navy, as in the brand book), and the hero and page-header pictures, whose artwork has the old yellow until new exports replace them.
+
 ### 3.1 Brand palette (from the brand book)
 
 | Token | Hex | Name | Pantone |

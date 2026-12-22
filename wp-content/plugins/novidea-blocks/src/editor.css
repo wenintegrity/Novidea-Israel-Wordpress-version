@@ -8,7 +8,7 @@
 	margin: 1rem auto;
 	max-inline-size: 48rem;
 	padding: 1.25rem;
-	border: 2px dashed #fdd011;
+	border: 2px dashed #dda63a;
 	border-radius: 4px;
 	background: #fff;
 	color: #1e1e1e;
@@ -134,5 +134,5 @@
 	flex-shrink: 0;
 	padding: 4px;
 	border: 1px solid #ddd;
-	background: #f4f5f9;
+	background: #f7f5f2;
 }

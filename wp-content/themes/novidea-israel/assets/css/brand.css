@@ -14,18 +14,19 @@
   --bs-body-font-size: var(--text-body);
   --bs-body-line-height: var(--leading-body);
   --bs-body-color: var(--color-navy);
-  --bs-body-color-rgb: 16, 19, 56;
+  --bs-body-color-rgb: 26, 20, 64;
   --bs-body-bg: var(--color-white);
   --bs-emphasis-color: var(--color-navy);
-  --bs-emphasis-color-rgb: 16, 19, 56;
+  --bs-emphasis-color-rgb: 26, 20, 64;
   --bs-secondary-color: var(--color-grey-700);
   --bs-heading-color: inherit;
   --bs-primary: var(--color-navy);
-  --bs-primary-rgb: 16, 19, 56;
-  --bs-link-color: var(--color-navy);
-  --bs-link-color-rgb: 16, 19, 56;
+  --bs-primary-rgb: 26, 20, 64;
+  /* Links: deep violet on light backgrounds, indigo on hover (palette, 22/12/2026) */
+  --bs-link-color: var(--color-violet);
+  --bs-link-color-rgb: 79, 63, 184;
   --bs-link-hover-color: var(--color-navy);
-  --bs-link-hover-color-rgb: 16, 19, 56;
+  --bs-link-hover-color-rgb: 26, 20, 64;
   --bs-border-color: var(--color-navy-200);
   --bs-border-radius: var(--radius-sm);
   --bs-border-radius-sm: var(--radius-sm);
@@ -177,17 +178,17 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-btn-disabled-border-color: var(--color-grey-100);
 }
 
-/* accent: lilac / navy (8.1:1; hover 6.6:1). Was sky until 22/12/2026. */
+/* accent: the main button (header "demo"): gold / indigo (7.9:1; hover 6.2:1). Palette, 22/12/2026: one per screen. */
 .btn-accent {
   --bs-btn-color: var(--color-navy);
-  --bs-btn-bg: var(--color-lilac);
-  --bs-btn-border-color: var(--color-lilac);
+  --bs-btn-bg: var(--color-yellow);
+  --bs-btn-border-color: var(--color-yellow);
   --bs-btn-hover-color: var(--color-navy);
-  --bs-btn-hover-bg: var(--color-lilac-600);
-  --bs-btn-hover-border-color: var(--color-lilac-600);
+  --bs-btn-hover-bg: var(--color-yellow-600);
+  --bs-btn-hover-border-color: var(--color-yellow-600);
   --bs-btn-active-color: var(--color-navy);
-  --bs-btn-active-bg: var(--color-lilac-600);
-  --bs-btn-active-border-color: var(--color-lilac-600);
+  --bs-btn-active-bg: var(--color-yellow-600);
+  --bs-btn-active-border-color: var(--color-yellow-600);
   --bs-btn-disabled-color: var(--color-grey-700);
   --bs-btn-disabled-bg: var(--color-grey-100);
   --bs-btn-disabled-border-color: var(--color-grey-100);
@@ -231,8 +232,8 @@ a:hover { text-decoration-thickness: 2px; }
 .surface-red {
   color: var(--color-navy);
   --focus-ring: var(--color-navy);
-  --bs-link-color-rgb: 16, 19, 56;
-  --bs-link-hover-color-rgb: 16, 19, 56;
+  --bs-link-color-rgb: 79, 63, 184;
+  --bs-link-hover-color-rgb: 26, 20, 64;
 }
 .surface-light { background-color: var(--color-white); --text-secondary: var(--color-grey-700); }
 /* White fading to light grey and back to white: separates a section from white neighbours softly (owner, 22/12/2026) */
@@ -247,8 +248,9 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--color-white);
   --text-secondary: var(--color-navy-muted);
   --focus-ring: var(--color-yellow);
-  --bs-link-color-rgb: 253, 208, 17;
-  --bs-link-hover-color-rgb: 253, 208, 17;
+  /* Links on indigo: lilac (7.8:1) */
+  --bs-link-color-rgb: 175, 163, 255;
+  --bs-link-hover-color-rgb: 175, 163, 255;
 }
 
 /* ---------- Layout helpers ---------- */

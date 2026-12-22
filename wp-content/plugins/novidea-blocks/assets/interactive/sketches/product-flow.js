@@ -16,8 +16,8 @@
  *      Thread activity strip, RTL recipient fields ("מאת", "אל", "נושא"), rich-text
  *      body with Novidea AI assist buttons ("תגובה בעזרת AI", "שפר טקסט"), and Send/Cancel.
  *    - Framing & Theme: Responsive 100% fill on crisp #FFFFFF Light Mode canvas,
- *      re-skinned in Novidea Deep Navy (#101338), Signature Yellow (#FDD011),
- *      Lilac (#AFA3FF, was Sky Blue #61C2EE), and sparing Coral Red (#ED4443) accents.
+ *      re-skinned in Novidea Deep Navy (#1A1440), Signature Yellow (#DDA63A),
+ *      Lilac (#AFA3FF, was Sky Blue #7FB6D6), and sparing Coral Red (#C23F3F) accents.
  *
  * 2. Internal Motion Strategy:
  *    - 0.0s–1.5s: easeOutExpo entrance locks the stationary outer browser/product shell
@@ -42,12 +42,12 @@ const COL = {
   bg: '#FFFFFF',
   surface: '#F8F9FA',
   surfaceAlt: '#EEF2F6',
-  navy: '#101338',
-  navySoft: 'rgba(16, 19, 56, 0.06)',
-  navyBorder: 'rgba(16, 19, 56, 0.10)',
-  yellow: '#FDD011',
+  navy: '#1A1440',
+  navySoft: 'rgba(26, 20, 64, 0.06)',
+  navyBorder: 'rgba(26, 20, 64, 0.10)',
+  yellow: '#DDA63A',
   sky: '#AFA3FF',
-  coral: '#ED4443',
+  coral: '#C23F3F',
   grey: '#A7A9AC',
   greyText: '#5A607F',
   white: '#FFFFFF'
@@ -656,7 +656,7 @@ function drawScreen2(morph, now) {
   push();
   // Backdrop tint inside outer shell
   noStroke();
-  fill(16, 19, 56, 165 * morph);
+  fill(26, 20, 64, 165 * morph);
   rect(x, y, w, h);
 
   // Modal Container (smooth slide + scale inside stationary shell)
