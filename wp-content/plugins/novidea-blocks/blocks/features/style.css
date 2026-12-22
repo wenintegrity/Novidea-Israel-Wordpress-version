@@ -21,6 +21,26 @@
   --card-b: rgb(255 255 255 / 0.1);
 }
 
+/* Grid: 1 column, 2 from md, 3 from lg when the block has 3 columns. Same breakpoints and gap as the
+   Bootstrap row it replaces; no negative gutters, so nothing can overflow on mobile. */
+.features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .features--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .feature-card {
   block-size: 100%;
   padding: var(--space-6);
@@ -61,6 +81,60 @@
   .features--3 > li:nth-child(6n + 5 of :not([hidden])) .feature-card,
   .features--3 > li:nth-child(6n + 6 of :not([hidden])) .feature-card {
     --card-bg: var(--card-b);
+  }
+}
+
+/* ---------- Category filter: view transition (features-filter.js) ----------
+ * Where the browser has element-scoped view transitions (Chrome and Edge 147+), the script calls
+ * list.startViewTransition(): every card is captured on its own (match-element), and in one movement
+ * cards that stay glide to their new places, cards that leave fade out and shrink, new cards fade in,
+ * row colors cross-fade, and the list's own height follows (its "root" group). Elsewhere the script
+ * keeps its Web Animations fallback and these rules do nothing. Names only count inside the list's own
+ * transition, so they don't clash between several feature blocks. */
+.features > li {
+  view-transition-name: match-element;
+  view-transition-class: nv-feature;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Cards that stay, and the list's own size: soft start and landing */
+  .features::view-transition-group(*) {
+    animation-duration: 650ms;
+    animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1);
+  }
+
+  /* Only an old image: a card that leaves */
+  .features::view-transition-old(.nv-feature):only-child {
+    animation: nv-feature-out 280ms var(--ease-out) both;
+  }
+
+  /* Only a new image: a card that enters, a moment after the others start moving */
+  .features::view-transition-new(.nv-feature):only-child {
+    animation: nv-feature-in 550ms var(--ease-out) 100ms both;
+  }
+}
+
+/* Guide rule (Modern Web Guidance, scoped transitions): never animate a transition under reduced
+   motion. The script already switches cards at once then; this covers any other caller. */
+@media (prefers-reduced-motion: reduce) {
+  .features::view-transition-group(*),
+  .features::view-transition-old(*),
+  .features::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@keyframes nv-feature-out {
+  to {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@keyframes nv-feature-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
   }
 }
 
