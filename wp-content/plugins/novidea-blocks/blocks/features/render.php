@@ -5,6 +5,10 @@
  * colors, picked from the section surface. Item headings are h3 under a block title, h2 when the block
  * has none (keeps the heading order intact).
  *
+ * Card style (`cardStyle`): "plain" (alternating row colors), "outline" (white cards with a gradient
+ * border and a large gradient number in place of the icon) or "gradient" (cards filled with a soft
+ * gradient). Both new styles use the lilac and gold palette (design-system.md §10.8).
+ *
  * Optional category filter: the block's `filters` ({id, label}) become toggle buttons above the cards,
  * and each card lists its category ids in `categories`. The buttons are hidden until the view script
  * (assets/js/features-filter.js) runs, so without JavaScript every card is shown. Categories without
@@ -23,6 +27,8 @@ $picture    = $attributes['picture'] ?? array();
 $has_pic    = novidea_has_picture( $picture );
 $surface    = novidea_surface( $attributes['surface'] ?? '' );
 $three      = 2 !== (int) ( $attributes['columns'] ?? 3 );
+$card_style = in_array( $attributes['cardStyle'] ?? '', array( 'outline', 'gradient' ), true ) ? $attributes['cardStyle'] : 'plain';
+$number     = 0;
 $heading_id = $anchor ? "{$anchor}-title" : null;
 $item_tag   = $title ? 'h3' : 'h2';
 $icon_var   = 'navy' === $surface ? 'dark' : 'light';
@@ -106,12 +112,16 @@ printf(
 			<p class="visually-hidden" role="status" data-nv-filter-status></p>
 		<?php endif; ?>
 		<?php // A CSS grid (style.css), not Bootstrap's row/col: each li is exactly one card box, so the filter's view transition moves the card itself. ?>
-		<ul class="features list-unstyled mb-0<?php echo $three ? ' features--3' : ''; ?>" data-animate-children="fade-up">
+		<ul class="features list-unstyled mb-0<?php echo $three ? ' features--3' : ''; ?> features--<?php echo esc_attr( $card_style ); ?>" data-animate-children="fade-up">
 			<?php foreach ( $items as $key => $item ) : ?>
 				<li<?php echo $filters ? ' data-categories="' . esc_attr( implode( ' ', $item_cats[ $key ] ) ) . '"' : ''; ?>>
 					<div class="feature-card">
 						<?php
-						if ( ! empty( $item['icon'] ) ) {
+						++$number;
+						if ( 'outline' === $card_style ) {
+							// Decorative: the list order is already there for assistive technology.
+							printf( '<span class="feature-card__number" aria-hidden="true">%s</span>', esc_html( sprintf( '%02d', $number ) ) );
+						} elseif ( ! empty( $item['icon'] ) ) {
 							echo novidea_brand_icon( (string) $item['icon'], $icon_var, 'feature-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput
 						}
 						if ( ! empty( $item['soon'] ) ) {
