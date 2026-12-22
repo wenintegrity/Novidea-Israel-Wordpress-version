@@ -655,6 +655,8 @@ The plugin's `includes/consent.php` (markup) and `assets/js/consent.js` (logic).
 - **RTL:** media controls and the play triangle are never mirrored (§8.1).
 - **YouTube later:** embed from `youtube-nocookie.com`, loaded only after marketing consent like the HubSpot form (§10.22), with the same consent notice until then. Add the domains to the CSP.
 
+- **Frame (owner's trial, 22/12/2026):** every video (and its placeholder) sits in `.nv-frame`: a 1 px gold border 16 px off the player, with an Art Deco ornament at each corner (an 8 px outlined square and two short lines). Decorative, `aria-hidden` corners, logical properties. The player's own shadow is dropped inside the frame. Built in `novidea_video_frame()` (plugin helpers) and `common.css`; to remove it, return the player unwrapped in `novidea_video()`.
+
 ### 10.25 Quote carousel
 
 **Anatomy:** section title (`h2` with the title accent) · one customer quote at a time (`<figure>`: yellow decorative quote mark, `<blockquote>` at `--text-h4`, `<figcaption>` with the name in bold and "role · company" in secondary text, a 4 px yellow bar at its inline-start) · controls: previous arrow, dots, next arrow (`novidea/quotes`, `blocks/quotes/render.php`).
@@ -667,7 +669,6 @@ The plugin's `includes/consent.php` (markup) and `assets/js/consent.js` (logic).
 - Role and company are each wrapped in `<bdi>` and joined with a middle dot, so English titles and Hebrew company names don't reorder.
 - Quotation marks come from CSS `quotes` (straight in Hebrew). Quotes are verbatim, or a translation approved by the customer or Novidea marketing.
 
-- **Frame (owner's trial, 22/12/2026):** every video (and its placeholder) sits in `.nv-frame`: a 1 px gold border 16 px off the player, with an Art Deco ornament at each corner (an 8 px outlined square and two short lines). Decorative, `aria-hidden` corners, logical properties. The player's own shadow is dropped inside the frame. Built in `novidea_video_frame()` (plugin helpers) and `common.css`; to remove it, return the player unwrapped in `novidea_video()`.
 
 ### 10.26 Scroll progress
 
