@@ -12,3 +12,6 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# Local credentials for Claude (WordPress application password). Never commit.
+/.claude/LLM-API-Access*
