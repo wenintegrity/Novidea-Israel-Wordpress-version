@@ -26,6 +26,8 @@ const messages = {
 	'An upcoming addition to an available feature, shown with a "coming soon" label.': 'תוספת עתידית ליכולת קיימת, מוצגת עם תווית "בקרוב".',
 	'As on internal pages. Off on the home page.': 'כמו בעמודים הפנימיים. כבוי בעמוד הבית.',
 	Background: 'רקע',
+	'Scrolling row (slider)': 'שורה נגללת (סליידר)',
+	'The logos move slowly in one row, with a pause button. Visitors who turn off motion see them as a still grid.': 'הלוגואים נעים לאט בשורה אחת, עם כפתור עצירה. מי שכיבה אנימציות במכשיר רואה אותם כרשת קבועה.',
 	Building: 'בניין',
 	'Bullet list': 'רשימה',
 	'Button label': 'תווית הכפתור',

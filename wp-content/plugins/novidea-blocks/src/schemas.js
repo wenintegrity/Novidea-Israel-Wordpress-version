@@ -282,6 +282,12 @@ export const SCHEMAS = {
 				type: 'text',
 				label: __( 'Text after the list (e.g. "and more")', 'novidea-blocks' ),
 			},
+			{
+				key: 'slider',
+				type: 'toggle',
+				label: __( 'Scrolling row (slider)', 'novidea-blocks' ),
+				help: __( 'The logos move slowly in one row, with a pause button. Visitors who turn off motion see them as a still grid.', 'novidea-blocks' ),
+			},
 			surface(),
 			anchor,
 		],

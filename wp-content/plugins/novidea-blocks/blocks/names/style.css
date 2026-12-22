@@ -40,3 +40,93 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* Slider ("slider" on, assets/js/names-slider.js): one row that scrolls slowly and loops. The
+   script adds .is-running; without it the logos stay the grid above. */
+.nv-names .names-slider.is-running {
+  overflow: hidden;
+  /* Fade both ends of the row. The gradient is symmetric, so its physical direction doesn't
+     matter in RTL or LTR. */
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.nv-names .names-slider__track {
+  display: flex;
+  inline-size: max-content;
+  animation: nv-names-scroll var(--names-duration, 40s) linear infinite;
+}
+
+.nv-names .is-running .names {
+  display: flex;
+  flex: none;
+  inline-size: max-content;
+  gap: var(--space-3);
+  padding-inline-end: var(--space-3);
+}
+
+.nv-names .is-running .name {
+  flex: none;
+  inline-size: 11rem;
+}
+
+.nv-names .names-slider:hover .names-slider__track,
+.nv-names .names-slider.is-paused .names-slider__track {
+  animation-play-state: paused;
+}
+
+/* Moves toward the inline end: left in LTR, right in RTL. Half the track is one full copy. */
+@keyframes nv-names-scroll {
+  to { translate: -50% 0; }
+}
+
+@keyframes nv-names-scroll-rtl {
+  to { translate: 50% 0; }
+}
+
+[dir="rtl"] .nv-names .names-slider__track {
+  animation-name: nv-names-scroll-rtl;
+}
+
+/* Same look as the interactive demos' pause button */
+.nv-names .names-slider__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-3);
+  margin-inline-start: auto;
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  cursor: pointer;
+}
+
+.nv-names .names-slider__toggle[hidden] {
+  display: none;
+}
+
+.nv-names .names-slider__toggle:hover {
+  text-decoration: underline;
+}
+
+.nv-names .names-slider__toggle .icon {
+  inline-size: var(--icon-sm);
+  block-size: var(--icon-sm);
+}
+
+.nv-names .names-slider__toggle .names-slider__icon-play,
+.nv-names .names-slider__toggle.is-paused .names-slider__icon-pause {
+  display: none;
+}
+
+.nv-names .names-slider__toggle.is-paused .names-slider__icon-play {
+  display: inline-block;
+}
+
+@media (min-width: 768px) {
+  .nv-names .is-running .name {
+    inline-size: 14rem;
+  }
+}
