@@ -8,8 +8,8 @@
  * -------------------------------------------------------------------------
  * 1. UI Anatomy & Constraints:
  *    - Aspect Ratio: Responsive Fill (100% windowWidth x windowHeight) with proportional scaling.
- *    - Theme Mode: Light Mode (#FFFFFF canvas, #F8F9FA / #EEF2F6 surfaces, #101338 Deep Navy,
- *      #FDD011 Signature Yellow, #AFA3FF Lilac (was #61C2EE Sky Blue), #ED4443 Coral Red).
+ *    - Theme Mode: Light Mode (#FFFFFF canvas, #F8F9FA / #EEF2F6 surfaces, #1A1440 Deep Navy,
+ *      #DDA63A Signature Yellow, #AFA3FF Lilac (was #7FB6D6 Sky Blue), #C23F3F Coral Red).
  *    - Direction: Strict RTL (Right-to-Left) with Hebrew copy preserved from the 4 screens.
  * 2. Motion Architecture:
  *    - 0.0s–1.5s: Choreographed easeOutExpo entrance from right-to-left into a locked shell.
@@ -30,13 +30,13 @@ const COL = {
   surface: '#F8F9FA',
   surfaceAlt: '#EEF2F6',
   border: '#E2E8F0',
-  navy: '#101338',
-  yellow: '#FDD011',
+  navy: '#1A1440',
+  yellow: '#DDA63A',
   sky: '#AFA3FF',
-  coral: '#ED4443',
+  coral: '#C23F3F',
   grey: '#A7A9AC',
   textMuted: '#5A607F',
-  shadow: 'rgba(16,19,56,0.05)'
+  shadow: 'rgba(26,20,64,0.05)'
 };
 
 // --- STATIC DATASETS (ZERO PER-FRAME ALLOCATIONS) ---
@@ -371,7 +371,7 @@ function drawDashboardArea(x, y, w, h, s, now) {
 
     noStroke();
     // Icon square
-    fill(i === visibleCount - 1 && animHighlight > 0.3 ? '#FFF8D6' : COL.surfaceAlt);
+    fill(i === visibleCount - 1 && animHighlight > 0.3 ? '#FAF0DA' : COL.surfaceAlt);
     rect(cx + cardW - 32 * s, curY + 12 * s, 20 * s, 20 * s, 5 * s);
     if (i === visibleCount - 1) {
       fill(COL.sky);
@@ -809,7 +809,7 @@ function drawInsightResponseView(x, y, w, h, s, now) {
       const hov = isHovered('trow-' + r);
 
       if (isSel || hov) {
-        fill(isSel ? 'rgba(97,194,238,0.10)' : 'rgba(16,19,56,0.03)');
+        fill(isSel ? 'rgba(127,182,214,0.10)' : 'rgba(26,20,64,0.03)');
         noStroke();
         rect(x + pad + 2, ry + 1, innerW - 4, rowH - 2, r === 1 ? 6 * s : 0);
       }
@@ -902,7 +902,7 @@ function drawInsightResponseView(x, y, w, h, s, now) {
     if (innerW > 320) {
       const tagW = 86 * s;
       const tagH = 22 * s;
-      fill(isStep4 ? 'rgba(97,194,238,0.18)' : COL.surfaceAlt);
+      fill(isStep4 ? 'rgba(127,182,214,0.18)' : COL.surfaceAlt);
       rect(x + pad + 12 * s, cy + (kpiBoxH - tagH) / 2, tagW, tagH, 11 * s);
       fill(isStep4 ? COL.sky : COL.navy);
       textStyle(BOLD);

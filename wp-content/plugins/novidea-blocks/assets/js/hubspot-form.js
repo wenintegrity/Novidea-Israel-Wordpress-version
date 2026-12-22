@@ -19,20 +19,20 @@
 	// are repeated here. Logical properties only: direction comes from the iframe's dir.
 	var FORM_CSS = [
 		'html, body { background: transparent; }',
-		"body, .hs-form, .hs-form *, .submitted-message, .submitted-message * { font-family: 'Rubik Variable', 'Rubik', system-ui, sans-serif !important; color: #101338; }",
+		"body, .hs-form, .hs-form *, .submitted-message, .submitted-message * { font-family: 'Rubik Variable', 'Rubik', system-ui, sans-serif !important; color: #1a1440; }",
 		'.hs-form fieldset { max-inline-size: none !important; }',
 		'.hs-form .hs-form-field { margin-block-end: 1.25rem; }',
-		'.hs-form label:not(.hs-form-booleancheckbox-display):not(.hs-form-radio-display) { display: block; margin-block-end: 0.375rem; font-size: 1rem !important; font-weight: 500 !important; color: #101338 !important; text-align: start !important; }',
+		'.hs-form label:not(.hs-form-booleancheckbox-display):not(.hs-form-radio-display) { display: block; margin-block-end: 0.375rem; font-size: 1rem !important; font-weight: 500 !important; color: #1a1440 !important; text-align: start !important; }',
 		'.hs-form .hs-form-required { color: #c22e2d; margin-inline-start: 0.125rem; }',
-		".hs-form .hs-input:not([type='checkbox']):not([type='radio']) { box-sizing: border-box; inline-size: 100% !important; min-block-size: 3rem; padding: 0.75rem 1rem !important; border: 1px solid #5e6066 !important; border-radius: 2px !important; background: #fff !important; color: #101338 !important; font-size: 1rem !important; text-align: start; }",
+		".hs-form .hs-input:not([type='checkbox']):not([type='radio']) { box-sizing: border-box; inline-size: 100% !important; min-block-size: 3rem; padding: 0.75rem 1rem !important; border: 1px solid #55565f !important; border-radius: 2px !important; background: #fff !important; color: #1a1440 !important; font-size: 1rem !important; text-align: start; }",
 		".hs-form .hs-input[dir='ltr'] { text-align: end; }",
-		'.hs-form .hs-input:focus { outline: 2px solid #101338 !important; outline-offset: 2px; border-color: #101338 !important; box-shadow: none !important; }',
+		'.hs-form .hs-input:focus { outline: 2px solid #1a1440 !important; outline-offset: 2px; border-color: #1a1440 !important; box-shadow: none !important; }',
 		'.hs-form .inputs-list { padding-inline-start: 0 !important; margin: 0; list-style: none; }',
 		'.hs-form .hs-error-msgs label, .hs-form .hs-error-msg, .hs-form .hs-main-font-element { color: #c22e2d !important; font-weight: 500 !important; }',
 		'.hs-form .hs_submit, .hs-form .actions { text-align: start !important; padding: 0 !important; }',
-		".hs-form .hs-button, .hs-form input[type='submit'] { min-block-size: 3rem; padding: 0.75rem 2rem !important; border: 1px solid #101338 !important; border-radius: 2px !important; background: #101338 !important; color: #fff !important; font-size: 1rem !important; font-weight: 500 !important; cursor: pointer; }",
-		".hs-form .hs-button:hover, .hs-form input[type='submit']:hover { background: #1b1f4a !important; border-color: #1b1f4a !important; }",
-		".hs-form .hs-button:focus-visible, .hs-form input[type='submit']:focus-visible { outline: 2px solid #101338 !important; outline-offset: 2px; }",
+		".hs-form .hs-button, .hs-form input[type='submit'] { min-block-size: 3rem; padding: 0.75rem 2rem !important; border: 1px solid #1a1440 !important; border-radius: 2px !important; background: #1a1440 !important; color: #fff !important; font-size: 1rem !important; font-weight: 500 !important; cursor: pointer; }",
+		".hs-form .hs-button:hover, .hs-form input[type='submit']:hover { background: #2b2366 !important; border-color: #2b2366 !important; }",
+		".hs-form .hs-button:focus-visible, .hs-form input[type='submit']:focus-visible { outline: 2px solid #1a1440 !important; outline-offset: 2px; }",
 	].join('\n');
 
 	function loadScript(src) {

@@ -105,7 +105,7 @@ add_filter(
 add_action(
 	'wp_head',
 	static function (): void {
-		echo '<meta name="theme-color" content="#101338">' . "\n";
+		echo '<meta name="theme-color" content="#1a1440">' . "\n";
 		if ( has_site_icon() ) {
 			return;
 		}

@@ -4,11 +4,13 @@
  */
 
 :root {
-  /* Brand colors (brand book, July 2022) */
-  --color-navy: #101338;
-  --color-yellow: #fdd011;
-  --color-sky: #61c2ee; /* replaced by lilac on the site (owner, 22/12/2026); kept for reference */
-  --color-red: #ed4443; /* pending confirmation, see design-system.md §3.1 */
+  /* Lilac and gold palette (owner, 22/12/2026; design-system.md §3). The token names stay from the
+     brand book (July 2022) so components don't change: navy = deep indigo, yellow = gold, sky = dusty
+     blue, red = brick red. Brand book values: navy #101338, yellow #fdd011, sky #61c2ee, red #ed4443. */
+  --color-navy: #1a1440;
+  --color-yellow: #dda63a;
+  --color-sky: #7fb6d6; /* charts and diagrams only */
+  --color-red: #c23f3f; /* errors and warnings only */
   --color-grey: #a7a9ac; /* decorative only, never text or field borders */
 
   /* Logo file colors (src/assets/brand/novidea-logo.svg). The mark's yellow differs slightly from
@@ -18,22 +20,24 @@
 
   /* Derived colors */
   --color-white: #fff;
-  --color-navy-800: #1b1f4a;
-  --color-navy-200: #d5d7e3;
-  --color-navy-50: #f4f5f9;
-  --color-navy-muted: #c3c4cd;
-  --color-yellow-600: #e6bc00;
-  --color-yellow-50: #fff8d6;
+  --color-navy-800: #2b2366; /* hover of indigo buttons; white text 13.7:1 */
+  --color-navy-200: #dcd8e6; /* borders */
+  --color-navy-50: #f7f5f2; /* warm white: subtle surface, standard cards */
+  --color-navy-muted: #c4bfd9; /* secondary text on indigo, 9.7:1 */
+  --color-yellow-600: #c8922a; /* hover of gold buttons; indigo text 6.2:1 */
+  --color-yellow-50: #faf0da; /* soft gold: tint surface, tips and notices */
+  /* Deep violet: links, secondary emphasis on light backgrounds (7.7:1 on white, 6.6:1 on soft lilac) */
+  --color-violet: #4f3fb8;
   /* Lilac (owner, 22/12/2026): replaces pale yellow on feature cards and the hero glow. Navy text only
      on it (grey-700 is 2.9:1, too low). */
   --color-lilac: #afa3ff;
   /* Hover and pressed lilac (buttons): navy text on it is 6.6:1 */
   --color-lilac-600: #9a8cf7;
-  /* Soft lilac for card backgrounds: 35% lilac on white. Grey-700 text on it is 5.1:1. */
-  --color-lilac-100: color-mix(in srgb, var(--color-lilac) 35%, var(--color-white));
-  --color-sky-600: #3fafe3;
-  --color-red-700: #c22e2d;
-  --color-grey-700: #5e6066;
+  /* Soft lilac: highlighted cards. Grey-700 text on it is 6.2:1. */
+  --color-lilac-100: #eeebff;
+  --color-sky-600: #5f9fc4;
+  --color-red-700: #c23f3f; /* error text: 5.2:1 on white */
+  --color-grey-700: #55565f; /* body text grey: 7.3:1 on white, 6.7:1 on warm white */
   --color-grey-100: #ecedee;
 
   /* Fonts (switched by locale below) */
@@ -88,8 +92,8 @@
   --radius-sm: 2px;
   --radius-full: 9999px;
   --border-thin: 1px;
-  --shadow-sm: 0 1px 2px rgb(16 19 56 / 0.08);
-  --shadow-md: 0 8px 24px rgb(16 19 56 / 0.12);
+  --shadow-sm: 0 1px 2px rgb(26 20 64 / 0.08);
+  --shadow-md: 0 8px 24px rgb(26 20 64 / 0.12);
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -102,6 +106,15 @@
   --icon-md: 2rem;
   --icon-lg: 3rem;
   --icon-xl: 4rem;
+
+  /* The palette's own names (lilac-gold-palette.md), as aliases of the tokens above */
+  --color-indigo: var(--color-navy);
+  --color-gold: var(--color-yellow);
+  --color-blue: var(--color-sky);
+  --color-warm-white: var(--color-navy-50);
+  --color-soft-lilac: var(--color-lilac-100);
+  --color-soft-gold: var(--color-yellow-50);
+  --color-text: var(--color-grey-700);
 
   /* Surface-dependent values (set again by the .surface-* classes) */
   --focus-ring: var(--color-navy);

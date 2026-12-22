@@ -6,7 +6,7 @@
   inset-block-end: 0;
   z-index: 1035; /* above the sticky header (1020), below Bootstrap's offcanvas (1045) */
   padding-block: var(--space-4);
-  box-shadow: 0 -4px 16px rgb(16 19 56 / 0.25);
+  box-shadow: 0 -4px 16px rgb(26 20 64 / 0.25);
 }
 
 .consent-banner__inner {
@@ -50,7 +50,7 @@
 }
 
 .consent-dialog::backdrop {
-  background-color: rgb(16 19 56 / 0.6);
+  background-color: rgb(26 20 64 / 0.6);
 }
 
 .consent-dialog__head {

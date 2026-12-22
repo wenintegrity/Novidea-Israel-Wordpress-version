@@ -90,7 +90,7 @@ function novidea_lead_cta(): void {
 		return;
 	}
 	?>
-	<section class="section surface-yellow lead-cta" aria-labelledby="lead-cta-title">
+	<section class="section surface-sky lead-cta" aria-labelledby="lead-cta-title">
 		<div class="container">
 			<div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4" data-animate="fade-up">
 				<div class="measure">

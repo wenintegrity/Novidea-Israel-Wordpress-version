@@ -10,8 +10,8 @@
  *    - Language & Direction: Native Hebrew RTL detected across all 3 screenshots.
  *      Client summary, tabs, KPI rows, charts, and tables follow strict right-to-left order.
  *    - Theme Mode: Crisp Light Mode (#FFFFFF canvas, #F8F9FA / #EEF2F6 surfaces,
- *      #101338 Deep Navy headers/frames, #FDD011 Signature Yellow KPI highlights,
- *      #AFA3FF Lilac (was #61C2EE Sky Blue) active indicators & data bars, #ED4443 Coral Red alert/delta accents).
+ *      #1A1440 Deep Navy headers/frames, #DDA63A Signature Yellow KPI highlights,
+ *      #AFA3FF Lilac (was #7FB6D6 Sky Blue) active indicators & data bars, #C23F3F Coral Red alert/delta accents).
  *    - Responsive Fill (100%): Proportional scaling from a 1200x760 reference layout to any
  *      windowWidth x windowHeight viewport via min() aspect-preserving scale + centered framing.
  *
@@ -19,7 +19,7 @@
  *    - Phase 1 (0.0s - 1.5s): Choreographed easeOutExpo entrance of the outer dashboard shell
  *      and initial Step 1 cards/charts.
  *    - Phase 2 (> 1.5s): Outer shell locks completely stationary. All ongoing motion lives
- *      inside the UI: chart bar fills, sheen sweeps, KPI count-ups, hover borders (#61C2EE),
+ *      inside the UI: chart bar fills, sheen sweeps, KPI count-ups, hover borders (#7FB6D6),
  *      filter-pill morphing, and smooth lerp() transitions across Step 1 -> Step 2 -> Step 3.
  *    - Idle Auto-Walkthrough: Gently cycles Steps 1 -> 2 -> 3 every ~3.0s when idle; any
  *      click pauses auto-advance briefly so users can freely explore filters, tabs, and modal.
@@ -28,9 +28,9 @@
  *    - Outer App Shell:   [24, 20, 1152, 720]
  *    - Top Header & Tabs: [44, 34, 1112, 126] (Profile RTL right, Filter center, Actions left)
  *    - Step 1 Charts:     [44, 174, 1112, 194] (3 equal RTL cards: סוג מוצר, הרכב הנכסים, מדדי חשיפה)
- *    - Step 1 KPI Row:    [44, 384, 1112, 122] (6 cards RTL, far-left #FDD011 Total card)
+ *    - Step 1 KPI Row:    [44, 384, 1112, 122] (6 cards RTL, far-left #DDA63A Total card)
  *    - Step 1 Table:      [44, 522, 1112, 168] (Collapsible pension table with clickable row)
- *    - Step 2 KPI Row:    [44, 174, 1112, 132] (7 cards RTL, far-left #101338/#61C2EE Projected card)
+ *    - Step 2 KPI Row:    [44, 174, 1112, 132] (7 cards RTL, far-left #1A1440/#7FB6D6 Projected card)
  *    - Step 2 Tables:     [44, 324, 1112, 366] (2 collapsible coverage tables)
  *    - Step 3 Modal:      [360, 76, 480, 608]  (Centered policy breakdown over dimmed backdrop)
  *    - Step Switcher Bar: [440, 700, 320, 30]  (Minimal bottom step dots + labels inside shell)
@@ -43,18 +43,18 @@ const VH = 760;
 const COL_BG = '#FFFFFF';
 const COL_SURFACE = '#F8F9FA';
 const COL_SURFACE_ALT = '#EEF2F6';
-const COL_NAVY = '#101338';
-const COL_YELLOW = '#FDD011';
+const COL_NAVY = '#1A1440';
+const COL_YELLOW = '#DDA63A';
 const COL_BLUE = '#AFA3FF';
 const COL_BLUE_DEEP = '#1D74C6';
-const COL_RED = '#ED4443';
+const COL_RED = '#C23F3F';
 const COL_TEAL = '#23A69A';
 const COL_MINT = '#98E3A3';
 const COL_PURPLE = '#A453EB';
 const COL_ORANGE = '#F59B42';
 const COL_GREY = '#A7A9AC';
-const COL_BORDER = 'rgba(16,19,56,0.09)';
-const COL_SHADOW = 'rgba(16,19,56,0.05)';
+const COL_BORDER = 'rgba(26,20,64,0.09)';
+const COL_SHADOW = 'rgba(26,20,64,0.05)';
 
 // Static Datasets (pre-allocated outside draw)
 const FILTER_PILLS = [
@@ -475,7 +475,7 @@ function drawFilterTooltip(alphaAmt) {
 
   // Pointer triangle
   noStroke();
-  fill(16, 19, 56, 245 * alphaAmt);
+  fill(26, 20, 64, 245 * alphaAmt);
   triangle(tx + tw * 0.5 - 7, ty, tx + tw * 0.5 + 7, ty, tx + tw * 0.5, ty - 8);
   rect(tx, ty, tw, th, 8);
 
@@ -578,7 +578,7 @@ function drawStep1Assets(alphaScale, now) {
 
     // Label right
     noStroke();
-    fill(16, 19, 56, 220 * a);
+    fill(26, 20, 64, 220 * a);
     textAlign(RIGHT, CENTER);
     textSize(11);
     text(item.label, xs[2] + cardW - 18, ey + 6);
@@ -593,13 +593,13 @@ function drawStep1Assets(alphaScale, now) {
     rect(trackX + trackW - fw, ey, fw, 12, 6);
 
     // Percentage left
-    fill(16, 19, 56, 190 * a);
+    fill(26, 20, 64, 190 * a);
     textAlign(LEFT, CENTER);
     textSize(11);
     text(item.pctText, xs[2] + 16, ey + 6);
   }
 
-  // --- ROW 2: 6 KPI CARDS (RTL, far-left Signature Yellow #FDD011) ---
+  // --- ROW 2: 6 KPI CARDS (RTL, far-left Signature Yellow #DDA63A) ---
   let kpiY = 382;
   let kpiH = 114;
   let kpiGap = 14;
@@ -613,9 +613,9 @@ function drawStep1Assets(alphaScale, now) {
     });
 
     if (k.highlight) {
-      stroke(hov ? COL_NAVY : 'rgba(253,208,17,0.9)');
+      stroke(hov ? COL_NAVY : 'rgba(221,166,58,0.9)');
       strokeWeight(hov ? 1.8 : 1);
-      fill(253, 208, 17, 255 * a);
+      fill(221, 166, 58, 255 * a);
     } else {
       stroke(hov ? COL_BLUE : COL_BORDER);
       strokeWeight(hov ? 1.6 : 1);
@@ -624,14 +624,14 @@ function drawStep1Assets(alphaScale, now) {
     rect(kx, kpiY, kpiW, kpiH, 12);
 
     noStroke();
-    fill(16, 19, 56, (k.highlight ? 245 : 190) * a);
+    fill(26, 20, 64, (k.highlight ? 245 : 190) * a);
     textAlign(RIGHT, CENTER);
     textSize(13);
     textStyle(k.highlight ? BOLD : NORMAL);
     text(k.title, kx + kpiW - 14, kpiY + 26);
 
     let animVal = k.base * filterMultLerp * kpiCountLerp;
-    fill(16, 19, 56, 255 * a);
+    fill(26, 20, 64, 255 * a);
     textAlign(CENTER, CENTER);
     textSize(k.highlight ? 25 : 22);
     textStyle(BOLD);
@@ -641,7 +641,7 @@ function drawStep1Assets(alphaScale, now) {
   // --- ROW 3: COLLAPSIBLE TABLE PREVIEW (Click row to open Step 3 Modal) ---
   let tblY = 514;
   // Section Header
-  fill(16, 19, 56, 255 * a);
+  fill(26, 20, 64, 255 * a);
   textAlign(RIGHT, CENTER);
   textSize(14);
   textStyle(BOLD);
@@ -683,7 +683,7 @@ function drawStep1Assets(alphaScale, now) {
     { label: 'צבירה', x: 115 }
   ];
 
-  fill(16, 19, 56, 200 * a);
+  fill(26, 20, 64, 200 * a);
   textAlign(RIGHT, CENTER);
   textSize(11.5);
   textStyle(BOLD);
@@ -713,7 +713,7 @@ function drawStep1Assets(alphaScale, now) {
     textAlign(RIGHT, CENTER);
     textSize(11.5);
     textStyle(NORMAL);
-    fill(16, 19, 56, 230 * a);
+    fill(26, 20, 64, 230 * a);
     text(row.maker, cols[0].x, ry + 20);
 
     // Clickable Policy Number Link
@@ -723,12 +723,12 @@ function drawStep1Assets(alphaScale, now) {
 
     // Warning triangle or active dot
     if (row.warn) {
-      fill(237, 68, 67, 230 * a);
+      fill(194, 63, 63, 230 * a);
       textSize(10);
       text('▲', cols[1].x - 74, ry + 20);
     }
 
-    fill(16, 19, 56, 220 * a);
+    fill(26, 20, 64, 220 * a);
     textSize(11.5);
     textStyle(NORMAL);
     text(row.plan, cols[2].x, ry + 20);
@@ -738,7 +738,7 @@ function drawStep1Assets(alphaScale, now) {
     text(row.employer, cols[6].x, ry + 20);
     text(row.lastDep, cols[7].x, ry + 20);
 
-    fill(16, 19, 56, 255 * a);
+    fill(26, 20, 64, 255 * a);
     textStyle(BOLD);
     text(row.accum, cols[8].x, ry + 20);
   }
@@ -765,7 +765,7 @@ function drawStep2Coverage(alphaScale) {
     if (k.highlight) {
       stroke(hov ? COL_YELLOW : COL_BLUE);
       strokeWeight(hov ? 2 : 1.2);
-      fill(16, 19, 56, 255 * a);
+      fill(26, 20, 64, 255 * a);
     } else {
       stroke(hov ? COL_BLUE : COL_BORDER);
       strokeWeight(hov ? 1.6 : 1);
@@ -774,13 +774,13 @@ function drawStep2Coverage(alphaScale) {
     rect(kx, kpiY, kpiW, kpiH, 12);
 
     noStroke();
-    fill(k.highlight ? color(175, 163, 255, 255 * a) : color(16, 19, 56, 200 * a));
+    fill(k.highlight ? color(175, 163, 255, 255 * a) : color(26, 20, 64, 200 * a));
     textAlign(RIGHT, CENTER);
     textSize(11.5);
     textStyle(k.highlight ? BOLD : NORMAL);
     text(k.title, kx + kpiW - 12, kpiY + 24);
 
-    fill(k.highlight ? color(255, 255, 255, 255 * a) : color(16, 19, 56, 255 * a));
+    fill(k.highlight ? color(255, 255, 255, 255 * a) : color(26, 20, 64, 255 * a));
     textAlign(CENTER, CENTER);
     textSize(k.highlight ? 23 : 20);
     textStyle(BOLD);
@@ -826,7 +826,7 @@ function drawStep2Coverage(alphaScale) {
 
 function drawCoverageTable(title, y, headers, colXs, rows, totalText, a) {
   noStroke();
-  fill(16, 19, 56, 255 * a);
+  fill(26, 20, 64, 255 * a);
   textAlign(RIGHT, CENTER);
   textSize(14);
   textStyle(BOLD);
@@ -839,7 +839,7 @@ function drawCoverageTable(title, y, headers, colXs, rows, totalText, a) {
   fill(238, 242, 246, 240 * a);
   rect(45, boxY + 1, 1110, 32, 10, 10, 0, 0);
 
-  fill(16, 19, 56, 200 * a);
+  fill(26, 20, 64, 200 * a);
   textAlign(RIGHT, CENTER);
   textSize(11);
   textStyle(BOLD);
@@ -866,7 +866,7 @@ function drawCoverageTable(title, y, headers, colXs, rows, totalText, a) {
     noStroke();
     textSize(11);
     for (let c = 0; c < rows[r].length; c++) {
-      fill(c === 1 ? color(29, 116, 198, 255 * a) : color(16, 19, 56, 225 * a));
+      fill(c === 1 ? color(29, 116, 198, 255 * a) : color(26, 20, 64, 225 * a));
       textStyle(c === 1 || c === rows[r].length - 1 ? BOLD : NORMAL);
       text(rows[r][c], colXs[c], ry + 17);
     }
@@ -874,7 +874,7 @@ function drawCoverageTable(title, y, headers, colXs, rows, totalText, a) {
 
   // Footer Total
   noStroke();
-  fill(16, 19, 56, 240 * a);
+  fill(26, 20, 64, 240 * a);
   textAlign(LEFT, CENTER);
   textSize(11.5);
   textStyle(BOLD);
@@ -887,7 +887,7 @@ function drawStep3Modal(mLerp) {
 
   // Dimmed backdrop over dashboard
   noStroke();
-  fill(16, 19, 56, 145 * e);
+  fill(26, 20, 64, 145 * e);
   rect(24, 20, 1152, 720, 16);
 
   // Modal Container
@@ -979,7 +979,7 @@ function drawStep3Modal(mLerp) {
       rect(yx, ry, yw, rowH, 4);
     }
 
-    stroke('rgba(16,19,56,0.08)');
+    stroke('rgba(26,20,64,0.08)');
     strokeWeight(1);
     line(yx, ry + rowH, yx + yw, ry + rowH);
     line(yx + yw * 0.45, ry, yx + yw * 0.45, ry + rowH);
@@ -1055,7 +1055,7 @@ function drawStepFooter() {
 
 // --- SHARED LIGHTWEIGHT HELPERS ---
 function drawCardFrame(x, y, w, h, a) {
-  stroke(16, 19, 56, 22 * a);
+  stroke(26, 20, 64, 22 * a);
   strokeWeight(1);
   fill(255, 255, 255, 255 * a);
   rect(x, y, w, h, 12);
@@ -1063,7 +1063,7 @@ function drawCardFrame(x, y, w, h, a) {
 
 function drawCardTitle(label, rx, cy, a) {
   noStroke();
-  fill(16, 19, 56, 255 * a);
+  fill(26, 20, 64, 255 * a);
   textAlign(RIGHT, CENTER);
   textSize(15);
   textStyle(BOLD);
@@ -1089,7 +1089,7 @@ function drawLegendDots(items, x, y, w, a) {
     fill(c);
     ellipse(dx, dy, 8, 8);
 
-    fill(16, 19, 56, 195 * a);
+    fill(26, 20, 64, 195 * a);
     text(items[i].label, dx - 10, dy);
   }
 }
