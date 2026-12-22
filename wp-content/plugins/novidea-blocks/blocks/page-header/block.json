@@ -5,7 +5,7 @@
 	"title": "Page header",
 	"category": "novidea",
 	"icon": "heading",
-	"description": "Opening section for internal pages: picture and slanted yellow panel with the page title (h1) and intro.",
+	"description": "Opening section for internal pages: the page title (h1) and intro, with an optional picture beside them.",
 	"keywords": [ "header", "title", "h1" ],
 	"textdomain": "novidea-blocks",
 	"supports": {

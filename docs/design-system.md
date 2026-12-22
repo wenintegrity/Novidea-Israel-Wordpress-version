@@ -558,16 +558,15 @@ The red panel from Novidea's 2023 and 2025 ads: a title and a checklist of the a
 
 ### 10.19 Page header (internal pages)
 
-A smaller version of the home hero (§10.6), so internal pages share its look.
+A smaller version of the home hero (§10.6), so internal pages share its look. Redesigned 22/12/2026 (owner): no yellow panel, no red line.
 
-**Anatomy:** media · slanted yellow panel (`surface-yellow`) with the `h1` (`--text-h1`, not display size) and intro paragraphs (`--text-body-lg`). No eyebrow and no title accent: the panel is the accent, and the menu shows which page you're on.
+**Anatomy:** the `h1` (`--text-h1`, not display size) and intro paragraphs (`--text-body-lg`) on the page background, navy text · an optional picture beside them on a soft brand-yellow radial glow (product pictures with a transparent background, like the home hero).
 
-- **Desktop (≥ lg):** media on 7 columns at the inline-start, panel on 6 columns at the inline-end, overlapping by one column, vertically centred on the media. The panel's inline-start edge is slanted (§7.1), with its own RTL polygon (§8.3).
-- **Below lg:** media on top, the panel below it, full width, no slant.
-- **Media:** the page picture, loaded eagerly with high priority (it's the LCP element). Without a picture (`/contact`, `/privacy`), a navy block with the stripe motif (§7.2), at least 16 rem high; it's decorative, so it's hidden below lg.
-- Load entrance like the hero: the panel's text rises in, staggered.
-- **Height:** next to a picture, the panel is at least 25 rem high on desktop (12 rem below lg), text centred vertically, so a page with a one-line title (/capabilities, /why-novidea) matches the others. Without a picture it fits its content.
-- **Red line:** a 4 px brand-red border along the panel's bottom edge (decorative; on desktop it ends at the slant). Red is still pending confirmation (§3.1).
+- **Desktop (≥ lg), with a picture:** text on 6 columns at the inline-start (the right in Hebrew), picture on the other 6, vertically centred.
+- **Below lg:** text first, the picture below it.
+- **Without a picture** (`/contact`, `/privacy`): the text alone, at most 48 rem wide.
+- The picture is the likely LCP element: loaded eagerly with high priority.
+- Load entrance like the hero: the text rises in, staggered. Balanced title wrapping.
 
 ### 10.20 Page link cards
 
