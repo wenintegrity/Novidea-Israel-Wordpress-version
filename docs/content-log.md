@@ -4,6 +4,7 @@ Changes Claude makes to the site's content through the WordPress REST API (user 
 
 | Date | Approved by | What | Result |
 |---|---|---|---|
+| 22/12/2026 | Owner (Eytan Riahi), "edit directly" | `/why-novidea` (page 54): header intro and the six advantage cards rewritten (same claims; plural address, en dashes, ⁦360°⁩ isolated, Hebrew titles, unsupported "המחמירים בעולם" dropped; card 6 icon cloud-network → api). SEO description without "מה אומרים לקוחות" (the quotes block is hidden on the site). Quotes block unchanged | Done, checked live |
 | 22/12/2026 | Owner (Eytan Riahi) | `/ai` (page 162): content replaced with the approved marketing copy (`docs/drafts/ai-page.blocks.html`, picture: media 41 product-dashboards); SEO title and description from `docs/marketing/ai-page.he.md` | Done, checked live |
 | 22/12/2026 | Owner (Eytan Riahi) | `/capabilities` (page 53): page header title "מכירה, תפעול, שירות וניהול: יכולות ליבה לכל צוות בסוכנות" and the approved intro; rest of the page unchanged | Done, checked live |
 | 22/12/2026 | Owner (Eytan Riahi) | Header menu (Header, id 4): "יכולות AI" (item 167) added after "יכולות ליבה" | Done: הפלטפורמה · יכולות ליבה · יכולות AI · למה נובידאה? · נובידאה ישראל |
