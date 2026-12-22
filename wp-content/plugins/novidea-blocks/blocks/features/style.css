@@ -266,12 +266,12 @@
   --text-secondary: var(--color-grey-700);
 }
 
-/* Outline: a 2px gradient border around a white card (two backgrounds: padding-box and border-box) */
+/* Outline: a 3px gradient border around a white card (two backgrounds: padding-box and border-box) */
 .features--outline .feature-card {
   display: flex;
   flex-direction: column;
   padding: var(--space-8);
-  border: 2px solid transparent;
+  border: 3px solid transparent;
   background:
     linear-gradient(var(--color-white), var(--color-white)) padding-box,
     linear-gradient(to bottom, var(--nv-grad-top), var(--nv-grad-mid), var(--nv-grad-end)) border-box;
