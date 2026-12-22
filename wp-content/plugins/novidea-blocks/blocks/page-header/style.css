@@ -1,5 +1,5 @@
 /* Internal page header (design-system.md §10.19): text on the page background, an optional picture
-   beside it on a soft yellow glow, like the home hero (§10.6). */
+   beside it on a soft lilac glow, like the home hero (§10.6). */
 
 .page-header {
   padding-block: var(--space-8) var(--space-12);
@@ -12,7 +12,7 @@
 }
 
 .page-header__media {
-  background-image: radial-gradient(closest-side, color-mix(in srgb, var(--color-yellow) 28%, transparent), transparent);
+  background-image: radial-gradient(closest-side, color-mix(in srgb, var(--color-lilac) 45%, transparent), transparent);
 }
 
 .page-header__picture {
