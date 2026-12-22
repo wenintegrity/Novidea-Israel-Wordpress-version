@@ -126,6 +126,7 @@ Priority: **P1** before staging (now) · **P2** before launch · **P3** after la
 - [ ] **P2 Block editor checks:** every block can be added, edited and previewed; an empty block opens its form; editing doesn't change other pages.
 
 ### Content
+- [ ] **P1 /capabilities header (owner, 22/12/2026):** in wp-admin, set the page header title to "מהליד הראשון ועד הדשבורד: כל הסוכנות במערכת אחת" and the intro to "ניהול מסע הלקוח, תפעול ושירות, דשבורדים ו-BI, בפלטפורמה אחת שנבנתה לסוכנויות ביטוח ובתי סוכן."; set the demo title to "ניהול ביטוח חכם יותר עם העוזר האישי נובי". Create `/ai` from `docs/drafts/ai-page.blocks.html` (picture and SEO fields in `docs/marketing/ai-page.he.md`).
 - [ ] **P1 Editor UI in Hebrew:** check every label, help text and message in the block forms, the "Novidea: search and page" panel and the Customizer section reads naturally for Novidea marketing.
 - [ ] **P1 Migrated text check:** Hebrew punctuation (gershayim, geresh), LTR isolates around numbers (`⁦360°⁩`, `⁦100+⁩`), inline links in legal text, quotes without quotation marks, line breaks.
 - [ ] **P1 /solution module categories (03/12/2026):** in wp-admin, in the "Feature cards" block of `/solution`, add the categories אלמנטרי, חיים, הסדרים under "Filter categories" and tick each card's categories (the code shipped 03/12/2026). Novidea marketing confirms which modules belong to which category, including the 15th module added in the database. English name of "הסדרים" (for the English site later) still to be decided.
