@@ -84,7 +84,7 @@ Each role below has a matching subagent in `.claude/agents/`. A role **owns** ce
 
 ```
  Structure ──► Content ──┐
-     │                   ├──► Code ──► Testing ──► PR review ──► merge ──► WordPress ops (staging → production)
+     │                   ├──► Code ──► Testing ──► push to main ──► WordPress ops (staging → production)
      └──────► Design ────┘
         ▲        ▲          ▲
         └── SEO ─┴──────────┘   (advises Structure, Content and Code; owns the SEO plan)
@@ -93,7 +93,7 @@ Each role below has a matching subagent in `.claude/agents/`. A role **owns** ce
 1. **Structure** defines what pages exist, their URLs, what each page contains, and the fields of each block.
 2. **Content** and **Design** work in parallel from that spec.
 3. **Code** implements the theme and blocks from the structure spec, content model and design tokens.
-4. **Testing** verifies the result against the running site and blocks the merge if quality gates fail.
+4. **Testing** verifies the result against the running site and blocks the push if quality gates fail.
 5. **SEO** audits the site and feeds search requirements into Structure, Content, Code and Testing through `docs/seo.md`.
 6. **Marketing** drafts campaigns, landing pages, social posts, emails and case studies in `docs/marketing/`; site copy goes through Content.
 7. **WordPress ops** deploys code, keeps the WordPress sites (staging, production) healthy, backed up, updated and secure.
@@ -166,7 +166,7 @@ Each handoff is a file in the repo, not a chat message. If it isn't written down
 
 ### 3.4 Testing agent: `testing`
 
-**Purpose:** quality gates. This agent can block a merge or a deploy.
+**Purpose:** quality gates. This agent can block a push or a deploy.
 
 **Owns:** `tests/`, Playwright configuration, Lighthouse budgets, PHPCS configuration (with Code).
 
@@ -257,12 +257,14 @@ Each handoff is a file in the repo, not a chat message. If it isn't written down
 
 ## 4. Cross-cutting best practices
 
-### 4.1 Git and pull requests
-- `main` is protected and always deployable. Work on short-lived branches: `feat/…`, `fix/…`, `content/…`, `design/…`, `test/…`, `ops/…`.
-- Use [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `content:`, `docs:`, `test:`, `chore:`).
-- One concern per PR. A PR description says what changed, why, which agent roles were involved, and includes screenshots in `he` (and `en` once it exists) for any visual change.
-- Git holds code and docs only. WordPress core, `./wordpress/`, uploads, the database and secrets (`wp-config.php`) never go in git. Content changes are made in WordPress, not in PRs.
-- CI (build, lint, PHPCS, tests, Lighthouse) must be green before merging.
+### 4.1 Git
+One developer, one branch: work is committed straight to `main` (owner's decision, 22/12/2026). No pull requests for routine work.
+- **A push to `main` that changes `wp-content/` deploys the site** (the "Deploy to Cloudways" action, `docs/wordpress.md`). So before committing a change to the theme or plugin: `npm run build` if `src/` changed, then check the change on `npm start`. The action's PHP syntax check is the only automatic gate.
+- Docs, notes and `Open tasks.md` don't deploy: commit them to `main` freely.
+- **Large or multi-day work** (a new block, a risky refactor, anything that would leave the site half-done) goes on a short-lived branch (`feat/…`, `fix/…`) so it never reaches `main` unfinished. When it works, squash-merge it locally (`git merge --squash`), commit and push, then delete the branch. A pull request is optional, for when a reviewable diff on GitHub helps.
+- Use [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `content:`, `docs:`, `test:`, `chore:`), one concern per commit. The message says what changed and why.
+- Agents commit; the owner pushes (VS Code Commit also syncs).
+- Git holds code and docs only. WordPress core, `./wordpress/`, uploads, the database and secrets (`wp-config.php`) never go in git. Content changes are made in WordPress, not in git.
 
 ### 4.2 Localization and RTL
 - Hebrew is the default and is designed first. English is not the base that Hebrew gets "flipped" from.
