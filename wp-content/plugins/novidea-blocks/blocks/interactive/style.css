@@ -42,12 +42,16 @@
 
 /* Pause / play: under the frame, at the inline end */
 .nv-interactive__toggle {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-block-start: var(--space-3);
+  /* Icon only (owner, 22/12/2026); the label stays for screen readers and as a tooltip. WCAG 2.2.2. */
+  display: grid;
+  place-items: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  margin-block-start: var(--space-2);
   margin-inline-start: auto;
-  padding: var(--space-1) var(--space-2);
+  padding: var(--space-1);
+  opacity: 0.6;
+  transition: opacity var(--duration-fast) var(--ease-out);
   border: 0;
   background: none;
   color: inherit;
@@ -62,8 +66,9 @@
   visibility: hidden;
 }
 
-.nv-interactive__toggle:hover {
-  text-decoration: underline;
+.nv-interactive__toggle:hover,
+.nv-interactive__toggle:focus-visible {
+  opacity: 1;
 }
 
 .nv-interactive__toggle .icon {
