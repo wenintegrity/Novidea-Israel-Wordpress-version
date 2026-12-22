@@ -422,20 +422,20 @@ Implemented as a Bootstrap `.navbar.navbar-expand-lg` with a responsive `.offcan
 
 ### 10.6 Hero
 
-**Anatomy:** photo with stripe overlay · slanted yellow panel · display headline (bold and regular phrases) · lead paragraph (`--text-body-lg`) · one or two buttons · optional navy band behind the bottom of the hero (as in the brand web mockup).
+Redesigned 22/12/2026 (owner): no yellow panel and no person photo. The text sits on the page background, beside a product picture.
+
+**Anatomy:** display headline (bold and regular phrases) · lead paragraph (`--text-body-lg`) · one or two buttons (`primary`, optional `outline`) · picture: a product screenshot with a transparent background (the floating feature cards are part of the picture), on a soft brand-yellow radial glow.
 
 | | Mobile and tablet (< 992 px) | Desktop (≥ 992 px) |
 |---|---|---|
-| Layout | Photo (16:9, full width), then the panel below it, full width, no slant | Photo on 7 of 12 columns at the inline-start, panel on 6 columns at the inline-end, overlapping by 1 column |
-| Slant | None | `--slant` (3 rem) |
-| Panel padding | `--space-6` (mobile), `--space-12` (tablet) | `--space-12`, plus the slant on the inline-start side |
+| Layout | Text, then the picture below it, full width | Text on 6 of 12 columns at the inline-start, picture on the other 6 at the inline-end, vertically centred |
 
-- Optional checklist (`hero.points`) below the lead: navy check in a circle, navy text.
-
-- Panel: `yellow` surface, navy text, `primary` button and an optional `outline` button.
-- **RTL:** photo on the right, panel on the left, and the slant on the panel's right edge. The stripe overlay keeps its angle.
-- The photo is the likely LCP element: load it eagerly with `fetchpriority="high"` and explicit dimensions.
+- **RTL:** text on the right, picture on the left.
+- Navy text on the page background; no surface.
+- Load entrance: the text rises in, staggered. The picture stays static.
+- The picture is the likely LCP element: load it eagerly with `fetchpriority="high"` and explicit dimensions.
 - Only one `display` headline per page. It's the page's `<h1>`.
+- The block's old `redLine` setting is kept in saved content but no longer drawn.
 
 ### 10.7 Audience tile
 
@@ -568,7 +568,6 @@ A smaller version of the home hero (§10.6), so internal pages share its look.
 - Load entrance like the hero: the panel's text rises in, staggered.
 - **Height:** next to a picture, the panel is at least 25 rem high on desktop (12 rem below lg), text centred vertically, so a page with a one-line title (/capabilities, /why-novidea) matches the others. Without a picture it fits its content.
 - **Red line:** a 4 px brand-red border along the panel's bottom edge (decorative; on desktop it ends at the slant). Red is still pending confirmation (§3.1).
-- The same red line is on the hero of landing pages that use the home-style hero (`/platform`, the `redLine` setting of the `novidea/hero` block); the home page hero has none.
 
 ### 10.20 Page link cards
 

@@ -82,12 +82,6 @@ export const SCHEMAS = {
 				label: __( 'Second button (optional)', 'novidea-blocks' ),
 			},
 			picture,
-			{
-				key: 'redLine',
-				type: 'toggle',
-				label: __( 'Red line under the yellow panel', 'novidea-blocks' ),
-				help: __( 'As on internal pages. Off on the home page.', 'novidea-blocks' ),
-			},
 		],
 	},
 

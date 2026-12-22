@@ -5,7 +5,7 @@
 	"title": "Hero",
 	"category": "novidea",
 	"icon": "cover-image",
-	"description": "Big opening section for the home page and landing pages: picture and slanted yellow panel with the page title and buttons.",
+	"description": "Big opening section for the home page and landing pages: the page title, intro and buttons, with a picture beside them.",
 	"keywords": [ "hero", "banner", "h1" ],
 	"textdomain": "novidea-blocks",
 	"supports": {

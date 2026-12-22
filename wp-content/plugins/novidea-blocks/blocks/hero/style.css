@@ -1,11 +1,13 @@
-/* Hero (design-system.md §10.6). Ported from Hero.astro. */
+/* Hero (design-system.md §10.6): text on the page background, picture beside it on a soft yellow glow. */
 
 .hero {
-  padding-block: var(--space-6) var(--section-pad);
+  padding-block: var(--space-8) var(--section-pad);
 }
 
 .hero__grid {
   display: grid;
+  gap: var(--space-8);
+  align-items: center;
 }
 
 .hero__media {
@@ -15,11 +17,12 @@
   background-color: var(--color-navy-50);
 }
 
-/* The brand picture carries its own stripes past the photo edge (transparent areas), so no
-   placeholder background behind it and no forced crop. */
+/* Product pictures have a transparent background: no placeholder behind them and no forced crop.
+   A soft brand-yellow glow sits behind the picture (decorative). */
 .hero__media--picture {
   aspect-ratio: auto;
   background-color: transparent;
+  background-image: radial-gradient(closest-side, color-mix(in srgb, var(--color-yellow) 28%, transparent), transparent);
   overflow: visible;
 }
 
@@ -29,29 +32,20 @@
   block-size: auto;
 }
 
-/* Same 4 px brand-red line as the internal page headers (decorative; ends at the slant on desktop) */
-.hero__panel--red-line {
-  border-block-end: 4px solid var(--color-red);
-}
-
-.hero__panel {
-  padding: var(--space-8) var(--space-6);
-}
-
-/* Load entrance: the panel's content rises in, staggered. The picture stays static (it's the LCP).
+/* Load entrance: the text rises in, staggered. The picture stays static (it's the LCP).
    Only without "reduce motion"; otherwise the content is simply there. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero__panel > * {
+  .hero__text > * {
     animation: nv-enter-up 0.7s var(--ease-out) both;
   }
 
-  .hero__panel > :nth-child(2) { animation-delay: 0.08s; }
-  .hero__panel > :nth-child(3) { animation-delay: 0.16s; }
-  .hero__panel > :nth-child(4) { animation-delay: 0.24s; }
+  .hero__text > :nth-child(2) { animation-delay: 0.08s; }
+  .hero__text > :nth-child(3) { animation-delay: 0.16s; }
 }
 
 .hero h1 {
   margin-block-end: var(--space-4);
+  text-wrap: balance; /* even lines, no lone last word; ignored where unsupported */
 }
 
 .hero h1 strong {
@@ -63,12 +57,6 @@
   margin-block-end: var(--space-6);
 }
 
-@media (min-width: 768px) {
-  .hero__panel {
-    padding: var(--space-12);
-  }
-}
-
 @media (min-width: 992px) {
   .hero {
     padding-block-start: var(--space-12);
@@ -76,11 +64,16 @@
 
   .hero__grid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    align-items: center;
+    gap: var(--space-6);
+  }
+
+  .hero__text {
+    grid-column: 1 / span 6;
+    grid-row: 1;
   }
 
   .hero__media {
-    grid-column: 1 / span 7;
+    grid-column: 7 / span 6;
     grid-row: 1;
     align-self: stretch;
     aspect-ratio: auto;
@@ -90,20 +83,5 @@
   .hero__media--picture {
     align-self: center;
     min-block-size: 0;
-  }
-
-  .hero__panel {
-    grid-column: 7 / span 6;
-    grid-row: 1;
-    z-index: 1;
-    padding-block: var(--space-12);
-    padding-inline: calc(var(--space-12) + var(--slant)) var(--space-12);
-    /* Slanted inline-start edge, wider at the top (design-system.md §7.1).
-       clip-path has no logical form, so RTL gets its own polygon (design-system.md §8.3). */
-    clip-path: polygon(0 0, 100% 0, 100% 100%, var(--slant) 100%);
-  }
-
-  .hero__panel:dir(rtl) {
-    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
   }
 }
