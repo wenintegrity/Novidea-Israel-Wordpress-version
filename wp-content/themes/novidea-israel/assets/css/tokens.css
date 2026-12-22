@@ -27,6 +27,8 @@
   /* Lilac (owner, 22/12/2026): replaces pale yellow on feature cards and the hero glow. Navy text only
      on it (grey-700 is 2.9:1, too low). */
   --color-lilac: #afa3ff;
+  /* Soft lilac for card backgrounds: 35% lilac on white. Grey-700 text on it is 5.1:1. */
+  --color-lilac-100: color-mix(in srgb, var(--color-lilac) 35%, var(--color-white));
   --color-sky-600: #3fafe3;
   --color-red-700: #c22e2d;
   --color-grey-700: #5e6066;
