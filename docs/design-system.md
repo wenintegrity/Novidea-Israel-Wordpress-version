@@ -655,7 +655,6 @@ The plugin's `includes/consent.php` (markup) and `assets/js/consent.js` (logic).
 - **RTL:** media controls and the play triangle are never mirrored (§8.1).
 - **YouTube later:** embed from `youtube-nocookie.com`, loaded only after marketing consent like the HubSpot form (§10.22), with the same consent notice until then. Add the domains to the CSP.
 
-- **Frame (owner's trial, 22/12/2026):** every video (and its placeholder) sits in `.nv-frame`: a 2 px gold border 16 px off the player (thicker than the 1 px sample, owner 22/12/2026), with an Art Deco ornament at each corner (a 10 px outlined square and two short lines). Decorative, `aria-hidden` corners, logical properties. The player's own shadow is dropped inside the frame. Built in `novidea_video_frame()` (plugin helpers) and `common.css`; to remove it, return the player unwrapped in `novidea_video()`.
 
 ### 10.25 Quote carousel
 

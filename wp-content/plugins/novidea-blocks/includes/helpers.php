@@ -184,29 +184,6 @@ function novidea_has_picture( $picture ): bool {
  * @param array $video {id, url, title, posterId, posterUrl, captionsId, captionsUrl}.
  */
 function novidea_video( array $video ): string {
-	return novidea_video_frame( novidea_video_player( $video ) );
-}
-
-/**
- * Decorative frame around a video: a thin gold border with Art Deco corner ornaments (owner's trial,
- * 22/12/2026; design-system.md §10.25). The corners are empty spans, hidden from assistive technology.
- *
- * @param string $player Video or placeholder markup, already escaped.
- */
-function novidea_video_frame( string $player ): string {
-	$corners = '';
-	foreach ( array( 'top-start', 'top-end', 'bottom-start', 'bottom-end' ) as $corner ) {
-		$corners .= '<span class="nv-frame__corner nv-frame__corner--' . $corner . '" aria-hidden="true"></span>';
-	}
-	return '<div class="nv-frame">' . $player . $corners . '</div>';
-}
-
-/**
- * The player itself (see novidea_video()).
- *
- * @param array $video {id, url, title, posterId, posterUrl, captionsId, captionsUrl}.
- */
-function novidea_video_player( array $video ): string {
 	$title    = (string) ( $video['title'] ?? '' );
 	$src      = ! empty( $video['id'] ) ? wp_get_attachment_url( (int) $video['id'] ) : ( $video['url'] ?? '' );
 	$poster   = ! empty( $video['posterId'] ) ? wp_get_attachment_image_url( (int) $video['posterId'], '1536x1536' ) : ( $video['posterUrl'] ?? '' );
