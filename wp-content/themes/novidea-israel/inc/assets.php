@@ -101,6 +101,23 @@ add_filter(
 	2
 );
 
+// Preload the Rubik files every page uses, so text is drawn in its final font at once. Without this
+// the browser only finds them after fonts.css arrives, swaps the font late and the text re-wraps, which
+// moved the next section down (layout shift on /solution and /capabilities, 22/12/2026).
+add_action(
+	'wp_head',
+	static function (): void {
+		$fonts = array( 'rubik-hebrew-wght-normal.woff2', 'rubik-latin-wght-normal.woff2' );
+		foreach ( $fonts as $font ) {
+			printf(
+				'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
+				esc_url( get_template_directory_uri() . '/assets/fonts/' . $font )
+			);
+		}
+	},
+	1
+);
+
 // Brand color for the browser UI, and the favicons (unless a Site Icon is set in the Customizer).
 add_action(
 	'wp_head',

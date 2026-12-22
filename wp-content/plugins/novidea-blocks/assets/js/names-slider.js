@@ -48,14 +48,28 @@
 			return el;
 		};
 
-		// Fill one copy to at least the row's width, so the loop never shows an empty gap.
-		for ( let guard = 0; list.offsetWidth < slider.clientWidth && guard < 10; guard++ ) {
+		// Fill one copy to at least the row's width, so the loop never shows an empty gap. Measured once,
+		// then all copies are added together (no layout per copy).
+		const oneSet = list.offsetWidth;
+		const rowWidth = slider.clientWidth;
+		const sets = oneSet > 0 ? Math.min( 10, Math.max( 0, Math.ceil( rowWidth / oneSet ) - 1 ) ) : 0;
+		const extra = document.createDocumentFragment();
+		for ( let i = 0; i < sets; i++ ) {
 			originals.forEach( function ( li ) {
-				list.append( hide( li.cloneNode( true ) ) );
+				extra.append( hide( li.cloneNode( true ) ) );
 			} );
 		}
+		list.append( extra );
 		track.append( hide( list.cloneNode( true ) ) );
-		track.style.setProperty( '--names-duration', Math.round( list.offsetWidth / SPEED ) + 's' );
+		track.style.setProperty( '--names-duration', Math.round( ( oneSet * ( sets + 1 ) ) / SPEED ) + 's' );
+
+		// Move only while the row is on screen: no work, and no battery, for a row nobody sees.
+		if ( 'IntersectionObserver' in window ) {
+			slider.classList.add( 'is-offscreen' );
+			new IntersectionObserver( function ( entries ) {
+				slider.classList.toggle( 'is-offscreen', ! entries[ entries.length - 1 ].isIntersecting );
+			} ).observe( slider );
+		}
 
 		const label = toggle.querySelector( '[data-nv-names-label]' );
 		toggle.hidden = false;

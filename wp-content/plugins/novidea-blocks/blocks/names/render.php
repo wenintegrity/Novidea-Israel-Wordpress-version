@@ -56,7 +56,7 @@ printf(
 							array(
 								'class' => 'name__logo',
 								'size'  => 'medium_large',
-								'sizes' => '(min-width: 768px) 16rem, 45vw',
+								'sizes' => $slider ? '(min-width: 768px) 12rem, 9rem' : '(min-width: 768px) 16rem, 45vw',
 							)
 						);
 						?>

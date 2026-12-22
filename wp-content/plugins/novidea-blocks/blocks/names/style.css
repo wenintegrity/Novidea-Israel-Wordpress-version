@@ -54,6 +54,7 @@
   display: flex;
   inline-size: max-content;
   animation: nv-names-scroll var(--names-duration, 40s) linear infinite;
+  will-change: translate; /* its own compositor layer: the browser moves it without repainting */
 }
 
 .nv-names .is-running .names {
@@ -70,7 +71,8 @@
 }
 
 .nv-names .names-slider:hover .names-slider__track,
-.nv-names .names-slider.is-paused .names-slider__track {
+.nv-names .names-slider.is-paused .names-slider__track,
+.nv-names .names-slider.is-offscreen .names-slider__track {
   animation-play-state: paused;
 }
 

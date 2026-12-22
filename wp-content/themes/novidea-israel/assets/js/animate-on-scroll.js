@@ -88,9 +88,13 @@
 		observer.observe(target);
 	}
 
+	// Measure everything first, then change styles: reading a position right after a style change
+	// forces a fresh layout each time (forced reflow, 22/12/2026).
+	var singles = Array.prototype.filter.call(document.querySelectorAll('[data-animate]'), belowFold);
+	var groups = Array.prototype.filter.call(document.querySelectorAll('[data-animate-children]'), belowFold);
+
 	// Single elements
-	document.querySelectorAll('[data-animate]').forEach(function (el) {
-		if (!belowFold(el)) return;
+	singles.forEach(function (el) {
 		var from = fromTransform(kindOf(el.dataset.animate));
 		var delay = Number(el.dataset.animateDelay || 0) * 1000;
 		hide(el, from);
@@ -100,8 +104,7 @@
 	});
 
 	// Groups: children enter one after another
-	document.querySelectorAll('[data-animate-children]').forEach(function (group) {
-		if (!belowFold(group)) return;
+	groups.forEach(function (group) {
 		var from = fromTransform(kindOf(group.dataset.animateChildren));
 		var delay = Number(group.dataset.animateDelay || 0) * 1000;
 		var children = Array.prototype.slice.call(group.children);
