@@ -107,3 +107,28 @@
 .video__soon {
   font-weight: 500;
 }
+
+/* 3D tilt of hero and page-header pictures (assets/js/tilt.js sets --nv-tilt-x/y while the pointer
+   moves over the picture). Identity transform at rest, so hovering doesn't change stacking. */
+.nv-tilt {
+  perspective: 75rem;
+}
+
+.nv-tilt > * {
+  transform: rotateX(var(--nv-tilt-y, 0deg)) rotateY(var(--nv-tilt-x, 0deg)) scale(1);
+  transform-origin: center;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.nv-tilt.is-tilting > * {
+  transform: rotateX(var(--nv-tilt-y, 0deg)) rotateY(var(--nv-tilt-x, 0deg)) scale(1.02);
+  transition-duration: 0.15s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-tilt > *,
+  .nv-tilt.is-tilting > * {
+    transform: none;
+    transition: none;
+  }
+}

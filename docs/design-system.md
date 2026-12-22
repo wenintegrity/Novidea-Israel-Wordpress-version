@@ -436,6 +436,7 @@ Redesigned 22/12/2026 (owner): no yellow panel and no person photo. The text sit
 - The picture is the likely LCP element: load it eagerly with `fetchpriority="high"` and explicit dimensions.
 - Only one `display` headline per page. It's the page's `<h1>`.
 - The block's old `redLine` setting is kept in saved content but no longer drawn.
+- **3D tilt on hover:** while a mouse moves over the picture it leans toward the pointer (up to 8°, scale 1.02) and settles back when the pointer leaves (`.nv-tilt`, `assets/js/tilt.js`). Only with a hovering fine pointer, never on touch, and off with "reduce motion". Decorative.
 
 ### 10.7 Audience tile
 
@@ -567,6 +568,7 @@ A smaller version of the home hero (§10.6), so internal pages share its look. R
 - **Without a picture** (`/contact`, `/privacy`): the text alone, at most 48 rem wide.
 - The picture is the likely LCP element: loaded eagerly with high priority.
 - Load entrance like the hero: the text rises in, staggered. Balanced title wrapping.
+- **3D tilt on hover:** while a mouse moves over the picture it leans toward the pointer (up to 8°, scale 1.02) and settles back when the pointer leaves (`.nv-tilt`, `assets/js/tilt.js`). Only with a hovering fine pointer, never on touch, and off with "reduce motion". Decorative.
 
 ### 10.20 Page link cards
 

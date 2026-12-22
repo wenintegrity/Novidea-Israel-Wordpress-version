@@ -25,7 +25,8 @@ $has_picture = novidea_has_picture( $picture );
 			</div>
 
 			<?php if ( $has_picture ) : ?>
-				<div class="page-header__media">
+				<?php wp_enqueue_script( 'novidea-tilt' ); ?>
+				<div class="page-header__media nv-tilt">
 					<?php
 					// Likely LCP element: load eagerly, high priority.
 					echo novidea_picture( // phpcs:ignore WordPress.Security.EscapeOutput
