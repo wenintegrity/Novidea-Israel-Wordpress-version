@@ -168,15 +168,12 @@
     border-inline-start: 4px solid transparent;
   }
 
-  .site-nav .nav-link:hover {
+  /* Hover, press, keyboard focus and the current page look the same: lighter indigo and a lilac bar
+     at the inline-start (palette, 22/12/2026: gold is kept for the demo button). */
+  .site-nav .nav-link:is(:hover, :active, :focus-visible, [aria-current='page']) {
+    color: var(--color-white);
     background-color: var(--color-navy-800);
-  }
-
-  /* Current page: yellow text and a yellow bar at the inline-start */
-  .site-nav .nav-link[aria-current='page'] {
-    color: var(--color-yellow);
-    background-color: var(--color-navy-800);
-    border-inline-start-color: var(--color-yellow);
+    border-inline-start-color: var(--color-lilac);
   }
 
   .site-nav__actions {
@@ -217,19 +214,16 @@
     margin-inline-start: var(--space-12);
   }
 
-  /* Hover: light navy background and a lilac bar. Current page: yellow-50 background and a yellow bar. */
+  /* Hover, press, keyboard focus and the current page look the same: soft lilac background and a
+     deep violet bar (palette, 22/12/2026: gold is kept for the demo button). */
   .site-header .nav-link {
     box-shadow: inset 0 -3px 0 transparent;
   }
 
-  .site-header .nav-link:hover {
-    background-color: var(--color-navy-50);
-    box-shadow: inset 0 -3px 0 var(--color-lilac);
-  }
-
-  .site-header .nav-link[aria-current='page'] {
-    background-color: var(--color-yellow-50);
-    box-shadow: inset 0 -3px 0 var(--color-yellow);
+  .site-header .nav-link:is(:hover, :active, :focus-visible, [aria-current='page']) {
+    color: var(--color-navy);
+    background-color: var(--color-lilac-100);
+    box-shadow: inset 0 -3px 0 var(--color-violet);
   }
 
   .site-nav__actions {

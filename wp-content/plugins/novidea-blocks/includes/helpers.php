@@ -82,7 +82,8 @@ function novidea_brand_icon( string $id, string $variant = 'light', string $clas
 	$classes = trim( 'brand-icon ' . ( ! empty( $icon['directional'] ) ? 'icon-directional ' : '' ) . $class );
 	return sprintf(
 		'<img src="%s" alt="" width="64" height="64" loading="lazy" decoding="async" class="%s">',
-		esc_url( NOVIDEA_BLOCKS_URL . 'assets/icons/' . rawurlencode( $file ) ),
+		// ?ver= changes when the file does: the CDN caches images for a year.
+		esc_url( add_query_arg( 'ver', novidea_blocks_version( 'assets/icons/' . $file ), NOVIDEA_BLOCKS_URL . 'assets/icons/' . rawurlencode( $file ) ) ),
 		esc_attr( $classes )
 	);
 }

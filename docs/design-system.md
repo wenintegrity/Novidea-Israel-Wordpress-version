@@ -417,8 +417,8 @@ Implemented as a Bootstrap `.navbar.navbar-expand-lg` with a responsive `.offcan
 | CTA | Inside the menu panel | Accent button, small size |
 
 - Surface: `light`. Sticky (`--z-header`). Gets `--shadow-sm` after scrolling.
-- **Desktop states:** hover = navy-50 background and a 3 px lilac bar at the bottom; current page (`aria-current="page"`) = yellow-50 background, a 3 px yellow bar and weight 700.
-- **Menu panel states (navy):** hover = navy-800 background; current page = yellow text, navy-800 background and a 4 px yellow bar at the inline-start.
+- **Desktop states (one look, owner 22/12/2026):** hover, press, keyboard focus and the current page all get a soft lilac background (`--color-lilac-100`) and a 3 px deep violet bar at the bottom, indigo text; the current page (`aria-current="page"`) also stays weight 700. Keyboard focus adds the focus ring. Gold is kept for the demo button.
+- **Menu panel states (indigo):** hover, press, keyboard focus and the current page all get a navy-800 background, white text and a 4 px lilac bar at the inline-start.
 - **Dropdowns:** a disclosure button with `aria-expanded`. The chevron points down and doesn't mirror. Panel: white, `--shadow-md`, opens below the item and aligns to its inline-start. Opens on click and on Enter or Space, and closes on Esc or when focus leaves it. Don't open on hover only.
 - **Mobile menu:** the menu button sits at the inline-end, with a 44 px target, `aria-expanded` and `aria-controls`, and its name from i18n. The panel covers the screen on the `navy` surface, with white nav items at `--text-h4` size, the language switcher and the CTA (primary-on-dark) at the bottom. It traps focus while open, Esc closes it, and focus returns to the menu button.
 - **RTL:** the logo is on the right and the CTA on the left. Nothing inside the header mirrors except the order.
