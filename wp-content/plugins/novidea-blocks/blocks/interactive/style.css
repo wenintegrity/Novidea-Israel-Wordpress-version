@@ -15,7 +15,7 @@
   overflow: hidden;
   contain: layout paint style;
   background: var(--color-white);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-card); /* rounded cards site-wide, like /solution and /capabilities (owner, 22/12/2026) */
   box-shadow: var(--shadow-md);
 }
 

@@ -45,7 +45,7 @@
   block-size: 100%;
   padding: var(--space-6);
   background-color: var(--card-bg, var(--card-a));
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-card); /* rounded cards site-wide, like /solution and /capabilities (owner, 22/12/2026) */
   transition: background-color var(--duration-base) var(--ease-out);
 }
 
@@ -245,11 +245,12 @@
   display: block;
   inline-size: 100%;
   block-size: auto;
+  border-radius: var(--radius-card); /* rounded cards site-wide, like /solution and /capabilities (owner, 22/12/2026) */
 }
 
 /* ---------- Card styles "outline" and "gradient" (owner, 22/12/2026; design-system.md §10.8) ----------
  * Lilac and gold palette: dusty blue at the top, lilac in the middle, soft gold at the bottom. Rounded
- * cards (--radius-card), an exception to the square brand corners for these two styles. Text is
+ * cards (--radius-card), like every card on the site. Text is
  * indigo and text grey on any surface, because the cards are always light. */
 .features--outline,
 .features--gradient {
