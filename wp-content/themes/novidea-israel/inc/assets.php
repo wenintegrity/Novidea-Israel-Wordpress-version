@@ -109,10 +109,14 @@ add_action(
 		if ( has_site_icon() ) {
 			return;
 		}
-		$img = get_template_directory_uri() . '/assets/images';
-		printf( '<link rel="icon" href="%s" sizes="16x16 32x32 48x48">' . "\n", esc_url( "$img/favicon.ico" ) );
-		printf( '<link rel="icon" href="%s" type="image/png" sizes="192x192">' . "\n", esc_url( "$img/icon-192.png" ) );
-		printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( "$img/apple-touch-icon.png" ) );
+		// ?ver= changes when the file does: the CDN caches images for a year.
+		$img = static function ( string $name ): string {
+			$path = get_template_directory() . '/assets/images/' . $name;
+			return add_query_arg( 'ver', file_exists( $path ) ? (string) filemtime( $path ) : '1', get_template_directory_uri() . '/assets/images/' . $name );
+		};
+		printf( '<link rel="icon" href="%s" sizes="16x16 32x32 48x48">' . "\n", esc_url( $img( 'favicon.ico' ) ) );
+		printf( '<link rel="icon" href="%s" type="image/png" sizes="192x192">' . "\n", esc_url( $img( 'icon-192.png' ) ) );
+		printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( $img( 'apple-touch-icon.png' ) ) );
 	},
 	5
 );
