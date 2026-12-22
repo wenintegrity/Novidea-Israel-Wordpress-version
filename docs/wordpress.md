@@ -126,7 +126,7 @@ Rules for editors (Novidea marketing): glossary and style in `docs/glossary-he.m
 
 ## 8. Deploy
 
-Owner: WordPress ops. The site currently runs on a temporary Cloudways app at https://wordpress-1248230-6798709.cloudwaysapps.com/ (temporary address, not indexed). The hosting ADR is still to be written.
+Owner: WordPress ops. The site currently runs on a Cloudways app at https://novidea.co.il/ (WordPress address since 22/12/2026, still `noindex` until launch; the old address wordpress-1248230-6798709.cloudwaysapps.com no longer has a matching certificate). The hosting ADR is still to be written.
 
 **Is the site up to date?** Compare a file from the last code change with the `deploy` branch, e.g. `curl -s <site>/wp-content/plugins/novidea-blocks/blocks/features/style.css | md5sum` against `git show origin/deploy:wp-content/plugins/novidea-blocks/blocks/features/style.css | md5sum`. (`DEPLOYED.txt` isn't served by the site, so read it on the `deploy` branch on GitHub.)
 
