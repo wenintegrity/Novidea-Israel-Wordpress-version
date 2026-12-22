@@ -1,7 +1,7 @@
 <?php
 /**
  * Feature cards (design-system.md §10.8): brand icon, title, body, and "coming soon" labels.
- * 1 column on mobile, 2 on tablet, 2 or 3 on desktop. Rows of cards alternate between two background
+ * 1 column on mobile, 2 on tablet, 2 or 3 on desktop (a CSS grid in style.css). Rows of cards alternate between two background
  * colors, picked from the section surface. Item headings are h3 under a block title, h2 when the block
  * has none (keeps the heading order intact).
  *
@@ -105,10 +105,10 @@ printf(
 			</div>
 			<p class="visually-hidden" role="status" data-nv-filter-status></p>
 		<?php endif; ?>
-		<?php // gx-4 matches the container padding; a larger horizontal gutter overflows on mobile. ?>
-		<ul class="features row row-cols-1 row-cols-md-2 gx-4 gy-4 list-unstyled mb-0<?php echo $three ? ' row-cols-lg-3 features--3' : ''; ?>" data-animate-children="fade-up">
+		<?php // A CSS grid (style.css), not Bootstrap's row/col: each li is exactly one card box, so the filter's view transition moves the card itself. ?>
+		<ul class="features list-unstyled mb-0<?php echo $three ? ' features--3' : ''; ?>" data-animate-children="fade-up">
 			<?php foreach ( $items as $key => $item ) : ?>
-				<li class="col"<?php echo $filters ? ' data-categories="' . esc_attr( implode( ' ', $item_cats[ $key ] ) ) . '"' : ''; ?>>
+				<li<?php echo $filters ? ' data-categories="' . esc_attr( implode( ' ', $item_cats[ $key ] ) ) . '"' : ''; ?>>
 					<div class="feature-card">
 						<?php
 						if ( ! empty( $item['icon'] ) ) {
