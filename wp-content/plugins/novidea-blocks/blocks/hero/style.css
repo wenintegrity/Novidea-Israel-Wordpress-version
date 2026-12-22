@@ -1,7 +1,7 @@
-/* Hero (design-system.md §10.6): text on the page background, picture beside it on a soft yellow glow. */
+/* Hero (design-system.md §10.6): text on the page background, picture beside it on a soft lilac glow. */
 
 .hero {
-  padding-block: var(--space-8) var(--section-pad);
+  padding-block: var(--space-12) var(--section-pad);
 }
 
 .hero__grid {
@@ -18,11 +18,11 @@
 }
 
 /* Product pictures have a transparent background: no placeholder behind them and no forced crop.
-   A soft brand-yellow glow sits behind the picture (decorative). */
+   A soft lilac glow sits behind the picture (decorative). */
 .hero__media--picture {
   aspect-ratio: auto;
   background-color: transparent;
-  background-image: radial-gradient(closest-side, color-mix(in srgb, var(--color-yellow) 28%, transparent), transparent);
+  background-image: radial-gradient(closest-side, color-mix(in srgb, var(--color-lilac) 45%, transparent), transparent);
   overflow: visible;
 }
 
@@ -59,7 +59,7 @@
 
 @media (min-width: 992px) {
   .hero {
-    padding-block-start: var(--space-12);
+    padding-block-start: var(--space-16);
   }
 
   .hero__grid {
@@ -83,5 +83,13 @@
   .hero__media--picture {
     align-self: center;
     min-block-size: 0;
+  }
+}
+
+/* Phones: text only, the picture is hidden (owner, 22/12/2026). Its <picture> has an empty source
+   below md, so nothing is downloaded there (novidea_desktop_only_picture()). */
+@media (max-width: 767.98px) {
+  .hero__media--picture {
+    display: none;
   }
 }

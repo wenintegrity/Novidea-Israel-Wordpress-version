@@ -29,14 +29,14 @@ $has_picture = novidea_has_picture( $picture );
 				<div class="page-header__media nv-tilt">
 					<?php
 					// Likely LCP element: load eagerly, high priority.
-					echo novidea_picture( // phpcs:ignore WordPress.Security.EscapeOutput
+					echo novidea_desktop_only_picture( novidea_picture( // phpcs:ignore WordPress.Security.EscapeOutput
 						$picture,
 						array(
 							'class' => 'page-header__picture',
 							'sizes' => '(min-width: 992px) 50vw, 100vw',
 							'eager' => true,
 						)
-					);
+					) );
 					?>
 				</div>
 			<?php endif; ?>

@@ -1,8 +1,8 @@
 /* Internal page header (design-system.md §10.19): text on the page background, an optional picture
-   beside it on a soft yellow glow, like the home hero (§10.6). */
+   beside it on a soft lilac glow, like the home hero (§10.6). */
 
 .page-header {
-  padding-block: var(--space-8) var(--space-12);
+  padding-block: var(--space-12) var(--space-12);
 }
 
 .page-header__grid {
@@ -12,7 +12,7 @@
 }
 
 .page-header__media {
-  background-image: radial-gradient(closest-side, color-mix(in srgb, var(--color-yellow) 28%, transparent), transparent);
+  background-image: radial-gradient(closest-side, color-mix(in srgb, var(--color-lilac) 45%, transparent), transparent);
 }
 
 .page-header__picture {
@@ -49,7 +49,7 @@
 
 @media (min-width: 992px) {
   .page-header {
-    padding-block-start: var(--space-12);
+    padding-block-start: var(--space-16);
   }
 
   .page-header--picture .page-header__grid {
@@ -65,5 +65,13 @@
   .page-header__media {
     grid-column: 7 / span 6;
     grid-row: 1;
+  }
+}
+
+/* Phones: text only, the picture is hidden (owner, 22/12/2026). Its <picture> has an empty source
+   below md, so nothing is downloaded there (novidea_desktop_only_picture()). */
+@media (max-width: 767.98px) {
+  .page-header__media {
+    display: none;
   }
 }

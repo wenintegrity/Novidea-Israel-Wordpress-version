@@ -16,7 +16,7 @@
 	"attributes": {
 		"anchor": { "type": "string", "default": "" },
 		"title": { "type": "string", "default": "" },
-		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy" ], "default": "light" },
+		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy", "fade" ], "default": "light" },
 		"items": { "type": "array", "default": [] }
 	},
 	"render": "file:./render.php",

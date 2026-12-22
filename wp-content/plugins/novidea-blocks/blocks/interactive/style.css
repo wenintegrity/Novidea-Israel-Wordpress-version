@@ -79,3 +79,11 @@
 .nv-interactive__toggle.is-paused .nv-interactive__icon-play {
   display: inline-block;
 }
+
+/* Phones: the demos don't fit a phone screen, so the whole section is hidden below md (owner,
+   22/12/2026). A hidden demo never scrolls into view, so it never mounts or loads. */
+@media (max-width: 767.98px) {
+  .nv-interactive {
+    display: none;
+  }
+}

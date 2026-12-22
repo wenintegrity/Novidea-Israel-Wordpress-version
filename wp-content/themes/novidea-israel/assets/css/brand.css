@@ -37,6 +37,9 @@
 }
 
 /* ---------- Typography ---------- */
+
+/* Even heading lines, no lone last word (D4); ignored where unsupported */
+h2, .h2, .feature__title, .link-card__title { text-wrap: balance; }
 h1, .h1, h2, .h2, h3, .h3, h4, .h4, .display-nv {
   font-family: var(--font-heading);
   font-weight: 700;
@@ -220,6 +223,7 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Surfaces (design-system.md §3.3) ---------- */
 .surface-light,
+.surface-fade,
 .surface-subtle,
 .surface-tint,
 .surface-yellow,
@@ -231,6 +235,8 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-link-hover-color-rgb: 16, 19, 56;
 }
 .surface-light { background-color: var(--color-white); --text-secondary: var(--color-grey-700); }
+/* White fading to light grey and back to white: separates a section from white neighbours softly (owner, 22/12/2026) */
+.surface-fade { background-color: var(--color-white); background-image: linear-gradient(to bottom, var(--color-white), var(--color-navy-50) 50%, var(--color-white)); --text-secondary: var(--color-grey-700); }
 .surface-subtle { background-color: var(--color-navy-50); --text-secondary: var(--color-grey-700); }
 .surface-tint { background-color: var(--color-yellow-50); --text-secondary: var(--color-navy); }
 .surface-yellow { background-color: var(--color-yellow); --text-secondary: var(--color-navy); }
@@ -249,6 +255,16 @@ a:hover { text-decoration-thickness: 2px; }
 .section { padding-block: var(--section-pad); }
 .section-header { margin-block-end: var(--space-8); }
 .section-header > :last-child { margin-block-end: 0; }
+
+/* A white section right after the white hero or page header continues it: no second top padding
+   (design review D1, 22/12/2026) */
+:is(.hero, .page-header) + .section.surface-light { padding-block-start: var(--space-4); }
+
+/* Two touching sections with the same surface read as one: the second drops its top padding (D8) */
+.section.surface-light + .section.surface-light,
+.section.surface-subtle + .section.surface-subtle,
+.section.surface-tint + .section.surface-tint,
+.section.surface-navy + .section.surface-navy { padding-block-start: 0; }
 
 .icon { inline-size: var(--icon-sm); block-size: var(--icon-sm); flex-shrink: 0; }
 

@@ -45,14 +45,14 @@ $secondary = $attributes['secondaryCta'] ?? array();
 				<div class="hero__media hero__media--picture nv-tilt">
 					<?php
 					// Likely LCP element: load eagerly, high priority.
-					echo novidea_picture( // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
+					echo novidea_desktop_only_picture( novidea_picture( // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
 						$picture,
 						array(
 							'class' => 'hero__picture',
 							'sizes' => '(min-width: 992px) 58vw, 100vw',
 							'eager' => true,
 						)
-					);
+					) );
 					?>
 				</div>
 			<?php else : ?>
