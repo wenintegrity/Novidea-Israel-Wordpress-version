@@ -177,17 +177,17 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-btn-disabled-border-color: var(--color-grey-100);
 }
 
-/* accent: sky / navy (8.92:1) */
+/* accent: lilac / navy (8.1:1; hover 6.6:1). Was sky until 22/12/2026. */
 .btn-accent {
   --bs-btn-color: var(--color-navy);
-  --bs-btn-bg: var(--color-sky);
-  --bs-btn-border-color: var(--color-sky);
+  --bs-btn-bg: var(--color-lilac);
+  --bs-btn-border-color: var(--color-lilac);
   --bs-btn-hover-color: var(--color-navy);
-  --bs-btn-hover-bg: var(--color-sky-600);
-  --bs-btn-hover-border-color: var(--color-sky-600);
+  --bs-btn-hover-bg: var(--color-lilac-600);
+  --bs-btn-hover-border-color: var(--color-lilac-600);
   --bs-btn-active-color: var(--color-navy);
-  --bs-btn-active-bg: var(--color-sky-600);
-  --bs-btn-active-border-color: var(--color-sky-600);
+  --bs-btn-active-bg: var(--color-lilac-600);
+  --bs-btn-active-border-color: var(--color-lilac-600);
   --bs-btn-disabled-color: var(--color-grey-700);
   --bs-btn-disabled-bg: var(--color-grey-100);
   --bs-btn-disabled-border-color: var(--color-grey-100);
@@ -240,7 +240,7 @@ a:hover { text-decoration-thickness: 2px; }
 .surface-subtle { background-color: var(--color-navy-50); --text-secondary: var(--color-grey-700); }
 .surface-tint { background-color: var(--color-yellow-50); --text-secondary: var(--color-navy); }
 .surface-yellow { background-color: var(--color-yellow); --text-secondary: var(--color-navy); }
-.surface-sky { background-color: var(--color-sky); --text-secondary: var(--color-navy); }
+.surface-sky { background-color: var(--color-lilac); --text-secondary: var(--color-navy); }
 .surface-red { background-color: var(--color-red); --text-secondary: var(--color-navy); }
 .surface-navy {
   background-color: var(--color-navy);

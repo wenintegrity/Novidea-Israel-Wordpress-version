@@ -11,7 +11,7 @@
  *      Client summary, tabs, KPI rows, charts, and tables follow strict right-to-left order.
  *    - Theme Mode: Crisp Light Mode (#FFFFFF canvas, #F8F9FA / #EEF2F6 surfaces,
  *      #101338 Deep Navy headers/frames, #FDD011 Signature Yellow KPI highlights,
- *      #61C2EE Sky Blue active indicators & data bars, #ED4443 Coral Red alert/delta accents).
+ *      #AFA3FF Lilac (was #61C2EE Sky Blue) active indicators & data bars, #ED4443 Coral Red alert/delta accents).
  *    - Responsive Fill (100%): Proportional scaling from a 1200x760 reference layout to any
  *      windowWidth x windowHeight viewport via min() aspect-preserving scale + centered framing.
  *
@@ -45,7 +45,7 @@ const COL_SURFACE = '#F8F9FA';
 const COL_SURFACE_ALT = '#EEF2F6';
 const COL_NAVY = '#101338';
 const COL_YELLOW = '#FDD011';
-const COL_BLUE = '#61C2EE';
+const COL_BLUE = '#AFA3FF';
 const COL_BLUE_DEEP = '#1D74C6';
 const COL_RED = '#ED4443';
 const COL_TEAL = '#23A69A';
@@ -589,7 +589,7 @@ function drawStep1Assets(alphaScale, now) {
 
     // Fill from right (RTL progress)
     let fw = trackW * (item.val + (activeFilter === 2 ? 0.14 : 0)) * chartFillLerp;
-    fill(97, 194, 238, 255 * a);
+    fill(175, 163, 255, 255 * a);
     rect(trackX + trackW - fw, ey, fw, 12, 6);
 
     // Percentage left
@@ -701,7 +701,7 @@ function drawStep1Assets(alphaScale, now) {
 
     if (rowHov) {
       noStroke();
-      fill(97, 194, 238, 28 * a);
+      fill(175, 163, 255, 28 * a);
       rect(46, ry + 1, 1108, 38, 4);
     }
 
@@ -774,7 +774,7 @@ function drawStep2Coverage(alphaScale) {
     rect(kx, kpiY, kpiW, kpiH, 12);
 
     noStroke();
-    fill(k.highlight ? color(97, 194, 238, 255 * a) : color(16, 19, 56, 200 * a));
+    fill(k.highlight ? color(175, 163, 255, 255 * a) : color(16, 19, 56, 200 * a));
     textAlign(RIGHT, CENTER);
     textSize(11.5);
     textStyle(k.highlight ? BOLD : NORMAL);
@@ -855,7 +855,7 @@ function drawCoverageTable(title, y, headers, colXs, rows, totalText, a) {
 
     if (hov) {
       noStroke();
-      fill(97, 194, 238, 25 * a);
+      fill(175, 163, 255, 25 * a);
       rect(46, ry + 1, 1108, 32);
     }
 
