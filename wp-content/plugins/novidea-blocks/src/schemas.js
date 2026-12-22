@@ -188,6 +188,17 @@ export const SCHEMAS = {
 				],
 			},
 			{
+				key: 'cardStyle',
+				type: 'select',
+				label: __( 'Card style', 'novidea-blocks' ),
+				help: __( 'Numbered cards show 01, 02… instead of the icon.', 'novidea-blocks' ),
+				options: [
+					{ value: 'plain', label: __( 'Plain (alternating colors)', 'novidea-blocks' ) },
+					{ value: 'outline', label: __( 'Numbered, gradient border', 'novidea-blocks' ) },
+					{ value: 'gradient', label: __( 'Gradient background', 'novidea-blocks' ) },
+				],
+			},
+			{
 				key: 'filters',
 				type: 'repeater',
 				label: __( 'Filter categories (optional)', 'novidea-blocks' ),

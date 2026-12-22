@@ -246,3 +246,56 @@
   inline-size: 100%;
   block-size: auto;
 }
+
+/* ---------- Card styles "outline" and "gradient" (owner, 22/12/2026; design-system.md §10.8) ----------
+ * Lilac and gold palette: dusty blue at the top, lilac in the middle, soft gold at the bottom. Rounded
+ * cards (--radius-card), an exception to the square brand corners for these two styles. Text is
+ * indigo and text grey on any surface, because the cards are always light. */
+.features--outline,
+.features--gradient {
+  --nv-grad-top: color-mix(in srgb, var(--color-sky) 45%, var(--color-white));
+  --nv-grad-mid: color-mix(in srgb, var(--color-lilac) 55%, var(--color-white));
+  --nv-grad-end: color-mix(in srgb, var(--color-yellow) 40%, var(--color-white));
+}
+
+.features--outline .feature-card,
+.features--gradient .feature-card {
+  border-radius: var(--radius-card);
+  color: var(--color-navy);
+  --text-secondary: var(--color-grey-700);
+}
+
+/* Outline: a 2px gradient border around a white card (two backgrounds: padding-box and border-box) */
+.features--outline .feature-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-8);
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--color-white), var(--color-white)) padding-box,
+    linear-gradient(to bottom, var(--nv-grad-top), var(--nv-grad-mid), var(--nv-grad-end)) border-box;
+}
+
+/* Large number filled with the same gradient. Decorative (aria-hidden). */
+.features--outline .feature-card__number {
+  display: block;
+  margin-block-end: var(--space-12);
+  font-family: var(--font-heading);
+  font-size: clamp(3.5rem, 2.8rem + 3vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(to bottom, var(--color-lilac), var(--nv-grad-end));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gradient: the card itself is filled (text grey 5.4:1 at the blue top, 6.2:1 on lilac, 6.4:1 at the gold end) */
+.features--gradient .feature-card {
+  background: linear-gradient(to bottom, var(--nv-grad-top), var(--color-lilac-100) 50%, var(--color-yellow-50));
+}
+
+.nv-features.surface-navy .features--outline .feature__body,
+.nv-features.surface-navy .features--gradient .feature__body {
+  color: var(--color-grey-700);
+}

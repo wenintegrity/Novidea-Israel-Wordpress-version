@@ -94,6 +94,7 @@
   --radius-none: 0;
   --radius-sm: 2px;
   --radius-full: 9999px;
+  --radius-card: 1.25rem; /* outline and gradient feature cards only (owner, 22/12/2026) */
   --border-thin: 1px;
   --shadow-sm: 0 1px 2px rgb(26 20 64 / 0.08);
   --shadow-md: 0 8px 24px rgb(26 20 64 / 0.12);

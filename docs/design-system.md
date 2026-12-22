@@ -500,6 +500,12 @@ The colored tiles from the brand book (retail agencies, MGAs/MGUs, and so on). E
   - **Motion (22/12/2026):** in Chrome and Edge 147+ the change is an element-scoped view transition on the card list, with everything in one movement. Cards that leave fade out and shrink to 94% (0.28 s, `--ease-out`). Cards that stay glide to their new places (0.65 s, `cubic-bezier(0.45, 0, 0.2, 1)`: a soft start and landing) while their row color cross-fades. New cards fade in from 94% after 0.1 s (0.55 s, `--ease-out`), and the list's height follows over 0.65 s. In Safari and Firefox (no element-scoped view transitions yet), the earlier sequence stays: leaving cards fade out first (0.28 s), then the remaining cards glide (0.65 s) and new cards fade in 0.06 s apart. With reduced motion, cards switch instantly. The cards sit in a CSS grid (one box per card), not a Bootstrap row.
   - **Accessibility:** a `role="group"` named after the section title; native buttons with `aria-pressed`; a visually hidden status line announces the category and how many items are shown. Without JavaScript the buttons are hidden and every card shows.
 
+- **Card styles (owner, 22/12/2026, after a reference design; block option "Card style"):**
+  - **Plain** (default): the alternating row colors above.
+  - **Numbered, gradient border** (`outline`, used on /solution): white card, 2 px border fading dusty blue → lilac → soft gold top to bottom, `--radius-card` (20 px) corners, 32 px padding. A large number (01, 02…, 56–80 px, weight 700) filled with a lilac → soft gold gradient takes the icon's place, then 48 px of space before the title. The number is decorative (`aria-hidden`).
+  - **Gradient background** (`gradient`, used on /capabilities): the card is filled dusty blue → soft lilac → soft gold, top to bottom, with `--radius-card` corners; icons stay. Text grey on it is 5.4:1 or better.
+  - Both are always light cards with indigo and text-grey text, whatever the section surface.
+
 ### 10.9 Stats
 
 Key figures, shown above the customer logos (home page "Customers" section).
