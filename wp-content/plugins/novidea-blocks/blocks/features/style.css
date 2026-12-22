@@ -290,6 +290,13 @@
   color: transparent;
 }
 
+/* Card titles in deep gold on the numbered cards (owner, 22/12/2026). 21 px bold is large text,
+   which needs 3:1; deep gold is 4.0:1 on white. Plain gold (2.2:1) would fail. */
+.features--outline .feature__title {
+  font-weight: 700;
+  color: var(--color-yellow-700);
+}
+
 /* Gradient: the card itself is filled (text grey 5.4:1 at the blue top, 6.2:1 on lilac, 6.4:1 at the gold end) */
 .features--gradient .feature-card {
   background: linear-gradient(to bottom, var(--nv-grad-top), var(--color-lilac-100) 50%, var(--color-yellow-50));

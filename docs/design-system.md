@@ -502,7 +502,7 @@ The colored tiles from the brand book (retail agencies, MGAs/MGUs, and so on). E
 
 - **Card styles (owner, 22/12/2026, after a reference design; block option "Card style"):**
   - **Plain** (default): the alternating row colors above.
-  - **Numbered, gradient border** (`outline`, used on /solution): white card, 2 px border fading dusty blue → lilac → soft gold top to bottom, `--radius-card` (20 px) corners, 32 px padding. A large number (01, 02…, 56–80 px, weight 700) filled with a lilac → soft gold gradient takes the icon's place, then 48 px of space before the title. The number is decorative (`aria-hidden`).
+  - **Numbered, gradient border** (`outline`, used on /solution): white card, 2 px border fading dusty blue → lilac → soft gold top to bottom, `--radius-card` (20 px) corners, 32 px padding. A large number (01, 02…, 56–80 px, weight 700) filled with a lilac → soft gold gradient takes the icon's place, then 48 px of space before the title. The number is decorative (`aria-hidden`). Card titles are deep gold `--color-yellow-700` #A67620, weight 700 (4.0:1 on white, enough for 21 px bold; plain gold is 2.2:1 and isn't used for text).
   - **Gradient background** (`gradient`, used on /capabilities): the card is filled dusty blue → soft lilac → soft gold, top to bottom, with `--radius-card` corners; icons stay. Text grey on it is 5.4:1 or better.
   - Both are always light cards with indigo and text-grey text, whatever the section surface.
 
