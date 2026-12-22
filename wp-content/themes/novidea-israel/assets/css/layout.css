@@ -17,7 +17,7 @@
   }
 }
 
-.logo .logo__wordmark { fill: var(--color-navy); }
+.logo .logo__wordmark { fill: var(--color-logo-navy); }
 .logo .logo__mark { fill: var(--color-logo-yellow); }
 .logo--dark .logo__wordmark { fill: var(--color-white); }
 .logo--mono .logo__wordmark,

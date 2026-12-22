@@ -81,7 +81,8 @@ The palette names are also defined as aliases (`--color-indigo`, `--color-gold`,
 - **Lead banner** ("מוכנים להוביל…"): lilac (`surface-sky`), no longer yellow, so gold stays for small highlights.
 - **Icons** (`assets/icons/*.png`): recolored from yellow and navy to gold and indigo with an exact color map (anti-aliasing kept).
 - **Interactive demos and the HubSpot form:** the same hex values.
-- **Not changed:** the Novidea logo (yellow and navy, as in the brand book), and the hero and page-header pictures, whose artwork has the old yellow until new exports replace them.
+- **Logo and favicons (owner, 22/12/2026):** the mark is gold `#DEA73A` (`--color-logo-yellow`), the wordmark stays the brand navy `#0F1238` (`--color-logo-navy`, white on dark). Same paths, only fills change. favicon.ico (16, 32, 48), icon-192.png and apple-touch-icon.png (on white) and the logo PNG used in structured data come from the owner's gold files.
+- **Not changed:** the hero and page-header pictures and the link-preview image (og/novidea-share.jpg), whose artwork has the old yellow until new exports replace them.
 
 ### 3.1 Brand palette (from the brand book)
 

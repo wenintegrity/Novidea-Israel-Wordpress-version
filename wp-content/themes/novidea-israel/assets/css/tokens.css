@@ -15,7 +15,9 @@
 
   /* Logo file colors (src/assets/brand/novidea-logo.svg). The mark's yellow differs slightly from
      the palette yellow; logo-only, never used elsewhere. Black is the brand book's B&W logo. */
-  --color-logo-yellow: #fccf0f;
+  /* Gold logo (owner, 22/12/2026): mark #dea73a, wordmark the brand navy #0f1238 (not the site indigo). Was #fccf0f. */
+  --color-logo-yellow: #dea73a;
+  --color-logo-navy: #0f1238;
   --color-black: #000;
 
   /* Derived colors */
