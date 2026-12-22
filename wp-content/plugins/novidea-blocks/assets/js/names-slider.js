@@ -63,6 +63,7 @@
 			const paused = slider.classList.toggle( 'is-paused' );
 			toggle.classList.toggle( 'is-paused', paused );
 			label.textContent = toggle.getAttribute( paused ? 'data-label-play' : 'data-label-pause' );
+			toggle.title = label.textContent; // icon-only button: the tooltip shows the action
 		} );
 	} );
 } )();

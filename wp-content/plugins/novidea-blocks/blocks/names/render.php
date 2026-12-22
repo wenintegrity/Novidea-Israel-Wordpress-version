@@ -71,10 +71,10 @@ printf(
 		</ul>
 		<?php if ( $slider ) : ?>
 			</div>
-			<button type="button" class="names-slider__toggle" hidden data-nv-names-toggle data-label-pause="<?php esc_attr_e( 'Pause animation', 'novidea-blocks' ); ?>" data-label-play="<?php esc_attr_e( 'Play animation', 'novidea-blocks' ); ?>">
+			<button type="button" class="names-slider__toggle" hidden title="<?php esc_attr_e( 'Pause animation', 'novidea-blocks' ); ?>" data-nv-names-toggle data-label-pause="<?php esc_attr_e( 'Pause animation', 'novidea-blocks' ); ?>" data-label-play="<?php esc_attr_e( 'Play animation', 'novidea-blocks' ); ?>">
 				<?php echo novidea_ui_icon( 'pause', 'names-slider__icon-pause' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 				<?php echo novidea_ui_icon( 'play', 'names-slider__icon-play' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
-				<span data-nv-names-label><?php esc_html_e( 'Pause animation', 'novidea-blocks' ); ?></span>
+				<span class="visually-hidden" data-nv-names-label><?php esc_html_e( 'Pause animation', 'novidea-blocks' ); ?></span>
 			</button>
 		<?php endif; ?>
 	</div>
