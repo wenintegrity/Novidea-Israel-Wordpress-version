@@ -41,7 +41,8 @@ $secondary = $attributes['secondaryCta'] ?? array();
 			</div>
 
 			<?php if ( novidea_has_picture( $picture ) ) : ?>
-				<div class="hero__media hero__media--picture">
+				<?php wp_enqueue_script( 'novidea-tilt' ); ?>
+				<div class="hero__media hero__media--picture nv-tilt">
 					<?php
 					// Likely LCP element: load eagerly, high priority.
 					echo novidea_picture( // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.

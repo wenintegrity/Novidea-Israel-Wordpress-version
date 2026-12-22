@@ -74,6 +74,15 @@ add_action(
 			array( 'strategy' => 'defer', 'in_footer' => true )
 		);
 
+		// 3D tilt of the hero and page-header pictures on hover. Enqueued by those blocks' render.php.
+		wp_register_script(
+			'novidea-tilt',
+			NOVIDEA_BLOCKS_URL . 'assets/js/tilt.js',
+			array(),
+			novidea_blocks_version( 'assets/js/tilt.js' ),
+			array( 'strategy' => 'defer', 'in_footer' => true )
+		);
+
 		// Interactive demos: lazy mount, off-screen pause and the pause button. Enqueued by the block's render.php.
 		wp_register_script(
 			'novidea-interactive',

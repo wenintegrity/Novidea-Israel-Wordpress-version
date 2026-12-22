@@ -101,7 +101,7 @@ return array(
 		"block title\4Legal text"        => 'טקסט משפטי',
 		"block title\4Lead form (HubSpot)" => 'טופס השארת פרטים (HubSpot)',
 		"block description\4Big opening section for the home page and landing pages: the page title, intro and buttons, with a picture beside them." => 'מקטע פתיחה גדול לעמוד הבית ולדפי נחיתה: כותרת העמוד, פתיח וכפתורים, ולצידם תמונה.',
-		"block description\4Opening section for internal pages: picture and slanted yellow panel with the page title (h1) and intro." => 'מקטע פתיחה לעמודים פנימיים: תמונה ופאנל צהוב משופע עם כותרת העמוד (h1) ופתיח.',
+		"block description\4Opening section for internal pages: the page title (h1) and intro, with an optional picture beside them." => 'מקטע פתיחה לעמודים פנימיים: כותרת העמוד (h1) ופתיח, ולצידם תמונה (לא חובה).',
 		"block description\4Title and paragraphs, with an optional picture or video beside them." => 'כותרת ופסקאות, ולצידן תמונה או סרטון (לא חובה).',
 		"block description\4Cards with a brand icon, title and text, in 2 or 3 columns. Cards can be marked \"coming soon\" and sorted into categories that visitors filter by." => 'כרטיסים עם אייקון, כותרת וטקסט, ב-2 או 3 עמודות. אפשר לסמן כרטיס כ"בקרוב" ולשייך כרטיסים לקטגוריות שהגולשים מסננים לפיהן.',
 		"block description\4A strip of customers: each shows its logo, or its name as text when there's no logo." => 'שורת לקוחות: לכל לקוח הלוגו שלו, או שמו כטקסט כשאין לוגו.',
