@@ -16,6 +16,22 @@ function novidea_surface( $value, string $default = 'light' ): string {
 }
 
 /**
+ * The HTML hero artwork for a page slug, from assets/heroes/<slug>.html ('' when there is none).
+ * The files are a fixed 2190×1250 composition whose sizes are in cqw, so it scales with its column;
+ * they are plugin files (trusted, edited in git), never editor input. {{LOGO}} becomes the logo URL.
+ */
+function novidea_hero_artwork( string $slug ): string {
+	$slug = sanitize_key( $slug );
+	$file = NOVIDEA_BLOCKS_DIR . '/assets/heroes/' . $slug . '.html';
+	if ( '' === $slug || ! is_readable( $file ) ) {
+		return '';
+	}
+	$html = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local plugin file.
+	$logo = esc_url( NOVIDEA_BLOCKS_URL . 'assets/heroes/novidea-logo.webp' );
+	return '<div class="nv-art nv-art--' . esc_attr( $slug ) . '" aria-hidden="true">' . str_replace( '{{LOGO}}', $logo, $html ) . '</div>';
+}
+
+/**
  * Wraps a picture's <img> in <picture> with an empty source below md (< 768 px), for pictures that are
  * hidden on phones (hero and page header): the phone then downloads nothing.
  */

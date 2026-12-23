@@ -610,6 +610,7 @@ A smaller version of the home hero (§10.6), so internal pages share its look. R
 - **Below lg:** text first, the picture below it.
 - **Without a picture** (`/contact`, `/privacy`): the text alone, at most 48 rem wide.
 - The picture is the likely LCP element: loaded eagerly with high priority.
+- **HTML artwork (23/12/2026, owner):** when `assets/heroes/<slug>.html` exists in the plugin for the page slug (`solution`, `capabilities`, `ai`, `why-novidea`, `israel`), it replaces the picture: a 2190×1250 browser-window mockup in the palette, sized in `cqw` so it scales with its column, on the same lilac glow, decorative (`aria-hidden`), hidden on phones. It enters once on load (window rises, callouts follow, under 2 s), nothing loops, and nothing moves with "reduce motion". To update one, replace its file (converted from the design export by the scratch script; px → cqw, `<h1>` → `<div>`, logo `{{LOGO}}`).
 - Load entrance like the hero: the text rises in, staggered. Balanced title wrapping.
 - **3D tilt on hover:** while a mouse moves over the picture it leans toward the pointer (up to 8°, scale 1.02) and settles back when the pointer leaves (`.nv-tilt`, `assets/js/tilt.js`). Only with a hovering fine pointer, never on touch, and off with "reduce motion". Decorative.
 
