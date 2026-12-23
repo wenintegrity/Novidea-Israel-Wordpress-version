@@ -1,6 +1,6 @@
 # SEO plan
 
-**Owner:** SEO agent (`seo`) · **Status:** v0.1 · **Last updated:** 20/11/2026
+**Owner:** SEO agent (`seo`) · **Status:** v0.2 · **Last updated:** 23/12/2026 (§1b: audit of the WordPress site)
 
 > **Ported from the Astro project on 22/11/2026.** The keyword map, on-page requests, launch plan and questions are unchanged. The technical mechanisms now point at WordPress. Mapping: `SITE_URL` / `site` in `astro.config.mjs` → Settings → General (site address); `ALLOW_INDEXING` → Settings → Reading → "Discourage search engines" (on = not indexed); `seo.title` / `seo.description` / `seo.noindex` in the page YAML → the "Novidea: search and page" panel in the page editor (`_novidea_seo_title`, `_novidea_seo_description`, `_novidea_noindex`); robots.txt, sitemap, Open Graph and JSON-LD → `wp-content/plugins/novidea-blocks/includes/seo.php`; `vercel.json` headers and redirects → the web host (not chosen yet). §1 is the audit of the Astro site and stays as the baseline.
 
@@ -55,6 +55,60 @@ Checked: the 7 live pages on `https://novidea-israel.vercel.app/` (HTML and HTTP
 
 ---
 
+## 1b. Audit of the WordPress site on novidea.co.il (23/12/2026)
+
+Checked: the 7 published pages (`/`, `/solution`, `/capabilities`, `/ai`, `/why-novidea`, `/israel`, `/contact`) fetched live with a cache-busting query, their response headers, `/robots.txt`, `/wp-sitemap.xml`, an unknown URL, `/solution/`, the logo and share image, and `includes/seo.php`. Scope set by the owner: **structure only, no change to the look or the visible copy.** Lighthouse not run.
+
+**Expected while "Discourage search engines" is on (not defects):** `<meta name='robots' content='noindex, nofollow'>` on every page, and `/wp-sitemap.xml` → 404 (WordPress turns its sitemap off while the site isn't public). Both must flip at launch (§6).
+
+### Good
+
+| Check | Evidence |
+|---|---|
+| Titles and descriptions | All 7 pages have a unique title (44–56 chars) and description (112–142 chars), the §4.1 wording; `og:title`/`og:description` match them |
+| Canonical, one URL per page | Absolute, self-referencing canonical on every page from the site address; `/solution/` → 301 → `/solution`; unknown URL → 404 |
+| Language | `<html dir="rtl" lang="he-IL">`; `og:locale` `he_IL` |
+| One `h1` per page, no skipped levels inside `<main>` | All 7 pages (h1 → h2 → h3) |
+| Landmarks | `header`, `nav`, one `main`, `footer`, skip link to the content |
+| Images | Every `<img>` has `alt` (decorative icons `alt=""`) and `width`/`height` |
+| Link previews | `og:image` 1200 × 630 JPG, 62 KB, returns 200, Hebrew `og:image:alt`; `twitter:card=summary_large_image` (X falls back to the `og:` title and description, so no `twitter:title`/`twitter:description` are needed) |
+| JSON-LD parses | Organization + WebSite on home, BreadcrumbList on the 6 internal pages; all URLs on the site address; logo PNG (974 × 323) returns 200 |
+
+### Findings
+
+| # | Finding | Evidence | Severity | Visible change? |
+|---|---|---|---|---|
+| W1 | **`/robots.txt` is a static Yoast file copied from novidea.com**, not the plugin's | Body starts `# START YOAST BLOCK` and lists `Sitemap: https://novidea.com/sitemap_index.xml` and `…/en-us/sitemap_index.xml`; `last-modified: 25/11/2026`, `Cache-Control: max-age=31536000`, `cf-cache-status: HIT`. A physical file wins over WordPress's virtual robots.txt, so the plugin's filter (`seo.php:217-229`) never runs and the `Sitemap: https://novidea.co.il/wp-sitemap.xml` line will never appear at launch | High (launch blocker) | No |
+| W2 | Schema entities aren't linked | Organization and WebSite have no `@id`; WebSite has no `publisher`; no `WebPage` node on any page, so the BreadcrumbList isn't attached to a page | Medium | No |
+| W3 | Organization lacks the address the site already shows | `/israel` and `/contact` show the Ra'anana office (source: `docs/sources/office-location.he.md`) but the Organization has no `address` | Low (Q5) | No |
+| W4 | `/israel` title repeats the brand and misses a word | "נובידאה מרכז הפיתוח בישראל, תמיכה בעברית \| נובידאה" (50) | Low | Title tag only (not on the page) |
+| W5 | `/ai` has no keyword target | Page added after §3 was written | Low | No |
+| W6 | Two hidden `h2`s before the `h1` on every page | "הגדרות עוגיות" (consent dialog), "תפריט" (mobile menu); same as A15/T-19 | Low | No, but keep as is: they name dialogs for screen readers |
+| W7 | Internal pages link only to `/contact` from `<main>` | Same as A11; the fix (§4.3 "להמשך קריאה" links) adds visible content | Medium | **Yes, needs owner decision** |
+| W8 | Thin pages | Words in `<main>`: `/contact` 123, `/israel` 172, home 233 | Low | **Yes, needs owner decision** |
+
+### Requests
+
+**WordPress ops (W1, S):** delete the physical `robots.txt` in the Cloudways application's web root (WordPress then serves the plugin's version: `User-agent: *` / `Allow: /`, plus the `Sitemap:` line once the site is public), then purge `/robots.txt` in Cloudflare and Breeze. Check: `curl https://novidea.co.il/robots.txt` shows no "YOAST" and no novidea.com URL. Don't copy novidea.com's file back: its sitemaps belong to another site.
+
+**Content (W4, S), "Novidea: search and page" panel on `/israel`, search title:** `המטה ומרכז הפיתוח בישראל, תמיכה בעברית | נובידאה` (48). Description stays.
+
+**Code (W2, W3, S), `includes/seo.php` `novidea_seo_json_ld()` (lines 99-150):** output one `@graph` per page instead of separate objects:
+- `Organization` with `@id` `home_url( '/#organization' )`, the current fields, and (when Q5 allows; the address is already public on `/israel`) `address` → `PostalAddress` { `streetAddress` "הפנינה 8", `addressLocality` "רעננה", `addressCountry` "IL" }, taken from a Customizer or option value, not hard-coded in PHP. Output it on every page (it's the publisher), not only home.
+- `WebSite` with `@id` `home_url( '/#website' )`, `publisher` { `@id` organization }, `inLanguage` as now.
+- `WebPage` for the current page: `@id` canonical + `#webpage`, `url` canonical, `name` = document title, `description` = `novidea_seo_description()`, `inLanguage`, `isPartOf` { `@id` website }, `breadcrumb` { `@id` canonical + `#breadcrumb` } on internal pages, `about` { `@id` organization } on home. `ContactPage` type on `/contact` is optional (no search feature uses it).
+- `BreadcrumbList` gets `@id` canonical + `#breadcrumb`; the rest unchanged.
+- Skip the whole graph on `noindex` pages and the 404, as now. Keep `sameAs` (novidea.com, plus social profiles once Q5 confirms them). No `Review`, `AggregateRating`, `FAQPage` or `SoftwareApplication` with ratings (T-14).
+
+**Status (Code, 23/12/2026, local only, not deployed):**
+- **W2 done** in `includes/seo.php`: one `@graph` per page (Organization `#organization` with logo and `sameAs`, WebSite `#website` with `publisher`, WebPage `<canonical>#webpage` with name, description, `inLanguage`, `isPartOf`, `about` on home / `breadcrumb` on internal pages, BreadcrumbList `<canonical>#breadcrumb`). Nothing on noindex pages or the 404. `ContactPage` not used.
+- **W3 open:** no `address` (and no extra `sameAs`) until Q5 is answered.
+- **New: `/sitemap.txt` and `/llms.txt`** (`includes/text-files.php`), built from WordPress on each request: the same pages as `/wp-sitemap.xml` (published, no password, not noindex, not the privacy page), home first then menu order. `llms.txt` follows llmstxt.org: `# <Site Title>`, `> <Tagline>` (only if Settings → General → Tagline is set; it's empty locally), `## עמודים` (i18n string "Pages"), then `- [page title](url): meta description`. `text/plain; charset=utf-8`, `X-Robots-Tag: noindex` while "Discourage search engines" is on, `/llms.txt/` → 301 → `/llms.txt`. `robots.txt` unchanged (its `Sitemap:` line stays the XML sitemap only). After deploy, check the host serves them through WordPress (a static `.txt` rule in Nginx or a physical file would win, as with W1).
+
+**Testing (S):** add to T-17: `/robots.txt` contains no other host's URL; JSON-LD on every page has an Organization `@id` and a WebPage whose `url` equals the canonical; validate home and one internal page in the Rich Results Test and the Schema.org validator after the Code change.
+
+---
+
 ## 2. Decision for the temporary URL
 
 **Recommendation: keep `novidea-israel.vercel.app` (and every preview) out of the index until launch, with `noindex`. Don't block crawling in `robots.txt`.**
@@ -92,6 +146,7 @@ Spelling variants to cover naturally (in body text, not stuffed): ביטוח / �
 | `/capabilities` | ניהול חידושים ביטוח | מנגנון חידושים לסוכנות, ניהול תביעות בסוכנות ביטוח, ניהול תהליכי עבודה (BPM) בביטוח, משרד ללא נייר לסוכנות, חתימה דיגיטלית לסוכני ביטוח, דשבורדים לסוכנות, תמונת לקוח 360 | Commercial / informational | Low | Easy–medium | Medium |
 | `/why-novidea` | CRM לביטוח על Salesforce | Salesforce לביטוח, Salesforce בעברית לסוכנויות, מערכת ענן לסוכנות ביטוח, InsurTech, אינשורטק ישראל, אבטחת מידע ISO SOC2 סוכנות | Commercial | Low | Medium | Low–medium |
 | `/israel` | נובידאה ישראל | תמיכה בעברית מערכת סוכנים, הטמעת מערכת בסוכנות ביטוח, הסבת נתונים סוכנות ביטוח | Navigational / commercial | Low | Easy | Medium |
+| `/ai` | בינה מלאכותית לסוכנויות ביטוח | AI לסוכני ביטוח, עוזר AI לסוכנות ביטוח, Novi Assistant, בינה מלאכותית בביטוח | Commercial / informational | Low–medium | Medium | Low–medium |
 | `/contact` | הדגמה מערכת לסוכנות ביטוח | נובידאה צור קשר, נובידאה הדגמה, Novidea demo | Transactional / navigational | Low | Easy | Medium |
 | *(future blog/guides)* | מה זה מסלקה פנסיונית | איך לבחור מערכת CRM לסוכנות ביטוח, הר הביטוח לסוכנים איך זה עובד, דיגיטציה בסוכנות ביטוח | Informational | Low–medium | Medium | Medium |
 

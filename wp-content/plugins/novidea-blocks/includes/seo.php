@@ -4,7 +4,7 @@
  *   - <title> and meta description per page (Novidea panel in the editor)
  *   - noindex per page; the whole site stays noindex while Settings → Reading → "Discourage search
  *     engines" is on (the temporary address). Turn it off at launch on the final domain (docs/seo.md §6).
- *   - link previews (Open Graph, X card) and structured data (Organization, WebSite, BreadcrumbList)
+ *   - link previews (Open Graph, X card) and structured data (one linked @graph: Organization, WebSite, WebPage, BreadcrumbList)
  *   - sitemap.xml lists pages only, never noindex ones
  *   - robots.txt always allows crawling (crawlers must fetch a page to see its noindex)
  * Absolute URLs come from the site address (Settings → General), never a hard-coded domain.
@@ -95,42 +95,71 @@ function novidea_seo_share_image(): ?array {
 	return $icon ? array( 'url' => $icon, 'width' => 512, 'height' => 512 ) : null;
 }
 
-/** schema.org JSON-LD for the current view (only facts already on the site, docs/seo.md §9). */
+/**
+ * schema.org JSON-LD for the current view, as one linked @graph (docs/seo.md §1b, W2): Organization (the
+ * publisher, on every page), WebSite, the WebPage itself and, on internal pages, its BreadcrumbList.
+ * Only facts already on the site (docs/seo.md §9). Empty on noindex pages and the 404.
+ */
 function novidea_seo_json_ld(): array {
-	$root = home_url( '/' );
-	if ( is_front_page() ) {
-		$logo = file_exists( get_theme_file_path( 'assets/images/logo-novidea.png' ) ) ? get_theme_file_uri( 'assets/images/logo-novidea.png' ) : get_site_icon_url( 512 );
-		return array(
-			array_filter(
-				array(
-					'@context'      => 'https://schema.org',
-					'@type'         => 'Organization',
-					'name'          => 'Novidea',
-					'alternateName' => 'נובידאה',
-					'url'           => $root,
-					'logo'          => $logo ? $logo : null,
-					'sameAs'        => array( 'https://novidea.com' ),
-				)
-			),
-			array(
-				'@context'   => 'https://schema.org',
-				'@type'      => 'WebSite',
-				'name'       => novidea_seo_site_name(),
-				'url'        => $root,
-				'inLanguage' => str_replace( '_', '-', get_locale() ),
-			),
-		);
-	}
-
+	$root    = home_url( '/' );
 	$page_id = novidea_seo_page_id();
-	if ( ! $page_id || novidea_seo_noindex( $page_id ) ) {
+	$is_home = is_front_page();
+	if ( ( ! $page_id && ! $is_home ) || novidea_seo_noindex( $page_id ) ) {
 		return array();
 	}
-	$front_id = (int) get_option( 'page_on_front' );
-	return array(
+
+	$org_id   = home_url( '/#organization' );
+	$site_id  = home_url( '/#website' );
+	$language = str_replace( '_', '-', get_locale() );
+	$url      = $page_id ? (string) wp_get_canonical_url( $page_id ) : '';
+	if ( '' === $url ) {
+		$url = $is_home ? $root : (string) get_permalink( $page_id );
+	}
+	$logo = file_exists( get_theme_file_path( 'assets/images/logo-novidea.png' ) ) ? get_theme_file_uri( 'assets/images/logo-novidea.png' ) : get_site_icon_url( 512 );
+
+	$graph = array(
+		array_filter(
+			array(
+				'@type'         => 'Organization',
+				'@id'           => $org_id,
+				'name'          => 'Novidea',
+				'alternateName' => 'נובידאה',
+				'url'           => $root,
+				'logo'          => $logo ? $logo : null,
+				'sameAs'        => array( 'https://novidea.com' ),
+			)
+		),
 		array(
-			'@context'        => 'https://schema.org',
+			'@type'      => 'WebSite',
+			'@id'        => $site_id,
+			'name'       => novidea_seo_site_name(),
+			'url'        => $root,
+			'inLanguage' => $language,
+			'publisher'  => array( '@id' => $org_id ),
+		),
+	);
+
+	$webpage = array_filter(
+		array(
+			'@type'       => 'WebPage',
+			'@id'         => $url . '#webpage',
+			'url'         => $url,
+			'name'        => wp_get_document_title(),
+			'description' => novidea_seo_description(),
+			'inLanguage'  => $language,
+			'isPartOf'    => array( '@id' => $site_id ),
+		)
+	);
+	if ( $is_home ) {
+		$webpage['about'] = array( '@id' => $org_id );
+		$graph[]          = $webpage;
+	} else {
+		$front_id              = (int) get_option( 'page_on_front' );
+		$webpage['breadcrumb'] = array( '@id' => $url . '#breadcrumb' );
+		$graph[]               = $webpage;
+		$graph[]               = array(
 			'@type'           => 'BreadcrumbList',
+			'@id'             => $url . '#breadcrumb',
 			'itemListElement' => array(
 				array(
 					'@type'    => 'ListItem',
@@ -142,9 +171,16 @@ function novidea_seo_json_ld(): array {
 					'@type'    => 'ListItem',
 					'position' => 2,
 					'name'     => get_the_title( $page_id ),
-					'item'     => get_permalink( $page_id ),
+					'item'     => $url,
 				),
 			),
+		);
+	}
+
+	return array(
+		array(
+			'@context' => 'https://schema.org',
+			'@graph'   => $graph,
 		),
 	);
 }

@@ -71,6 +71,7 @@ return array(
 		'Save preferences'               => 'שמירת ההעדפות',
 
 		// SEO
+		'Pages'                          => 'עמודים',
 		'Page not found'                 => 'העמוד לא נמצא',
 		"The page you're looking for isn't on the Novidea site." => 'העמוד שחיפשתם לא נמצא באתר נובידאה.',
 		'The Novidea logo next to a smiling woman in an office' => 'הלוגו של נובידאה ליד אישה מחייכת במשרד',
