@@ -457,6 +457,7 @@ Implemented as a Bootstrap `.navbar.navbar-expand-lg` with a responsive `.offcan
 
 ### 10.6 Hero
 
+- **AI star (23/12/2026, owner):** over the home dashboard picture (`home-hero-dashboard`) an SVG star covers the ✦ drawn in it and, every 3 s, turns a quarter turn with a short gold glow (`hero/render.php`, `style.css`). Nothing moves with "reduce motion". A new hero picture drops it automatically; its position is in the picture's own coordinates.
 Redesigned 22/12/2026 (owner): no yellow panel and no person photo. The text sits on the page background, beside a product picture.
 
 **Anatomy:** display headline (bold and regular phrases) · lead paragraph (`--text-body-lg`) · one or two buttons (`primary`, optional `outline`) · picture: a product screenshot with a transparent background (the floating feature cards are part of the picture), on a soft brand-yellow radial glow.
