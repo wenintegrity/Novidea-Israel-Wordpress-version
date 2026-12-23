@@ -114,7 +114,7 @@ printf(
 			<p class="visually-hidden" role="status" data-nv-filter-status></p>
 		<?php endif; ?>
 		<?php // A CSS grid (style.css), not Bootstrap's row/col: each li is exactly one card box, so the filter's view transition moves the card itself. ?>
-		<ul class="features list-unstyled mb-0<?php echo $three ? ' features--3' : ''; ?> features--<?php echo esc_attr( $card_style ); ?><?php echo 0 === strpos( $card_style, 'gradient-' ) ? ' features--gradient' : ''; ?><?php echo 'outline-plain' === $card_style ? ' features--outline' : ''; ?>" data-animate-children="fade-up">
+		<ul class="features list-unstyled mb-0<?php echo $three ? ' features--3' : ''; ?> features--<?php echo esc_attr( $card_style ); ?><?php echo 0 === strpos( $card_style, 'gradient-' ) ? ' features--gradient' : ''; ?><?php echo 'outline-plain' === $card_style ? ' features--outline' : ''; ?>" data-animate-children="<?php echo 'outline' === $card_style ? 'soft' : 'fade-up'; ?>">
 			<?php foreach ( $items as $key => $item ) : ?>
 				<li<?php echo $filters ? ' data-categories="' . esc_attr( implode( ' ', $item_cats[ $key ] ) ) . '"' : ''; ?>>
 					<div class="feature-card">

@@ -284,12 +284,13 @@ Built on the browser's own IntersectionObserver and Web Animations API (no libra
 | `data-animate="zoom-in"` | Fades in from 96% scale. Use for pictures |
 | `data-animate="fade-start"` / `"fade-end"` | Fades in from the inline-start or inline-end side. **Follows the reading direction**: in Hebrew, `fade-start` enters from the right |
 | `data-animate-children="<type>"` | Animates each child in turn, 0.08 s apart. Use on lists and grids |
+| `data-animate-children="soft"` | Soft entrance (owner, 23/12/2026): each child fades in on its own as it scrolls into view, rising 12 px from 98% scale, over 0.9 s with a gentle ease (`cubic-bezier(0.22, 1, 0.36, 1)`); children that enter together follow each other 0.12 s apart. Used on the numbered cards (/solution) |
 | `data-animate-delay="0.1"` | Extra delay in seconds |
 
 Rules:
 - **Content is never hidden by CSS.** The script hides only elements still below the fold when it runs, then reveals them once. Without JavaScript, everything is visible.
 - **Reduced motion:** with "reduce motion" turned on, the script does nothing and the CSS entrances (`nv-enter-up` in the hero and page header) don't run: the content is simply there.
-- **Duration** 0.6 s, easing `--ease-out`. Entrances only; no exit animations, parallax, looping or autoplay.
+- **Duration** 0.6 s, easing `--ease-out` (0.9 s for `soft`). Entrances only; no exit animations, parallax, looping or autoplay.
 - **Hero:** CSS-only entrance on load (the panel's content rises in, staggered). The hero picture doesn't animate, because it's the LCP element.
 - **Hover:** buttons lift 2 px; feature icons grow 8%; audience tiles lift 4 px **only when they're links**, since a lift on a static tile suggests it's clickable.
 - **Printing** shows all content regardless of animation state.
