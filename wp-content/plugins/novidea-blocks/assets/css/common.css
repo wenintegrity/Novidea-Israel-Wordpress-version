@@ -141,11 +141,12 @@
 
 /* Aurora border (owner, 23/12/2026: the hover option): used by the outline feature cards and the link
    cards (class nv-aurora in their render.php). At rest: white with a 3px pastel gradient border, as
-   before. On hover or keyboard focus the border turns slowly round the card and the same colours glow
-   inward, fading out about 20% of the way to the middle; the middle stays white for the text.
+   before. On hover or keyboard focus the border turns slowly round the card and soft clouds of sky,
+   lilac and gold drift in from the edges; an oval white centre fades out softly, so the text stays
+   on white and there are no straight edges (owner: "spread like a cloud").
    Layers: the card's background (white padding-box over the turning gradient, seen in the border);
-   ::before the blurred aurora, clipped to the card; ::after a white fill, solid in the middle and
-   fading to clear over the outer 20% on each side. Nothing turns with "reduce motion". */
+   ::before the clouds, an oversized blurred layer that slowly turns, clipped to the card; ::after the
+   oval white centre. Nothing moves with "reduce motion". */
 @property --nv-aurora {
   syntax: '<angle>';
   inherits: true; /* the inner aurora (::before) follows the card's angle */
@@ -174,37 +175,47 @@
 .nv-aurora::after {
   content: '';
   position: absolute;
-  inset: 0;
   pointer-events: none;
 }
 
 .nv-aurora::before {
+  inset: -40%;
   z-index: -2;
-  background: conic-gradient(from var(--nv-aurora), var(--color-sky), var(--color-lilac), var(--color-yellow), var(--color-lilac), var(--color-sky));
-  filter: blur(18px);
+  background:
+    radial-gradient(30% 35% at 22% 25%, var(--color-sky), transparent 70%),
+    radial-gradient(32% 30% at 78% 22%, var(--color-lilac), transparent 70%),
+    radial-gradient(34% 30% at 30% 80%, var(--color-yellow), transparent 70%),
+    radial-gradient(30% 34% at 80% 76%, var(--color-lilac), transparent 70%),
+    radial-gradient(22% 22% at 50% 50%, var(--color-sky), transparent 70%);
+  filter: blur(28px);
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.6s ease;
 }
 
 .nv-aurora::after {
+  inset: 0;
   z-index: -1;
-  background: var(--color-white);
-  mask-image:
-    linear-gradient(to right, transparent, #000 20%, #000 80%, transparent),
-    linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
-  mask-composite: intersect;
+  background: radial-gradient(ellipse 58% 52% at 50% 50%, var(--color-white) 25%, color-mix(in srgb, var(--color-white) 0%, transparent) 100%);
 }
 
 .nv-aurora:is(:hover, :focus-within)::before {
-  opacity: 0.6;
+  opacity: 0.8;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .nv-aurora:is(:hover, :focus-within) {
     animation: nv-aurora 4s linear infinite;
   }
+
+  .nv-aurora:is(:hover, :focus-within)::before {
+    animation: nv-aurora-cloud 14s linear infinite;
+  }
 }
 
 @keyframes nv-aurora {
   to { --nv-aurora: 360deg; }
+}
+
+@keyframes nv-aurora-cloud {
+  to { rotate: 360deg; }
 }
