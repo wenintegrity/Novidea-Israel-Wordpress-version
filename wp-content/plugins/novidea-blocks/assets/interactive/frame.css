@@ -11,15 +11,11 @@ canvas {
   display: block;
 }
 
-/* Violet cursors over the demo, so visitors see it's interactive (owner, 23/12/2026; brand violet #4f3fb8 with a thin gold
- * outline). The sketches set the canvas cursor inline through p5 (cursor(ARROW) = default,
- * cursor(HAND) = pointer), so !important keeps the violet version of each and the hand still marks what
- * can be clicked. The keyword after each url() is the fallback where custom cursors don't load. */
+/* Violet arrow cursor over the whole demo, so visitors see it's interactive (owner, 23/12/2026: brand
+ * violet #4f3fb8 with a thin gold outline, the same arrow everywhere, no hand). The sketches set the canvas
+ * cursor inline through p5 (cursor(ARROW) / cursor(HAND)), so !important overrides both. The keyword after
+ * url() is the fallback where custom cursors don't load. */
 canvas,
-canvas[style*='default'] {
+canvas[style] {
   cursor: url('cursor-arrow.svg?v=3') 5 3, default !important;
-}
-
-canvas[style*='pointer'] {
-  cursor: url('cursor-hand.svg?v=3') 9 4, pointer !important;
 }
