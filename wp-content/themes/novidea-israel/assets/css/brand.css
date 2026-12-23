@@ -238,9 +238,10 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-link-hover-color-rgb: 26, 20, 64;
 }
 .surface-light { background-color: var(--color-page); --text-secondary: var(--color-grey-700); }
-/* White fading to light grey and back to white: separates a section from white neighbours softly (owner, 22/12/2026) */
-.surface-fade { background-color: var(--color-page); background-image: linear-gradient(to bottom, var(--color-page), var(--color-navy-50) 50%, var(--color-page)); --text-secondary: var(--color-grey-700); }
-.surface-subtle { background-color: var(--color-navy-50); --text-secondary: var(--color-grey-700); }
+/* Section bands (owner, 23/12/2026): the page is light grey (--color-page), "subtle" sections are white,
+   "fade" sections run white to soft lilac and back, so neighbouring sections read as different bands. */
+.surface-fade { background-color: var(--color-white); background-image: linear-gradient(to bottom, var(--color-white), var(--color-lilac-100) 50%, var(--color-white)); --text-secondary: var(--color-grey-700); }
+.surface-subtle { background-color: var(--color-white); --text-secondary: var(--color-grey-700); }
 .surface-tint { background-color: var(--color-yellow-50); --text-secondary: var(--color-navy); }
 .surface-yellow { background-color: var(--color-yellow); --text-secondary: var(--color-navy); }
 .surface-sky { background-color: var(--color-lilac); --text-secondary: var(--color-navy); }
@@ -260,9 +261,11 @@ a:hover { text-decoration-thickness: 2px; }
 .section-header { margin-block-end: var(--space-8); }
 .section-header > :last-child { margin-block-end: 0; }
 
-/* A white section right after the white hero or page header continues it: no second top padding
-   (design review D1, 22/12/2026) */
-:is(.hero, .page-header) + .section.surface-light { padding-block-start: var(--space-4); }
+/* The first section under the hero or page header is its own band (owner, 23/12/2026; replaces D1,
+   which joined a light section onto the header): a "light" one turns white, and a "subtle" one right
+   after it turns grey, so the bands keep alternating. */
+:is(.hero, .page-header) + .section.surface-light { background-color: var(--color-white); }
+:is(.hero, .page-header) + .section.surface-light + .section.surface-subtle { background-color: var(--color-page); }
 
 /* Two touching sections with the same surface read as one: the second drops its top padding (D8) */
 .section.surface-light + .section.surface-light,

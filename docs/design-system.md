@@ -121,6 +121,8 @@ None of these are in the brand book. Each one fills a gap the brand palette can'
 
 A section picks one surface. The surface decides every text, link and focus color inside it. Ratios are WCAG 2.1 contrast ratios, computed for this document.
 
+**Bands (owner, 23/12/2026):** the page and `light` sections are light grey `--color-page` #F7F7F7; `subtle` sections are white; `fade` runs white → soft lilac (`--color-lilac-100`) → white. The first section under the hero or page header is its own band: a `light` one turns white, and a `subtle` one right after it turns grey, so neighbouring sections always differ. Contrast stays at or above the table below (grey is darker than white by only 3%).
+
 | Surface | Background | Body text | Secondary text | Links | Focus ring |
 |---|---|---|---|---|---|
 | `light` | white | navy **17.91** | grey-700 **6.29** | navy, underlined | navy |
