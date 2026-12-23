@@ -284,6 +284,8 @@ Status: ✗ missing · ~ partial · ✓ done. **Statuses are for the WordPress s
 
 **Google Tag Manager (23/12/2026):** container `GTM-P3J47BF5` (`NOVIDEA_GTM_ID` in `includes/consent.php`, loader `assets/js/gtm.js`). It loads only after the visitor allows analytics cookies (AGENTS.md §4.4), with Google consent mode set first (analytics granted; ad signals follow the marketing choice and update when it changes). Tags added in GTM must also respect consent. Because GTM is not in the page HTML before consent, Search Console cannot verify through GTM: verify with the DNS record (Domain property) or the HTML meta tag (URL-prefix property). The host CSP, when added, must allow `www.googletagmanager.com` (and the Google Analytics domains the tags use).
 
+**Search Console (23/12/2026):** novidea.co.il is verified with the HTML meta tag (`NOVIDEA_GSC_VERIFICATION` in `includes/seo.php`). Keep the tag: Search Console re-checks it. At launch, submit `/wp-sitemap.xml` there.
+
 | What | Tool | Notes |
 |---|---|---|
 | Indexing, queries, clicks, positions | Google Search Console (Domain property), Bing Webmaster Tools | No consent needed: no code runs on the visitor's device |
