@@ -20,8 +20,6 @@
 .logo .logo__wordmark { fill: var(--color-logo-navy); }
 .logo .logo__mark { fill: var(--color-logo-yellow); }
 .logo--dark .logo__wordmark { fill: var(--color-white); }
-.logo--mono .logo__wordmark,
-.logo--mono .logo__mark { fill: var(--color-black); }
 
 /* ---------- Header (design-system.md §10.2) ---------- */
 .site-header {

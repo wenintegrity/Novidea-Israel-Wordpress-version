@@ -13,7 +13,6 @@ defined( 'ABSPATH' ) || exit;
  *
  *   light (default): navy wordmark, yellow mark → white, navy-50, yellow-50 surfaces
  *   dark:            white wordmark, yellow mark → navy surfaces
- *   mono:            all black → yellow, sky and red surfaces
  *
  * @param bool $decorative Set when the surrounding link already carries the name.
  */
