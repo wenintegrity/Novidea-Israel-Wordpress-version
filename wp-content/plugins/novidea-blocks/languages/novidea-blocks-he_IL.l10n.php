@@ -74,7 +74,7 @@ return array(
 		'Pages'                          => 'עמודים',
 		'Page not found'                 => 'העמוד לא נמצא',
 		"The page you're looking for isn't on the Novidea site." => 'העמוד שחיפשתם לא נמצא באתר נובידאה.',
-		'The Novidea logo next to a smiling woman in an office' => 'הלוגו של נובידאה ליד אישה מחייכת במשרד',
+		'The Novidea policy management dashboard beside the Novidea logo' => 'לוח הבקרה לניהול פוליסות של נובידאה לצד הלוגו',
 
 		// Editor: inserter
 		'Novidea sections'               => 'מקטעי נובידאה',

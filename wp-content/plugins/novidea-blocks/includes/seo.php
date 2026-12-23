@@ -86,7 +86,7 @@ function novidea_seo_share_image(): ?array {
 	$path = get_theme_file_path( 'assets/images/og/novidea-share.jpg' );
 	if ( file_exists( $path ) ) {
 		return array(
-			'url'    => get_theme_file_uri( 'assets/images/og/novidea-share.jpg' ),
+			'url'    => add_query_arg( 'ver', (string) filemtime( $path ), get_theme_file_uri( 'assets/images/og/novidea-share.jpg' ) ),
 			'width'  => 1200,
 			'height' => 630,
 		);
@@ -126,7 +126,7 @@ function novidea_seo_json_ld(): array {
 				'alternateName' => 'נובידאה',
 				'url'           => $root,
 				'logo'          => $logo ? $logo : null,
-				'sameAs'        => array( 'https://novidea.com' ),
+				'sameAs'        => array( 'https://novidea.com', 'https://www.facebook.com/novideasoftware', 'https://www.linkedin.com/company/novidea-software/' ),
 				// The Israeli office (docs/sources/office-location.he.md; owner approved it for search data, 23/12/2026).
 				'address'       => array(
 					'@type'           => 'PostalAddress',
@@ -212,7 +212,7 @@ add_action(
 			'<meta property="og:image" content="%s">'        => $image['url'] ?? '',
 			'<meta property="og:image:width" content="%s">'  => $image ? (string) $image['width'] : '',
 			'<meta property="og:image:height" content="%s">' => $image ? (string) $image['height'] : '',
-			'<meta property="og:image:alt" content="%s">'    => $image ? __( 'The Novidea logo next to a smiling woman in an office', 'novidea-blocks' ) : '',
+			'<meta property="og:image:alt" content="%s">'    => $image ? __( 'The Novidea policy management dashboard beside the Novidea logo', 'novidea-blocks' ) : '',
 			'<meta name="twitter:card" content="%s">'        => 'summary_large_image',
 		);
 		foreach ( $tags as $format => $value ) {
