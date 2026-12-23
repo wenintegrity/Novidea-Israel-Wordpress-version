@@ -130,18 +130,19 @@
 }
 
 /* Soft "starshine" (owner's reference, 23/12/2026): the star stays still, its halo breathes, two
-   small glints grow, turn and fade in turn. Nothing moves with "reduce motion". */
+   small glints grow, turn and fade in turn: four glows in about 5 s after load, then it rests (owner,
+   23/12/2026; no loop, so no pause control is needed). Nothing moves with "reduce motion". */
 @media (prefers-reduced-motion: no-preference) {
   .hero__sparkle-halo {
-    animation: nv-hero-halo 4s ease-in-out infinite alternate;
+    animation: nv-hero-halo 1.25s ease-in-out 0.6s 4 alternate;
   }
 
   .hero__sparkle-glint {
-    animation: nv-hero-glint 4s ease-in-out infinite;
+    animation: nv-hero-glint 2.5s ease-in-out 0.6s 2;
   }
 
   .hero__sparkle-glint--late {
-    animation-delay: 2s;
+    animation-delay: 1.85s;
   }
 }
 
