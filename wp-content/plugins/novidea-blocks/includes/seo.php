@@ -270,3 +270,17 @@ add_filter(
 	10,
 	2
 );
+
+/**
+ * Google Search Console ownership (owner, 23/12/2026): the verification meta tag. A public token, not a
+ * secret; it costs nothing to load. Leave it in place after verification, or Search Console drops it.
+ */
+const NOVIDEA_GSC_VERIFICATION = 'Je1iqmIb9HtkvXfVhrHgKcdUuPs6YDTT7hqftdDRWw0';
+
+add_action(
+	'wp_head',
+	static function (): void {
+		echo '<meta name="google-site-verification" content="' . esc_attr( NOVIDEA_GSC_VERIFICATION ) . '">' . "\n";
+	},
+	1
+);
