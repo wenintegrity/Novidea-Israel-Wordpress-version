@@ -75,7 +75,8 @@ function novidea_menu_sparkle( WP_Post $item ): string {
 		return '';
 	}
 	return '<svg class="nv-sparkle" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-		. '<circle class="nv-sparkle__halo" cx="12" cy="12" r="10"/>'
+		. '<defs><radialGradient id="nv-sparkle-halo"><stop offset="0" stop-color="#fff6d6"/><stop offset="0.5" stop-color="#fde9a6" stop-opacity="0.45"/><stop offset="1" stop-color="#fde9a6" stop-opacity="0"/></radialGradient></defs>'
+		. '<circle class="nv-sparkle__halo" cx="12" cy="12" r="11" fill="url(#nv-sparkle-halo)"/>'
 		. '<path class="nv-sparkle__star" d="M12 3.5Q13.9 10.1 20.5 12Q13.9 13.9 12 20.5Q10.1 13.9 3.5 12Q10.1 10.1 12 3.5Z"/>'
 		. '<path class="nv-sparkle__glint" d="M4.5 1.5Q4.9 3.6 7 4Q4.9 4.4 4.5 6.5Q4.1 4.4 2 4Q4.1 3.6 4.5 1.5Z"/>'
 		. '<path class="nv-sparkle__glint nv-sparkle__glint--late" d="M20 17.5Q20.4 19.6 22.5 20Q20.4 20.4 20 22.5Q19.6 20.4 17.5 20Q19.6 19.6 20 17.5Z"/>'
