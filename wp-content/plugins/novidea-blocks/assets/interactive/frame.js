@@ -12,7 +12,7 @@
  *    While paused, the first 1.8 s entrance still plays, and pointer movement or a click runs it for a
  *    moment so hover and clicks still answer.
  * Messages are accepted only from the parent page (the frame is sandboxed, without allow-same-origin).
- * frame.css gives the canvas violet cursors (cursor-arrow.svg, cursor-hand.svg). frame.html is loaded
+ * frame.css gives the canvas violet cursors with a gold outline (cursor-arrow.svg, cursor-hand.svg). frame.html is loaded
  * with ?v=<this file's version>, so change this file (or this comment) whenever frame.html changes.
  */
 (function () {

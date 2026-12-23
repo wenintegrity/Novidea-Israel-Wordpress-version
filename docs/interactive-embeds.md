@@ -114,11 +114,12 @@ Decisions and the rules behind them:
     after `load`; no layout shift from the demo; `interactive.js` is `defer`, in the footer, and only on pages
     with a demo (none on /contact).
 16. **Violet cursors show the demo is interactive** (owner, 23/12/2026). Inside the frame the canvas uses
-    `cursor-arrow.svg` and, over clickable parts, `cursor-hand.svg`: the brand violet `#4f3fb8` with a white
-    outline, 24 px, so they show on light and dark sketch backgrounds. The sketches keep choosing arrow or hand
+    `cursor-arrow.svg` and, over clickable parts, `cursor-hand.svg`: the brand violet `#4f3fb8` with a thin gold (`#dda63a`)
+    outline (owner, 23/12/2026), 24 px, so they show on light and dark sketch backgrounds. The sketches keep choosing arrow or hand
     (p5 `cursor()`); `frame.css` swaps each for its violet version, with the system cursor as fallback. Touch
     screens have no cursor. When `frame.css` changes, bump its `?v=` in `frame.html` and change `frame.js`, so
-    the frame URL's version changes and caches load the new files.
+    the frame URL's version changes and caches load the new files. When a cursor SVG changes, bump its
+    `?v=` in `frame.css` too.
 
 ---
 
