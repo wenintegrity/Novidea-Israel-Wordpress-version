@@ -15,7 +15,7 @@
   --bs-body-line-height: var(--leading-body);
   --bs-body-color: var(--color-navy);
   --bs-body-color-rgb: 26, 20, 64;
-  --bs-body-bg: var(--color-white);
+  --bs-body-bg: var(--color-page);
   --bs-emphasis-color: var(--color-navy);
   --bs-emphasis-color-rgb: 26, 20, 64;
   --bs-secondary-color: var(--color-grey-700);
@@ -236,9 +236,9 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-link-color-rgb: 79, 63, 184;
   --bs-link-hover-color-rgb: 26, 20, 64;
 }
-.surface-light { background-color: var(--color-white); --text-secondary: var(--color-grey-700); }
+.surface-light { background-color: var(--color-page); --text-secondary: var(--color-grey-700); }
 /* White fading to light grey and back to white: separates a section from white neighbours softly (owner, 22/12/2026) */
-.surface-fade { background-color: var(--color-white); background-image: linear-gradient(to bottom, var(--color-white), var(--color-navy-50) 50%, var(--color-white)); --text-secondary: var(--color-grey-700); }
+.surface-fade { background-color: var(--color-page); background-image: linear-gradient(to bottom, var(--color-page), var(--color-navy-50) 50%, var(--color-page)); --text-secondary: var(--color-grey-700); }
 .surface-subtle { background-color: var(--color-navy-50); --text-secondary: var(--color-grey-700); }
 .surface-tint { background-color: var(--color-yellow-50); --text-secondary: var(--color-navy); }
 .surface-yellow { background-color: var(--color-yellow); --text-secondary: var(--color-navy); }

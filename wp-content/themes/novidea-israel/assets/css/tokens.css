@@ -22,6 +22,7 @@
 
   /* Derived colors */
   --color-white: #fff;
+  --color-page: #f7f7f7; /* page background, a soft off-white (owner, 23/12/2026; #f2f2f2 was the other option). Cards stay white */
   --color-navy-800: #2b2366; /* hover of indigo buttons; white text 13.7:1 */
   --color-navy-200: #dcd8e6; /* borders */
   --color-navy-50: #f7f5f2; /* warm white: subtle surface, standard cards */
