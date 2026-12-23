@@ -43,6 +43,7 @@ $secondary = $attributes['secondaryCta'] ?? array();
 			<?php if ( novidea_has_picture( $picture ) ) : ?>
 				<?php wp_enqueue_script( 'novidea-tilt' ); ?>
 				<div class="hero__media hero__media--picture nv-tilt">
+					<div class="hero__art"><?php // One box for the picture and the AI star, so the tilt (.nv-tilt > *) moves them together. ?>
 					<?php
 					// Likely LCP element: load eagerly, high priority.
 					echo novidea_desktop_only_picture( novidea_picture( // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
@@ -63,6 +64,7 @@ $secondary = $attributes['secondaryCta'] ?? array();
 						<?php
 					endif;
 					?>
+					</div>
 				</div>
 			<?php else : ?>
 				<div class="hero__media" aria-hidden="true"><?php echo novidea_stripe_motif( 'hero__stripes' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
