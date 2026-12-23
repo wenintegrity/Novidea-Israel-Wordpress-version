@@ -7,27 +7,12 @@
   gap: var(--space-3);
   block-size: 100%;
   padding: var(--space-6);
-  /* Same look as the /solution cards (design-system.md §10.8): white, 3px gradient border, rounded.
-   * The border runs diagonally here, top-start corner to bottom-end corner (owner, 22/12/2026). */
-  --nv-grad-dir: to bottom left; /* physical: top-start to bottom-end in RTL */
-  border: 3px solid transparent;
-  border-radius: var(--radius-card);
-  background:
-    linear-gradient(var(--color-white), var(--color-white)) padding-box,
-    linear-gradient(
-        var(--nv-grad-dir),
-        color-mix(in srgb, var(--color-sky) 45%, var(--color-white)),
-        color-mix(in srgb, var(--color-lilac) 55%, var(--color-white)),
-        color-mix(in srgb, var(--color-yellow) 40%, var(--color-white))
-      )
-      border-box;
+  /* Same look as the /solution cards (design-system.md §10.8): white, 3px gradient border, rounded,
+     with the hover aurora (owner, 23/12/2026). */
+  border-radius: var(--radius-card); /* border and background: .nv-aurora (common.css) */
   transition:
     box-shadow var(--duration-base) var(--ease-out),
     transform var(--duration-base) var(--ease-out);
-}
-
-[dir='ltr'] .link-card {
-  --nv-grad-dir: to bottom right;
 }
 
 .link-card:hover {
