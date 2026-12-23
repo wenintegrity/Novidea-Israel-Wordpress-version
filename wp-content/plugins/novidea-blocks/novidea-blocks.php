@@ -24,6 +24,7 @@ require __DIR__ . '/includes/blocks.php';
 require __DIR__ . '/includes/meta.php';
 require __DIR__ . '/includes/seo.php';
 require __DIR__ . '/includes/text-files.php';
+require __DIR__ . '/includes/aurora-preview.php'; // TEMPORARY: aurora border preview, see the file.
 require __DIR__ . '/includes/consent.php';
 require __DIR__ . '/includes/privacy.php';
 require __DIR__ . '/includes/media.php';
