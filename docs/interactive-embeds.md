@@ -99,7 +99,8 @@ Decisions and the rules behind them:
     browsers refuse cross-origin font files without CORS headers. Rerun the build script if the theme's font
     files change.
     **CSP (WordPress ops, with Rule E):** `frame.html` has no inline styles or scripts (`frame.css`, `frame.js`), so
-    the frame works under `default-src 'none'; script-src 'self'; style-src 'self'; font-src data:`, with no
+    the frame works under `default-src 'none'; script-src 'self'; style-src 'self'; font-src data:; img-src 'self'`
+    (`img-src 'self'` since 23/12/2026, for the violet cursors in item 16), with no
     `'unsafe-inline'` (tested 19/12/2026 with a temporary meta CSP: demo, styles and font all fine, no violations).
     Without `font-src data:` only the font is refused and the demo falls back to `sans-serif`. The page needs
     `frame-src 'self'`, and the frame must not get `X-Frame-Options: DENY` or `frame-ancestors 'none'`: use
@@ -112,6 +113,12 @@ Decisions and the rules behind them:
     Measured 18/12/2026 (local, 1440 and 375px, Home, Capabilities, Platform): the frame is requested right
     after `load`; no layout shift from the demo; `interactive.js` is `defer`, in the footer, and only on pages
     with a demo (none on /contact).
+16. **Violet cursors show the demo is interactive** (owner, 23/12/2026). Inside the frame the canvas uses
+    `cursor-arrow.svg` and, over clickable parts, `cursor-hand.svg`: the brand violet `#4f3fb8` with a white
+    outline, 24 px, so they show on light and dark sketch backgrounds. The sketches keep choosing arrow or hand
+    (p5 `cursor()`); `frame.css` swaps each for its violet version, with the system cursor as fallback. Touch
+    screens have no cursor. When `frame.css` changes, bump its `?v=` in `frame.html` and change `frame.js`, so
+    the frame URL's version changes and caches load the new files.
 
 ---
 
