@@ -94,6 +94,11 @@
   }
 }
 
+/* Picture and AI star in one box (render.php), so the tilt moves them as one. */
+.hero__art {
+  position: relative;
+}
+
 /* The AI star over the home dashboard picture (render.php). Placed in the picture's own coordinates,
    so left/top are physical on purpose: the picture is the same in both directions. */
 .hero__sparkle {
