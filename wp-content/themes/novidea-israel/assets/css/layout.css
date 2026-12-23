@@ -25,7 +25,7 @@
 
 /* ---------- Header (design-system.md §10.2) ---------- */
 .site-header {
-  background-color: var(--color-white);
+  background-color: var(--color-page);
   border-block-end: var(--border-thin) solid var(--color-navy-200);
 }
 
