@@ -26,8 +26,7 @@ $has_picture = '' !== $artwork || novidea_has_picture( $picture );
 			</div>
 
 			<?php if ( '' !== $artwork ) : ?>
-				<?php wp_enqueue_script( 'novidea-tilt' ); ?>
-				<div class="page-header__media nv-tilt">
+				<div class="page-header__media page-header__media--art"><?php // No 3D tilt on the HTML artwork: it blurred the text (owner, 23/12/2026). ?>
 					<?php
 					// HTML artwork (assets/heroes/<slug>.html) takes the picture's place: design-system.md §10.19.
 					echo $artwork; // phpcs:ignore WordPress.Security.EscapeOutput -- trusted plugin file, see novidea_hero_artwork().
