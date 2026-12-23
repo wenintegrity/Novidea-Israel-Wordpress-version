@@ -41,9 +41,8 @@ $secondary = $attributes['secondaryCta'] ?? array();
 			</div>
 
 			<?php if ( novidea_has_picture( $picture ) ) : ?>
-				<?php wp_enqueue_script( 'novidea-tilt' ); ?>
-				<div class="hero__media hero__media--picture nv-tilt">
-					<div class="hero__art"><?php // One box for the picture and the AI star, so the tilt (.nv-tilt > *) moves them together. ?>
+				<div class="hero__media hero__media--picture"><?php // No hover tilt, like the inner pages (owner, 23/12/2026). ?>
+					<div class="hero__art"><?php // One box for the picture and the AI star, so the star always sits on the picture. ?>
 					<?php
 					// Likely LCP element: load eagerly, high priority.
 					echo novidea_desktop_only_picture( novidea_picture( // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.

@@ -123,8 +123,8 @@
   }
 
   .nv-art__callout {
-    animation: nv-art-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-delay: calc(0.45s + var(--i, 1) * 0.18s);
+    animation: nv-art-pop 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.6s + (var(--i, 1) - 1) * 0.5s); /* a slow, calm sequence (owner, 23/12/2026) */
   }
 }
 
@@ -140,19 +140,5 @@
     opacity: 0;
     translate: 0 1cqw;
     scale: 0.94;
-  }
-}
-
-/* Hover on the artwork (owner, 23/12/2026: the 3D tilt blurred its text): the window stays still and
-   sharp; the callout cards float up a few pixels, one after another, and settle back when the pointer
-   leaves. A transform, so it composes with the entrance animation (translate/scale). */
-.nv-art__callout {
-  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  transition-delay: calc((var(--i, 1) - 1) * 0.08s);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .page-header__media--art:hover .nv-art__callout {
-    transform: translateY(-6px);
   }
 }
