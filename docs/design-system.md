@@ -626,7 +626,7 @@ A smaller version of the home hero (§10.6), so internal pages share its look. R
 
 ### 10.21 "Coming soon" label
 
-A small yellow label with navy text ("בקרוב", 12.12:1), led by a small rocket (Bootstrap Icons "rocket-takeoff-fill", 1em, decorative, mirrored in RTL so it flies in the reading direction). The icon is set inline with `vertical-align: -0.125em`, so the label and its line keep their height. Above the title when the whole feature is upcoming; inline before the note when only an extra part is upcoming (`soonNote`).
+A small brick red label with white text ("בקרוב", 5.2:1; owner 23/12/2026, was yellow with navy), led by a small rocket (Bootstrap Icons "rocket-takeoff-fill", 1em, decorative, mirrored in RTL so it flies in the reading direction). The icon is set inline with `vertical-align: -0.125em`, so the label and its line keep their height. Above the title when the whole feature is upcoming; inline before the note when only an extra part is upcoming (`soonNote`).
 
 ### 10.22 Lead form (HubSpot)
 
