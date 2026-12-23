@@ -12,7 +12,8 @@
 defined( 'ABSPATH' ) || exit;
 
 $picture     = $attributes['picture'] ?? array();
-$has_picture = novidea_has_picture( $picture );
+$artwork     = novidea_hero_artwork( (string) get_post_field( 'post_name', get_the_ID() ) );
+$has_picture = '' !== $artwork || novidea_has_picture( $picture );
 ?>
 <section class="page-header<?php echo $has_picture ? ' page-header--picture' : ''; ?>" aria-labelledby="page-title">
 	<div class="container">
@@ -24,7 +25,15 @@ $has_picture = novidea_has_picture( $picture );
 				<?php endforeach; ?>
 			</div>
 
-			<?php if ( $has_picture ) : ?>
+			<?php if ( '' !== $artwork ) : ?>
+				<?php wp_enqueue_script( 'novidea-tilt' ); ?>
+				<div class="page-header__media nv-tilt">
+					<?php
+					// HTML artwork (assets/heroes/<slug>.html) takes the picture's place: design-system.md §10.19.
+					echo $artwork; // phpcs:ignore WordPress.Security.EscapeOutput -- trusted plugin file, see novidea_hero_artwork().
+					?>
+				</div>
+			<?php elseif ( $has_picture ) : ?>
 				<?php wp_enqueue_script( 'novidea-tilt' ); ?>
 				<div class="page-header__media nv-tilt">
 					<?php
