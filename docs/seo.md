@@ -344,9 +344,9 @@ Review monthly in the first quarter; update §3 with the queries people actually
 | Q2 | Is there any old Israeli/Hebrew page or domain (e.g. on novidea.com) with links that should redirect to the new site? | 301s at launch keep their value |
 | Q3 | Will novidea.com link to the Israeli site, and can its team add `hreflang="he-IL"` pointing here (with the reverse tags on our side)? novidea.com currently declares `en`, `en-us` and `x-default` only. | Helps Google show the right site to Israeli searchers; must be reciprocal |
 | Q4 | Official Hebrew spelling of the brand: "נובידאה" only, or also "נובידיאה"? | Keyword map and `alternateName` |
-| Q5 | Which social profiles go in `sameAs` (novidea.com lists Facebook, LinkedIn, YouTube, Instagram)? May we publish the Israeli office address and phone (structured data, `/israel`, a Google Business Profile)? | Organization data; local trust |
+| Q5 | Which social profiles go in `sameAs` (novidea.com lists Facebook, LinkedIn, YouTube, Instagram)? May we publish the Israeli office address and phone (structured data, `/israel`, a Google Business Profile)? | Organization data; local trust. **Answered 23/12/2026:** `sameAs` = novidea.com, facebook.com/novideasoftware, linkedin.com/company/novidea-software; address approved (W3) |
 | Q6 | Video: when was it first published, does it have narration, and may it go on Novidea's YouTube channel? | Captions (legal), VideoObject, video search |
 | Q7 | Which certifications exactly (ISO 27001? SOC 2 Type II?) and is there a public source? | The claim is on `/why-novidea` and in the proposed description; `AGENTS.md` §3.5 |
 | Q8 | Which search terms do prospects use in sales calls, and which competitors do you lose deals to (we saw Surense and Sheva in search results)? | Replaces guesses in §3 |
 | Q9 | Who owns Search Console / Bing for the new domain, and who has DNS access? Which analytics tool (GA4 or HubSpot)? | Launch day and measurement |
-| Q10 | Approval of the default share image (logo + Hebrew line) | T-9 |
+| Q10 | Approval of the default share image (logo + Hebrew line) | T-9. **Answered 23/12/2026:** the owner chose the home hero dashboard beside the logo (1200×630, with a `?ver` file-time stamp so caches refresh) |
