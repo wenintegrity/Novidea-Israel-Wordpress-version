@@ -94,7 +94,7 @@
   }
 }
 
-/* Picture and AI star in one box (render.php), so the tilt moves them as one. */
+/* Picture and AI star in one box (render.php), so the star stays on its spot in the picture. */
 .hero__art {
   position: relative;
 }

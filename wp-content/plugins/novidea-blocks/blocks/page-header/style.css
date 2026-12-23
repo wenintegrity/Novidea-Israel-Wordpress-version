@@ -2,7 +2,7 @@
    beside it on a soft lilac glow, like the home hero (§10.6). */
 
 .page-header {
-  padding-block: var(--space-12) var(--space-12);
+  padding-block: var(--space-12);
 }
 
 .page-header__grid {

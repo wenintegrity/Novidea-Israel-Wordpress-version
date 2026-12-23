@@ -28,7 +28,6 @@
 }
 
 .nv-interactive__frame--product-flow {
-  aspect-ratio: 16 / 9;
   min-block-size: 460px; /* the sketch needs about this much height for its header and product frame */
 }
 

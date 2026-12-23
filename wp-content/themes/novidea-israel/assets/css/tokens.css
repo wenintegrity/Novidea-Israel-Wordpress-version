@@ -13,9 +13,9 @@
   --color-red: #c23f3f; /* errors and warnings only */
   --color-grey: #a7a9ac; /* decorative only, never text or field borders */
 
-  /* Logo file colors (src/assets/brand/novidea-logo.svg). The mark's yellow differs slightly from
-     the palette yellow; logo-only, never used elsewhere. Black is the brand book's B&W logo. */
-  /* Gold logo (owner, 22/12/2026): mark #dea73a, wordmark the brand navy #0f1238 (not the site indigo). Was #fccf0f. */
+  /* Logo file colors (assets/images/logo-shapes.svg). The mark's gold differs slightly from the
+     palette gold; logo-only, never used elsewhere. Black is the brand book's B&W logo. */
+  /* Gold logo (owner, 22/12/2026): mark #dea73a, wordmark the brand navy #0f1238 (not the site indigo). */
   --color-logo-yellow: #dea73a;
   --color-logo-navy: #0f1238;
   --color-black: #000;
@@ -38,7 +38,6 @@
   --color-lilac-600: #9a8cf7;
   /* Soft lilac: highlighted cards. Grey-700 text on it is 6.2:1. */
   --color-lilac-100: #eeebff;
-  --color-sky-600: #5f9fc4;
   --color-red-700: #c23f3f; /* error text: 5.2:1 on white */
   --color-red-800: #a83434; /* hover of red buttons: white text 6.6:1 */
   --color-grey-700: #55565f; /* body text grey: 7.3:1 on white, 6.7:1 on warm white */

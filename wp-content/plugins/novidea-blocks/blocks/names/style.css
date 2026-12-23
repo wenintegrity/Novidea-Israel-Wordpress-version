@@ -62,7 +62,6 @@
   display: flex;
   flex: none;
   inline-size: max-content;
-  gap: var(--space-3);
   padding-inline-end: var(--space-3);
 }
 

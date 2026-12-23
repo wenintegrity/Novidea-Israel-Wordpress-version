@@ -109,7 +109,7 @@
   font-weight: 500;
 }
 
-/* 3D tilt of hero and page-header pictures (assets/js/tilt.js sets --nv-tilt-x/y while the pointer
+/* 3D tilt of page-header pictures (assets/js/tilt.js sets --nv-tilt-x/y while the pointer
    moves over the picture). Identity transform at rest, so hovering doesn't change stacking. */
 .nv-tilt {
   perspective: 75rem;

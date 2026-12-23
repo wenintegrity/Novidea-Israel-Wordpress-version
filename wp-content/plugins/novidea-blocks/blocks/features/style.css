@@ -249,29 +249,25 @@
 }
 
 /* ---------- Card styles "outline" and "gradient" (owner, 22/12/2026; design-system.md §10.8) ----------
- * Lilac and gold palette: dusty blue at the top, lilac in the middle, soft gold at the bottom. Rounded
- * cards (--radius-card), like every card on the site. Text is
+ * Lilac and gold palette: dusty blue at the top, lilac in the middle, soft gold at the bottom. Text is
  * indigo and text grey on any surface, because the cards are always light. */
 .features--outline,
 .features--gradient {
   --nv-grad-top: color-mix(in srgb, var(--color-sky) 45%, var(--color-white));
-  --nv-grad-mid: color-mix(in srgb, var(--color-lilac) 55%, var(--color-white));
   --nv-grad-end: color-mix(in srgb, var(--color-yellow) 40%, var(--color-white));
 }
 
 .features--outline .feature-card,
 .features--gradient .feature-card {
-  border-radius: var(--radius-card);
   color: var(--color-navy);
   --text-secondary: var(--color-grey-700);
 }
 
-/* Outline: a 3px gradient border around a white card (two backgrounds: padding-box and border-box) */
+/* Outline: white, 3px gradient border, aurora on hover (.nv-aurora in common.css) */
 .features--outline .feature-card {
   display: flex;
   flex-direction: column;
   padding: var(--space-8);
-  /* white, 3px gradient border, turning aurora on hover: .nv-aurora in common.css */
 }
 
 /* Large number filled with the same gradient. Decorative (aria-hidden). */
