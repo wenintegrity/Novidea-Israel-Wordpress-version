@@ -271,10 +271,7 @@
   display: flex;
   flex-direction: column;
   padding: var(--space-8);
-  border: 3px solid transparent;
-  background:
-    linear-gradient(var(--color-white), var(--color-white)) padding-box,
-    linear-gradient(to bottom, var(--nv-grad-top), var(--nv-grad-mid), var(--nv-grad-end)) border-box;
+  /* white, 3px gradient border, turning aurora on hover: .nv-aurora in common.css */
 }
 
 /* Large number filled with the same gradient. Decorative (aria-hidden). */
@@ -321,68 +318,4 @@
 .nv-features.surface-navy .features--outline .feature__body,
 .nv-features.surface-navy .features--gradient .feature__body {
   color: var(--color-grey-700);
-}
-
-/* TEMPORARY aurora border preview (includes/aurora-preview.php, ?aurora=hover|one|all): the outline
-   card's gradient border turns slowly around the card, and the same colours glow inward, fading out
-   about 20% of the way to the middle (owner, 23/12/2026: an inner aurora, 15–25% in).
-   Layers: the card's own background is the turning gradient (seen in the 3px border); ::before is the
-   blurred aurora, clipped to the inside of the card; ::after the white fill, solid in the middle and
-   fading to clear over the outer 20% on each side, so the aurora shows round the inner edge. */
-@property --nv-aurora {
-  syntax: '<angle>';
-  inherits: true; /* the inner aurora (::before) follows the card's angle */
-  initial-value: 0deg;
-}
-
-:is(.nv-aurora-hover, .nv-aurora-all) .features--outline .feature-card,
-.nv-aurora-one .features--outline li:first-child .feature-card {
-  --nv-aurora-ring: conic-gradient(from var(--nv-aurora), var(--color-sky), var(--color-lilac), var(--color-yellow), var(--color-lilac), var(--color-sky));
-  position: relative;
-  isolation: isolate;
-  overflow: clip; /* keeps the blurred aurora inside the card */
-  background: linear-gradient(var(--color-white), var(--color-white)) padding-box, var(--nv-aurora-ring) border-box;
-}
-
-:is(.nv-aurora-hover, .nv-aurora-all) .features--outline .feature-card::before,
-.nv-aurora-one .features--outline li:first-child .feature-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background: var(--nv-aurora-ring);
-  filter: blur(18px);
-  opacity: 0.25;
-  transition: opacity 0.5s ease;
-}
-
-:is(.nv-aurora-hover, .nv-aurora-all) .features--outline .feature-card::after,
-.nv-aurora-one .features--outline li:first-child .feature-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--color-white);
-  mask-image:
-    linear-gradient(to right, transparent, #000 20%, #000 80%, transparent),
-    linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
-  mask-composite: intersect;
-}
-
-/* 1. hover: a faint inner glow at rest, it brightens and turns while the pointer (or focus) is on it */
-.nv-aurora-hover .features--outline .feature-card::before { opacity: 0; }
-.nv-aurora-hover .features--outline .feature-card:is(:hover, :focus-within)::before { opacity: 0.6; }
-/* 2. one: the first card only, always on, very slow */
-.nv-aurora-one .features--outline li:first-child .feature-card::before { opacity: 0.5; }
-/* 3. all: every card, always on */
-.nv-aurora-all .features--outline .feature-card::before { opacity: 0.45; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .nv-aurora-hover .features--outline .feature-card:is(:hover, :focus-within) { animation: nv-aurora 4s linear infinite; }
-  .nv-aurora-one .features--outline li:first-child .feature-card { animation: nv-aurora 12s linear infinite; }
-  .nv-aurora-all .features--outline .feature-card { animation: nv-aurora 8s linear infinite; }
-}
-
-@keyframes nv-aurora {
-  to { --nv-aurora: 360deg; }
 }

@@ -617,6 +617,7 @@ A smaller version of the home hero (§10.6), so internal pages share its look. R
 
 ### 10.20 Page link cards
 
+- **Hover aurora (23/12/2026, owner):** the outline feature cards (`outline`, `outline-plain`) and the link cards share `.nv-aurora` (common.css): white with a 3px pastel gradient border at rest; on hover or keyboard focus the border turns slowly (4 s a turn) and the same colours glow inward, fading out about 20% of the way to the middle. Nothing turns with "reduce motion". The lead-form and location cards keep a still gradient border (no glow while filling in a form).
 **Anatomy:** brand icon (64 px) · title (a link to the page) · one-line summary · arrow (`icon-directional`, mirrored in RTL).
 
 - White cards with the /solution look (§10.8): a 3 px gradient border, dusty blue → lilac → soft gold, running diagonally from the top-start corner to the bottom-end corner, and `--radius-card` corners (owner, 22/12/2026). Grid: 1 column on mobile, 2 on tablet, 4 on desktop.

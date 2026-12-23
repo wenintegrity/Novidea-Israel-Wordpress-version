@@ -138,3 +138,73 @@
 .nv-desktop-picture {
   display: block;
 }
+
+/* Aurora border (owner, 23/12/2026: the hover option): used by the outline feature cards and the link
+   cards (class nv-aurora in their render.php). At rest: white with a 3px pastel gradient border, as
+   before. On hover or keyboard focus the border turns slowly round the card and the same colours glow
+   inward, fading out about 20% of the way to the middle; the middle stays white for the text.
+   Layers: the card's background (white padding-box over the turning gradient, seen in the border);
+   ::before the blurred aurora, clipped to the card; ::after a white fill, solid in the middle and
+   fading to clear over the outer 20% on each side. Nothing turns with "reduce motion". */
+@property --nv-aurora {
+  syntax: '<angle>';
+  inherits: true; /* the inner aurora (::before) follows the card's angle */
+  initial-value: 0deg;
+}
+
+.nv-aurora {
+  position: relative;
+  isolation: isolate;
+  overflow: clip; /* keeps the blurred aurora inside the card */
+  border: 3px solid transparent;
+  background:
+    linear-gradient(var(--color-white), var(--color-white)) padding-box,
+    conic-gradient(
+        from var(--nv-aurora),
+        color-mix(in srgb, var(--color-sky) 45%, var(--color-white)),
+        color-mix(in srgb, var(--color-lilac) 55%, var(--color-white)),
+        color-mix(in srgb, var(--color-yellow) 40%, var(--color-white)),
+        color-mix(in srgb, var(--color-lilac) 55%, var(--color-white)),
+        color-mix(in srgb, var(--color-sky) 45%, var(--color-white))
+      )
+      border-box;
+}
+
+.nv-aurora::before,
+.nv-aurora::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.nv-aurora::before {
+  z-index: -2;
+  background: conic-gradient(from var(--nv-aurora), var(--color-sky), var(--color-lilac), var(--color-yellow), var(--color-lilac), var(--color-sky));
+  filter: blur(18px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.nv-aurora::after {
+  z-index: -1;
+  background: var(--color-white);
+  mask-image:
+    linear-gradient(to right, transparent, #000 20%, #000 80%, transparent),
+    linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+  mask-composite: intersect;
+}
+
+.nv-aurora:is(:hover, :focus-within)::before {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nv-aurora:is(:hover, :focus-within) {
+    animation: nv-aurora 4s linear infinite;
+  }
+}
+
+@keyframes nv-aurora {
+  to { --nv-aurora: 360deg; }
+}
