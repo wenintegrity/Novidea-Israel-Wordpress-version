@@ -89,3 +89,18 @@ add_action(
 	},
 	10
 );
+
+/** Google Tag Manager container (owner, 23/12/2026). Loads only after analytics consent: assets/js/gtm.js. */
+const NOVIDEA_GTM_ID = 'GTM-P3J47BF5';
+
+add_action(
+	'wp_enqueue_scripts',
+	static function (): void {
+		$id = (string) apply_filters( 'novidea_gtm_id', NOVIDEA_GTM_ID );
+		if ( '' === $id ) {
+			return;
+		}
+		wp_enqueue_script( 'novidea-gtm', NOVIDEA_BLOCKS_URL . 'assets/js/gtm.js', array( 'novidea-consent' ), novidea_blocks_version( 'assets/js/gtm.js' ), array( 'strategy' => 'defer' ) );
+		wp_add_inline_script( 'novidea-gtm', 'window.nvGtm = ' . wp_json_encode( array( 'id' => $id ) ) . ';', 'before' );
+	}
+);
