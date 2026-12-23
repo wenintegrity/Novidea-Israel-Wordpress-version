@@ -127,6 +127,13 @@ function novidea_seo_json_ld(): array {
 				'url'           => $root,
 				'logo'          => $logo ? $logo : null,
 				'sameAs'        => array( 'https://novidea.com' ),
+				// The Israeli office (docs/sources/office-location.he.md; owner approved it for search data, 23/12/2026).
+				'address'       => array(
+					'@type'           => 'PostalAddress',
+					'streetAddress'   => 'הפנינה 8, קומה 23 (מגדל אינפיניטי פארק)',
+					'addressLocality' => 'רעננה',
+					'addressCountry'  => 'IL',
+				),
 			)
 		),
 		array(

@@ -102,7 +102,8 @@ Checked: the 7 published pages (`/`, `/solution`, `/capabilities`, `/ai`, `/why-
 
 **Status (Code, 23/12/2026, local only, not deployed):**
 - **W2 done** in `includes/seo.php`: one `@graph` per page (Organization `#organization` with logo and `sameAs`, WebSite `#website` with `publisher`, WebPage `<canonical>#webpage` with name, description, `inLanguage`, `isPartOf`, `about` on home / `breadcrumb` on internal pages, BreadcrumbList `<canonical>#breadcrumb`). Nothing on noindex pages or the 404. `ContactPage` not used.
-- **W3 open:** no `address` (and no extra `sameAs`) until Q5 is answered.
+- **W3 done (23/12/2026):** the owner approved the address for search data; Organization has `address` (הפנינה 8, קומה 23, רעננה, IL), hard-coded in `seo.php` from `docs/sources/office-location.he.md` (move to a Customizer value if it ever changes). Extra `sameAs` profiles wait for the owner to give the exact URLs.
+- **Q1 answered (23/12/2026):** novidea.co.il is the final domain.
 - **New: `/sitemap.txt` and `/llms.txt`** (`includes/text-files.php`), built from WordPress on each request: the same pages as `/wp-sitemap.xml` (published, no password, not noindex, not the privacy page), home first then menu order. `llms.txt` follows llmstxt.org: `# <Site Title>`, `> <Tagline>` (only if Settings → General → Tagline is set; it's empty locally), `## עמודים` (i18n string "Pages"), then `- [page title](url): meta description`. `text/plain; charset=utf-8`, `X-Robots-Tag: noindex` while "Discourage search engines" is on, `/llms.txt/` → 301 → `/llms.txt`. `robots.txt` unchanged (its `Sitemap:` line stays the XML sitemap only). After deploy, check the host serves them through WordPress (a static `.txt` rule in Nginx or a physical file would win, as with W1).
 
 **Testing (S):** add to T-17: `/robots.txt` contains no other host's URL; JSON-LD on every page has an Organization `@id` and a WebPage whose `url` equals the canonical; validate home and one internal page in the Rich Results Test and the Schema.org validator after the Code change.
@@ -243,7 +244,7 @@ Status: ✗ missing · ~ partial · ✓ done. **Statuses are for the WordPress s
 ## 6. Launch-day checklist (final domain)
 
 **Before launch day**
-- [ ] Domain decided and recorded in an ADR (`docs/decisions/`) (Q1).
+- [x] Domain decided: novidea.co.il is final (owner, 23/12/2026; an ADR can record it) (Q1).
 - [ ] All "before launch" items in `Open tasks.md` §1 done (privacy placeholders, accessibility statement, captions, quote approvals). No `TODO(verify)` left (in `Open tasks.md`, in the code, and no highlighted `[לעדכון: …]` text on any page).
 - [ ] T-0 to T-12 and T-17 merged; CI green.
 - [ ] DNS access ready for Search Console verification (TXT record).
