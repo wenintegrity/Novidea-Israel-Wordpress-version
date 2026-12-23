@@ -35,7 +35,7 @@ Section 12 lists open items that need input from Novidea marketing. Anything mar
 
 Don't place the color logo on yellow, sky or red backgrounds: the yellow mark disappears or clashes. Use the black version there.
 
-**Implementation:** the official SVG's paths, unedited, in the theme's `assets/images/logo-shapes.svg`. `novidea_logo()` in `inc/template-tags.php` inlines it and picks the variant: `variant="light"` (default), `"dark"` (navy surfaces) or `"mono"` (yellow, sky, red surfaces). Only fills change. The mark's own yellow (`#fccf0f`, token `--color-logo-yellow`) is kept as delivered.
+**Implementation:** the official SVG's paths, unedited, in the theme's `assets/images/logo-shapes.svg`. `novidea_logo()` in `inc/template-tags.php` inlines it and picks the variant: `variant="light"` (default) or `"dark"` (navy surfaces). Only fills change. The mark's own yellow (`#fccf0f`, token `--color-logo-yellow`) is kept as delivered.
 
 ### Clear space and size
 
@@ -74,7 +74,6 @@ The owner replaced the brand-book colors on the site with the lilac and gold pal
 | `--color-red`, `--color-red-700` | `#ED4443`, `#C22E2D` | `#C23F3F` | Brick red (errors only) |
 | `--color-grey-700` | `#5E6066` | `#55565F` | Text grey |
 
-The palette names are also defined as aliases (`--color-indigo`, `--color-gold`, `--color-warm-white` and so on) in tokens.css.
 
 - **Main button** (`btn-accent`, the header "לתיאום הדגמה"): gold with indigo text (white text on a deeper gold was tried and undone, owner 23/12/2026). Other buttons are brick red (owner, 22/12/2026, an exception to the palette's "red for errors only"): `btn-primary` red with white text (5.2:1), hover `--color-red-800` #A83434 (6.6:1); `btn-outline-primary` red border and text; on hover and press both buttons turn the same dark red #A83434 with white text; the HubSpot submit button matches.
 - **Separator lines are brick red too** (owner, 22/12/2026): the bar under section titles (`.title-accent`) and the 4 px side edge of quotes. Link cards, the lead form card and the location card have the /solution gradient border instead (owner, 23/12/2026). The lead form's consent notice keeps its gold edge, because a red edge there means an error.
@@ -94,7 +93,6 @@ The palette names are also defined as aliases (`--color-indigo`, `--color-gold`,
 | `--color-sky` | `#61C2EE` | Sky (no longer used on the site: replaced by lilac, owner 22/12/2026) | 2985C |
 | `--color-lilac` | `#AFA3FF` | Lilac: header CTA, accent buttons, menu hover bar, sky surface, demo accents, the hero glow; soft lilac (`--color-lilac-100`, 35% on white) on feature cards | — |
 | `--color-red` | `#ED4443` | Red | 199C |
-| `--color-grey` | `#A7A9AC` | Grey | Cool Grey 4C |
 
 > **Red discrepancy:** the brand book gives red as Hex `#ED4443` but RGB 234/68/67, which is `#EA4443`. We use the hex value. Marketing needs to confirm (§12).
 
@@ -111,7 +109,6 @@ None of these are in the brand book. Each one fills a gap the brand palette can'
 | `--color-navy-muted` | `#C3C4CD` | Secondary text on navy |
 | `--color-yellow-600` | `#E6BC00` | Hover for yellow buttons |
 | `--color-yellow-50` | `#FFF8D6` | Tinted section background |
-| `--color-lilac-600` | `#9A8CF7` | Hover and pressed for lilac buttons (navy text 6.6:1) |
 | `--color-red-700` | `#C22E2D` | Error text and error borders on light surfaces |
 | `--color-grey-700` | `#5E6066` | Secondary text and form-field borders on light surfaces |
 | `--color-grey-100` | `#ECEDEE` | Disabled backgrounds, decorative dividers |
@@ -128,11 +125,9 @@ A section picks one surface. The surface decides every text, link and focus colo
 | `subtle` | navy-50 | navy **16.44** | grey-700 **5.77** | navy, underlined | navy |
 | `tint` | yellow-50 | navy **16.76** | navy only | navy, underlined | navy |
 | `navy` | navy | white **17.91** | navy-muted **10.32** | yellow **12.12**, underlined | yellow **12.12** |
-| `yellow` | yellow | navy **12.12** | navy only | navy, underlined | navy |
 | `sky` | sky | navy **8.92** | navy only | navy, underlined | navy |
-| `red` | red | navy **4.70** | navy only | navy, underlined | navy |
 
-The `red` surface passes AA for normal text only just (4.70 against a 4.5 minimum). Keep text on red short (stat labels, tile titles) and at least `--text-sm` and weight 500.
+The `yellow` and `red` surfaces were removed (no block offered them; 23/12/2026).
 
 ### 3.4 Forbidden pairings
 
@@ -225,7 +220,7 @@ The brand's signature headline pairs a **bold** phrase with a **regular** phrase
 | `--space-3` | 12 px | | `--space-12` | 48 px |
 | `--space-4` | 16 px | | `--space-16` | 64 px |
 | `--space-5` | 20 px | | `--space-24` | 96 px |
-| `--space-6` | 24 px | | `--space-32` | 128 px |
+| `--space-6` | 24 px | | | |
 
 **Section padding (block direction):** 48 px on mobile, 64 px on tablet, 96 px on desktop (`--section-pad`).
 
@@ -257,7 +252,6 @@ All spacing and positioning in our CSS uses logical properties: `margin-inline-s
 
 | Token | Value | Use |
 |---|---|---|
-| `--radius-none` | 0 | Sections, full-width bands and page backgrounds |
 | `--radius-sm` | 2 px | Buttons, form fields |
 | `--radius-card` | 20 px (1.25 rem) | Every card and framed media: feature, link, location, lead-form and logo cards, notices, demo frames, videos and section pictures (owner, 22/12/2026) |
 | `--radius-full` | 9999 px | Avatars, pills, icon buttons |
@@ -267,7 +261,6 @@ All spacing and positioning in our CSS uses logical properties: `margin-inline-s
 | `--duration-fast` | 120 ms | Color and underline changes |
 | `--duration-base` | 200 ms | Menus, hover lift |
 | `--ease-out` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | All transitions |
-| `--z-header` | 100 | Sticky header |
 | `--z-overlay` | 200 | Mobile menu, dropdowns |
 | `--z-skip-link` | 300 | Skip link |
 
@@ -305,7 +298,7 @@ Rules:
 
 The brand's main graphic device is a flat color panel (usually yellow) with **one slanted edge** that overlaps a photo. See the "Empower your people" hero and the "Insurance management platform" banner in the brand book.
 
-- **Slant:** the panel's edge facing the photo leans about 10°, wider at the top. Token: `--slant: 3rem` (desktop), `2rem` (tablet). No slant on mobile, where the panel stacks under the photo with straight edges.
+- **Slant:** the panel's edge facing the photo leans about 10°, wider at the top. Not built (the unused `--slant` token was removed, 23/12/2026). No slant on mobile, where the panel stacks under the photo with straight edges.
 - **Direction:** the slant is always on the panel's **inline-start edge**, so the shape mirrors with the layout: on the left of the panel in English and on the right in Hebrew.
 - **Implementation:** `clip-path: polygon()` has no logical form, so it needs a `:dir(rtl)` variant (an allowed exception, see §8.3).
 - Colors: yellow panel with navy text by default. A sky or red panel is allowed for secondary banners, also with navy text.
@@ -420,7 +413,7 @@ Implemented as a Bootstrap `.navbar.navbar-expand-lg` with a responsive `.offcan
 | Nav | Behind the menu button | Inline, `--text-sm` 500, items padded `--space-4` with `--space-1` between them. Shifted down `--header-nav-nudge` (8 px) so the text lines up with the logo wordmark, not the logo box |
 | CTA | Inside the menu panel | Accent button, small size |
 
-- Surface: `light`. Sticky (`--z-header`). Gets `--shadow-sm` after scrolling.
+- Surface: `light`. Sticky (Bootstrap `sticky-top`). Gets `--shadow-sm` after scrolling.
 - **Desktop states (one look, owner 22/12/2026):** hover, press, keyboard focus and the current page all get a soft lilac background (`--color-lilac-100`) and a 3 px deep violet bar at the bottom, indigo text; the current page (`aria-current="page"`) also stays weight 700. Keyboard focus adds the focus ring. Gold is kept for the demo button.
 - **Menu panel states (indigo):** hover, press, keyboard focus and the current page all get a navy-800 background, white text and a 4 px lilac bar at the inline-start.
 - **Dropdowns:** a disclosure button with `aria-expanded`. The chevron points down and doesn't mirror. Panel: white, `--shadow-md`, opens below the item and aligns to its inline-start. Opens on click and on Enter or Space, and closes on Esc or when focus leaves it. Don't open on hover only.
@@ -599,7 +592,7 @@ Key figures, shown above the customer logos (home page "Customers" section).
 The red panel from Novidea's 2023 and 2025 ads: a title and a checklist of the areas where customers grew.
 
 - A `red` panel inside a `light` section. **All text is navy** (4.70:1). The ads' white checks sit inside navy circles, which keeps them visible.
-- Slanted inline-end edge (`--slant`) from md up, mirrored in RTL (§8.3). No slant on mobile.
+- Slanted inline-end edge (not built) from md up, mirrored in RTL (§8.3). No slant on mobile.
 - Grid: 1 column on mobile, 2 from sm, 3 from lg. Items are weight 600.
 
 ### 10.19 Page header (internal pages)

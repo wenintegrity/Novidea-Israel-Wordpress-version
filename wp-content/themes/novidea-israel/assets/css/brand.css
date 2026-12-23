@@ -93,9 +93,7 @@ a:hover { text-decoration-thickness: 2px; }
 .btn-close:focus { box-shadow: none; }
 
 /* ---------- Form controls (design-system.md §10.11) ---------- */
-/* Field and switch borders need 3:1 (grey-700 = 6.29:1); focus is a solid navy ring, not Bootstrap's glow. */
-.form-control,
-.form-select,
+/* Switch borders (cookie dialog) need 3:1 (grey-700 = 6.29:1); focus is a solid navy ring, not Bootstrap's glow. */
 .form-check-input {
   border-color: var(--color-grey-700);
 }
@@ -103,14 +101,10 @@ a:hover { text-decoration-thickness: 2px; }
   background-color: var(--color-navy);
   border-color: var(--color-navy);
 }
-.form-control:focus,
-.form-select:focus,
 .form-check-input:focus {
   border-color: var(--color-navy);
   box-shadow: none;
 }
-.form-control:focus-visible,
-.form-select:focus-visible,
 .form-check-input:focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
@@ -214,9 +208,7 @@ a:hover { text-decoration-thickness: 2px; }
 .surface-fade,
 .surface-subtle,
 .surface-tint,
-.surface-yellow,
-.surface-sky,
-.surface-red {
+.surface-sky {
   color: var(--color-navy);
   --focus-ring: var(--color-navy);
   --bs-link-color-rgb: 79, 63, 184;
@@ -228,9 +220,7 @@ a:hover { text-decoration-thickness: 2px; }
 .surface-fade { background-color: var(--color-white); background-image: linear-gradient(to bottom, var(--color-white), var(--color-lilac-100) 50%, var(--color-white)); --text-secondary: var(--color-grey-700); }
 .surface-subtle { background-color: var(--color-white); --text-secondary: var(--color-grey-700); }
 .surface-tint { background-color: var(--color-yellow-50); --text-secondary: var(--color-navy); }
-.surface-yellow { background-color: var(--color-yellow); --text-secondary: var(--color-navy); }
 .surface-sky { background-color: var(--color-lilac); --text-secondary: var(--color-navy); }
-.surface-red { background-color: var(--color-red); --text-secondary: var(--color-navy); }
 .surface-navy {
   background-color: var(--color-navy);
   color: var(--color-white);

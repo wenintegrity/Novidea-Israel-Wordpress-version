@@ -11,14 +11,12 @@
   --color-yellow: #dda63a;
   --color-sky: #7fb6d6; /* charts and diagrams only */
   --color-red: #c23f3f; /* errors and warnings only */
-  --color-grey: #a7a9ac; /* decorative only, never text or field borders */
 
   /* Logo file colors (assets/images/logo-shapes.svg). The mark's gold differs slightly from the
-     palette gold; logo-only, never used elsewhere. Black is the brand book's B&W logo. */
+     palette gold; logo-only, never used elsewhere. */
   /* Gold logo (owner, 22/12/2026): mark #dea73a, wordmark the brand navy #0f1238 (not the site indigo). */
   --color-logo-yellow: #dea73a;
   --color-logo-navy: #0f1238;
-  --color-black: #000;
 
   /* Derived colors */
   --color-white: #fff;
@@ -34,8 +32,6 @@
   /* Lilac (owner, 22/12/2026): replaces pale yellow on feature cards and the hero glow. Navy text only
      on it (grey-700 is 2.9:1, too low). */
   --color-lilac: #afa3ff;
-  /* Hover and pressed lilac (buttons): navy text on it is 6.6:1 */
-  --color-lilac-600: #9a8cf7;
   /* Soft lilac: highlighted cards. Grey-700 text on it is 6.2:1. */
   --color-lilac-100: #eeebff;
   --color-red-700: #c23f3f; /* error text: 5.2:1 on white */
@@ -84,14 +80,12 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-24: 6rem;
-  --space-32: 8rem;
   --section-pad: var(--space-12);
   --measure: 68ch;
   --header-height: 4.5rem;
   --header-nav-nudge: 0.6875rem; /* desktop menu offset, lines the menu up with the logo wordmark (scales with the 44px header logo) */
 
   /* Shape, depth, motion */
-  --radius-none: 0;
   --radius-sm: 2px;
   --radius-full: 9999px;
   --radius-card: 1.25rem; /* outline and gradient feature cards only (owner, 22/12/2026) */
@@ -101,24 +95,11 @@
   --duration-fast: 120ms;
   --duration-base: 200ms;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --z-header: 1030; /* matches Bootstrap's sticky-top */
   --z-skip-link: 1100;
-  --slant: 0;
 
   /* Icons */
   --icon-sm: 1.5rem;
-  --icon-md: 2rem;
-  --icon-lg: 3rem;
-  --icon-xl: 4rem;
 
-  /* The palette's own names (lilac-gold-palette.md), as aliases of the tokens above */
-  --color-indigo: var(--color-navy);
-  --color-gold: var(--color-yellow);
-  --color-blue: var(--color-sky);
-  --color-warm-white: var(--color-navy-50);
-  --color-soft-lilac: var(--color-lilac-100);
-  --color-soft-gold: var(--color-yellow-50);
-  --color-text: var(--color-grey-700);
 
   /* Surface-dependent values (set again by the .surface-* classes) */
   --focus-ring: var(--color-navy);
@@ -149,14 +130,12 @@
 @media (min-width: 768px) {
   :root {
     --section-pad: var(--space-16);
-    --slant: 2rem;
   }
 }
 
 @media (min-width: 992px) {
   :root {
     --section-pad: var(--space-24);
-    --slant: 3rem;
     --header-height: 6rem;
   }
 }
