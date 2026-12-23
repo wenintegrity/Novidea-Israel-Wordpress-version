@@ -162,24 +162,9 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-btn-disabled-border-color: var(--color-grey-100);
 }
 
-/* primary-on-dark: yellow / navy (12.12:1) */
-.btn-on-dark {
-  --bs-btn-color: var(--color-navy);
-  --bs-btn-bg: var(--color-yellow);
-  --bs-btn-border-color: var(--color-yellow);
-  --bs-btn-hover-color: var(--color-navy);
-  --bs-btn-hover-bg: var(--color-yellow-600);
-  --bs-btn-hover-border-color: var(--color-yellow-600);
-  --bs-btn-active-color: var(--color-navy);
-  --bs-btn-active-bg: var(--color-yellow-600);
-  --bs-btn-active-border-color: var(--color-yellow-600);
-  --bs-btn-disabled-color: var(--color-grey-700);
-  --bs-btn-disabled-bg: var(--color-grey-100);
-  --bs-btn-disabled-border-color: var(--color-grey-100);
-}
-
-/* accent: the main button (header "demo"): gold / indigo (7.9:1; hover 6.2:1). One per screen. White text on a
-   deeper gold was tried and undone (owner, 23/12/2026). */
+/* primary-on-dark and accent (the main button, header "demo", one per screen): gold / indigo (7.9:1;
+   hover 6.2:1). White text on a deeper gold was tried and undone (owner, 23/12/2026). */
+.btn-on-dark,
 .btn-accent {
   --bs-btn-color: var(--color-navy);
   --bs-btn-bg: var(--color-yellow);
@@ -300,7 +285,8 @@ a:hover { text-decoration-thickness: 2px; }
    `clip` (not `hidden`) keeps the sticky header working. */
 body { overflow-x: clip; }
 
-/* Entrance keyframes, used by CSS-only entrances (the hero). Scroll entrances use src/scripts/animate-on-scroll.ts. */
+/* Entrance keyframes for the CSS-only load entrances (hero and page header). Scroll entrances use
+   the theme's assets/js/animate-on-scroll.js. */
 @keyframes nv-enter-up {
   from { opacity: 0; transform: translateY(1rem); }
 }

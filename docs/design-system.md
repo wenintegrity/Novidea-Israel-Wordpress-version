@@ -111,7 +111,6 @@ None of these are in the brand book. Each one fills a gap the brand palette can'
 | `--color-navy-muted` | `#C3C4CD` | Secondary text on navy |
 | `--color-yellow-600` | `#E6BC00` | Hover for yellow buttons |
 | `--color-yellow-50` | `#FFF8D6` | Tinted section background |
-| `--color-sky-600` | `#3FAFE3` | Hover for sky buttons (no longer used) |
 | `--color-lilac-600` | `#9A8CF7` | Hover and pressed for lilac buttons (navy text 6.6:1) |
 | `--color-red-700` | `#C22E2D` | Error text and error borders on light surfaces |
 | `--color-grey-700` | `#5E6066` | Secondary text and form-field borders on light surfaces |
