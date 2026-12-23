@@ -384,9 +384,7 @@
 }
 
 .nv-sparkle__halo {
-  fill: var(--color-yellow);
-  opacity: 0.12;
-  filter: blur(3px);
+  opacity: 0.3; /* a pale cream radial fade, no blur: a clean glow (owner: the blurred gold looked "dirty") */
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -410,7 +408,7 @@
 }
 
 @keyframes nv-halo {
-  to { opacity: 0.4; }
+  to { opacity: 0.85; }
 }
 
 @keyframes nv-glint {
