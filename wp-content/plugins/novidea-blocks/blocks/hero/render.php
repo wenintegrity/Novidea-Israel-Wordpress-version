@@ -54,12 +54,12 @@ $secondary = $attributes['secondaryCta'] ?? array();
 						)
 					) );
 
-					// The AI star (✦) in the home dashboard picture glows and turns every 3 s (owner, 23/12/2026):
+					// The AI star (✦) in the home dashboard picture gets a soft "starshine" (owner, 23/12/2026):
 					// an SVG laid exactly over the star drawn in that picture (2000×1361; box x 146–183, y 670–705),
 					// with a white patch hiding the original. Only for that picture, so a new picture gets no stray star.
 					if ( str_contains( (string) wp_get_attachment_url( (int) ( $picture['id'] ?? 0 ) ), 'home-hero-dashboard' ) ) :
 						?>
-						<span class="hero__sparkle" aria-hidden="true"><svg viewBox="146 670 37 35" focusable="false"><defs><radialGradient id="nv-sparkle-glow"><stop offset="0" stop-color="#fbd721" stop-opacity="0.75"/><stop offset="1" stop-color="#fbd721" stop-opacity="0"/></radialGradient></defs><rect x="146" y="670" width="37" height="35" fill="#fefefd"/><circle class="hero__sparkle-glow" cx="166.75" cy="688" r="15" fill="url(#nv-sparkle-glow)"/><path class="hero__sparkle-star" d="M166.75 674.3Q169.75 685 180.45 688Q169.75 691 166.75 701.7Q163.75 691 153.05 688Q163.75 685 166.75 674.3Z"/><path class="hero__sparkle-star hero__sparkle-star--small" d="M153.5 670.5Q154.7 674.8 159 676Q154.7 677.2 153.5 681.5Q152.3 677.2 148 676Q152.3 674.8 153.5 670.5Z"/></svg></span>
+						<span class="hero__sparkle" aria-hidden="true"><svg viewBox="146 670 37 35" focusable="false"><defs><radialGradient id="nv-sparkle-glow"><stop offset="0" stop-color="#fbd721" stop-opacity="0.75"/><stop offset="1" stop-color="#fbd721" stop-opacity="0"/></radialGradient></defs><rect x="146" y="670" width="37" height="35" fill="#fefefd"/><circle class="hero__sparkle-halo" cx="166.75" cy="688" r="15" fill="url(#nv-sparkle-glow)"/><path class="hero__sparkle-star" d="M166.75 674.3Q169.75 685 180.45 688Q169.75 691 166.75 701.7Q163.75 691 153.05 688Q163.75 685 166.75 674.3Z"/><path class="hero__sparkle-star hero__sparkle-glint" d="M153.5 670.5Q154.7 674.8 159 676Q154.7 677.2 153.5 681.5Q152.3 677.2 148 676Q152.3 674.8 153.5 670.5Z"/><path class="hero__sparkle-star hero__sparkle-glint hero__sparkle-glint--late" d="M179 697Q179.6 699.4 182 700Q179.6 700.6 179 703Q178.4 700.6 176 700Q178.4 699.4 179 697Z"/></svg></span>
 						<?php
 					endif;
 					?>

@@ -359,3 +359,62 @@
 
 /* Lead banner: room between the title and its text (design review D5) */
 .lead-cta h2 { margin-block-end: var(--space-3); }
+
+/* AI sparkle after the /ai menu item (novidea_menu_sparkle()): twice the size of the star in the home
+   picture. Soft "starshine": the star stays still, its halo breathes, two small glints grow, turn and
+   fade in turn. Nothing moves with "reduce motion". */
+.nv-sparkle {
+  display: inline-block;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin-inline-start: 0.25rem;
+  vertical-align: -0.35rem;
+  overflow: visible;
+}
+
+.nv-sparkle__star,
+.nv-sparkle__glint {
+  fill: var(--color-yellow);
+}
+
+.nv-sparkle__glint {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.nv-sparkle__halo {
+  fill: var(--color-yellow);
+  opacity: 0.12;
+  filter: blur(3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nv-sparkle__halo {
+    animation: nv-halo 4s ease-in-out infinite alternate;
+  }
+
+  .nv-sparkle__glint {
+    animation: nv-glint 4s ease-in-out infinite;
+  }
+
+  .nv-sparkle__glint--late {
+    animation-delay: 2s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-sparkle__glint {
+    opacity: 1;
+  }
+}
+
+@keyframes nv-halo {
+  to { opacity: 0.4; }
+}
+
+@keyframes nv-glint {
+  0%, 100% { opacity: 0; scale: 0.3; rotate: 0deg; }
+  25% { opacity: 1; scale: 1; rotate: 90deg; }
+  50% { opacity: 0; scale: 0.3; rotate: 180deg; }
+}

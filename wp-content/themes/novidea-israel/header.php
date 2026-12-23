@@ -42,7 +42,7 @@ $novidea_cta_label = get_theme_mod( 'novidea_header_cta_label' );
 						<?php foreach ( novidea_menu_items( 'primary' ) as $novidea_item ) : ?>
 							<?php $novidea_current = novidea_menu_item_is_current( $novidea_item ); ?>
 							<li class="nav-item">
-								<a class="nav-link<?php echo $novidea_current ? ' active' : ''; ?>" href="<?php echo esc_url( $novidea_item->url ); ?>"<?php echo novidea_aria_current( $novidea_current ); // phpcs:ignore WordPress.Security.EscapeOutput ?>><?php echo esc_html( $novidea_item->title ); ?></a>
+								<a class="nav-link<?php echo $novidea_current ? ' active' : ''; ?>" href="<?php echo esc_url( $novidea_item->url ); ?>"<?php echo novidea_aria_current( $novidea_current ); // phpcs:ignore WordPress.Security.EscapeOutput ?>><?php echo esc_html( $novidea_item->title ); ?><?php echo novidea_menu_sparkle( $novidea_item ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG. ?></a>
 							</li>
 						<?php endforeach; ?>
 					</ul>
