@@ -28,8 +28,6 @@
   --color-navy-50: #f7f5f2; /* warm white: subtle surface, standard cards */
   --color-navy-muted: #c4bfd9; /* secondary text on indigo, 9.7:1 */
   --color-yellow-600: #c8922a; /* hover of gold buttons; indigo text 6.2:1 */
-  --color-yellow-700: #9a6c18; /* deep gold: the header button with white text, 4.6:1 (owner, 23/12/2026) */
-  --color-yellow-800: #86600e; /* its hover: white text 5.7:1 */
   --color-yellow-50: #faf0da; /* soft gold: tint surface, tips and notices */
   /* Deep violet: links, secondary emphasis on light backgrounds (7.7:1 on white, 6.6:1 on soft lilac) */
   --color-violet: #4f3fb8;

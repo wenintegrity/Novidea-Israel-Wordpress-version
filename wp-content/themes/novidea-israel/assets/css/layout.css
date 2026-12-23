@@ -182,14 +182,14 @@
     margin-block-start: var(--space-8);
   }
 
-  /* Inside the navy panel the CTA keeps the header's deep gold with white text (owner, 23/12/2026) */
+  /* The CTA becomes primary-on-dark inside the navy panel */
   .site-nav__cta {
-    --bs-btn-color: var(--color-white);
-    --bs-btn-bg: var(--color-yellow-700);
-    --bs-btn-border-color: var(--color-yellow-700);
-    --bs-btn-hover-color: var(--color-white);
-    --bs-btn-hover-bg: var(--color-yellow-800);
-    --bs-btn-hover-border-color: var(--color-yellow-800);
+    --bs-btn-color: var(--color-navy);
+    --bs-btn-bg: var(--color-yellow);
+    --bs-btn-border-color: var(--color-yellow);
+    --bs-btn-hover-color: var(--color-navy);
+    --bs-btn-hover-bg: var(--color-yellow-600);
+    --bs-btn-hover-border-color: var(--color-yellow-600);
     min-block-size: 3rem;
   }
 }
@@ -362,8 +362,8 @@
 
 /* AI sparkle after the /ai menu item (novidea_menu_sparkle()): twice the size of the star in the home
    picture. Soft "starshine": the star stays still, its halo breathes, two small glints grow, turn and
-   fade in turn: four glows in about 5 s after load, then it rests (owner, 23/12/2026; no loop, so no
-   pause control is needed). Nothing moves with "reduce motion". */
+   fade in turn: four glows over about 7 s after load, then it rests for good (owner, 23/12/2026: 2 s longer
+   than the 5 s WCAG 2.2.2 guideline, by choice; no loop). Nothing moves with "reduce motion". */
 .nv-sparkle {
   display: inline-block;
   inline-size: 1.5rem;
@@ -390,15 +390,15 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .nv-sparkle__halo {
-    animation: nv-halo 1.25s ease-in-out 0.6s 4 alternate;
+    animation: nv-halo 1.75s ease-in-out 0.6s 4 alternate;
   }
 
   .nv-sparkle__glint {
-    animation: nv-glint 2.5s ease-in-out 0.6s 2;
+    animation: nv-glint 3.5s ease-in-out 0.6s 2;
   }
 
   .nv-sparkle__glint--late {
-    animation-delay: 1.85s;
+    animation-delay: 2.35s;
   }
 }
 

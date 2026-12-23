@@ -178,18 +178,18 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-btn-disabled-border-color: var(--color-grey-100);
 }
 
-/* accent: the main button (header "demo"): deep gold / white (4.6:1; hover 5.7:1). Owner, 23/12/2026: white
-   text (was gold / indigo); the gold is deeper so white text stays readable. One per screen. */
+/* accent: the main button (header "demo"): gold / indigo (7.9:1; hover 6.2:1). One per screen. White text on a
+   deeper gold was tried and undone (owner, 23/12/2026). */
 .btn-accent {
-  --bs-btn-color: var(--color-white);
-  --bs-btn-bg: var(--color-yellow-700);
-  --bs-btn-border-color: var(--color-yellow-700);
-  --bs-btn-hover-color: var(--color-white);
-  --bs-btn-hover-bg: var(--color-yellow-800);
-  --bs-btn-hover-border-color: var(--color-yellow-800);
-  --bs-btn-active-color: var(--color-white);
-  --bs-btn-active-bg: var(--color-yellow-800);
-  --bs-btn-active-border-color: var(--color-yellow-800);
+  --bs-btn-color: var(--color-navy);
+  --bs-btn-bg: var(--color-yellow);
+  --bs-btn-border-color: var(--color-yellow);
+  --bs-btn-hover-color: var(--color-navy);
+  --bs-btn-hover-bg: var(--color-yellow-600);
+  --bs-btn-hover-border-color: var(--color-yellow-600);
+  --bs-btn-active-color: var(--color-navy);
+  --bs-btn-active-bg: var(--color-yellow-600);
+  --bs-btn-active-border-color: var(--color-yellow-600);
   --bs-btn-disabled-color: var(--color-grey-700);
   --bs-btn-disabled-bg: var(--color-grey-100);
   --bs-btn-disabled-border-color: var(--color-grey-100);
