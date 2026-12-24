@@ -50,7 +50,7 @@ if ( ! bg ) {
 const shapes = readFileSync( join( root, 'wp-content/themes/novidea-israel/assets/images/logo-shapes.svg' ), 'utf8' );
 const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0}
 .c{position:relative;width:1600px;height:840px;overflow:hidden;background:url("${ pathToFileURL( bg ).href }") 70% 55%/cover no-repeat}
-.l{position:absolute;left:150px;top:50%;width:440px;transform:translateY(-50%)}.logo__wordmark{fill:#0f1238}.logo__mark{fill:#dea73a}</style></head>
+.l{position:absolute;left:150px;top:50%;width:440px;transform:translateY(-50%)}.logo__wordmark{fill:#181340}.logo__mark{fill:#f5c12f}</style></head>
 <body><div class="c"><svg class="l" viewBox="0 0 1398.33333 462.8661">${ shapes }</svg></div></body></html>`;
 const tmp = join( dirname( out ), '.blog-image-card.html' );
 writeFileSync( tmp, html );

@@ -51,5 +51,5 @@ In wp-admin: Media → Add new, then set it as the post's featured image. Alt te
 scene, for example "איור: בניין משרדים ומגן עם סימן וי, לצד מסמכים ותיקייה". Log the upload in
 `docs/content-log.md`.
 
-The logo on the card uses the logo gold `#DEA73A`. When the recoloured logo arrives, update
-`logo-shapes.svg` and the `.logo__mark` colour in the script together.
+The logo on the card uses the logo colours (mark `#F5C12F`, wordmark `#181340`, since 24/12/2026). If the logo
+changes again, update `logo-shapes.svg`, the `--color-logo-*` tokens and the colours in the script together.

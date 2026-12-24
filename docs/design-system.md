@@ -81,7 +81,7 @@ The owner replaced the brand-book colors on the site with the lilac and gold pal
 - **Lead banner** ("מוכנים להוביל…"): lilac (`surface-sky`), no longer yellow, so gold stays for small highlights.
 - **Icons** (`assets/icons/*.png`): recolored from yellow and navy to gold and indigo with an exact color map (anti-aliasing kept).
 - **Interactive demos and the HubSpot form:** the same hex values.
-- **Logo and favicons (owner, 22/12/2026):** the mark is gold `#DEA73A` (`--color-logo-yellow`), the wordmark stays the brand navy `#0F1238` (`--color-logo-navy`, white on dark). Same paths, only fills change. favicon.ico (16, 32, 48), icon-192.png and apple-touch-icon.png (on white) and the logo PNG used in structured data come from the owner's gold files.
+- **Logo and favicons (owner, 24/12/2026; until then mark `#DEA73A`, wordmark `#0F1238`):** the mark is gold `#F5C12F` (`--color-logo-yellow`), the wordmark navy `#181340` (`--color-logo-navy`, white on dark). Same paths, only fills change. favicon.ico (16, 32, 48), icon-192.png and apple-touch-icon.png (transparent) and the logo PNG used in structured data come from the owner's files; the logo in the share image (`og/novidea-share.jpg`) was recoloured to match.
 - **Not changed:** the hero and page-header pictures and the link-preview image (og/novidea-share.jpg), whose artwork has the old yellow until new exports replace them.
 
 ### 3.1 Brand palette (from the brand book)

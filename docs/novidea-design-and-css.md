@@ -57,8 +57,8 @@ The palette is "lilac and gold": deep indigo, gold, lilac, dusty blue and brick 
   --color-red-800: #a83434;   /* red hover (white text 6.6:1) */
 
   /* Logo only, as delivered: never use elsewhere */
-  --color-logo-yellow: #dea73a;
-  --color-logo-navy: #0f1238;
+  --color-logo-yellow: #f5c12f;
+  --color-logo-navy: #181340;
 }
 ```
 
