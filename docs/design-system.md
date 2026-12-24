@@ -686,7 +686,6 @@ Theme `assets/css/blog.css`, loaded on blog pages only. Tokens and logical prope
 - **Post top:** breadcrumbs, category link (violet), H1 (balanced, max 48rem), meta line (published, updated, by) in `--text-sm` grey.
 - **Post picture:** full container width, `--radius-card`, eager and high priority (LCP).
 - **"In short" box, key facts, contents list:** removed 24/12/2026 (classic SEO, seo.md §10).
-- **Contents:** white bordered card; from lg a 16rem side column, sticky under the header.
 - **Text:** `--measure` wide; H2 with scroll margin for the sticky header; tables with hairline cells and a lilac-100 header row, scrolling in their own box; quotes with a lilac inline-start border.
 - **Quotes** (core Quote and Pullquote blocks): lilac-100 card, `--radius-card`; a gold decorative quote mark (`\201D`, Georgia, empty alt text) as in the quote carousel (§10.25); the words at `--text-body-lg`, with straight Hebrew quotation marks from CSS around the whole quote (editors don't type them); the citation after a 4px red bar at the inline-start, the name bold and navy, the role below in `--text-sm` secondary.
 - **End:** "About the author" on yellow-50; sources as a small numbered list.
