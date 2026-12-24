@@ -16,7 +16,7 @@
  *      Thread activity strip, RTL recipient fields ("מאת", "אל", "נושא"), rich-text
  *      body with Novidea AI assist buttons ("תגובה בעזרת AI", "שפר טקסט"), and Send/Cancel.
  *    - Framing & Theme: Responsive 100% fill on crisp #FFFFFF Light Mode canvas,
- *      re-skinned in Novidea Deep Navy (#1A1440), Signature Yellow (#DDA63A),
+ *      re-skinned in Novidea Deep Navy (#1A1440), Signature Yellow (#F5C131),
  *      Lilac (#AFA3FF, was Sky Blue #7FB6D6), and sparing Coral Red (#C23F3F) accents.
  *
  * 2. Internal Motion Strategy:
@@ -45,7 +45,7 @@ const COL = {
   navy: '#1A1440',
   navySoft: 'rgba(26, 20, 64, 0.06)',
   navyBorder: 'rgba(26, 20, 64, 0.10)',
-  yellow: '#DDA63A',
+  yellow: '#F5C131',
   sky: '#AFA3FF',
   coral: '#C23F3F',
   grey: '#A7A9AC',

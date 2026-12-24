@@ -10,7 +10,7 @@
  *    - Language & Direction: Native Hebrew RTL detected across all 3 screenshots.
  *      Client summary, tabs, KPI rows, charts, and tables follow strict right-to-left order.
  *    - Theme Mode: Crisp Light Mode (#FFFFFF canvas, #F8F9FA / #EEF2F6 surfaces,
- *      #1A1440 Deep Navy headers/frames, #DDA63A Signature Yellow KPI highlights,
+ *      #1A1440 Deep Navy headers/frames, #F5C131 Signature Yellow KPI highlights,
  *      #AFA3FF Lilac (was #7FB6D6 Sky Blue) active indicators & data bars, #C23F3F Coral Red alert/delta accents).
  *    - Responsive Fill (100%): Proportional scaling from a 1200x760 reference layout to any
  *      windowWidth x windowHeight viewport via min() aspect-preserving scale + centered framing.
@@ -28,7 +28,7 @@
  *    - Outer App Shell:   [24, 20, 1152, 720]
  *    - Top Header & Tabs: [44, 34, 1112, 126] (Profile RTL right, Filter center, Actions left)
  *    - Step 1 Charts:     [44, 174, 1112, 194] (3 equal RTL cards: סוג מוצר, הרכב הנכסים, מדדי חשיפה)
- *    - Step 1 KPI Row:    [44, 384, 1112, 122] (6 cards RTL, far-left #DDA63A Total card)
+ *    - Step 1 KPI Row:    [44, 384, 1112, 122] (6 cards RTL, far-left #F5C131 Total card)
  *    - Step 1 Table:      [44, 522, 1112, 168] (Collapsible pension table with clickable row)
  *    - Step 2 KPI Row:    [44, 174, 1112, 132] (7 cards RTL, far-left #1A1440/#7FB6D6 Projected card)
  *    - Step 2 Tables:     [44, 324, 1112, 366] (2 collapsible coverage tables)
@@ -44,7 +44,7 @@ const COL_BG = '#FFFFFF';
 const COL_SURFACE = '#F8F9FA';
 const COL_SURFACE_ALT = '#EEF2F6';
 const COL_NAVY = '#1A1440';
-const COL_YELLOW = '#DDA63A';
+const COL_YELLOW = '#F5C131';
 const COL_BLUE = '#AFA3FF';
 const COL_BLUE_DEEP = '#1D74C6';
 const COL_RED = '#C23F3F';
@@ -599,7 +599,7 @@ function drawStep1Assets(alphaScale, now) {
     text(item.pctText, xs[2] + 16, ey + 6);
   }
 
-  // --- ROW 2: 6 KPI CARDS (RTL, far-left Signature Yellow #DDA63A) ---
+  // --- ROW 2: 6 KPI CARDS (RTL, far-left Signature Yellow #F5C131) ---
   let kpiY = 382;
   let kpiH = 114;
   let kpiGap = 14;
@@ -613,9 +613,9 @@ function drawStep1Assets(alphaScale, now) {
     });
 
     if (k.highlight) {
-      stroke(hov ? COL_NAVY : 'rgba(221,166,58,0.9)');
+      stroke(hov ? COL_NAVY : 'rgba(245, 193, 49,0.9)');
       strokeWeight(hov ? 1.8 : 1);
-      fill(221, 166, 58, 255 * a);
+      fill(245, 193, 49, 255 * a);
     } else {
       stroke(hov ? COL_BLUE : COL_BORDER);
       strokeWeight(hov ? 1.6 : 1);

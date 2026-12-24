@@ -65,9 +65,9 @@ The owner replaced the brand-book colors on the site with the lilac and gold pal
 | `--color-navy-200` | `#D5D7E3` | `#DCD8E6` | Borders |
 | `--color-navy-50` | `#F4F5F9` | `#F7F5F2` | Warm white (subtle surface, standard cards) |
 | `--color-navy-muted` | `#C3C4CD` | `#C4BFD9` | Secondary text on indigo (9.7:1) |
-| `--color-yellow` | `#FDD011` | `#DDA63A` | Gold (main button, title bars, icon fills) |
-| `--color-yellow-600` | `#E6BC00` | `#C8922A` | Gold hover (indigo text 6.2:1) |
-| `--color-yellow-50` | `#FFF8D6` | `#FAF0DA` | Soft gold (tint surface, notices) |
+| `--color-yellow` | `#FDD011` | `#F5C131` | Gold (buttons, icon fills; owner 24/12/2026, was `#DDA63A`). Indigo text 10.3:1; never white text (1.7:1) or gold text on white |
+| `--color-yellow-600` | `#E6BC00` | `#E0A91B` | Gold hover (indigo text 8.1:1) |
+| `--color-yellow-50` | `#FFF8D6` | `#FDF3D6` | Soft gold (tint surface, notices; grey-700 text 6.6:1) |
 | `--color-lilac-100` | 35% lilac on white | `#EEEBFF` | Soft lilac (highlighted cards) |
 | `--color-violet` | — | `#4F3FB8` | Deep violet (links on light surfaces) |
 | `--color-sky` | `#61C2EE` | `#7FB6D6` | Dusty blue (charts and demos only) |
@@ -75,7 +75,7 @@ The owner replaced the brand-book colors on the site with the lilac and gold pal
 | `--color-grey-700` | `#5E6066` | `#55565F` | Text grey |
 
 
-- **Main button** (`btn-accent`, the header "לתיאום הדגמה"): gold with indigo text (white text on a deeper gold was tried and undone, owner 23/12/2026). Other buttons are brick red (owner, 22/12/2026, an exception to the palette's "red for errors only"): `btn-primary` red with white text (5.2:1), hover `--color-red-800` #A83434 (6.6:1); `btn-outline-primary` red border and text; on hover and press both buttons turn the same dark red #A83434 with white text; the HubSpot submit button matches.
+- **Main button** (`btn-accent`, the header "לתיאום הדגמה"): gold with indigo text (white text on a deeper gold was tried and undone, owner 23/12/2026). All buttons are gold since 24/12/2026 (owner; they were brick red with white text): `btn-primary` gold with indigo text (10.3:1), hover `--color-yellow-600` #E0A91B (8.1:1); `btn-outline-primary` gold border with indigo text, filled gold on hover; the HubSpot submit button matches. The logo keeps its own gold (`--color-logo-yellow` #DEA73A).
 - **Separator lines are brick red too** (owner, 22/12/2026): the bar under section titles (`.title-accent`) and the 4 px side edge of quotes. Link cards, the lead form card and the location card have the /solution gradient border instead (owner, 23/12/2026). The lead form's consent notice keeps its gold edge, because a red edge there means an error.
 - **Links:** deep violet on light surfaces, indigo on hover; lilac on indigo.
 - **Lead banner** ("מוכנים להוביל…"): lilac (`surface-sky`), no longer yellow, so gold stays for small highlights.
