@@ -14,9 +14,9 @@
 
   /* Logo file colors (assets/images/logo-shapes.svg). The mark's gold differs slightly from the
      palette gold; logo-only, never used elsewhere. */
-  /* Gold logo (owner, 22/12/2026): mark #dea73a, wordmark the brand navy #0f1238 (not the site indigo). */
-  --color-logo-yellow: #dea73a;
-  --color-logo-navy: #0f1238;
+  /* Logo (owner's files, 24/12/2026; was mark #dea73a, wordmark #0f1238): mark #f5c12f, wordmark #181340. */
+  --color-logo-yellow: #f5c12f;
+  --color-logo-navy: #181340;
 
   /* Derived colors */
   --color-white: #fff;
