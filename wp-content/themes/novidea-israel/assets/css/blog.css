@@ -252,7 +252,7 @@
   block-size: auto;
 }
 
-/* One reading column; from lg the contents list sits beside it and stays in view */
+/* One reading column */
 .blog-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -262,94 +262,6 @@
 
 .blog-layout > * {
   max-inline-size: var(--measure);
-}
-
-@media (min-width: 992px) {
-  .blog-layout--toc {
-    grid-template-columns: minmax(0, 1fr) 16rem;
-    column-gap: var(--space-16);
-  }
-
-  .blog-layout--toc > * {
-    grid-column: 1;
-  }
-
-  .blog-layout--toc .blog-toc {
-    position: sticky;
-    inset-block-start: calc(var(--header-height) + var(--space-6));
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    align-self: start;
-  }
-}
-
-/* "In short": the direct answer, the block answer engines quote */
-.blog-answer {
-  padding: var(--space-6);
-  border-inline-start: 4px solid var(--color-yellow);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-lilac-100);
-}
-
-.blog-answer h2 {
-  margin-block-end: var(--space-3);
-}
-
-.blog-facts {
-  margin-block-start: var(--space-6);
-}
-
-.blog-facts h2 {
-  margin-block-end: var(--space-3);
-}
-
-.blog-facts dl {
-  display: grid;
-  margin: 0;
-  border-block-start: var(--border-thin) solid var(--color-grey-100);
-}
-
-.blog-facts dl > div {
-  display: grid;
-  grid-template-columns: minmax(8rem, 1fr) 2fr;
-  gap: var(--space-4);
-  padding-block: var(--space-3);
-  border-block-end: var(--border-thin) solid var(--color-grey-100);
-}
-
-.blog-facts dt {
-  font-weight: 600;
-}
-
-.blog-facts dd {
-  margin: 0;
-}
-
-/* Contents */
-.blog-toc {
-  padding: var(--space-6);
-  border: var(--border-thin) solid var(--color-grey-100);
-  border-radius: var(--radius-card);
-  background-color: var(--color-white);
-}
-
-.blog-toc__title {
-  margin-block-end: var(--space-3);
-  font-size: var(--text-body);
-  line-height: var(--leading-body);
-}
-
-.blog-toc ol {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding-inline-start: var(--space-5);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-}
-
-.blog-toc a {
-  color: var(--color-navy);
 }
 
 /* The post text, written in the editor with core blocks */
@@ -483,22 +395,9 @@
   background-color: var(--color-lilac-100);
 }
 
-/* After the text: questions and answers, the author, the sources */
+/* After the text: the author, the sources */
 .blog-layout__end > * + * {
   margin-block-start: var(--space-10);
-}
-
-.blog-faq h2 {
-  margin-block-end: var(--space-6);
-}
-
-.blog-faq__item {
-  padding-block: var(--space-5);
-  border-block-start: var(--border-thin) solid var(--color-grey-100);
-}
-
-.blog-faq__item h3 {
-  margin-block-end: var(--space-2);
 }
 
 .blog-author {
