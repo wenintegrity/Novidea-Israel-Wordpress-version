@@ -29,7 +29,7 @@ English versions (`/en/…`) are planned; there are no English pages yet. In Wor
 
 ## Navigation
 
-**Header** (menu location `primary`): logo → `/` · הפלטפורמה → `/solution` (until 22/11/2026: הבעיה והפתרון) · יכולות ליבה → `/capabilities` · למה נובידאה? → `/why-novidea` · המטה בישראל → `/israel` · button **לתיאום הדגמה** → `/contact` (label and page set in Appearance → Customize → "Novidea: shared content"). The current page is marked with `aria-current="page"`.
+**Header** (menu location `primary`): logo → `/` · הפלטפורמה → `/solution` (until 22/11/2026: הבעיה והפתרון) · יכולות ליבה → `/capabilities` · למה נובידאה? → `/why-novidea` · המטה בישראל → `/israel` · בלוג → `/blog` (added 24/12/2026; one item, no category sub-items, owner's decision) · button **לתיאום הדגמה** → `/contact` (label and page set in Appearance → Customize → "Novidea: shared content"). The current page is marked with `aria-current="page"`.
 
 **Footer** (menu location `footer`): עמוד הבית plus the same links, and a legal row: מדיניות פרטיות · הגדרות עוגיות (opens the cookie settings). The הצהרת נגישות link returns with the page.
 
@@ -43,7 +43,9 @@ Owner's decisions, 24/12/2026: addresses `/blog/<post>`, categories under `/blog
 - **Slugs:** English, set by hand in the post editor (a Hebrew title would make a %-encoded address; the editor panel warns).
 - **Breadcrumbs:** עמוד הבית / בלוג / <category> / <post>, visible and as BreadcrumbList.
 - **Search:** the list and each category are `noindex` while they have no published post, and an empty category stays out of `sitemap.xml`. Published posts are in `sitemap.xml` unless marked noindex.
-- **Menus:** not linked from the header or footer yet. When the first posts are live, add בלוג → `/blog` to `primary` and/or `footer` (Appearance → Menus, custom link).
+- **Menus:** בלוג → `/blog` in `primary` (last item) and in `footer` (before "השאירו פרטים"), since 24/12/2026. Categories are reached from the chips on `/blog`, not from the menu.
+- **Category chips:** real links to `/blog/category/<slug>`; with JavaScript they swap the cards in place with the same animation as the /capabilities filter (theme `assets/js/blog-filter.js`), updating the address, so each category keeps its own URL.
+- **Order:** newest first by publication date. Republished posts keep the original date.
 - **Address change risk:** the addresses are in code (`includes/blog.php`). Changing them after posts are shared needs 301 redirects.
 
 ## Language switcher

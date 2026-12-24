@@ -4,6 +4,10 @@
  * category links, the post cards and paging. The blog post type and its categories come from the Novidea
  * Blocks plugin (includes/blog.php); the page is noindex while it has no post (includes/seo.php).
  *
+ * The category links are real links. assets/js/blog-filter.js turns them into an animated filter: it
+ * loads the chosen page and swaps the cards in place (li[data-post-id] pairs the cards of both pages),
+ * and the status line below reads out the result (data-announce).
+ *
  * @package novidea-israel
  */
 
@@ -14,6 +18,13 @@ $novidea_title       = $novidea_is_category ? single_term_title( '', false ) : n
 $novidea_intro       = novidea_blog_archive_description();
 $novidea_categories  = novidea_blog_categories();
 $novidea_current     = $novidea_is_category ? get_queried_object_id() : 0;
+$novidea_found       = (int) $GLOBALS['wp_query']->found_posts;
+$novidea_announce    = sprintf(
+	/* translators: 1: blog or category name, 2: number of posts. Read out by screen readers after a category is chosen. */
+	_n( '%1$s: %2$s post', '%1$s: %2$s posts', $novidea_found, 'novidea-israel' ),
+	$novidea_title,
+	number_format_i18n( $novidea_found )
+);
 ?>
 <section class="blog-hero" aria-labelledby="page-title">
 	<div class="container">
@@ -32,6 +43,7 @@ $novidea_current     = $novidea_is_category ? get_queried_object_id() : 0;
 					<?php endforeach; ?>
 				</ul>
 			</nav>
+			<p class="visually-hidden" role="status" data-blog-status data-announce="<?php echo esc_attr( $novidea_announce ); ?>"></p>
 		<?php endif; ?>
 	</div>
 </section>
@@ -44,7 +56,7 @@ $novidea_current     = $novidea_is_category ? get_queried_object_id() : 0;
 				while ( have_posts() ) :
 					the_post();
 					?>
-					<li><?php novidea_blog_card( get_post(), 'h2' ); ?></li>
+					<li data-post-id="<?php the_ID(); ?>"><?php novidea_blog_card( get_post(), 'h2' ); ?></li>
 				<?php endwhile; ?>
 			</ul>
 			<?php

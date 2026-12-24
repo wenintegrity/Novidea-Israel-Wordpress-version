@@ -63,5 +63,6 @@ return array(
 		'Sources' => 'מקורות',
 		'(opens in a new tab)' => '(נפתח בכרטיסייה חדשה)',
 		'More from the blog' => 'עוד מהבלוג',
+		'%1$s: %2$s post' => '%1$s: פוסט אחד' . "\0" . '%1$s: %2$s פוסטים',
 	),
 );
