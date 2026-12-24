@@ -8,7 +8,7 @@
      brand book (July 2022) so components don't change: navy = deep indigo, yellow = gold, sky = dusty
      blue, red = brick red. Brand book values: navy #101338, yellow #fdd011, sky #61c2ee, red #ed4443. */
   --color-navy: #1a1440;
-  --color-yellow: #dda63a;
+  --color-yellow: #f5c131; /* gold (owner, 24/12/2026; was #dda63a): indigo text 10.3:1, never white text (1.7:1) */
   --color-sky: #7fb6d6; /* charts and diagrams only */
   --color-red: #c23f3f; /* errors and warnings only */
 
@@ -25,8 +25,8 @@
   --color-navy-200: #dcd8e6; /* borders */
   --color-navy-50: #f7f5f2; /* warm white: subtle surface, standard cards */
   --color-navy-muted: #c4bfd9; /* secondary text on indigo, 9.7:1 */
-  --color-yellow-600: #c8922a; /* hover of gold buttons; indigo text 6.2:1 */
-  --color-yellow-50: #faf0da; /* soft gold: tint surface, tips and notices */
+  --color-yellow-600: #e0a91b; /* hover of gold buttons; indigo text 8.1:1 */
+  --color-yellow-50: #fdf3d6; /* soft gold: tint surface, tips and notices; grey-700 text 6.6:1 */
   /* Deep violet: links, secondary emphasis on light backgrounds (7.7:1 on white, 6.6:1 on soft lilac) */
   --color-violet: #4f3fb8;
   /* Lilac (owner, 22/12/2026): replaces pale yellow on feature cards and the hero glow. Navy text only

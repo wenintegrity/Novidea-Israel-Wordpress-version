@@ -140,24 +140,24 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .btn .icon { inline-size: 1.25em; block-size: 1.25em; }
 
-/* primary: brick red / white (5.2:1; hover 6.6:1). Owner, 22/12/2026: was indigo. */
+/* primary: gold / indigo (10.3:1; hover 8.1:1). Owner, 24/12/2026: was brick red with white text. */
 .btn-primary {
-  --bs-btn-color: var(--color-white);
-  --bs-btn-bg: var(--color-red);
-  --bs-btn-border-color: var(--color-red);
-  --bs-btn-hover-color: var(--color-white);
-  --bs-btn-hover-bg: var(--color-red-800);
-  --bs-btn-hover-border-color: var(--color-red-800);
-  --bs-btn-active-color: var(--color-white);
-  --bs-btn-active-bg: var(--color-red-800);
-  --bs-btn-active-border-color: var(--color-red-800);
+  --bs-btn-color: var(--color-navy);
+  --bs-btn-bg: var(--color-yellow);
+  --bs-btn-border-color: var(--color-yellow);
+  --bs-btn-hover-color: var(--color-navy);
+  --bs-btn-hover-bg: var(--color-yellow-600);
+  --bs-btn-hover-border-color: var(--color-yellow-600);
+  --bs-btn-active-color: var(--color-navy);
+  --bs-btn-active-bg: var(--color-yellow-600);
+  --bs-btn-active-border-color: var(--color-yellow-600);
   --bs-btn-disabled-color: var(--color-grey-700);
   --bs-btn-disabled-bg: var(--color-grey-100);
   --bs-btn-disabled-border-color: var(--color-grey-100);
 }
 
-/* primary-on-dark and accent (the main button, header "demo", one per screen): gold / indigo (7.9:1;
-   hover 6.2:1). White text on a deeper gold was tried and undone (owner, 23/12/2026). */
+/* primary-on-dark and accent (the main button, header "demo", one per screen): gold / indigo (10.3:1;
+   hover 8.1:1). White text on a deeper gold was tried and undone (owner, 23/12/2026). */
 .btn-on-dark,
 .btn-accent {
   --bs-btn-color: var(--color-navy);
@@ -174,17 +174,17 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-btn-disabled-border-color: var(--color-grey-100);
 }
 
-/* outline: brick red border and text (5.2:1 on white). Hover and press match btn-primary: dark red
-   #a83434 with white text (6.6:1), so both buttons react the same way. Owner, 22/12/2026. */
+/* outline: gold border, indigo text (gold text on white would be 1.7:1). Hover and press fill with
+   gold, like btn-primary. Owner, 24/12/2026: was brick red. */
 .btn-outline-primary {
-  --bs-btn-color: var(--color-red);
-  --bs-btn-border-color: var(--color-red);
-  --bs-btn-hover-color: var(--color-white);
-  --bs-btn-hover-bg: var(--color-red-800);
-  --bs-btn-hover-border-color: var(--color-red-800);
-  --bs-btn-active-color: var(--color-white);
-  --bs-btn-active-bg: var(--color-red-800);
-  --bs-btn-active-border-color: var(--color-red-800);
+  --bs-btn-color: var(--color-navy);
+  --bs-btn-border-color: var(--color-yellow);
+  --bs-btn-hover-color: var(--color-navy);
+  --bs-btn-hover-bg: var(--color-yellow);
+  --bs-btn-hover-border-color: var(--color-yellow);
+  --bs-btn-active-color: var(--color-navy);
+  --bs-btn-active-bg: var(--color-yellow-600);
+  --bs-btn-active-border-color: var(--color-yellow-600);
   --bs-btn-disabled-color: var(--color-grey-700);
   --bs-btn-disabled-bg: transparent;
   --bs-btn-disabled-border-color: var(--color-grey-700);
