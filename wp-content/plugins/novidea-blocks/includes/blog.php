@@ -133,6 +133,21 @@ add_action(
 // Core posts are not used: the blog is its own post type. Hide them so nobody writes in the wrong place.
 add_action( 'admin_menu', static fn () => remove_menu_page( 'edit.php' ) );
 
+// The blog list and category pages: newest first by publication date (owner, 24/12/2026). WordPress
+// does this by default; set explicitly so a plugin or setting can't change it. Republished posts keep
+// the original publication date, so they sit where they first appeared.
+add_action(
+	'pre_get_posts',
+	static function ( WP_Query $query ): void {
+		if ( is_admin() || ! $query->is_main_query() ) {
+			return;
+		}
+		if ( $query->is_post_type_archive( NOVIDEA_BLOG_POST_TYPE ) || $query->is_tax( NOVIDEA_BLOG_TAXONOMY ) ) {
+			$query->set( 'orderby', array( 'date' => 'DESC', 'ID' => 'DESC' ) );
+		}
+	}
+);
+
 // No default category: a post without one simply has none, and the editor panel warns (src/aeo-panel.js).
 
 /** True on the blog list, a blog category or a blog post. */
@@ -230,6 +245,7 @@ function novidea_blog_related( int $post_id, int $count = 3 ): array {
 		'ignore_sticky_posts' => true,
 		'no_found_rows'       => true,
 		'post__not_in'        => array( $post_id ),
+		'orderby'             => array( 'date' => 'DESC', 'ID' => 'DESC' ),
 	);
 	if ( $category ) {
 		$related = get_posts(

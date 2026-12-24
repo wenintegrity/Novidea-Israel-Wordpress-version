@@ -227,6 +227,37 @@
   .site-nav__actions {
     margin-inline-start: auto;
   }
+
+  .site-header :is(.nav-link, .site-nav__actions .btn) {
+    white-space: nowrap;
+  }
+}
+
+/* Narrower desktops: tighter spacing so six menu items and the demo button fit on one line */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .site-header .navbar {
+    --bs-navbar-nav-link-padding-x: var(--space-4);
+  }
+
+  .site-header .navbar-nav {
+    gap: 0;
+    margin-inline-start: var(--space-8);
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .site-header .navbar {
+    --bs-navbar-nav-link-padding-x: var(--space-2);
+  }
+
+  .site-header .navbar-nav {
+    gap: 0;
+    margin-inline-start: var(--space-6);
+  }
+
+  .site-header .site-nav__actions .btn {
+    --bs-btn-padding-x: var(--space-4);
+  }
 }
 
 /* ---------- Footer (design-system.md §10.13) ---------- */
