@@ -138,7 +138,7 @@ const messages = {
 		'מה ההדגמה מציגה, בכמה מילים. אם ריק: תיאור ברירת המחדל של ההדגמה שנבחרה.',
 	// Blog post AEO panel (src/aeo-panel.js)
 	'Give the post an English address: Link (Slug) in the Post panel, e.g. colmobil-case-study.': 'כדאי לתת לפוסט כתובת באנגלית: "קישור" (Slug) בחלונית הפוסט, למשל colmobil-case-study.',
-	'Novidea: answers and author (AEO)': 'נובידאה: תשובות וכותב/ת (AEO)',
+	'Novidea: author and sources': 'נובידאה: כותב/ת ומקורות',
 	'%d words': '%d מילים',
 	'40–80 words that answer the question on their own, as if quoted out of context. Name who it is for and the outcome. Empty = no "In short" box.': '40–80 מילים שעונות על השאלה בפני עצמן, כאילו צוטטו בלי הקשר. כתבו למי זה מיועד ומה התוצאה. ריק = בלי תיבת "בקצרה".',
 	'short: aim for 40–80': 'קצר: כדאי 40–80',

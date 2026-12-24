@@ -351,7 +351,9 @@ Review monthly in the first quarter; update §3 with the queries people actually
 | Q9 | Who owns Search Console / Bing for the new domain, and who has DNS access? Which analytics tool (GA4 or HubSpot)? | Launch day and measurement |
 | Q10 | Approval of the default share image (logo + Hebrew line) | T-9. **Answered 23/12/2026:** the owner chose the home hero dashboard beside the logo (1200×630, with a `?ver` file-time stamp so caches refresh) |
 
-## 10. AEO / GEO on the blog (24/12/2026)
+## 10. AEO / GEO on the blog (24/12/2026, withdrawn the same day)
+
+**Update 24/12/2026:** the owner chose classic SEO for the blog instead: title, meta description and links. The "In short" answer box, key facts, the contents list ("בעמוד הזה"), the FAQ and its FAQPage schema were removed from the posts and from the editor panel. What stays: BlogPosting, BreadcrumbList and CollectionPage, author and sources (citation), dates, canonical (including "Originally published at"), the sitemap and the AI search bots in robots.txt. Each post gets a written meta description (≤ 155); without one, the excerpt is used. The rest of this section is the record of what was built first.
 
 The owner chose to apply the Novidea AEO / GEO guide (from the Novidea Global 2027 project: `docs/knowledge/aeo-geo-page-structure.md` and `docs/aeo-geo-structure.md` there) to **blog pages only**. Built in the plugin (`includes/blog.php`, `includes/aeo.php`, `includes/seo.php`) and the theme (`single-novidea_post.php`, `template-parts/blog-list.php`). Simpler than the Global site: no switch grid; each block shows when its field is filled in.
 

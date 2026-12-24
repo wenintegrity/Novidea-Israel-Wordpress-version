@@ -1,7 +1,9 @@
 <?php
 /**
- * AEO / GEO on blog posts only (owner, 24/12/2026), after the Novidea guide "AEO / GEO page structure"
- * (docs/seo.md §10). Every field is optional: a block shows on the post only when it has content.
+ * Blog post fields (author, sources, original publication). The blog follows classic SEO (owner,
+ * 24/12/2026): title, meta description, links. The AI-answer blocks (question, direct answer, key facts,
+ * FAQ, contents list) were removed from the posts the same day; their meta stays registered so saved
+ * values aren't lost, but nothing shows or edits them.
  *
  * Post meta of a blog post, edited in the "Novidea: answers and author (AEO)" panel (src/aeo-panel.js):
  *   _novidea_aeo_question     the reader's question, the heading of the "In short" box
@@ -211,9 +213,6 @@ function novidea_aeo_content( ?int $post_id = null ): array {
 function novidea_aeo_description( int $post_id ): string {
 	$text = trim( (string) get_post_meta( $post_id, '_novidea_seo_description', true ) );
 	if ( '' === $text ) {
-		$text = novidea_aeo_data( $post_id )['answer'];
-	}
-	if ( '' === $text ) {
 		$text = trim( wp_strip_all_tags( get_the_excerpt( $post_id ) ) );
 	}
 	$text = (string) preg_replace( '/\s+/u', ' ', $text );
@@ -349,24 +348,6 @@ function novidea_blog_json_ld_nodes( string $url, string $org_id, string $site_i
 
 	$nodes = array( $webpage, $article, $breadcrumb );
 
-	if ( $data['faq'] ) {
-		$nodes[] = array(
-			'@type'      => 'FAQPage',
-			'@id'        => $url . '#faq',
-			'isPartOf'   => array( '@id' => $url . '#webpage' ),
-			'mainEntity' => array_map(
-				static fn ( $item ) => array(
-					'@type'          => 'Question',
-					'name'           => $item[0],
-					'acceptedAnswer' => array(
-						'@type' => 'Answer',
-						'text'  => $item[1],
-					),
-				),
-				$data['faq']
-			),
-		);
-	}
 	return $nodes;
 }
 

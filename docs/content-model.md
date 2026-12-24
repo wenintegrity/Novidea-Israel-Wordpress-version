@@ -74,6 +74,8 @@ A blog post is the post type `novidea_post` (plugin `includes/blog.php`): title 
 
 | Field (meta key) | Shown as | Rules |
 |---|---|---|
+> **24/12/2026:** the next four fields (question, direct answer, key facts, FAQ) and the contents list are no longer shown or edited (classic SEO, docs/seo.md §10). Their saved values stay in the database.
+
 | Question (`_novidea_aeo_question`) | heading of the "In short" box (empty: "בקצרה") | as a reader would ask it |
 | Direct answer (`_novidea_aeo_answer`) | "In short" box under the title; also the meta description fallback | 40–80 words, makes sense quoted alone (the panel counts words) |
 | Key facts (`_novidea_aeo_facts`) | "עובדות מרכזיות" list | one `Label: value` per line, verified only |

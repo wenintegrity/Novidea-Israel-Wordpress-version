@@ -1,15 +1,12 @@
 <?php
 /**
- * A blog post (/blog/<slug>), laid out for readers and for AI answer engines (docs/seo.md §10, the
- * Novidea "AEO / GEO page structure" guide), top to bottom:
+ * A blog post (/blog/<slug>), top to bottom (classic SEO: title, description, links; owner, 24/12/2026):
  *   breadcrumbs · category · H1 (the post title) · published / updated date · author
  *   the post picture
- *   "In short": the question and its 40–80 word direct answer · key facts
- *   contents (from the post's H2s, 3 or more; beside the text on wide screens)
  *   the post content (written in the editor)
- *   questions and answers · about the author · sources
+ *   about the author · sources
  *   more from the blog · the shared lead banner (the one call to action)
- * Every AEO block is optional and shows only when its field is filled in (plugin, includes/aeo.php).
+ * The author and sources show only when their fields are filled in (plugin, includes/aeo.php).
  *
  * @package novidea-israel
  */
@@ -89,61 +86,13 @@ while ( have_posts() ) :
 		<?php endif; ?>
 
 		<div class="container">
-			<div class="blog-layout<?php echo $novidea_content['toc'] ? ' blog-layout--toc' : ''; ?>">
-				<?php if ( '' !== $novidea_aeo['answer'] || $novidea_aeo['facts'] ) : ?>
-					<div class="blog-layout__intro">
-						<?php if ( '' !== $novidea_aeo['answer'] ) : ?>
-							<section class="blog-answer" aria-labelledby="blog-answer-title">
-								<h2 id="blog-answer-title" class="h4"><?php echo esc_html( '' !== $novidea_aeo['question'] ? $novidea_aeo['question'] : __( 'In short', 'novidea-israel' ) ); ?></h2>
-								<p class="lead-nv mb-0"><?php echo esc_html( $novidea_aeo['answer'] ); ?></p>
-							</section>
-						<?php endif; ?>
-
-						<?php if ( $novidea_aeo['facts'] ) : ?>
-							<section class="blog-facts" aria-labelledby="blog-facts-title">
-								<h2 id="blog-facts-title" class="h4"><?php esc_html_e( 'Key facts', 'novidea-israel' ); ?></h2>
-								<dl>
-									<?php foreach ( $novidea_aeo['facts'] as list( $novidea_label, $novidea_value ) ) : ?>
-										<div>
-											<dt><?php echo esc_html( $novidea_label ); ?></dt>
-											<dd><?php echo esc_html( $novidea_value ); ?></dd>
-										</div>
-									<?php endforeach; ?>
-								</dl>
-							</section>
-						<?php endif; ?>
-					</div>
-				<?php endif; ?>
-
-				<?php if ( $novidea_content['toc'] ) : ?>
-					<nav class="blog-toc" aria-labelledby="blog-toc-title">
-						<h2 id="blog-toc-title" class="blog-toc__title"><?php esc_html_e( 'On this page', 'novidea-israel' ); ?></h2>
-						<ol>
-							<?php foreach ( $novidea_content['toc'] as list( $novidea_anchor, $novidea_text ) ) : ?>
-								<li><a href="#<?php echo esc_attr( $novidea_anchor ); ?>"><?php echo esc_html( $novidea_text ); ?></a></li>
-							<?php endforeach; ?>
-						</ol>
-					</nav>
-				<?php endif; ?>
-
+			<div class="blog-layout">
 				<div class="blog-content">
 					<?php echo $novidea_content['html']; // phpcs:ignore WordPress.Security.EscapeOutput -- the_content output, filtered by WordPress. ?>
 				</div>
 
-				<?php if ( $novidea_aeo['faq'] || ( '' !== $novidea_author['name'] && '' !== $novidea_author['bio'] ) || $novidea_aeo['sources'] ) : ?>
+				<?php if ( ( '' !== $novidea_author['name'] && '' !== $novidea_author['bio'] ) || $novidea_aeo['sources'] ) : ?>
 					<div class="blog-layout__end">
-						<?php if ( $novidea_aeo['faq'] ) : ?>
-							<section class="blog-faq" aria-labelledby="blog-faq-title">
-								<h2 id="blog-faq-title"><?php esc_html_e( 'Questions and answers', 'novidea-israel' ); ?></h2>
-								<?php foreach ( $novidea_aeo['faq'] as list( $novidea_q, $novidea_a ) ) : ?>
-									<div class="blog-faq__item">
-										<h3 class="h4"><?php echo esc_html( $novidea_q ); ?></h3>
-										<p class="mb-0"><?php echo esc_html( $novidea_a ); ?></p>
-									</div>
-								<?php endforeach; ?>
-							</section>
-						<?php endif; ?>
-
 						<?php if ( '' !== $novidea_author['name'] && '' !== $novidea_author['bio'] ) : ?>
 							<section class="blog-author" aria-labelledby="blog-author-title">
 								<h2 id="blog-author-title" class="h4"><?php esc_html_e( 'About the author', 'novidea-israel' ); ?></h2>
