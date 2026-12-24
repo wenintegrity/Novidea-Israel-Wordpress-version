@@ -205,6 +205,8 @@ Only code travels this way. Content (pages, menus, Customizer text, media) is in
 
 If a page looks wrong after a change, turn off the last option, purge, and check again.
 
+**Blog cache purge (automatic).** Breeze alone misses the blog list and category pages when a post is created already published, or when its category changes. The plugin's `includes/cache.php` fills that gap: when a blog post is published, updated while published, unpublished or trashed, or when a blog category is created, edited or deleted, it asks Breeze to purge `/blog?breeze` at the end of the request. Cloudways treats that as a wildcard purge of `/blog.*`: the list, its pages, every post, every category page and the feed. Breeze queues it, so it can take up to a minute. Drafts and pages don't trigger it. Without Breeze it does nothing.
+
 ## 9. Operations (not built yet)
 
 Owner: WordPress ops. To fill in when hosting exists: backup schedule and restore steps, update policy (minor and security automatic; major and plugin updates on staging first), accounts and roles (marketing as Editor, few Administrators, 2FA), security headers, monitoring (uptime, PHP errors), and who to call.
