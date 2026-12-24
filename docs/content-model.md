@@ -81,6 +81,7 @@ A blog post is the post type `novidea_post` (plugin `includes/blog.php`): title 
 | Author name, role, bio, profile link (`_novidea_aeo_author_*`) | byline under the title, "על הכותב/ת" box, Person in the schema | a real person; empty = by Novidea |
 | Last reviewed (`_novidea_aeo_reviewed`) | "עודכן ב-" date, `dateModified` | only when the content was checked or changed; shown only when after the publish date |
 | Sources (`_novidea_aeo_sources`) | "מקורות" list, `citation` | one `Title \| https://…` per line |
+| Originally published at (`_novidea_aeo_canonical`) | `rel=canonical` points to the original; the post leaves the sitemap; `og:url` stays ours | only for an article republished from another site (owner, 24/12/2026); list it under Sources too |
 
 Built automatically: the contents list "בעמוד הזה" from the post's H2s (3 or more), breadcrumbs, the publish date, "עוד מהבלוג" (3 posts, same main category first) and the lead banner.
 

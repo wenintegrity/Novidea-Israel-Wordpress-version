@@ -368,7 +368,7 @@ The owner chose to apply the Novidea AEO / GEO guide (from the Novidea Global 20
 | 1.12 Related pages | "עוד מהבלוג"; editors add links to product pages in the text |
 | 2 Server-rendered HTML | everything is PHP-rendered, no JavaScript needed |
 | 2 AI search bots | robots.txt names OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User with `Allow: /`, only when the site may be indexed (owner, 24/12/2026: allow search bots; no rule for training bots). robots.txt is site-wide, so this applies to every page |
-| 2 Canonical, sitemap | canonical on posts (core) and on the list and categories (`includes/seo.php`); posts and non-empty categories in `sitemap.xml` |
+| 2 Canonical, sitemap | canonical on posts (core) and on the list and categories (`includes/seo.php`); posts and non-empty categories in `sitemap.xml`. A republished post with "Originally published at" (`_novidea_aeo_canonical`) gets a cross-domain canonical to the original and leaves the sitemap; `og:url` stays ours (owner, 24/12/2026, first use: the Colmobil post, canonical to polisa.news) |
 | 3 JSON-LD | BlogPosting (headline, description, image, datePublished, dateModified, author Person or Organization, publisher, articleSection, citation), FAQPage, BreadcrumbList; CollectionPage on the list and categories; all in the site's one @graph with Organization and WebSite |
 | Link previews | `og:type article`, `article:published_time` / `modified_time` / `section`, the post picture as `og:image` |
 

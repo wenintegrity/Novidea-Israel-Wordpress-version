@@ -160,6 +160,8 @@ const messages = {
 	'Set it only when you have checked or changed the content. Shown as "Updated" when it is after the publish date.': 'מעדכנים רק אחרי שבודקים או משנים את התוכן. מוצג כ"עודכן" כשהתאריך מאוחר מתאריך הפרסום.',
 	'Sources': 'מקורות',
 	'One per line, "Title | https://…". Every external figure or claim needs one.': 'אחד בכל שורה, "כותרת | https://…". כל נתון או טענה ממקור חיצוני צריכים מקור.',
+	'Originally published at (canonical)': 'פורסם במקור ב- (canonical)',
+	'Only for an article republished from another site: search engines are told the original is the main version, and this post leaves the sitemap. Also list it under Sources.': 'רק לכתבה שפורסמה מחדש מאתר אחר: מנועי החיפוש יידעו שהמקור הוא הגרסה הראשית, והפוסט ייצא ממפת האתר. כדאי לציין אותו גם במקורות.',
 };
 
 const jed = {

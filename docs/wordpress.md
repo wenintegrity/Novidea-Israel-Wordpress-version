@@ -113,7 +113,7 @@ Rules for editors (Novidea marketing): glossary and style in `docs/glossary-he.m
 2. Set an **English address** in the Post panel → Link (Slug), e.g. `colmobil-case-study`. The AEO panel warns while it is Hebrew.
 3. Choose a **category** and a **post picture** (featured image, with alt text in the media library).
 4. Write the text with core blocks: short paragraphs, **H2 headings phrased as questions** (3 or more make the contents list), each section opening with a plain answer; lists for steps; real tables (the Table block), never pictures of tables; link to the matching product page. **Quotes:** the Quote block, without quotation marks (the site adds them); in its citation write the name in bold, Shift+Enter, then the role.
-5. Fill in the **"Novidea: answers and author (AEO)"** panel: question, a 40–80 word direct answer, key facts, FAQ, author, sources. Leave a field empty rather than invent content (`AGENTS.md` §3.5).
+5. Fill in the **"Novidea: answers and author (AEO)"** panel: question, a 40–80 word direct answer, key facts, FAQ, author, sources. Leave a field empty rather than invent content (`AGENTS.md` §3.5). **Republishing an article from another site** (with permission): put its address in "Originally published at (canonical)" and also under Sources, and end the text with a line linking to the original. Search engines then treat the original as the main version and the post leaves the sitemap; link previews still show our page.
 6. Optionally the "Novidea: search and page" panel (search title ≤ 60, description ≤ 155).
 7. Preview, then Publish. Check the page and its structured data (Google Rich Results Test). Set "Last reviewed" only when you later check or change the content.
 

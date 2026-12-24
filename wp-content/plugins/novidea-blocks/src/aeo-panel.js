@@ -184,6 +184,17 @@ function AeoPanel() {
 					value={ field( '_novidea_aeo_sources' ) }
 					onChange={ set( '_novidea_aeo_sources' ) }
 				/>
+				<TextControl
+					__nextHasNoMarginBottom
+					type="url"
+					label={ __( 'Originally published at (canonical)', 'novidea-blocks' ) }
+					help={ __(
+						'Only for an article republished from another site: search engines are told the original is the main version, and this post leaves the sitemap. Also list it under Sources.',
+						'novidea-blocks'
+					) }
+					value={ field( '_novidea_aeo_canonical' ) }
+					onChange={ set( '_novidea_aeo_canonical' ) }
+				/>
 			</div>
 		</PluginDocumentSettingPanel>
 	);

@@ -14,6 +14,8 @@
  *   _novidea_aeo_author_url   … and profile link (LinkedIn), used as sameAs
  *   _novidea_aeo_reviewed     last reviewed date (YYYY-MM-DD): set only when the content changed
  *   _novidea_aeo_sources      sources, one "Title | https://…" per line
+ *   _novidea_aeo_canonical    original publication (republished article): rel=canonical points there,
+ *                             and the post is left out of the sitemap (seo.php)
  * Blog posts also have the page SEO fields (search title, description, noindex, lead banner: meta.php).
  *
  * Also here: the table of contents built from the post's H2s, and the blog's structured data
@@ -37,6 +39,7 @@ function novidea_aeo_fields(): array {
 		'_novidea_aeo_author_url'  => array( 'string', 'novidea_aeo_sanitize_url' ),
 		'_novidea_aeo_reviewed'    => array( 'string', 'novidea_aeo_sanitize_date' ),
 		'_novidea_aeo_sources'     => array( 'string', 'sanitize_textarea_field' ),
+		'_novidea_aeo_canonical'   => array( 'string', 'novidea_aeo_sanitize_url' ),
 	);
 }
 
@@ -44,6 +47,11 @@ function novidea_aeo_fields(): array {
 function novidea_aeo_sanitize_url( $value ): string {
 	$url = esc_url_raw( trim( (string) $value ), array( 'https', 'http' ) );
 	return $url ? $url : '';
+}
+
+/** The original publication of a republished blog post (an http(s) URL), or ''. */
+function novidea_aeo_canonical( int $post_id ): string {
+	return novidea_aeo_sanitize_url( get_post_meta( $post_id, '_novidea_aeo_canonical', true ) );
 }
 
 /** A real YYYY-MM-DD date, or ''. */
