@@ -21,6 +21,8 @@ define( 'NOVIDEA_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
 
 require __DIR__ . '/includes/helpers.php';
 require __DIR__ . '/includes/blocks.php';
+require __DIR__ . '/includes/blog.php';
+require __DIR__ . '/includes/aeo.php';
 require __DIR__ . '/includes/meta.php';
 require __DIR__ . '/includes/seo.php';
 require __DIR__ . '/includes/text-files.php';

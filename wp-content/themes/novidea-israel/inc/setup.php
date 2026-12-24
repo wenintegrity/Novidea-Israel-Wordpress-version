@@ -60,7 +60,7 @@ remove_action( 'wp_head', 'rest_output_link_wp_head' );
 // Only the CSS of blocks actually on the page (keeps the performance budget, AGENTS.md §3.4).
 add_filter( 'should_load_separate_core_block_assets', '__return_true' );
 
-// The site has no blog: no comments anywhere.
+// No comments anywhere, the blog included (its post type has no comment support).
 add_filter( 'comments_open', '__return_false', 20 );
 add_filter( 'pings_open', '__return_false', 20 );
 add_action(

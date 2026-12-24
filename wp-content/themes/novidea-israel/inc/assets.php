@@ -58,6 +58,11 @@ add_action(
 			wp_enqueue_style( "novidea-{$name}", "{$uri}/{$path}", $deps, novidea_asset_version( $path ) );
 		}
 
+		// Blog pages only (the blog post type comes from the Novidea Blocks plugin).
+		if ( function_exists( 'novidea_is_blog' ) && novidea_is_blog() ) {
+			wp_enqueue_style( 'novidea-blog', "{$uri}/assets/css/blog.css", array( 'novidea-layout' ), novidea_asset_version( 'assets/css/blog.css' ) );
+		}
+
 		wp_enqueue_script( 'bootstrap', $bs['js']['src'], array(), null, array( 'strategy' => 'defer', 'in_footer' => false ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		wp_script_add_data( 'bootstrap', 'integrity', $bs['js']['integrity'] );
 
