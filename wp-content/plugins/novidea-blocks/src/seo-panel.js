@@ -1,6 +1,6 @@
 /**
- * "Novidea" panel in the page settings sidebar: search title and description, noindex, and the lead
- * banner switch (post meta registered in includes/meta.php).
+ * "Novidea" panel in the page and blog post settings sidebar: search title and description, noindex,
+ * and the lead banner switch (post meta registered in includes/meta.php).
  */
 import { __, sprintf } from '@wordpress/i18n';
 import { registerPlugin } from '@wordpress/plugins';
@@ -26,7 +26,7 @@ function NovideaPanel() {
 	);
 	const [ meta, setMeta ] = useEntityProp( 'postType', postType, 'meta', postId );
 
-	if ( postType !== 'page' || ! meta ) {
+	if ( ! [ 'page', 'novidea_post' ].includes( postType ) || ! meta ) {
 		return null;
 	}
 	const set = ( key ) => ( value ) => setMeta( { ...meta, [ key ]: value } );

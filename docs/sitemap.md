@@ -20,7 +20,7 @@ Hebrew pages are served at the root, English pages under `/en/`. Slugs are Engli
 | Headquarters in Israel | `/israel` | `israel` · `pages/he/israel.yaml` | המטה כאן בישראל – יחד איתכם בכל שלב | **Built** |
 | Contact (lead) | `/contact` | `contact` · `pages/he/contact.yaml` | פתיחת ליד; office location (docs/sources/office-location.he.md) | **Built**, HubSpot form loads after marketing-cookie consent; office address with Waze / Google Maps links. Lead banner hidden ("Hide the lead banner at the bottom" in the page panel) |
 | Landing page (campaigns) | `/platform` | `platform` · `pages/he/platform.yaml` | The whole site on one page (docs/marketing/landing-page.he.md) | **Built**, not in the header menu (footer link "הפלטפורמה במבט אחד (דף נחיתה)"), `noindex`, not in `sitemap.xml` |
-| Blog | `/blog` | | | Planned |
+| Blog | `/blog` (list) · `/blog/<slug>` (post) · `/blog/category/<slug>` (category) | the post type `novidea_post` and its categories `novidea_category` (plugin `includes/blog.php`); theme `archive-novidea_post.php`, `single-novidea_post.php`, `taxonomy-novidea_category.php` | Posts are written in wp-admin → בלוג. See "Blog" below | **Built** 24/12/2026 (templates and categories, no posts yet). Not in a menu |
 | Privacy policy | `/privacy` | `privacy` (set as the WordPress Privacy Policy page, Settings → Privacy) · `pages/he/privacy.yaml` | (drafted, not in the content document) | **Built**, draft: placeholders and legal review pending |
 | Accessibility statement (הצהרת נגישות) | `/accessibility` | draft in `docs/drafts/accessibility.he.yaml` | (drafted, not in the content document) | **Removed** from the site on 20/11/2026 at the owner's request. **Required by law before launch** (regulation 35) |
 | 404 | any unknown URL | the theme's `404.php` (Astro: `src/pages/404.astro`) | | **Built**, Hebrew, `noindex` |
@@ -34,6 +34,17 @@ English versions (`/en/…`) are planned; there are no English pages yet. In Wor
 **Footer** (menu location `footer`): עמוד הבית plus the same links, and a legal row: מדיניות פרטיות · הגדרות עוגיות (opens the cookie settings). The הצהרת נגישות link returns with the page.
 
 **Lead banner:** every page except `/contact` ends with the "מוכנים להוביל את הסוכנות לעידן הבא?" banner linking to `/contact`. Its text is in the Customizer; a page hides it with the "Hide the lead banner at the bottom" option in the page editor's "Novidea: search and page" panel.
+
+## Blog
+
+Owner's decisions, 24/12/2026: addresses `/blog/<post>`, categories under `/blog/category/`, AEO structure on blog pages only (docs/seo.md §10), not in a menu until there is content.
+
+- **Categories** (created once on deploy, then edited in wp-admin → בלוג → קטגוריות; the order below is the display order): סיפורי הצלחה `success-stories` · הודעות וחדשות `news` · עדכוני מוצר `product-updates` · מדריכים ומאמרים `guides`. A post can be in several; the first in this order is its main category (breadcrumbs, card label, `articleSection`).
+- **Slugs:** English, set by hand in the post editor (a Hebrew title would make a %-encoded address; the editor panel warns).
+- **Breadcrumbs:** עמוד הבית / בלוג / <category> / <post>, visible and as BreadcrumbList.
+- **Search:** the list and each category are `noindex` while they have no published post, and an empty category stays out of `sitemap.xml`. Published posts are in `sitemap.xml` unless marked noindex.
+- **Menus:** not linked from the header or footer yet. When the first posts are live, add בלוג → `/blog` to `primary` and/or `footer` (Appearance → Menus, custom link).
+- **Address change risk:** the addresses are in code (`includes/blog.php`). Changing them after posts are shared needs 301 redirects.
 
 ## Language switcher
 

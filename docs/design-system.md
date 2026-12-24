@@ -543,10 +543,9 @@ Key figures, shown above the customer logos (home page "Customers" section).
 
 ### 10.12 Breadcrumbs
 
-- `<nav>` with an aria-label from i18n, an ordered list, and `aria-current="page"` on the last item, which isn't a link.
-- `--text-sm`. Links navy and underlined, current item grey-700.
-- Separator: a chevron icon with `icon--directional`, `aria-hidden`, pointing toward the inline-end. It points left in Hebrew.
-- On mobile, show only the parent link with a back chevron (it mirrors).
+- `<nav>` with an aria-label from i18n, an ordered list, and `aria-current="page"` on the last item.
+- `--text-sm`. Links grey-700 and underlined; the current item navy, weight 600, not underlined.
+- **As built on the blog (24/12/2026, Modern Web Guidance "breadcrumbs"):** the current item stays a link, and the separator is a CSS slash with empty alt text (`content: "/" / ""`), so it needs no mirroring and screen readers skip it. Wraps on narrow screens. (Earlier spec: a directional chevron, and only the parent link on mobile; Design to confirm.)
 
 ### 10.13 Footer
 
@@ -677,6 +676,21 @@ A 4 px brand-red line on the header's bottom edge that fills as the page scrolls
 - **CSS only:** a scroll-driven animation (`animation-timeline: scroll(root block)`), no JavaScript. Browsers without support don't show it.
 - Decorative (`aria-hidden`). Hidden for `prefers-reduced-motion: reduce` and in print. Empty on pages too short to scroll.
 - RTL: `transform-origin` has no logical form, so `:dir(rtl)` sets its own (§8.3).
+
+### 10.27 Blog (built 24/12/2026, design review pending)
+
+Theme `assets/css/blog.css`, loaded on blog pages only. Tokens and logical properties only; Design to review the visual values.
+
+- **List and category top:** breadcrumbs, H1, intro (`lead-nv`), category pills (`--radius-full`, navy outline; the current one navy filled with white text, `aria-current`).
+- **Post card:** white, `--radius-card`, `--shadow-sm` (hover `--shadow-md`), 16:9 picture (lilac-100 behind), category label violet, title h4 size, summary grey-700, date. The whole card is the title link; focus ring on the card. Grid: 1 / 2 (md) / 3 (lg) columns.
+- **Post top:** breadcrumbs, category link (violet), H1 (balanced, max 48rem), meta line (published, updated, by) in `--text-sm` grey.
+- **Post picture:** full container width, `--radius-card`, eager and high priority (LCP).
+- **"In short" box:** lilac-100 background, 4px gold inline-start border, the question as an h4-size heading, the answer in `lead-nv`.
+- **Key facts:** a `dl` with hairline rows (grey-100), label bold.
+- **Contents:** white bordered card; from lg a 16rem side column, sticky under the header.
+- **Text:** `--measure` wide; H2 with scroll margin for the sticky header; tables with hairline cells and a lilac-100 header row, scrolling in their own box; quotes with a lilac inline-start border.
+- **End:** FAQ items between hairlines; "About the author" on yellow-50; sources as a small numbered list.
+- **More from the blog:** subtle surface section with up to 3 cards.
 
 ## 11. Token reference
 

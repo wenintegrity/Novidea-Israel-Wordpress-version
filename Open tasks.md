@@ -94,7 +94,12 @@ The video is on the home page (media library; Astro: `src/assets/videos/Novidea-
 
 ## 6. Later (roadmap)
 
-- [ ] **Blog** section (`/blog`), with the customer-conference and Colmobil stories as first posts. In WordPress: posts (currently left out of the sitemap by `includes/seo.php`, so that changes with the blog). *(Structure, Content, Code)*
+- [x] **Blog template** built 24/12/2026: `/blog`, `/blog/<post>`, `/blog/category/<slug>`, four categories, AEO structure on posts (docs/seo.md §10). *(Code)*
+- [ ] **Blog: first posts**: the customer-conference and Colmobil stories, with English slugs, a named author, sources and the AEO fields (docs/wordpress.md §5.1). *(Content, Marketing)*
+- [ ] **Blog: menu link** בלוג → `/blog` in `primary` and/or `footer` once posts are live (Appearance → Menus). *(Owner, Structure)*
+- [ ] **Blog: category descriptions** (the intro of each category page, 40–80 words, answers "what's in this category"). *(Content)*
+- [ ] **Blog: design review** of `docs/design-system.md` §10.27 and the breadcrumbs (§10.12). *(Design)*
+- [ ] **AEO decisions** still open (docs/seo.md §10): IndexNow, llms.txt, AI training bots, weekly citation audit, named authors. *(Owner, SEO)*
 - [ ] **English version** (`/en/…`) and the language switcher; Poppins and Campton (Campton needs a web licence). In WordPress: a multilingual plugin (e.g. Polylang), decided in an ADR; code strings are already English. *(Structure, Code, Content, Design)*
 - [ ] **Analytics** (GA4 or HubSpot tracking), loaded through the existing cookie-consent gate (`window.nvConsent`). No tracking plugin that loads before consent. *(Marketing, Code, WordPress ops)*
 - [ ] **Bootstrap 6** migration once it's stable (ADR 0001; `bootstrap-v5-v6-migration` skill). *(Code, Design)*

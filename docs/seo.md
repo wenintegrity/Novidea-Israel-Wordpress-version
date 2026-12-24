@@ -221,7 +221,7 @@ Status: ✗ missing · ~ partial · ✓ done. **Statuses are for the WordPress s
 | T-0b | Record the decision | ~ | `docs/sitemap.md` "SEO per page" and "Production" name the site address and "Discourage search engines" settings, the trailing-slash rule (permalinks `/%postname%`) and the canonical rule | Structure | S |
 | T-1 | **Indexing switch** | ~ built (setting); host header ✗ | §2: "Discourage search engines" on → `noindex` on every page and no `Sitemap:` line; host-scoped `X-Robots-Tag: noindex` for temporary and staging hosts at the web host | Code, WordPress ops | S |
 | T-2 | **robots.txt** | ~ built | WordPress's virtual `robots.txt`, filtered in `includes/seo.php` (no static file, so the sitemap URL comes from the site address). Content: `User-agent: *` / `Allow: /` and, only when the site is public, `Sitemap: <site>/wp-sitemap.xml`. Never `Disallow: /` (see §2), even while "Discourage search engines" is on | Code | S |
-| T-3 | **sitemap.xml** | ~ built | WordPress core sitemap (`/wp-sitemap.xml`), limited to pages, without `noindex` pages and without users, posts or taxonomies (`includes/seo.php`). When English exists, the multilingual plugin must add hreflang to the sitemap or the pages | Code | S |
+| T-3 | **sitemap.xml** | ~ built | WordPress core sitemap (`/wp-sitemap.xml`), limited to pages, blog posts and blog categories with posts, without `noindex` pages and without users, core posts or other taxonomies (`includes/seo.php`, §10). When English exists, the multilingual plugin must add hreflang to the sitemap or the pages | Code | S |
 | T-4 | **Canonical** | ~ built | WordPress core's `rel="canonical"` on pages, absolute, self-referencing, **no trailing slash** (permalink structure `/%postname%`, matches the nav links). No canonical on `noindex` pages or the 404 page (`includes/seo.php`) | Code | S |
 | T-5 | **One URL per page** | ~ | Permalinks `/%postname%` (no trailing slash). WordPress's canonical redirect sends `/solution/` → `/solution` with a 301. Check that `?page_id=`, `?p=` and attachment pages redirect or are `noindex`, and that every page returns 200 at its clean URL | Code, Testing | S |
 | T-6 | **Hebrew 404** | ~ built | The theme's `404.php` (status 404). `noindex`; links to home and the main pages; title "העמוד לא נמצא \| נובידאה". Copy from Content (in the theme's translation file) | Code, Content | S |
@@ -350,3 +350,26 @@ Review monthly in the first quarter; update §3 with the queries people actually
 | Q8 | Which search terms do prospects use in sales calls, and which competitors do you lose deals to (we saw Surense and Sheva in search results)? | Replaces guesses in §3 |
 | Q9 | Who owns Search Console / Bing for the new domain, and who has DNS access? Which analytics tool (GA4 or HubSpot)? | Launch day and measurement |
 | Q10 | Approval of the default share image (logo + Hebrew line) | T-9. **Answered 23/12/2026:** the owner chose the home hero dashboard beside the logo (1200×630, with a `?ver` file-time stamp so caches refresh) |
+
+## 10. AEO / GEO on the blog (24/12/2026)
+
+The owner chose to apply the Novidea AEO / GEO guide (from the Novidea Global 2027 project: `docs/knowledge/aeo-geo-page-structure.md` and `docs/aeo-geo-structure.md` there) to **blog pages only**. Built in the plugin (`includes/blog.php`, `includes/aeo.php`, `includes/seo.php`) and the theme (`single-novidea_post.php`, `template-parts/blog-list.php`). Simpler than the Global site: no switch grid; each block shows when its field is filled in.
+
+| Guide item | On the blog |
+|---|---|
+| 1.1 Title tag + one H1 | H1 = post title (write guide titles as the question); title tag `<title> \| נובידאה` or the search title field |
+| 1.2 Direct answer 40–80 words under the H1 | "In short" box, the question as its heading (fields Question and Direct answer) |
+| 1.3 Key facts | "עובדות מרכזיות" (field Key facts) |
+| 1.4 Table of contents | "בעמוד הזה", built from the H2s (3 or more), sticky beside the text on desktop |
+| 1.5 H2s as questions, lists, real tables | Editor guidance (docs/wordpress.md); tables scroll in their own focusable box |
+| 1.9 FAQ + FAQPage | "שאלות ותשובות", schema only when visible |
+| 1.10 Author, date, sources | byline, "על הכותב/ת", "פורסם" / "עודכן" dates, "מקורות" |
+| 1.11 One CTA | the shared lead banner at the end |
+| 1.12 Related pages | "עוד מהבלוג"; editors add links to product pages in the text |
+| 2 Server-rendered HTML | everything is PHP-rendered, no JavaScript needed |
+| 2 AI search bots | robots.txt names OAI-SearchBot, ChatGPT-User, PerplexityBot, Perplexity-User, Claude-SearchBot, Claude-User with `Allow: /`, only when the site may be indexed (owner, 24/12/2026: allow search bots; no rule for training bots). robots.txt is site-wide, so this applies to every page |
+| 2 Canonical, sitemap | canonical on posts (core) and on the list and categories (`includes/seo.php`); posts and non-empty categories in `sitemap.xml` |
+| 3 JSON-LD | BlogPosting (headline, description, image, datePublished, dateModified, author Person or Organization, publisher, articleSection, citation), FAQPage, BreadcrumbList; CollectionPage on the list and categories; all in the site's one @graph with Organization and WebSite |
+| Link previews | `og:type article`, `article:published_time` / `modified_time` / `section`, the post picture as `og:image` |
+
+**Not done (decisions for later):** IndexNow (an external service), llms.txt (low priority in the guide), blocking AI training bots, a weekly citation audit (§7), named authors with bios (Content / Marketing).

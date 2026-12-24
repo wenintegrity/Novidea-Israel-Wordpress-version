@@ -5,8 +5,10 @@
  *   - noindex per page; the whole site stays noindex while Settings → Reading → "Discourage search
  *     engines" is on (the temporary address). Turn it off at launch on the final domain (docs/seo.md §6).
  *   - link previews (Open Graph, X card) and structured data (one linked @graph: Organization, WebSite, WebPage, BreadcrumbList)
- *   - sitemap.xml lists pages only, never noindex ones
- *   - robots.txt always allows crawling (crawlers must fetch a page to see its noindex)
+ *   - sitemap.xml lists pages, blog posts and blog categories, never noindex ones
+ *   - robots.txt always allows crawling (crawlers must fetch a page to see its noindex) and names the AI
+ *     search bots (docs/seo.md §10)
+ * Blog posts use the same SEO fields as pages; the blog's own data and schema are in includes/aeo.php.
  * Absolute URLs come from the site address (Settings → General), never a hard-coded domain.
  *
  * @package novidea-blocks
@@ -14,9 +16,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Page ID when viewing a single page, else 0. */
+/** ID of the page or blog post being viewed, else 0. */
 function novidea_seo_page_id(): int {
-	return is_singular( 'page' ) ? (int) get_queried_object_id() : 0;
+	return is_singular( array( 'page', NOVIDEA_BLOG_POST_TYPE ) ) ? (int) get_queried_object_id() : 0;
 }
 
 function novidea_seo_noindex( int $page_id ): bool {
@@ -42,6 +44,9 @@ add_filter(
 		if ( is_404() ) {
 			return __( 'Page not found', 'novidea-blocks' ) . ' | ' . novidea_seo_site_name();
 		}
+		if ( is_post_type_archive( NOVIDEA_BLOG_POST_TYPE ) && ! is_paged() ) {
+			return novidea_blog_title() . ' | ' . novidea_seo_site_name();
+		}
 		return $title;
 	}
 );
@@ -49,7 +54,7 @@ add_filter(
 add_filter(
 	'wp_robots',
 	static function ( array $robots ): array {
-		if ( novidea_seo_noindex( novidea_seo_page_id() ) ) {
+		if ( novidea_seo_noindex( novidea_seo_page_id() ) || novidea_blog_archive_is_empty() ) {
 			$robots['noindex'] = true;
 		}
 		return $robots;
@@ -60,7 +65,7 @@ add_filter(
 add_filter(
 	'get_canonical_url',
 	static function ( $url, $post ) {
-		return ( $post instanceof WP_Post && 'page' === $post->post_type && get_post_meta( $post->ID, '_novidea_noindex', true ) ) ? false : $url;
+		return ( $post instanceof WP_Post && in_array( $post->post_type, array( 'page', NOVIDEA_BLOG_POST_TYPE ), true ) && get_post_meta( $post->ID, '_novidea_noindex', true ) ) ? false : $url;
 	},
 	10,
 	2
@@ -69,7 +74,12 @@ add_filter(
 /** Description for the current view. */
 function novidea_seo_description(): string {
 	$page_id = novidea_seo_page_id();
-	if ( $page_id ) {
+	if ( $page_id && is_singular( NOVIDEA_BLOG_POST_TYPE ) ) {
+		$description = novidea_aeo_description( $page_id );
+		if ( '' !== $description ) {
+			return $description;
+		}
+	} elseif ( $page_id ) {
 		$description = trim( (string) get_post_meta( $page_id, '_novidea_seo_description', true ) );
 		if ( '' !== $description ) {
 			return $description;
@@ -78,11 +88,28 @@ function novidea_seo_description(): string {
 	if ( is_404() ) {
 		return __( "The page you're looking for isn't on the Novidea site.", 'novidea-blocks' );
 	}
+	$archive = novidea_blog_archive_description();
+	if ( '' !== $archive ) {
+		return $archive;
+	}
 	return (string) get_bloginfo( 'description' );
 }
 
-/** Image for link previews: the theme's share image (1200×630), else the site icon. */
+/** Image for link previews: a blog post's picture, else the theme's share image (1200×630), else the site icon. */
 function novidea_seo_share_image(): ?array {
+	if ( is_singular( NOVIDEA_BLOG_POST_TYPE ) && has_post_thumbnail() ) {
+		$id    = (int) get_post_thumbnail_id();
+		$image = wp_get_attachment_image_src( $id, 'large' );
+		if ( $image ) {
+			$alt = trim( (string) get_post_meta( $id, '_wp_attachment_image_alt', true ) );
+			return array(
+				'url'    => $image[0],
+				'width'  => (int) $image[1],
+				'height' => (int) $image[2],
+				'alt'    => '' !== $alt ? $alt : get_the_title(),
+			);
+		}
+	}
 	$path = get_theme_file_path( 'assets/images/og/novidea-share.jpg' );
 	if ( file_exists( $path ) ) {
 		return array(
@@ -104,14 +131,15 @@ function novidea_seo_json_ld(): array {
 	$root    = home_url( '/' );
 	$page_id = novidea_seo_page_id();
 	$is_home = is_front_page();
-	if ( ( ! $page_id && ! $is_home ) || novidea_seo_noindex( $page_id ) ) {
+	$is_blog = novidea_is_blog();
+	if ( ( ! $page_id && ! $is_home && ! $is_blog ) || novidea_seo_noindex( $page_id ) || novidea_blog_archive_is_empty() ) {
 		return array();
 	}
 
 	$org_id   = home_url( '/#organization' );
 	$site_id  = home_url( '/#website' );
 	$language = str_replace( '_', '-', get_locale() );
-	$url      = $page_id ? (string) wp_get_canonical_url( $page_id ) : '';
+	$url      = $page_id ? (string) wp_get_canonical_url( $page_id ) : novidea_blog_archive_url();
 	if ( '' === $url ) {
 		$url = $is_home ? $root : (string) get_permalink( $page_id );
 	}
@@ -157,7 +185,9 @@ function novidea_seo_json_ld(): array {
 			'isPartOf'    => array( '@id' => $site_id ),
 		)
 	);
-	if ( $is_home ) {
+	if ( $is_blog ) {
+		$graph = array_merge( $graph, novidea_blog_json_ld_nodes( $url, $org_id, $site_id, $language ) );
+	} elseif ( $is_home ) {
 		$webpage['about'] = array( '@id' => $org_id );
 		$graph[]          = $webpage;
 	} else {
@@ -200,10 +230,18 @@ add_action(
 		$page_id     = novidea_seo_page_id();
 		$url         = $page_id && ! novidea_seo_noindex( $page_id ) ? wp_get_canonical_url( $page_id ) : ( is_front_page() ? home_url( '/' ) : '' );
 		$image       = novidea_seo_share_image();
+		$is_post     = is_singular( NOVIDEA_BLOG_POST_TYPE );
+
+		// Core prints rel=canonical on single posts and pages only: the blog list and categories get theirs here.
+		$archive_url = novidea_blog_archive_is_empty() ? '' : novidea_blog_archive_url();
+		if ( '' !== $archive_url ) {
+			$url = $archive_url;
+			printf( '<link rel="canonical" href="%s">' . "\n", esc_url( $archive_url ) );
+		}
 
 		$tags = array(
 			'<meta name="description" content="%s">'         => $description,
-			'<meta property="og:type" content="%s">'         => 'website',
+			'<meta property="og:type" content="%s">'         => $is_post ? 'article' : 'website',
 			'<meta property="og:site_name" content="%s">'    => novidea_seo_site_name(),
 			'<meta property="og:locale" content="%s">'       => get_locale(),
 			'<meta property="og:title" content="%s">'        => $title,
@@ -212,9 +250,18 @@ add_action(
 			'<meta property="og:image" content="%s">'        => $image['url'] ?? '',
 			'<meta property="og:image:width" content="%s">'  => $image ? (string) $image['width'] : '',
 			'<meta property="og:image:height" content="%s">' => $image ? (string) $image['height'] : '',
-			'<meta property="og:image:alt" content="%s">'    => $image ? __( 'The Novidea policy management dashboard beside the Novidea logo', 'novidea-blocks' ) : '',
+			'<meta property="og:image:alt" content="%s">'    => $image ? ( $image['alt'] ?? __( 'The Novidea policy management dashboard beside the Novidea logo', 'novidea-blocks' ) ) : '',
 			'<meta name="twitter:card" content="%s">'        => 'summary_large_image',
 		);
+		if ( $is_post && $page_id ) {
+			$category = novidea_blog_primary_category( $page_id );
+			$reviewed = novidea_aeo_reviewed_time( $page_id );
+			$tags    += array(
+				'<meta property="article:published_time" content="%s">' => get_post_time( DATE_W3C, false, $page_id ),
+				'<meta property="article:modified_time" content="%s">'  => $reviewed ? wp_date( DATE_W3C, $reviewed ) : get_post_modified_time( DATE_W3C, false, $page_id ),
+				'<meta property="article:section" content="%s">'        => $category ? $category->name : '',
+			);
+		}
 		foreach ( $tags as $format => $value ) {
 			if ( '' !== $value && false !== $value ) {
 				printf( $format . "\n", esc_attr( $value ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- formats are fixed above.
@@ -229,14 +276,25 @@ add_action(
 	3
 );
 
-// ---------- sitemap.xml (/wp-sitemap.xml): pages only, never noindex ones ----------
+// ---------- sitemap.xml (/wp-sitemap.xml): pages, blog posts and blog categories, never noindex ones ----------
+// Core lists a category only once it has a published post, so empty ones stay out.
 add_filter(
 	'wp_sitemaps_add_provider',
-	static fn ( $provider, string $name ) => 'posts' === $name ? $provider : false,
+	static fn ( $provider, string $name ) => in_array( $name, array( 'posts', 'taxonomies' ), true ) ? $provider : false,
 	10,
 	2
 );
-add_filter( 'wp_sitemaps_post_types', static fn ( array $types ) => array_intersect_key( $types, array( 'page' => true ) ) );
+add_filter(
+	'wp_sitemaps_post_types',
+	static fn ( array $types ) => array_intersect_key(
+		$types,
+		array(
+			'page'                 => true,
+			NOVIDEA_BLOG_POST_TYPE => true,
+		)
+	)
+);
+add_filter( 'wp_sitemaps_taxonomies', static fn ( array $taxonomies ) => array_intersect_key( $taxonomies, array( NOVIDEA_BLOG_TAXONOMY => true ) ) );
 add_filter(
 	'wp_sitemaps_posts_query_args',
 	static function ( array $args ): array {
@@ -256,12 +314,26 @@ add_filter(
 	}
 );
 
-// ---------- robots.txt: crawling always allowed; the Sitemap line only when the site may be indexed ----------
+// ---------- robots.txt: crawling always allowed; AI search bots named and the Sitemap line only when the site may be indexed ----------
+/**
+ * AI search bots, allowed by name (owner, 24/12/2026; docs/seo.md §10): they fetch pages to answer and
+ * cite in ChatGPT, Perplexity and Claude. AI training bots (GPTBot, ClaudeBot, CCBot, Google-Extended)
+ * get no rule of their own, so they follow "User-agent: *".
+ */
+function novidea_ai_search_bots(): array {
+	return array( 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'Claude-SearchBot', 'Claude-User' );
+}
+
 add_filter(
 	'robots_txt',
 	static function ( string $output, $is_public ): string {
 		$lines = array( 'User-agent: *', 'Allow: /' );
 		if ( $is_public ) {
+			$lines[] = '';
+			foreach ( novidea_ai_search_bots() as $bot ) {
+				$lines[] = 'User-agent: ' . $bot;
+			}
+			$lines[] = 'Allow: /';
 			$lines[] = '';
 			$lines[] = 'Sitemap: ' . home_url( '/wp-sitemap.xml' );
 		}

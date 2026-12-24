@@ -122,3 +122,77 @@ function novidea_lead_cta(): void {
 	</section>
 	<?php
 }
+
+/**
+ * Visible breadcrumbs (blog pages): [name, url] pairs from home to the current page, the last one, which
+ * keeps its link and is marked aria-current (Modern Web Guidance "breadcrumbs"). Separators are CSS only. The BreadcrumbList schema is built from the same trail (plugin, includes/aeo.php).
+ */
+function novidea_breadcrumbs( array $trail ): void {
+	if ( count( $trail ) < 2 ) {
+		return;
+	}
+	$last = count( $trail ) - 1;
+	?>
+	<nav class="breadcrumbs-nv" aria-label="<?php esc_attr_e( 'Breadcrumbs', 'novidea-israel' ); ?>">
+		<ol>
+			<?php foreach ( $trail as $i => list( $name, $url ) ) : ?>
+				<li>
+					<a href="<?php echo esc_url( $url ); ?>"<?php echo novidea_aria_current( $i === $last ); // phpcs:ignore WordPress.Security.EscapeOutput ?>><?php echo esc_html( $name ); ?></a>
+				</li>
+			<?php endforeach; ?>
+		</ol>
+	</nav>
+	<?php
+}
+
+/** A date for people (DD/MM/YYYY, AGENTS.md §4.2) in a <time> element with the machine-readable date. */
+function novidea_time( int $timestamp ): string {
+	return sprintf(
+		'<time datetime="%1$s">%2$s</time>',
+		esc_attr( wp_date( 'Y-m-d', $timestamp ) ),
+		esc_html( wp_date( 'd/m/Y', $timestamp ) )
+	);
+}
+
+/**
+ * A blog post card (blog list, categories, "More from the blog"): picture, category, title (the link,
+ * stretched over the card), short summary and date. $heading is the title's level (h2 on the list, h3
+ * under a section heading).
+ */
+function novidea_blog_card( WP_Post $post, string $heading = 'h2' ): void {
+	$heading  = in_array( $heading, array( 'h2', 'h3' ), true ) ? $heading : 'h2';
+	$category = function_exists( 'novidea_blog_primary_category' ) ? novidea_blog_primary_category( $post->ID ) : null;
+	$summary  = function_exists( 'novidea_aeo_description' ) ? novidea_aeo_description( $post->ID ) : get_the_excerpt( $post );
+	?>
+	<article class="blog-card">
+		<?php if ( has_post_thumbnail( $post ) ) : ?>
+			<div class="blog-card__media">
+				<?php
+				echo get_the_post_thumbnail(
+					$post,
+					'medium_large',
+					array(
+						'class'   => 'blog-card__picture',
+						'alt'     => '', // The title next to it names the post; the picture is decorative here.
+						'sizes'   => '(min-width: 992px) 33vw, (min-width: 768px) 50vw, 100vw',
+						'loading' => 'lazy',
+					)
+				);
+				?>
+			</div>
+		<?php endif; ?>
+		<div class="blog-card__body">
+			<?php if ( $category ) : ?>
+				<p class="blog-card__category"><?php echo esc_html( $category->name ); ?></p>
+			<?php endif; ?>
+			<<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput -- h2 or h3, checked above. ?> class="blog-card__title">
+				<a class="blog-card__link" href="<?php echo esc_url( get_permalink( $post ) ); ?>"><?php echo esc_html( get_the_title( $post ) ); ?></a>
+			</<?php echo $heading; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+			<?php if ( '' !== $summary ) : ?>
+				<p class="blog-card__summary"><?php echo esc_html( $summary ); ?></p>
+			<?php endif; ?>
+			<p class="blog-card__date text-sm-nv"><?php echo novidea_time( (int) get_post_time( 'U', true, $post ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in novidea_time(). ?></p>
+		</div>
+	</article>
+	<?php
+}

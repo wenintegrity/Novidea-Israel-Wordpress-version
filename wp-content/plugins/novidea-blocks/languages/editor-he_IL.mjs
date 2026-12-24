@@ -136,6 +136,30 @@ const messages = {
 	'Title beside the demo (1/3 and 2/3)': 'כותרת לצד ההדגמה (1/3 ו-2/3)',
 	'What the demo shows, in a few words. Empty: a default description of the chosen demo.':
 		'מה ההדגמה מציגה, בכמה מילים. אם ריק: תיאור ברירת המחדל של ההדגמה שנבחרה.',
+	// Blog post AEO panel (src/aeo-panel.js)
+	'Give the post an English address: Link (Slug) in the Post panel, e.g. colmobil-case-study.': 'כדאי לתת לפוסט כתובת באנגלית: "קישור" (Slug) בחלונית הפוסט, למשל colmobil-case-study.',
+	'Novidea: answers and author (AEO)': 'נובידאה: תשובות וכותב/ת (AEO)',
+	'%d words': '%d מילים',
+	'40–80 words that answer the question on their own, as if quoted out of context. Name who it is for and the outcome. Empty = no "In short" box.': '40–80 מילים שעונות על השאלה בפני עצמן, כאילו צוטטו בלי הקשר. כתבו למי זה מיועד ומה התוצאה. ריק = בלי תיבת "בקצרה".',
+	'short: aim for 40–80': 'קצר: כדאי 40–80',
+	'long: aim for 40–80': 'ארוך: כדאי 40–80',
+	'Choose a category (Categories panel), so the post shows on its category page.': 'כדאי לבחור קטגוריה (בחלונית "קטגוריות"), כדי שהפוסט יופיע בעמוד הקטגוריה שלו.',
+	'Question': 'שאלה',
+	'The question this post answers, as a reader would ask it. The heading of the "In short" box.': 'השאלה שהפוסט עונה עליה, כפי שקוראים היו שואלים אותה. הכותרת של תיבת "בקצרה".',
+	'Direct answer': 'תשובה ישירה',
+	'Key facts': 'עובדות מרכזיות',
+	'One per line, "Label: value", e.g. "Customer: Colmobil". Only verified facts.': 'אחת בכל שורה, "תווית: ערך", למשל "לקוח: כלמוביל". רק עובדות מאומתות.',
+	'Questions and answers (FAQ)': 'שאלות ותשובות (FAQ)',
+	'"Q:" then the question, "A:" then the answer, each on its own line ("ש:" and "ת:" work too). Real questions from customers, 3–6 per post.': '"ש:" ואחריו השאלה, "ת:" ואחריו התשובה, כל אחת בשורה משלה (גם "Q:" ו-"A:" עובדים). שאלות אמיתיות של לקוחות, 3–6 בכל פוסט.',
+	'Author: name': 'כותב/ת: שם',
+	'A real person. Empty = the post is by Novidea.': 'אדם אמיתי. ריק = הפוסט מאת נובידאה.',
+	'Author: role': 'כותב/ת: תפקיד',
+	'Author: short bio': 'כותב/ת: ביוגרפיה קצרה',
+	'Author: profile link (LinkedIn)': 'כותב/ת: קישור לפרופיל (LinkedIn)',
+	'Last reviewed': 'נבדק לאחרונה',
+	'Set it only when you have checked or changed the content. Shown as "Updated" when it is after the publish date.': 'מעדכנים רק אחרי שבודקים או משנים את התוכן. מוצג כ"עודכן" כשהתאריך מאוחר מתאריך הפרסום.',
+	'Sources': 'מקורות',
+	'One per line, "Title | https://…". Every external figure or claim needs one.': 'אחד בכל שורה, "כותרת | https://…". כל נתון או טענה ממקור חיצוני צריכים מקור.',
 };
 
 const jed = {

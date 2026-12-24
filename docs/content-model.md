@@ -64,6 +64,28 @@ Set in the theme's `inc/customizer.php` (replaces `src/content/shared/<locale>.y
 | Lead banner | `title`, `body`, button label: the banner at the bottom of every page except those that hide it |
 | Footer about | One sentence under the footer logo |
 
+## Blog posts: wp-admin → בלוג
+
+A blog post is the post type `novidea_post` (plugin `includes/blog.php`): title (the H1), content written with core blocks (paragraph, heading, list, table, image, quote) and Novidea blocks where useful, excerpt, post picture (featured image: top of the post, the card and the link preview; alt text in the media library), and one or more categories. Two panels in the editor sidebar:
+
+**"Novidea: search and page"** (same as pages): search title, search description (empty = the direct answer, else the excerpt), noindex, hide the lead banner.
+
+**"Novidea: answers and author (AEO)"** (`includes/aeo.php`, docs/seo.md §10). All optional; a block shows on the post only when filled in:
+
+| Field (meta key) | Shown as | Rules |
+|---|---|---|
+| Question (`_novidea_aeo_question`) | heading of the "In short" box (empty: "בקצרה") | as a reader would ask it |
+| Direct answer (`_novidea_aeo_answer`) | "In short" box under the title; also the meta description fallback | 40–80 words, makes sense quoted alone (the panel counts words) |
+| Key facts (`_novidea_aeo_facts`) | "עובדות מרכזיות" list | one `Label: value` per line, verified only |
+| FAQ (`_novidea_aeo_faq`) | "שאלות ותשובות" (H3 per question) + FAQPage schema | `ש:` / `ת:` (or `Q:` / `A:`) lines; real questions, 3–6 |
+| Author name, role, bio, profile link (`_novidea_aeo_author_*`) | byline under the title, "על הכותב/ת" box, Person in the schema | a real person; empty = by Novidea |
+| Last reviewed (`_novidea_aeo_reviewed`) | "עודכן ב-" date, `dateModified` | only when the content was checked or changed; shown only when after the publish date |
+| Sources (`_novidea_aeo_sources`) | "מקורות" list, `citation` | one `Title \| https://…` per line |
+
+Built automatically: the contents list "בעמוד הזה" from the post's H2s (3 or more), breadcrumbs, the publish date, "עוד מהבלוג" (3 posts, same main category first) and the lead banner.
+
+**Blog list and categories:** the list title and intro are in Appearance → Customize → "נובידאה: בלוג" (plugin options); a category's intro is its description (בלוג → קטגוריות).
+
 ## UI strings: translation files
 
 Menu button names, skip link, footer headings, "בקרוב" badge, form placeholder text, cookie banner and dialog. Source strings are English in the code (`__()`, `esc_html__()`, `_x()`); Hebrew is in the translation files: the theme's `languages/` (text domain `novidea-israel`) and the plugin's `languages/` (text domain `novidea-blocks`, PHP and JavaScript strings). Owned by Content (Hebrew values) and Code (source strings). Menu labels are menu items in Appearance → Menus, not strings.

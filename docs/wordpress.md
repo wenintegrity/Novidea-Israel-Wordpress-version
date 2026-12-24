@@ -95,6 +95,9 @@ Saved pages hold the old attributes. Before renaming, removing or changing a typ
 | Edit a page's text, pictures, video | Pages → the page → click a block, edit its form in the editor |
 | Add a section to a page | "+" → "Novidea sections" → pick a block |
 | Search title, description, noindex, hide the lead banner | Page editor → settings sidebar → "Novidea: search and page" (counts characters; title ≤ 60, description ≤ 155) |
+| Write a blog post | בלוג → הוספת פוסט (see "Write a blog post" below) |
+| Blog categories | בלוג → קטגוריות (the description is the category page intro) |
+| Blog list title and intro | Appearance → Customize → "נובידאה: בלוג" |
 | Header and footer menus | Appearance → Menus (locations `primary` and `footer`) |
 | Header button, lead banner, footer sentence | Appearance → Customize → "Novidea: shared content" |
 | Pictures, logos, video, captions (.vtt) | Media → Library (alt text is set in the block, because it depends on the context) |
@@ -103,6 +106,16 @@ Saved pages hold the old attributes. Before renaming, removing or changing a typ
 | Site address | Settings → General (all canonical, sitemap and link-preview URLs come from it) |
 
 Rules for editors (Novidea marketing): glossary and style in `docs/glossary-he.md`; no claim without a source (`AGENTS.md` §3.5); alt text for meaningful pictures; captions for videos with speech; quotes without quotation marks (the site adds them). Use Preview before Update; WordPress keeps revisions (page editor → Revisions) for undoing mistakes. **(Not built yet:** a short Hebrew editor guide for Novidea marketing.)
+
+### 5.1 Write a blog post
+
+1. בלוג → הוספת פוסט. Write the title as people search for it (a guide: the question itself, e.g. "מה זה מסלקה פנסיונית?").
+2. Set an **English address** in the Post panel → Link (Slug), e.g. `colmobil-case-study`. The AEO panel warns while it is Hebrew.
+3. Choose a **category** and a **post picture** (featured image, with alt text in the media library).
+4. Write the text with core blocks: short paragraphs, **H2 headings phrased as questions** (3 or more make the contents list), each section opening with a plain answer; lists for steps; real tables (the Table block), never pictures of tables; link to the matching product page.
+5. Fill in the **"Novidea: answers and author (AEO)"** panel: question, a 40–80 word direct answer, key facts, FAQ, author, sources. Leave a field empty rather than invent content (`AGENTS.md` §3.5).
+6. Optionally the "Novidea: search and page" panel (search title ≤ 60, description ≤ 155).
+7. Preview, then Publish. Check the page and its structured data (Google Rich Results Test). Set "Last reviewed" only when you later check or change the content.
 
 ## 6. Translations
 

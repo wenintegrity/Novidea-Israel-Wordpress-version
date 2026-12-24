@@ -7,6 +7,7 @@ import { registerBlockType } from '@wordpress/blocks';
 import Edit from './edit';
 import { SCHEMAS } from './schemas';
 import './seo-panel';
+import './aeo-panel';
 import './editor.css';
 
 Object.keys( SCHEMAS ).forEach( ( name ) => {
