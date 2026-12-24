@@ -689,6 +689,7 @@ Theme `assets/css/blog.css`, loaded on blog pages only. Tokens and logical prope
 - **Key facts:** a `dl` with hairline rows (grey-100), label bold.
 - **Contents:** white bordered card; from lg a 16rem side column, sticky under the header.
 - **Text:** `--measure` wide; H2 with scroll margin for the sticky header; tables with hairline cells and a lilac-100 header row, scrolling in their own box; quotes with a lilac inline-start border.
+- **Quotes** (core Quote and Pullquote blocks): lilac-100 card, `--radius-card`; a gold decorative quote mark (`\201D`, Georgia, empty alt text) as in the quote carousel (§10.25); the words at `--text-body-lg`, with straight Hebrew quotation marks from CSS around the whole quote (editors don't type them); the citation after a 4px red bar at the inline-start, the name bold and navy, the role below in `--text-sm` secondary.
 - **End:** FAQ items between hairlines; "About the author" on yellow-50; sources as a small numbered list.
 - **More from the blog:** subtle surface section with up to 3 cards.
 

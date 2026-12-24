@@ -396,11 +396,68 @@
   font-size: var(--text-sm);
 }
 
-.blog-content blockquote {
+/* Quotes (core Quote and Pullquote blocks), like the quote carousel (design-system.md §10.25, §10.27):
+   a gold decorative mark, the words larger, then the attribution (the block's citation) after a red
+   bar: the name in bold, the role on the next line. Write the citation as the name in bold, then
+   Shift+Enter, then the role. Quotation marks come from CSS (straight in Hebrew) around the whole
+   quote, not each paragraph, so editors don't type them. */
+.blog-content :is(.wp-block-quote, .wp-block-pullquote) {
+  margin-block: var(--space-10);
   margin-inline: 0;
-  padding-inline-start: var(--space-6);
-  border-inline-start: 4px solid var(--color-lilac);
+  padding: var(--space-6) var(--space-8) var(--space-8);
+  border: 0;
+  border-radius: var(--radius-card);
+  background-color: var(--color-lilac-100);
+  text-align: start;
+}
+
+.blog-content .wp-block-pullquote blockquote {
+  margin: 0;
+}
+
+.blog-content :is(.wp-block-quote, .wp-block-pullquote)::before {
+  content: "\201D" / ""; /* decorative: the empty alt text keeps it from screen readers */
+  display: block;
+  block-size: 2.5rem;
+  color: var(--color-yellow);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.blog-content :is(.wp-block-quote, .wp-block-pullquote) p {
+  margin-block: 0 var(--space-3);
   font-size: var(--text-body-lg);
+  line-height: 1.7;
+}
+
+:lang(he) .blog-content :is(.wp-block-quote, .wp-block-pullquote) {
+  quotes: "\"" "\"";
+}
+
+.blog-content :is(.wp-block-quote, .wp-block-pullquote) p:first-of-type::before {
+  content: open-quote;
+}
+
+.blog-content :is(.wp-block-quote, .wp-block-pullquote) p:last-of-type::after {
+  content: close-quote;
+}
+
+.blog-content :is(.wp-block-quote, .wp-block-pullquote) cite {
+  display: block;
+  margin-block-start: var(--space-5);
+  padding-inline-start: var(--space-4);
+  border-inline-start: 4px solid var(--color-red);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-style: normal;
+  line-height: var(--leading-sm);
+}
+
+.blog-content :is(.wp-block-quote, .wp-block-pullquote) cite strong {
+  color: var(--color-navy);
+  font-size: var(--text-body);
+  font-weight: 700;
 }
 
 /* Tables scroll sideways inside their own box on narrow screens (keyboard: the box is focusable, plugin includes/aeo.php) */
