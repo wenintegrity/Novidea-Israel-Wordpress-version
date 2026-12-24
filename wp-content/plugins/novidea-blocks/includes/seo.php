@@ -61,10 +61,16 @@ add_filter(
 	}
 );
 
-// No canonical on pages kept out of search.
+// No canonical on pages kept out of search; a republished blog post points to its original publication.
 add_filter(
 	'get_canonical_url',
 	static function ( $url, $post ) {
+		if ( $post instanceof WP_Post && NOVIDEA_BLOG_POST_TYPE === $post->post_type ) {
+			$original = novidea_aeo_canonical( $post->ID );
+			if ( '' !== $original && ! get_post_meta( $post->ID, '_novidea_noindex', true ) ) {
+				return $original;
+			}
+		}
 		return ( $post instanceof WP_Post && in_array( $post->post_type, array( 'page', NOVIDEA_BLOG_POST_TYPE ), true ) && get_post_meta( $post->ID, '_novidea_noindex', true ) ) ? false : $url;
 	},
 	10,
@@ -231,6 +237,10 @@ add_action(
 		$url         = $page_id && ! novidea_seo_noindex( $page_id ) ? wp_get_canonical_url( $page_id ) : ( is_front_page() ? home_url( '/' ) : '' );
 		$image       = novidea_seo_share_image();
 		$is_post     = is_singular( NOVIDEA_BLOG_POST_TYPE );
+		// A republished post's canonical is elsewhere, but link previews stay on our own address.
+		if ( $is_post && $page_id && '' !== $url && '' !== novidea_aeo_canonical( $page_id ) ) {
+			$url = (string) get_permalink( $page_id );
+		}
 
 		// Core prints rel=canonical on single posts and pages only: the blog list and categories get theirs here.
 		$archive_url = novidea_blog_archive_is_empty() ? '' : novidea_blog_archive_url();
@@ -298,16 +308,31 @@ add_filter( 'wp_sitemaps_taxonomies', static fn ( array $taxonomies ) => array_i
 add_filter(
 	'wp_sitemaps_posts_query_args',
 	static function ( array $args ): array {
+		// Not noindex, and not a republished post whose canonical is elsewhere.
 		$args['meta_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery -- small site, cached by core.
-			'relation' => 'OR',
+			'relation' => 'AND',
 			array(
-				'key'     => '_novidea_noindex',
-				'compare' => 'NOT EXISTS',
+				'relation' => 'OR',
+				array(
+					'key'     => '_novidea_noindex',
+					'compare' => 'NOT EXISTS',
+				),
+				array(
+					'key'     => '_novidea_noindex',
+					'value'   => '1',
+					'compare' => '!=',
+				),
 			),
 			array(
-				'key'     => '_novidea_noindex',
-				'value'   => '1',
-				'compare' => '!=',
+				'relation' => 'OR',
+				array(
+					'key'     => '_novidea_aeo_canonical',
+					'compare' => 'NOT EXISTS',
+				),
+				array(
+					'key'     => '_novidea_aeo_canonical',
+					'value'   => '',
+				),
 			),
 		);
 		return $args;
