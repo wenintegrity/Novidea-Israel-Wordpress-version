@@ -99,10 +99,12 @@
   }
 }
 
-/* /why-novidea: a small gold dot travels along one connector line at a time, from a callout to the 360
-   card, each time on a different line (owner, 25/12/2026). Starts after the entrance, runs two rounds
-   (about 13 s), then rests: no endless loop beside the text. Hidden with "reduce motion". The dots sit
-   at the start of their line (offset-path, in the SVG's own units). */
+/* /why-novidea: the data "flows" into the 360 card (owner, 25/12/2026). Each turn, one callout card and its
+   gold dot "charge" (a short pull to the left and a spring to the right), then a string of three gold dots
+   runs along its line to the 360 card, which glows softly as they arrive. The callouts take turns in the
+   order 1, 3, 2, 4 (--n), starting after the entrance; two rounds (about 13 s), then it rests: no endless
+   loop beside the text. Nothing moves with "reduce motion". The dots ride the lines with offset-path, in
+   the SVG's own units; the charge uses transform, so it doesn't clash with the entrance (translate, scale). */
 .nv-art__flow {
   display: none;
 }
@@ -111,15 +113,44 @@
   .nv-art__flow {
     display: inline;
     offset-rotate: 0deg;
-    animation: nv-art-flow 6.4s cubic-bezier(0.45, 0, 0.25, 1) calc(4s + var(--n, 0) * 1.6s) 2 both;
+    animation: nv-art-flow 6.4s cubic-bezier(0.45, 0, 0.25, 1) calc(4s + var(--n, 0) * 1.6s + var(--j, 0) * 0.09s) 2 both;
+  }
+
+  .nv-art__src {
+    animation:
+      nv-art-pop 1.2s cubic-bezier(0.22, 1, 0.36, 1) both,
+      nv-art-charge 6.4s ease-in-out 2 both;
+    animation-delay:
+      calc(0.6s + (var(--i, 1) - 1) * 0.5s),
+      calc(4s + var(--n, 0) * 1.6s);
+  }
+
+  .nv-art__hub {
+    animation:
+      nv-art-pop 1.2s cubic-bezier(0.22, 1, 0.36, 1) both,
+      nv-art-hub 1.6s ease-out 8;
+    animation-delay: calc(0.6s + (var(--i, 1) - 1) * 0.5s), 4s;
   }
 }
 
+/* One turn is the first quarter (1.6 s) of the 6.4 s cycle */
+@keyframes nv-art-charge {
+  0%, 12%, 100% { transform: none; }
+  5% { transform: translateX(-0.45cqw); }
+  9% { transform: translateX(0.2cqw); }
+}
+
 @keyframes nv-art-flow {
-  0% { offset-distance: 0%; opacity: 0; }
-  3% { opacity: 1; }
+  0%, 8% { offset-distance: 0%; opacity: 0; }
+  9% { opacity: 1; }
   21% { offset-distance: 100%; opacity: 1; }
-  25%, 100% { offset-distance: 100%; opacity: 0; }
+  23%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* The arrival glow: the card's own shadow plus a soft gold ring, near the end of each 1.6 s turn */
+@keyframes nv-art-hub {
+  0%, 78%, 100% { box-shadow: 0 0.822cqw 1.826cqw rgba(26, 20, 64, 0.18), 0 0 0 0 rgba(245, 193, 49, 0); }
+  90% { box-shadow: 0 0.822cqw 1.826cqw rgba(26, 20, 64, 0.18), 0 0 0 0.55cqw rgba(245, 193, 49, 0.45); }
 }
 
 @keyframes nv-art-rise {
