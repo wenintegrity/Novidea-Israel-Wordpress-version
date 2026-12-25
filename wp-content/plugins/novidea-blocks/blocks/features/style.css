@@ -231,6 +231,21 @@
   }
 }
 
+/* "Coming soon" on a whole card: in the top corner opposite the icon (or number), out of the flow, so
+   the card's title lines up with the titles of the other cards in its row (owner, 25/12/2026).
+   Centred on the 64 px icon; 1.8em is the label's own height (its line-height, common.css). */
+.feature-card {
+  position: relative;
+}
+
+.feature-card > :is(.feature-icon, .feature-card__number) + .badge-soon {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(var(--space-6) + (64px - 1.8em) / 2);
+  inset-inline-end: var(--space-6);
+  margin: 0;
+}
+
 .feature__soon {
   margin-block-start: var(--space-3);
   font-size: var(--text-sm);
