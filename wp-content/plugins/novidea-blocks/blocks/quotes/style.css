@@ -32,7 +32,7 @@
   content: '\201D';
   display: block;
   block-size: 2.5rem;
-  color: var(--color-yellow);
+  color: var(--color-lilac); /* decorative, lilac like the large numbers (minimal line: gold is for demo buttons) */
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 6rem;
   line-height: 1;
@@ -65,7 +65,7 @@
   display: grid;
   gap: var(--space-1);
   padding-inline-start: var(--space-4);
-  border-inline-start: 4px solid var(--color-red); /* separator line, red like the title bars (owner, 22/12/2026) */
+  border-inline-start: 3px solid var(--color-red); /* separator line, red like the title bars (owner, 22/12/2026) */
 }
 
 .quote__name {

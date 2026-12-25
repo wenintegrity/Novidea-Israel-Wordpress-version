@@ -32,7 +32,7 @@ $artwork   = novidea_hero_artwork( (string) get_post_field( 'post_name', get_the
 				<?php if ( ! empty( $primary['label'] ) || ! empty( $secondary['label'] ) ) : ?>
 					<div class="d-flex flex-wrap gap-3">
 						<?php if ( ! empty( $primary['label'] ) && ! empty( $primary['href'] ) ) : ?>
-							<a class="btn btn-primary" href="<?php echo esc_url( $primary['href'] ); ?>"><?php echo esc_html( $primary['label'] ); ?></a>
+							<a class="btn btn-accent" href="<?php echo esc_url( $primary['href'] ); ?>"><?php echo esc_html( $primary['label'] ); ?></a>
 						<?php endif; ?>
 						<?php if ( ! empty( $secondary['label'] ) && ! empty( $secondary['href'] ) ) : ?>
 							<a class="btn btn-outline-primary" href="<?php echo esc_url( $secondary['href'] ); ?>"><?php echo esc_html( $secondary['label'] ); ?></a>

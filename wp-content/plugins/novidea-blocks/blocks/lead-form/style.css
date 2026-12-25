@@ -3,19 +3,7 @@
 /* White card on the subtle surface */
 .lead-card {
   padding: var(--space-8) var(--space-6);
-  /* White card with the /solution gradient border (design-system.md §10.8, owner 23/12/2026) */
-  border: 3px solid transparent;
-  border-radius: var(--radius-card);
-  background:
-    linear-gradient(var(--color-white), var(--color-white)) padding-box,
-    linear-gradient(
-        to bottom,
-        color-mix(in srgb, var(--color-sky) 45%, var(--color-white)),
-        color-mix(in srgb, var(--color-lilac) 55%, var(--color-white)),
-        color-mix(in srgb, var(--color-yellow) 40%, var(--color-white))
-      )
-      border-box;
-  box-shadow: var(--shadow-sm);
+  /* Border and background: .nv-panel (common.css), hairline, no shadow (minimal line, 25/12/2026) */
 }
 
 .lead-card h2 {

@@ -39,7 +39,7 @@ printf(
 	<div class="container">
 		<div class="row">
 			<div class="col-12 col-lg-10 col-xl-8 mx-auto">
-				<div class="lead-card" data-animate="fade-up">
+				<div class="lead-card nv-panel" data-animate="fade-up">
 					<h2 id="lead-form-title" class="title-accent"><?php echo esc_html( $title ? $title : __( 'Get in touch', 'novidea-blocks' ) ); ?></h2>
 					<?php if ( $intro ) : ?>
 						<p class="lead-card__intro"><?php echo esc_html( $intro ); ?></p>

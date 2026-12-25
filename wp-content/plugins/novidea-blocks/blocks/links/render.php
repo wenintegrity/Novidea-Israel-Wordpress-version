@@ -36,7 +36,7 @@ printf(
 		<ul class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-3 list-unstyled mb-0" data-animate-children="fade-up">
 			<?php foreach ( $items as $item ) : ?>
 				<li class="col">
-					<div class="link-card nv-aurora">
+					<div class="link-card nv-hairline">
 						<?php
 						if ( ! empty( $item['icon'] ) ) {
 							echo novidea_brand_icon( (string) $item['icon'], 'light' ); // phpcs:ignore WordPress.Security.EscapeOutput

@@ -12,6 +12,33 @@ Section 12 lists open items that need input from Novidea marketing. Anything mar
 
 ---
 
+## 0. Minimal line (25/12/2026, owner)
+
+The site follows the Novidea Global designer's handover, [novidea-minimal-design-handover.md](novidea-minimal-design-handover.md).
+Where this file and the handover differ, the handover wins, except for the choices below. The design before it is kept as the git
+tag `design-lilac-gold-2026-12-25` (revert point).
+
+Applied: gold hover #dfa91f and tint #fef6dd · semibold (600) headings with tight letter spacing · 12px card corners (8px inner) ·
+section spacing `clamp(3.5rem, 1.25rem + 5.6vw, 7.5rem)` · title bar 2.5rem × 3px · white heroes and page headers with a hairline
+below, the product artwork on a soft-lilac panel · a white 92% header, grey menu items, a 2px violet bar under the current page, no
+lilac fill · red primary buttons (red outline as the secondary), gold `btn-accent` only for the demo calls to action (header button,
+hero main button, closing banner) · buttons never lift, a slight press · link cards and blog cards with a hairline (`.nv-hairline`),
+a violet-tinted border and faint shadow on hover, never rising · every feature-card style a flat soft-lilac block, the numbered style
+with a flat lilac number (the saved style names stay) · panels (lead form, location) with a hairline and no shadow (`.nv-panel`) ·
+the aurora, card gradients and the "fade" section gradient removed · pills with a navy-200 hairline, selected chips soft lilac with a
+violet-tinted border · the logo row without boxes, logos in grey · picture, video and demo frames with a hairline and a very soft shadow
+· the closing banner a lilac panel with 12px corners inside the container · running-text links underlined.
+
+Kept on purpose (this site):
+- **Hebrew type:** Rubik, not Poppins (Poppins has no Hebrew); English keeps Poppins. Hebrew letter spacing is lighter (−0.01em
+  headings, −0.015em display) because Hebrew letters crowd quickly.
+- **Logo:** the owner's new logo colours (#f5c12f, #181340), not the handover's older #dea73a / #0f1238.
+- **Entrance motion** (scroll reveals, the hero artwork entrance, the filter transitions, the logo slider, the /ai menu sparkle) stays until the owner decides; the handover's "nothing moves" is applied to hover only.
+- **Paragraph width:** `--measure` stays on the blocks that set it, not on every paragraph.
+- **Mobile menu:** stays an indigo panel, with the lilac bar beside the current page.
+- **Scroll progress line** under the header: removed (owner, 25/12/2026).
+- **Numbered cards:** no visually hidden "Step n:"; the list order already gives it.
+
 ## 1. Principles
 
 1. **Same brand, local voice.** This is Novidea, not a sub-brand. Logo, palette, typefaces and visual language come from the brand book.
@@ -672,11 +699,7 @@ The plugin's `includes/consent.php` (markup) and `assets/js/consent.js` (logic).
 
 ### 10.26 Scroll progress
 
-A 4 px brand-red line on the header's bottom edge that fills as the page scrolls, in the reading direction (from the right in Hebrew). Inside the sticky header, so it needs no z-index of its own.
-
-- **CSS only:** a scroll-driven animation (`animation-timeline: scroll(root block)`), no JavaScript. Browsers without support don't show it.
-- Decorative (`aria-hidden`). Hidden for `prefers-reduced-motion: reduce` and in print. Empty on pages too short to scroll.
-- RTL: `transform-origin` has no logical form, so `:dir(rtl)` sets its own (§8.3).
+Removed (owner, 25/12/2026, with the minimal line): the header has no reading-progress line. Its CSS and markup are gone; the earlier version is in the tag `design-lilac-gold-2026-12-25`.
 
 ### 10.27 Blog (built 24/12/2026, design review pending)
 

@@ -107,16 +107,17 @@ function novidea_lead_cta(): void {
 		return;
 	}
 	?>
-	<section class="section surface-sky lead-cta" aria-labelledby="lead-cta-title">
+	<section class="section lead-cta" aria-labelledby="lead-cta-title">
 		<div class="container">
-			<div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4" data-animate="fade-up">
+			<?php // Minimal line (25/12/2026): a lilac panel inside the container, the gold "book a demo" button. ?>
+			<div class="lead-cta__panel surface-sky d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-4" data-animate="fade-up">
 				<div class="measure">
 					<h2 id="lead-cta-title"><?php echo esc_html( $title ); ?></h2>
 					<?php if ( $body ) : ?>
 						<p class="lead-nv mb-0"><?php echo esc_html( $body ); ?></p>
 					<?php endif; ?>
 				</div>
-				<a class="btn btn-primary cta-button" href="<?php echo esc_url( $button[0] ); ?>"><?php echo esc_html( $label ); ?></a>
+				<a class="btn btn-accent cta-button" href="<?php echo esc_url( $button[0] ); ?>"><?php echo esc_html( $label ); ?></a>
 			</div>
 		</div>
 	</section>

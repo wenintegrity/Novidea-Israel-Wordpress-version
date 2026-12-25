@@ -117,7 +117,7 @@ printf(
 		<ul class="features list-unstyled mb-0<?php echo $three ? ' features--3' : ''; ?> features--<?php echo esc_attr( $card_style ); ?><?php echo 0 === strpos( $card_style, 'gradient-' ) ? ' features--gradient' : ''; ?><?php echo 'outline-plain' === $card_style ? ' features--outline' : ''; ?>" data-animate-children="<?php echo 'outline' === $card_style ? 'soft' : 'fade-up'; ?>">
 			<?php foreach ( $items as $key => $item ) : ?>
 				<li<?php echo $filters ? ' data-categories="' . esc_attr( implode( ' ', $item_cats[ $key ] ) ) . '"' : ''; ?>>
-					<div class="feature-card<?php echo str_starts_with( $card_style, 'outline' ) ? ' nv-aurora' : ''; ?>">
+					<div class="feature-card">
 						<?php
 						++$number;
 						if ( 'outline' === $card_style ) {

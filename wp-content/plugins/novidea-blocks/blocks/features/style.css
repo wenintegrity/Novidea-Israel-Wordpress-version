@@ -1,19 +1,11 @@
 /* Feature cards (design-system.md §10.8). Ported from FeaturesBlock.astro. */
 
-/* Row colors per surface: A for odd rows, B for even rows */
+/* Minimal line (25/12/2026): feature blocks have one flat soft-lilac fill, no border, no stripes, no
+   gradients. The row-colour machinery below stays for the indigo surface only. */
 .nv-features {
-  --card-a: var(--color-navy-50);
-  --card-b: var(--color-lilac-100);
-}
-
-.nv-features.surface-subtle {
-  --card-a: var(--color-white);
-  --card-b: var(--color-lilac-100);
-}
-
-.nv-features.surface-tint {
-  --card-a: var(--color-white);
-  --card-b: var(--color-navy-50);
+  --nv-feature-fill: color-mix(in oklab, var(--color-lilac-100) 60%, var(--color-white));
+  --card-a: var(--nv-feature-fill);
+  --card-b: var(--nv-feature-fill);
 }
 
 .nv-features.surface-navy {
@@ -43,7 +35,7 @@
 
 .feature-card {
   block-size: 100%;
-  padding: var(--space-6);
+  padding: var(--space-8) var(--space-6);
   background-color: var(--card-bg, var(--card-a));
   border-radius: var(--radius-card); /* rounded cards site-wide, like /solution and /capabilities (owner, 22/12/2026) */
   transition: background-color var(--duration-base) var(--ease-out);
@@ -151,27 +143,30 @@
   display: none;
 }
 
+/* Pills (minimal line, 25/12/2026): a navy-200 hairline at rest; hover darkens the border only */
 .nv-filters .nv-filter {
   --bs-btn-color: var(--color-navy);
   --bs-btn-bg: transparent;
-  --bs-btn-border-color: var(--color-navy);
+  --bs-btn-border-color: var(--color-navy-200);
   --bs-btn-hover-color: var(--color-navy);
-  --bs-btn-hover-bg: var(--color-navy-200);
+  --bs-btn-hover-bg: transparent;
   --bs-btn-hover-border-color: var(--color-navy);
   --bs-btn-active-color: var(--color-navy);
-  --bs-btn-active-bg: var(--color-navy-200);
+  --bs-btn-active-bg: var(--color-lilac-100);
   --bs-btn-active-border-color: var(--color-navy);
 }
 
+/* Selected chip (minimal line, 25/12/2026): soft lilac, violet-tinted border, indigo text */
 .nv-filters .nv-filter[aria-pressed="true"] {
-  --bs-btn-color: var(--color-white);
-  --bs-btn-bg: var(--color-navy);
-  --bs-btn-hover-color: var(--color-white);
-  --bs-btn-hover-bg: var(--color-navy-800);
-  --bs-btn-hover-border-color: var(--color-navy-800);
-  --bs-btn-active-color: var(--color-white);
-  --bs-btn-active-bg: var(--color-navy-800);
-  --bs-btn-active-border-color: var(--color-navy-800);
+  --bs-btn-color: var(--color-navy);
+  --bs-btn-bg: var(--color-lilac-100);
+  --bs-btn-border-color: color-mix(in oklab, var(--color-violet) 45%, var(--color-navy-200));
+  --bs-btn-hover-color: var(--color-navy);
+  --bs-btn-hover-bg: var(--color-lilac-100);
+  --bs-btn-hover-border-color: var(--color-violet);
+  --bs-btn-active-color: var(--color-navy);
+  --bs-btn-active-bg: var(--color-lilac-100);
+  --bs-btn-active-border-color: var(--color-violet);
 }
 
 .nv-features.surface-navy .nv-filters .nv-filter {
@@ -214,21 +209,9 @@
   color: var(--color-navy-muted);
 }
 
+/* Nothing moves on hover (minimal line, 25/12/2026: the icon zoom is gone) */
 .feature-card .feature-icon {
   margin-block-end: var(--space-4);
-  transition: transform var(--duration-base) var(--ease-out);
-}
-
-/* Hover zoom on the icon, only without "reduce motion" */
-@media (prefers-reduced-motion: no-preference) {
-  .feature-card:hover .feature-icon {
-    transform: scale(1.08);
-  }
-
-  /* Directional icons keep their RTL mirror while scaling */
-  .feature-card:hover .feature-icon.icon-directional:dir(rtl) {
-    transform: scaleX(-1) scale(1.08);
-  }
 }
 
 /* "Coming soon" on a whole card: in the top corner opposite the icon (or number), out of the flow, so
@@ -264,13 +247,10 @@
 }
 
 /* ---------- Card styles "outline" and "gradient" (owner, 22/12/2026; design-system.md §10.8) ----------
- * Lilac and gold palette: dusty blue at the top, lilac in the middle, soft gold at the bottom. Text is
- * indigo and text grey on any surface, because the cards are always light. */
-.features--outline,
-.features--gradient {
-  --nv-grad-top: color-mix(in srgb, var(--color-sky) 45%, var(--color-white));
-  --nv-grad-end: color-mix(in srgb, var(--color-yellow) 40%, var(--color-white));
-}
+ * Minimal line (25/12/2026): every style is the same flat feature block (the gradients and the aurora
+ * are gone, so the direction variants look alike); "outline" keeps its large number, now flat lilac.
+ * The style names stay, because saved pages use them. Text is indigo and text grey on any surface,
+ * because the cards are always light. */
 
 .features--outline .feature-card,
 .features--gradient .feature-card {
@@ -278,52 +258,27 @@
   --text-secondary: var(--color-grey-700);
 }
 
-/* Outline: white, 3px gradient border, aurora on hover (.nv-aurora in common.css) */
+.features--outline .feature-card,
+.features--gradient .feature-card {
+  background-color: var(--nv-feature-fill);
+}
+
+/* Numbered cards: the number above the title */
 .features--outline .feature-card {
   display: flex;
   flex-direction: column;
-  padding: var(--space-8);
 }
 
 /* Large number filled with the same gradient. Decorative (aria-hidden). */
 .features--outline .feature-card__number {
   display: block;
-  margin-block-end: var(--space-12);
+  margin-block-end: var(--space-8);
   font-family: var(--font-heading);
   font-size: clamp(3.5rem, 2.8rem + 3vw, 5rem);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: var(--tracking-display);
   line-height: 1;
-  background: linear-gradient(to bottom, var(--color-lilac), var(--nv-grad-end));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Gradient: the card itself is filled (text grey 5.4:1 at the blue top, 6.2:1 on lilac, 6.4:1 at the gold end).
- * The variants only change the direction (owner, 22/12/2026): one direction per page, the same on all its
- * cards. Gradients have no logical keywords, so the start side is set per direction: right in RTL. */
-.features--gradient {
-  --nv-grad-dir: to bottom;
-}
-
-.features--gradient-across {
-  --nv-grad-dir: to left; /* physical: start (right) to end (left) in RTL */
-}
-
-.features--gradient-diagonal {
-  --nv-grad-dir: to bottom left; /* physical: top-start corner to bottom-end corner in RTL */
-}
-
-[dir='ltr'] .features--gradient-across {
-  --nv-grad-dir: to right;
-}
-
-[dir='ltr'] .features--gradient-diagonal {
-  --nv-grad-dir: to bottom right;
-}
-
-.features--gradient .feature-card {
-  background: linear-gradient(var(--nv-grad-dir), var(--nv-grad-top), var(--color-lilac-100) 50%, var(--color-yellow-50));
+  color: var(--color-lilac); /* flat lilac, decorative (aria-hidden) */
 }
 
 .nv-features.surface-navy .features--outline .feature__body,

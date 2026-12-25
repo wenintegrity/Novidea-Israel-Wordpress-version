@@ -6,17 +6,8 @@
   flex-direction: column;
   gap: var(--space-3);
   block-size: 100%;
-  padding: var(--space-6);
-  /* Same look as the /solution cards (design-system.md §10.8): white, 3px gradient border, rounded,
-     with the hover aurora (owner, 23/12/2026). */
-  border-radius: var(--radius-card); /* border and background: .nv-aurora (common.css) */
-  transition:
-    box-shadow var(--duration-base) var(--ease-out),
-    transform var(--duration-base) var(--ease-out);
-}
-
-.link-card:hover {
-  box-shadow: var(--shadow-md);
+  padding: var(--space-8) var(--space-6);
+  /* Border, background and hover: .nv-hairline (common.css), minimal line 25/12/2026 */
 }
 
 .link-card:focus-within {
@@ -37,18 +28,19 @@
   outline: none;
 }
 
+.link-card:has(.link-card__title a:hover) .link-card__title a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .link-card .link-card__arrow {
   margin-block-start: auto;
   transition: transform var(--duration-base) var(--ease-out);
 }
 
-/* Hover lift and arrow nudge, only without "reduce motion" (the shadow stays for everyone).
+/* Arrow nudge, only without "reduce motion"; the card itself never rises (minimal line).
    The arrow nudges toward the inline-end; the RTL mirror comes from .icon-directional. */
 @media (prefers-reduced-motion: no-preference) {
-  .link-card:hover {
-    transform: translateY(-4px);
-  }
-
   .link-card:hover .link-card__arrow {
     transform: translateX(4px);
   }

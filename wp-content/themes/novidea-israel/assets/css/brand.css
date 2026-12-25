@@ -41,16 +41,30 @@
 
 /* Even heading lines, no lone last word (D4); ignored where unsupported */
 h2, .h2, .feature__title, .link-card__title { text-wrap: balance; }
+/* Minimal line (25/12/2026): semibold headings with tight letter spacing (lighter in Hebrew, tokens.css) */
 h1, .h1, h2, .h2, h3, .h3, h4, .h4, .display-nv {
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 600;
+  letter-spacing: var(--tracking-heading);
 }
 h1, .h1 { font-size: var(--text-h1); line-height: var(--leading-h1); }
 h2, .h2 { font-size: var(--text-h2); line-height: var(--leading-h2); }
 h3, .h3 { font-size: var(--text-h3); line-height: var(--leading-h3); }
 h4, .h4 { font-size: var(--text-h4); line-height: var(--leading-h4); font-weight: 600; }
-.display-nv { font-size: var(--text-display); line-height: var(--leading-display); }
-:lang(he) h3, :lang(he) .h3 { font-weight: 600; }
+.display-nv { font-size: var(--text-display); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
+.title-accent { letter-spacing: var(--tracking-section-title); }
+p { text-wrap: pretty; } /* no lone last word in paragraphs; ignored where unsupported */
+
+/* Label above a title: small grey capitals (minimal line; was violet) */
+.eyebrow {
+  margin-block-end: var(--space-4);
+  color: var(--color-grey-700);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+:lang(he) .eyebrow { letter-spacing: 0.02em; }
 
 /* Headline pairing: bold phrase + regular phrase (design-system.md §4.3) */
 .headline-rest { font-weight: 400; }
@@ -62,17 +76,23 @@ h4, .h4 { font-size: var(--text-h4); line-height: var(--leading-h4); font-weight
 .text-sm-nv { font-size: var(--text-sm); line-height: var(--leading-sm); }
 .text-secondary-nv { color: var(--text-secondary); }
 .measure { max-inline-size: var(--measure); }
-/* Short brick-red bar under a page or section title (design-system.md §7.6; owner, 22/12/2026: was gold). Decorative. */
+/* Short brick-red bar under a page or section title (design-system.md §7.6; owner, 22/12/2026: was gold).
+   Minimal line (25/12/2026): 2.5rem × 3px, was 3.5rem × 5px. Decorative. */
 .title-accent::after {
   content: "";
   display: block;
-  inline-size: 3.5rem;
-  block-size: 0.3125rem;
-  margin-block-start: var(--space-4);
+  inline-size: 2.5rem;
+  block-size: 3px;
+  margin-block-start: var(--space-5);
   background-color: var(--color-red);
 }
 
 a { text-underline-offset: 0.2em; }
+/* Links in running text: violet and underlined, so they don't rely on colour alone (minimal line) */
+main :is(p, li, dd, td, figcaption) > a:not([class]) {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+}
 a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Focus (design-system.md §9) ---------- */
@@ -140,17 +160,18 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .btn .icon { inline-size: 1.25em; block-size: 1.25em; }
 
-/* primary: gold / indigo (10.3:1; hover 8.1:1). Owner, 24/12/2026: was brick red with white text. */
+/* primary: brick red / white (5.2:1; hover 6.6:1), the main action. Minimal line (25/12/2026): gold is
+   for "book a demo" (btn-accent) and selected states only. */
 .btn-primary {
-  --bs-btn-color: var(--color-navy);
-  --bs-btn-bg: var(--color-yellow);
-  --bs-btn-border-color: var(--color-yellow);
-  --bs-btn-hover-color: var(--color-navy);
-  --bs-btn-hover-bg: var(--color-yellow-600);
-  --bs-btn-hover-border-color: var(--color-yellow-600);
-  --bs-btn-active-color: var(--color-navy);
-  --bs-btn-active-bg: var(--color-yellow-600);
-  --bs-btn-active-border-color: var(--color-yellow-600);
+  --bs-btn-color: var(--color-white);
+  --bs-btn-bg: var(--color-red);
+  --bs-btn-border-color: var(--color-red);
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-red-800);
+  --bs-btn-hover-border-color: var(--color-red-800);
+  --bs-btn-active-color: var(--color-white);
+  --bs-btn-active-bg: var(--color-red-800);
+  --bs-btn-active-border-color: var(--color-red-800);
   --bs-btn-disabled-color: var(--color-grey-700);
   --bs-btn-disabled-bg: var(--color-grey-100);
   --bs-btn-disabled-border-color: var(--color-grey-100);
@@ -174,17 +195,17 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-btn-disabled-border-color: var(--color-grey-100);
 }
 
-/* outline: gold border, indigo text (gold text on white would be 1.7:1). Hover and press fill with
-   gold, like btn-primary. Owner, 24/12/2026: was brick red. */
+/* outline: brick red border and text (5.2:1), secondary on light; hover and press fill red-800 with
+   white text (6.6:1). Minimal line (25/12/2026). */
 .btn-outline-primary {
-  --bs-btn-color: var(--color-navy);
-  --bs-btn-border-color: var(--color-yellow);
-  --bs-btn-hover-color: var(--color-navy);
-  --bs-btn-hover-bg: var(--color-yellow);
-  --bs-btn-hover-border-color: var(--color-yellow);
-  --bs-btn-active-color: var(--color-navy);
-  --bs-btn-active-bg: var(--color-yellow-600);
-  --bs-btn-active-border-color: var(--color-yellow-600);
+  --bs-btn-color: var(--color-red);
+  --bs-btn-border-color: var(--color-red);
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-red-800);
+  --bs-btn-hover-border-color: var(--color-red-800);
+  --bs-btn-active-color: var(--color-white);
+  --bs-btn-active-bg: var(--color-red-800);
+  --bs-btn-active-border-color: var(--color-red-800);
   --bs-btn-disabled-color: var(--color-grey-700);
   --bs-btn-disabled-bg: transparent;
   --bs-btn-disabled-border-color: var(--color-grey-700);
@@ -203,6 +224,19 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-btn-active-border-color: var(--color-white);
 }
 
+/* outline-indigo: secondary on the lilac banner */
+.btn-outline-indigo {
+  --bs-btn-color: var(--color-navy);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--color-navy);
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-navy);
+  --bs-btn-hover-border-color: var(--color-navy);
+  --bs-btn-active-color: var(--color-white);
+  --bs-btn-active-bg: var(--color-navy-800);
+  --bs-btn-active-border-color: var(--color-navy-800);
+}
+
 /* ---------- Surfaces (design-system.md §3.3) ---------- */
 .surface-light,
 .surface-fade,
@@ -217,7 +251,8 @@ a:hover { text-decoration-thickness: 2px; }
 .surface-light { background-color: var(--color-page); --text-secondary: var(--color-grey-700); }
 /* Section bands (owner, 23/12/2026): the page is light grey (--color-page), "subtle" sections are white,
    "fade" sections run white to soft lilac and back, so neighbouring sections read as different bands. */
-.surface-fade { background-color: var(--color-white); background-image: linear-gradient(to bottom, var(--color-white), var(--color-lilac-100) 50%, var(--color-white)); --text-secondary: var(--color-grey-700); }
+/* Minimal line (25/12/2026): no gradients, so "fade" is a plain white band like "subtle" */
+.surface-fade { background-color: var(--color-white); --text-secondary: var(--color-grey-700); }
 .surface-subtle { background-color: var(--color-white); --text-secondary: var(--color-grey-700); }
 .surface-tint { background-color: var(--color-yellow-50); --text-secondary: var(--color-navy); }
 .surface-sky { background-color: var(--color-lilac); --text-secondary: var(--color-navy); }
@@ -236,11 +271,8 @@ a:hover { text-decoration-thickness: 2px; }
 .section-header { margin-block-end: var(--space-8); }
 .section-header > :last-child { margin-block-end: 0; }
 
-/* The first section under the hero or page header is its own band (owner, 23/12/2026; replaces D1,
-   which joined a light section onto the header): a "light" one turns white, and a "subtle" one right
-   after it turns grey, so the bands keep alternating. */
-:is(.hero, .page-header) + .section.surface-light { background-color: var(--color-white); }
-:is(.hero, .page-header) + .section.surface-light + .section.surface-subtle { background-color: var(--color-page); }
+/* The hero and page header are white with a hairline below (minimal line, 25/12/2026), so the section
+   under them keeps its own surface: a "light" section is the grey page, and the bands alternate. */
 
 /* Two touching sections with the same surface read as one: the second drops its top padding (D8) */
 .section.surface-light + .section.surface-light,
@@ -281,17 +313,16 @@ body { overflow-x: clip; }
   from { opacity: 0; transform: translateY(1rem); }
 }
 
-/* Hover lift on buttons */
+/* Buttons: hover changes colour only, never lifts; a slight press when motion is allowed (minimal line) */
 .btn {
   transition:
     color var(--duration-fast) var(--ease-out),
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+    scale var(--duration-fast) var(--ease-out);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .btn:hover { transform: translateY(-2px); }
-  .btn:active { transform: none; }
+  .btn:active { scale: 0.98; }
 }
 
 /* Scroll-animated content must always print */

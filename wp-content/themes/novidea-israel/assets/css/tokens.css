@@ -25,8 +25,8 @@
   --color-navy-200: #dcd8e6; /* borders */
   --color-navy-50: #f7f5f2; /* warm white: subtle surface, standard cards */
   --color-navy-muted: #c4bfd9; /* secondary text on indigo, 9.7:1 */
-  --color-yellow-600: #e0a91b; /* hover of gold buttons; indigo text 8.1:1 */
-  --color-yellow-50: #fdf3d6; /* soft gold: tint surface, tips and notices; grey-700 text 6.6:1 */
+  --color-yellow-600: #dfa91f; /* hover of gold buttons; indigo text 8.2:1 (minimal line, 25/12/2026) */
+  --color-yellow-50: #fef6dd; /* soft gold: tint surface, tips and notices; grey-700 text 6.6:1 */
   /* Deep violet: links, secondary emphasis on light backgrounds (7.7:1 on white, 6.6:1 on soft lilac) */
   --color-violet: #4f3fb8;
   /* Lilac (owner, 22/12/2026): replaces pale yellow on feature cards and the hero glow. Navy text only
@@ -67,6 +67,10 @@
   --leading-body: 1.6;
   --leading-sm: 1.5;
   --tracking-caps: 0.01em;
+  /* Minimal line (25/12/2026): semibold headings with tight letter spacing */
+  --tracking-heading: -0.025em;
+  --tracking-display: -0.04em;
+  --tracking-section-title: -0.03em;
 
   /* Space (4px base) */
   --space-1: 0.25rem;
@@ -80,15 +84,16 @@
   --space-12: 3rem;
   --space-16: 4rem;
   --space-24: 6rem;
-  --section-pad: var(--space-12);
+  --section-pad: clamp(3.5rem, 1.25rem + 5.6vw, 7.5rem); /* minimal line: 56px at 375px, about 105px at 1400px */
   --measure: 68ch;
   --header-height: 4.5rem;
   --header-nav-nudge: 0.6875rem; /* desktop menu offset, lines the menu up with the logo wordmark (scales with the 44px header logo) */
 
   /* Shape, depth, motion */
   --radius-sm: 2px;
+  --radius-inner: 0.5rem; /* chips, icon squares, inner panels */
   --radius-full: 9999px;
-  --radius-card: 1.25rem; /* outline and gradient feature cards only (owner, 22/12/2026) */
+  --radius-card: 0.75rem; /* 12px: cards, panels, banners (minimal line, 25/12/2026; was 20px) */
   --border-thin: 1px;
   --shadow-sm: 0 1px 2px rgb(26 20 64 / 0.08);
   --shadow-md: 0 8px 24px rgb(26 20 64 / 0.12);
@@ -124,18 +129,14 @@
   --leading-body: 1.7;
   --leading-sm: 1.6;
   --tracking-caps: 0;
+  --tracking-heading: -0.01em;
+  --tracking-display: -0.015em;
+  --tracking-section-title: -0.01em;
 }
 
 /* Breakpoints follow Bootstrap 5.3: md 768px, lg 992px (CSS variables can't be used in media queries). */
-@media (min-width: 768px) {
-  :root {
-    --section-pad: var(--space-16);
-  }
-}
-
 @media (min-width: 992px) {
   :root {
-    --section-pad: var(--space-24);
     --header-height: 6rem;
   }
 }
