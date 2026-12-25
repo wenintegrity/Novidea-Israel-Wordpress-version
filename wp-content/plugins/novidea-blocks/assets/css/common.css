@@ -99,6 +99,29 @@
   }
 }
 
+/* /why-novidea: a small gold dot travels along one connector line at a time, from a callout to the 360
+   card, each time on a different line (owner, 25/12/2026). Starts after the entrance, runs two rounds
+   (about 13 s), then rests: no endless loop beside the text. Hidden with "reduce motion". The dots sit
+   at the start of their line (offset-path, in the SVG's own units). */
+.nv-art__flow {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nv-art__flow {
+    display: inline;
+    offset-rotate: 0deg;
+    animation: nv-art-flow 6.4s cubic-bezier(0.45, 0, 0.25, 1) calc(4s + var(--n, 0) * 1.6s) 2 both;
+  }
+}
+
+@keyframes nv-art-flow {
+  0% { offset-distance: 0%; opacity: 0; }
+  3% { opacity: 1; }
+  21% { offset-distance: 100%; opacity: 1; }
+  25%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
 @keyframes nv-art-rise {
   from {
     opacity: 0;
