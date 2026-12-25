@@ -1,8 +1,11 @@
 /* Internal page header (design-system.md §10.19): text on the page background, an optional picture
    beside it on a soft lilac glow, like the home hero (§10.6). */
 
+/* Minimal line (25/12/2026): plain white with a hairline below (the lilac fade is gone) */
 .page-header {
   padding-block: var(--space-12);
+  background-color: var(--color-white);
+  border-block-end: var(--border-thin) solid var(--color-navy-200);
 }
 
 .page-header__grid {
@@ -12,7 +15,10 @@
 }
 
 .page-header__media {
-  background-image: radial-gradient(closest-side, color-mix(in srgb, var(--color-lilac) 45%, transparent), transparent);
+  /* Minimal line (25/12/2026): the product picture sits on a soft-lilac panel (no glow) */
+  padding: clamp(1rem, 0.25rem + 2vw, 2rem);
+  border-radius: var(--radius-card);
+  background-color: color-mix(in oklab, var(--color-lilac-100) 45%, var(--color-white));
 }
 
 .page-header__picture {
@@ -40,6 +46,10 @@
 
 .page-header__text > :last-child {
   margin-block-end: 0;
+}
+
+.page-header__text p {
+  color: var(--color-grey-700); /* minimal line: grey lead text */
 }
 
 .page-header h1 {

@@ -55,7 +55,5 @@ $novidea_cta_label = get_theme_mod( 'novidea_header_cta_label' );
 			</div>
 		</div>
 	</nav>
-	<?php // Reading progress (design-system.md §10.26): decorative, CSS only. ?>
-	<div class="scroll-progress" aria-hidden="true"></div>
 </header>
 <main id="main" tabindex="-1">

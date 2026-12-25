@@ -28,7 +28,7 @@ $new_window = '<span class="visually-hidden">' . esc_html__( '(opens in a new wi
 		<header class="section-header" data-animate="fade-up">
 			<h2 id="<?php echo esc_attr( $heading_id ); ?>" class="title-accent"><?php echo esc_html( $attributes['title'] ?? '' ); ?></h2>
 		</header>
-		<div class="location-card" data-animate="fade-up">
+		<div class="location-card nv-panel" data-animate="fade-up">
 			<?php echo novidea_brand_icon( 'office-building', 'navy' === $surface ? 'dark' : 'light', 'location-card__icon' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 			<div class="location-card__body">
 				<address class="mb-0">

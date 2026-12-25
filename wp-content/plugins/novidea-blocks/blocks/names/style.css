@@ -11,12 +11,12 @@
   place-items: center;
   min-block-size: 7rem;
   padding: var(--space-4) var(--space-6);
-  background-color: var(--color-white);
-  border: var(--border-thin) solid var(--color-navy-200);
-  border-radius: var(--radius-card); /* rounded cards site-wide, like /solution and /capabilities (owner, 22/12/2026) */
+  /* Minimal line (25/12/2026): a quiet row, no boxes; names in grey semibold with tight spacing */
   text-align: center;
-  font-size: var(--text-h4);
-  font-weight: 700;
+  color: var(--color-grey-700);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 /* Logos keep their own colors. Wide logos are limited by the card width, tall ones by the height,
@@ -27,11 +27,11 @@
   block-size: auto;
   max-inline-size: 100%;
   max-block-size: 4.5rem;
+  filter: grayscale(1); /* logos in grey (minimal line) */
+  opacity: 0.75;
 }
 
 .nv-names .name--more {
-  background-color: transparent;
-  border-style: dashed;
   font-weight: 500;
   color: var(--text-secondary);
 }

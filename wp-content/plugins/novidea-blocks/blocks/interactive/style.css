@@ -16,7 +16,8 @@
   contain: layout paint style;
   background: var(--color-white);
   border-radius: var(--radius-card); /* rounded cards site-wide, like /solution and /capabilities (owner, 22/12/2026) */
-  box-shadow: var(--shadow-md);
+  border: var(--border-thin) solid var(--color-navy-200); /* product frame: hairline, very soft shadow (minimal line) */
+  box-shadow: 0 1px 2px rgb(26 20 64 / 0.04), 0 12px 32px rgb(26 20 64 / 0.06);
 }
 
 .nv-interactive__frame--pension-portfolio {

@@ -21,7 +21,8 @@
   display: block;
   inline-size: 100%;
   block-size: auto;
-  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgb(26 20 64 / 0.04), 0 12px 32px rgb(26 20 64 / 0.06); /* product frame (minimal line) */
 }
 
 /* Paragraphs keep a readable line length; the heading keeps the full column (design review D3) */
