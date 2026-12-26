@@ -40,7 +40,7 @@ function novidea_aeo_fields(): array {
 		'_novidea_aeo_author_bio'  => array( 'string', 'sanitize_textarea_field' ),
 		'_novidea_aeo_author_url'  => array( 'string', 'novidea_aeo_sanitize_url' ),
 		'_novidea_aeo_reviewed'    => array( 'string', 'novidea_aeo_sanitize_date' ),
-		'_novidea_aeo_sources'     => array( 'string', 'sanitize_textarea_field' ),
+		'_novidea_aeo_sources'     => array( 'string', 'novidea_aeo_sanitize_sources' ),
 		'_novidea_aeo_canonical'   => array( 'string', 'novidea_aeo_sanitize_url' ),
 	);
 }
@@ -49,6 +49,24 @@ function novidea_aeo_fields(): array {
 function novidea_aeo_sanitize_url( $value ): string {
 	$url = esc_url_raw( trim( (string) $value ), array( 'https', 'http' ) );
 	return $url ? $url : '';
+}
+
+/**
+ * Sources, one "Title | URL" per line. Each part is cleaned on its own: sanitize_textarea_field() on the
+ * whole field strips percent-encoded octets, which broke links to Hebrew article URLs (polisa.news/-----/).
+ */
+function novidea_aeo_sanitize_sources( $value ): string {
+	$lines = array();
+	foreach ( novidea_aeo_lines( (string) $value ) as $line ) {
+		$parts = array_map( 'trim', explode( '|', $line, 2 ) );
+		$url   = novidea_aeo_sanitize_url( end( $parts ) );
+		if ( '' === $url ) {
+			continue;
+		}
+		$title   = 2 === count( $parts ) ? sanitize_text_field( str_replace( '|', '', $parts[0] ) ) : '';
+		$lines[] = '' !== $title ? $title . ' | ' . $url : $url;
+	}
+	return implode( "\n", $lines );
 }
 
 /** The original publication of a republished blog post (an http(s) URL), or ''. */
