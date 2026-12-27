@@ -43,15 +43,17 @@ Kept on purpose (this site):
 
 The owner replaced the white heroes with dark ones, from a reference screenshot. Revert point: git tag `design-minimal-2026-12-27`.
 
-- **Surface** (`.nv-hero-dark`, plugin `common.css`): the home hero and every page header are deep indigo `#120d33` with a warm
-  gold glow at the top, a violet glow at the inline-end and a faint lilac glow at the bottom start. White titles, lead text
-  `--color-navy-muted`, focus ring gold. The product artwork sits straight on the dark surface (no soft-lilac panel).
+- **Surface** (`.nv-hero-dark`, plugin `common.css`): the home hero and every page header are deep indigo `#120d33` with two
+  corner lights, as in the owner's reference: warm gold from the top-right corner and violet-blue from the bottom-left (27/12/2026).
+  White titles, lead text `--color-navy-muted`, focus ring gold. The product artwork sits straight on the dark surface.
 - **Gold line:** the first part of the home title (`titleStrong`, "נובידאה") is gold. Page headers take an optional short line
   above the h1 (`eyebrow` attribute, 27/12/2026), gold at h4 size; empty = nothing shown.
-- **Orbits and accents** (`novidea_hero_orbits()`, revised 27/12/2026): two thin tilted gold rings with a soft glow and glowing
-  gold nodes on them, a small lilac line chart near the window's top corner, two thin white outline squares and a few gold
-  particles. Nodes and particles glow three times after load, then rest; still with "reduce motion". No four-point "AI" stars
-  (owner, 27/12/2026). Hidden from assistive technology.
+- **Background marks** (`novidea_hero_orbits( $slug )`, 27/12/2026): every page shares two thin tilted gold rings with glowing
+  nodes and a few gold particles; each page adds its own small set, related to its content, thin lilac lines at low opacity: home a
+  line chart (three segments) and two outline squares · /ai four-point "AI" stars (gold) · /solution three systems whose lines meet
+  in one point · /capabilities a renewal-cycle arrow and a grid of modules · /why-novidea 360° arcs and a shield · /israel a map pin
+  with a ping and a dotted route. Marks stay inside the visible area around the picture, never over the text. Nodes, particles and
+  stars glow three times after load, then rest; still with "reduce motion". Hidden from assistive technology.
 - **Buttons:** gold `btn-accent` main button and a gold-outline `btn-outline-accent` second button (white text; gold fill with
   indigo text on hover).
 - **Header:** on pages that open with the hero or a page header (`body.has-dark-hero`, theme `inc/setup.php`) the header is solid
@@ -64,6 +66,8 @@ The owner replaced the white heroes with dark ones, from a reference screenshot.
   Callouts float on the same plane with a deeper shadow. About 25% larger than the flat version: on desktop the picture takes 7 of 12
   columns and the text 5. The hero clips sideways overflow. Replaces the 23/12/2026 "no 3D tilt" choice; check the text stays sharp.
 - **Bars in the artwork:** gold and dark blue (`#F5C131`, `#4F3FB8`) in turn (home "פוליסות לפי ענף", the /ai column chart).
+- **Callouts:** a thinner 3D edge than the window (three steps toward the bottom-left) and a floating shadow; the icon tile looks
+  pressed in (inner shadow at the top, light rim at the bottom).
 - **Clear space:** the brand book requires 15 mm of clear space around a logo with a minimum height of 25 mm. On screen we keep the same ratio: clear space on every side is **at least 60% of the logo's rendered height**. Nothing (text, borders, image edges) goes inside it.
 - **Minimum height on screen:** 24 px (mobile header) and 32 px (desktop header). The brand book only sets a print minimum (25 mm), so these screen minimums are our proposal.
 
