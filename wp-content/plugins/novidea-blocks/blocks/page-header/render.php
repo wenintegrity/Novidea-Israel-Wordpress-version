@@ -15,10 +15,13 @@ $picture     = $attributes['picture'] ?? array();
 $artwork     = novidea_hero_artwork( (string) get_post_field( 'post_name', get_the_ID() ) );
 $has_picture = '' !== $artwork || novidea_has_picture( $picture );
 ?>
-<section class="page-header<?php echo $has_picture ? ' page-header--picture' : ''; ?>" aria-labelledby="page-title">
+<section class="page-header nv-hero-dark<?php echo $has_picture ? ' page-header--picture' : ''; ?>" aria-labelledby="page-title">
 	<div class="container">
 		<div class="page-header__grid">
 			<div class="page-header__text">
+				<?php if ( ! empty( $attributes['eyebrow'] ) ) : ?>
+					<p class="eyebrow page-header__eyebrow"><?php echo esc_html( $attributes['eyebrow'] ); ?></p>
+				<?php endif; ?>
 				<h1 id="page-title"><?php echo esc_html( $attributes['title'] ?? '' ); ?></h1>
 				<?php foreach ( novidea_strings( $attributes['intro'] ?? array() ) as $paragraph ) : ?>
 					<p class="lead-nv"><?php echo esc_html( $paragraph ); ?></p>
@@ -28,6 +31,7 @@ $has_picture = '' !== $artwork || novidea_has_picture( $picture );
 			<?php if ( '' !== $artwork ) : ?>
 				<div class="page-header__media page-header__media--art"><?php // No 3D tilt on the HTML artwork: it blurred the text (owner, 23/12/2026). ?>
 					<?php
+					echo novidea_hero_orbits(); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG.
 					// HTML artwork (assets/heroes/<slug>.html) takes the picture's place: design-system.md §10.19.
 					echo $artwork; // phpcs:ignore WordPress.Security.EscapeOutput -- trusted plugin file, see novidea_hero_artwork().
 					?>
@@ -36,6 +40,7 @@ $has_picture = '' !== $artwork || novidea_has_picture( $picture );
 				<?php wp_enqueue_script( 'novidea-tilt' ); ?>
 				<div class="page-header__media nv-tilt">
 					<?php
+					echo novidea_hero_orbits(); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG.
 					// Likely LCP element: load eagerly, high priority.
 					echo novidea_desktop_only_picture( novidea_picture( // phpcs:ignore WordPress.Security.EscapeOutput
 						$picture,

@@ -89,6 +89,12 @@ export const SCHEMAS = {
 	'novidea/page-header': {
 		required: 'title',
 		fields: [
+			{
+				key: 'eyebrow',
+				type: 'text',
+				label: __( 'Short line above the title (optional)', 'novidea-blocks' ),
+				help: __( 'Shown in gold above the page title, e.g. the page name. A few words.', 'novidea-blocks' ),
+			},
 			title( __( 'Page title (h1)', 'novidea-blocks' ) ),
 			{
 				key: 'intro',

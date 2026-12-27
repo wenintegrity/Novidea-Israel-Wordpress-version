@@ -39,6 +39,26 @@ Kept on purpose (this site):
 - **Scroll progress line** under the header: removed (owner, 25/12/2026).
 - **Numbered cards:** no visually hidden "Step n:"; the list order already gives it.
 
+### 0.1 Dark heroes (27/12/2026, owner)
+
+The owner replaced the white heroes with dark ones, from a reference screenshot. Revert point: git tag `design-minimal-2026-12-27`.
+
+- **Surface** (`.nv-hero-dark`, plugin `common.css`): the home hero and every page header are deep indigo `#120d33` with a warm
+  gold glow at the top, a violet glow at the inline-end and a faint lilac glow at the bottom start. White titles, lead text
+  `--color-navy-muted`, focus ring gold. The product artwork sits straight on the dark surface (no soft-lilac panel).
+- **Gold line:** the first part of the home title (`titleStrong`, "נובידאה") is gold. Page headers take an optional short line
+  above the h1 (`eyebrow` attribute, 27/12/2026), gold at h4 size; empty = nothing shown.
+- **Orbits and sparkles** (`novidea_hero_orbits()`): two thin tilted gold rings with a soft glow behind the picture, and five
+  four-point sparkles that twinkle three times after load, in turn, then rest. Still with "reduce motion". Hidden from assistive technology.
+- **Buttons:** gold `btn-accent` main button and a gold-outline `btn-outline-accent` second button (white text; gold fill with
+  indigo text on hover).
+- **Header:** on pages that open with the hero or a page header (`body.has-dark-hero`, theme `inc/setup.php`) the header is solid
+  `#120d33`, white wordmark, menu white at 78% (white on hover and for the current page), a 2px gold bar under the current page.
+  Other pages (blog, legal, 404) keep the white header. The mobile menu panel is unchanged.
+- A navy section right after the dark hero gets a white 10% hairline between the two.
+
+The rest of the minimal line stays as above.
+
 ## 1. Principles
 
 1. **Same brand, local voice.** This is Novidea, not a sub-brand. Logo, palette, typefaces and visual language come from the brand book.

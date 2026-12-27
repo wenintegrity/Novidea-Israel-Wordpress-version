@@ -79,3 +79,26 @@ add_action(
 	},
 	5
 );
+
+/**
+ * Pages that open with a Novidea hero or page header get the dark header over the dark hero
+ * (owner, 27/12/2026; design-system.md §10.2). Other pages (blog, legal, 404) keep the white header.
+ */
+add_filter(
+	'body_class',
+	static function ( array $classes ): array {
+		if ( ! is_singular() ) {
+			return $classes;
+		}
+		foreach ( parse_blocks( (string) get_post_field( 'post_content', get_queried_object_id() ) ) as $block ) {
+			if ( empty( $block['blockName'] ) ) {
+				continue;
+			}
+			if ( in_array( $block['blockName'], array( 'novidea/hero', 'novidea/page-header' ), true ) ) {
+				$classes[] = 'has-dark-hero';
+			}
+			break;
+		}
+		return $classes;
+	}
+);

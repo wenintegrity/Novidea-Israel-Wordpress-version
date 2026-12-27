@@ -81,6 +81,8 @@ const messages = {
 	'Navy by default for quotes.': 'בציטוטים ברירת המחדל היא כחול כהה.',
 	'Novidea: search and page': 'נובידאה: חיפוש והגדרות עמוד',
 	'Page title (h1)': 'כותרת העמוד (h1)',
+	'Short line above the title (optional)': 'שורה קצרה מעל הכותרת (לא חובה)',
+	'Shown in gold above the page title, e.g. the page name. A few words.': 'מוצגת בזהב מעל כותרת העמוד, למשל שם העמוד. כמה מילים.',
 	Paragraphs: 'פסקאות',
 	'Paragraphs after the list': 'פסקאות אחרי הרשימה',
 	Picture: 'תמונה',
