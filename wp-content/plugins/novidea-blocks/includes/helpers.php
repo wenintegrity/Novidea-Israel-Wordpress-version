@@ -32,6 +32,35 @@ function novidea_hero_artwork( string $slug ): string {
 }
 
 /**
+ * Decorative gold orbits and sparkles behind the hero and page-header picture (owner, 27/12/2026;
+ * design-system.md §10.6). Two thin tilted rings with a gold fade, and four-point sparkles that twinkle
+ * a few times after load (common.css). Hidden from assistive technology.
+ */
+function novidea_hero_orbits(): string {
+	$star = static fn ( float $x, float $y, float $r, int $i ): string => sprintf(
+		'<path class="nv-orbits__star" style="--i:%4$d" d="M%1$s %5$sQ%6$s %7$s %8$s %2$sQ%6$s %9$s %1$s %10$sQ%11$s %9$s %12$s %2$sQ%11$s %7$s %1$s %5$sZ"/>',
+		$x,
+		$y,
+		$r,
+		$i,
+		$y - $r,
+		$x + $r * 0.18,
+		$y - $r * 0.18,
+		$x + $r,
+		$y + $r * 0.18,
+		$y + $r,
+		$x - $r * 0.18,
+		$x - $r
+	);
+	return '<span class="nv-orbits" aria-hidden="true"><svg viewBox="0 0 1000 700" preserveAspectRatio="none" focusable="false">'
+		. '<defs><linearGradient id="nv-orbit-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5c131" stop-opacity="0"/><stop offset="0.45" stop-color="#f5c131" stop-opacity="0.9"/><stop offset="1" stop-color="#f5c131" stop-opacity="0.1"/></linearGradient></defs>'
+		. '<ellipse class="nv-orbits__ring" cx="500" cy="380" rx="470" ry="150" transform="rotate(-14 500 380)"/>'
+		. '<ellipse class="nv-orbits__ring nv-orbits__ring--b" cx="520" cy="330" rx="420" ry="230" transform="rotate(-24 520 330)"/>'
+		. $star( 960, 40, 16, 0 ) . $star( 70, 560, 12, 1 ) . $star( 960, 470, 9, 2 ) . $star( 140, 95, 8, 3 ) . $star( 620, 660, 10, 4 )
+		. '</svg></span>';
+}
+
+/**
  * Wraps a picture's <img> in <picture> with an empty source below md (< 768 px), for pictures that are
  * hidden on phones (hero and page header): the phone then downloads nothing.
  */

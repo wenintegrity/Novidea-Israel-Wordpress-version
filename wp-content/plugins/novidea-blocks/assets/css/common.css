@@ -288,3 +288,96 @@
   border-radius: var(--radius-card);
 }
 
+
+/* ---------- Dark hero (owner, 27/12/2026; design-system.md §10.6, §10.19) ----------
+   The home hero and every page header: deep indigo with a warm gold glow at the top and a violet glow
+   at the start side, white text, gold accents. The header above turns dark too (theme layout.css). */
+.nv-hero-dark {
+  --focus-ring: var(--color-yellow);
+  position: relative;
+  isolation: isolate;
+  color: var(--color-white);
+  background-color: #120d33; /* a step deeper than --color-navy, so the glows read */
+  background-image:
+    radial-gradient(55% 75% at 50% -10%, rgb(245 193 49 / 0.26), transparent 70%),
+    radial-gradient(45% 70% at 100% 60%, rgb(79 63 184 / 0.55), transparent 75%),
+    radial-gradient(40% 60% at 0% 100%, rgb(175 163 255 / 0.16), transparent 70%);
+}
+
+.nv-hero-dark :is(h1, h2) {
+  color: var(--color-white);
+}
+
+/* The first part of the title in gold (home: "נובידאה") */
+.nv-hero-dark h1 strong {
+  color: var(--color-yellow);
+}
+
+/* Short gold line above an inner page title (page-header eyebrow): larger than a plain eyebrow */
+.nv-hero-dark .eyebrow {
+  margin-block-end: var(--space-3);
+  color: var(--color-yellow);
+  font-size: var(--text-h4);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* Lead text: soft lilac-grey on indigo (navy-muted, 9.7:1 on --color-navy, more on #120d33) */
+.nv-hero-dark .lead-nv,
+.nv-hero-dark p:not(.eyebrow) {
+  color: var(--color-navy-muted);
+}
+
+/* Orbits and sparkles behind the picture (novidea_hero_orbits()). The SVG is stretched over the media
+   box and a little beyond it; it sits under the picture. */
+.nv-orbits {
+  position: absolute;
+  inset: -12% -8%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.nv-orbits svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.nv-orbits__ring {
+  fill: none;
+  stroke: url(#nv-orbit-gold);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 3px rgb(245 193 49 / 0.6));
+}
+
+.nv-orbits__ring--b {
+  opacity: 0.5;
+}
+
+.nv-orbits__star {
+  fill: var(--color-yellow);
+  opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Sparkles twinkle in turn a few times after load, then rest (no loop, so no pause control is needed).
+   Nothing moves with "reduce motion". */
+@media (prefers-reduced-motion: no-preference) {
+  .nv-orbits__star {
+    animation: nv-orbit-twinkle 2.4s ease-in-out calc(0.8s + var(--i) * 0.45s) 3;
+  }
+}
+
+@keyframes nv-orbit-twinkle {
+  0%, 100% { opacity: 0.85; scale: 1; }
+  50% { opacity: 0.25; scale: 0.55; }
+}
+
+/* A navy section right after the dark hero: a hairline keeps the two dark bands apart */
+.nv-hero-dark + .surface-navy {
+  border-block-start: var(--border-thin) solid rgb(255 255 255 / 0.1);
+}

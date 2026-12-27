@@ -15,6 +15,7 @@
 		"multiple": false
 	},
 	"attributes": {
+		"eyebrow": { "type": "string", "default": "" },
 		"title": { "type": "string", "default": "" },
 		"intro": { "type": "array", "default": [] },
 		"picture": { "type": "object", "default": {} }

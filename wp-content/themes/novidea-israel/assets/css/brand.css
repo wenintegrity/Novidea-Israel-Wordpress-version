@@ -180,6 +180,20 @@ a:hover { text-decoration-thickness: 2px; }
 /* primary-on-dark and accent (the main button, header "demo", one per screen): gold / indigo (10.3:1;
    hover 8.1:1). White text on a deeper gold was tried and undone (owner, 23/12/2026). */
 .btn-on-dark,
+/* Gold outline for the second button on dark surfaces (dark hero, owner 27/12/2026): white text,
+   gold border; filled gold with indigo text on hover. */
+.btn-outline-accent {
+  --bs-btn-color: var(--color-white);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--color-yellow);
+  --bs-btn-hover-color: var(--color-navy);
+  --bs-btn-hover-bg: var(--color-yellow);
+  --bs-btn-hover-border-color: var(--color-yellow);
+  --bs-btn-active-color: var(--color-navy);
+  --bs-btn-active-bg: var(--color-yellow-600);
+  --bs-btn-active-border-color: var(--color-yellow-600);
+}
+
 .btn-accent {
   --bs-btn-color: var(--color-navy);
   --bs-btn-bg: var(--color-yellow);

@@ -1,10 +1,8 @@
 /* Hero (design-system.md §10.6): text on the page background, picture beside it on a soft lilac glow. */
 
-/* Minimal line (25/12/2026): a plain white hero with a hairline below and extra room */
+/* Dark hero (owner, 27/12/2026): the indigo surface and its glows come from .nv-hero-dark (common.css) */
 .hero {
   padding-block: clamp(4rem, 2rem + 6vw, 8rem);
-  background-color: var(--color-white);
-  border-block-end: var(--border-thin) solid var(--color-navy-200);
 }
 
 .hero__grid {
@@ -25,10 +23,8 @@
 .hero__media--picture {
   aspect-ratio: auto;
   overflow: visible;
-  /* Minimal line (25/12/2026): the product picture sits on a soft-lilac panel (no glow) */
-  padding: clamp(1rem, 0.25rem + 2vw, 2rem);
-  border-radius: var(--radius-card);
-  background-color: color-mix(in oklab, var(--color-lilac-100) 45%, var(--color-white));
+  isolation: isolate; /* the orbits sit under the picture, inside this box */
+  background-color: transparent;
 }
 
 .hero__picture {
@@ -59,7 +55,6 @@
 }
 
 .hero .lead-nv {
-  color: var(--color-grey-700); /* minimal line: grey lead text */
   margin-block-end: var(--space-6);
 }
 
