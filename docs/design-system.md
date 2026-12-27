@@ -56,6 +56,10 @@ The owner replaced the white heroes with dark ones, from a reference screenshot.
   `#120d33`, white wordmark, menu white at 78% (white on hover and for the current page), a 2px gold bar under the current page.
   Other pages (blog, legal, 404) keep the white header. The mobile menu panel is unchanged.
 - A navy section right after the dark hero gets a white 10% hairline between the two.
+- **3D artwork** (27/12/2026, owner): on the dark hero the HTML artwork is one plane tilted in perspective
+  (`perspective(170cqw) rotateX(26deg) rotateY(26deg) rotateZ(-9deg) scale(0.92)`, the left side nearer), built as three layers: the
+  window and two slabs stepped down and to the left behind it, each with a lilac edge (thickness) drawn as stacked hard shadows. Callouts
+  float on the same plane with a deeper shadow. Replaces the 23/12/2026 "no 3D tilt" choice; check the text stays sharp when changing it.
 
 The rest of the minimal line stays as above.
 
