@@ -381,3 +381,67 @@
 .nv-hero-dark + .surface-navy {
   border-block-start: var(--border-thin) solid rgb(255 255 255 / 0.1);
 }
+
+/* ---------- 3D artwork on the dark hero (owner's reference, 27/12/2026; design-system.md §0.1) ----------
+   The whole artwork is one plane tilted in perspective (the left side nearer, the top leaning back),
+   built as three stacked layers: the product window and two slabs behind it, each with a visible edge
+   (thickness) drawn as a stack of hard shadows toward the bottom-left. The callouts float on the same
+   plane with a deeper shadow. Left/top/translate values are physical on purpose: it is a picture. */
+.nv-hero-dark .nv-art {
+  padding-block: 3%; /* room for the tilt, so nothing is cut at the column edges */
+}
+
+.nv-hero-dark .nv-art__stage {
+  isolation: isolate;
+  transform: perspective(170cqw) rotateX(26deg) rotateY(26deg) rotateZ(-9deg) scale(0.92);
+  transform-origin: 55% 50%;
+  --nv-edge: #cfc8e8;
+  --nv-edge-dark: #b4abd6;
+}
+
+/* The two slabs behind the window: same size as the window (every artwork uses the same window box),
+   stepped down and to the left. */
+.nv-hero-dark .nv-art__stage::before,
+.nv-hero-dark .nv-art__stage::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 25.982cqw;
+  top: 3.105cqw;
+  width: 71.37cqw;
+  height: 49.954cqw;
+  border-radius: 1.279cqw;
+  background: linear-gradient(160deg, #ffffff, #ece9f8);
+  border: max(1px, 0.091cqw) solid #e3e0ee;
+}
+
+.nv-hero-dark .nv-art__stage::before {
+  translate: -1.6cqw 3cqw;
+  box-shadow:
+    -0.15cqw 0.15cqw 0 var(--nv-edge), -0.3cqw 0.3cqw 0 var(--nv-edge), -0.45cqw 0.45cqw 0 var(--nv-edge),
+    -0.6cqw 0.6cqw 0 var(--nv-edge-dark), -0.75cqw 0.75cqw 0 var(--nv-edge-dark),
+    -1.5cqw 2.5cqw 3cqw rgb(5 3 20 / 0.45);
+}
+
+.nv-hero-dark .nv-art__stage::after {
+  z-index: -2;
+  translate: -3.2cqw 6cqw;
+  opacity: 0.85;
+  box-shadow:
+    -0.15cqw 0.15cqw 0 var(--nv-edge), -0.3cqw 0.3cqw 0 var(--nv-edge), -0.45cqw 0.45cqw 0 var(--nv-edge),
+    -0.6cqw 0.6cqw 0 var(--nv-edge-dark), -0.75cqw 0.75cqw 0 var(--nv-edge-dark),
+    -2cqw 3.5cqw 4cqw rgb(5 3 20 / 0.55);
+}
+
+/* The window's own edge and shadow (its inline box-shadow is the flat-page one; this replaces it here) */
+.nv-hero-dark .nv-art__window {
+  box-shadow:
+    -0.15cqw 0.15cqw 0 var(--nv-edge), -0.3cqw 0.3cqw 0 var(--nv-edge), -0.45cqw 0.45cqw 0 var(--nv-edge),
+    -0.6cqw 0.6cqw 0 var(--nv-edge-dark), -0.75cqw 0.75cqw 0 var(--nv-edge-dark),
+    -1cqw 1.8cqw 2.4cqw rgb(5 3 20 / 0.35) !important; /* overrides the artwork's inline shadow, only on the dark hero */
+}
+
+/* Callouts float above the window: a deeper, softer shadow */
+.nv-hero-dark .nv-art__callout:not(svg) {
+  box-shadow: -0.6cqw 1.4cqw 2.4cqw rgb(5 3 20 / 0.4), 0 0 0 max(1px, 0.091cqw) rgb(255 255 255 / 0.6) !important; /* overrides the inline shadow */
+}
