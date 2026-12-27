@@ -48,8 +48,10 @@ The owner replaced the white heroes with dark ones, from a reference screenshot.
   `--color-navy-muted`, focus ring gold. The product artwork sits straight on the dark surface (no soft-lilac panel).
 - **Gold line:** the first part of the home title (`titleStrong`, "נובידאה") is gold. Page headers take an optional short line
   above the h1 (`eyebrow` attribute, 27/12/2026), gold at h4 size; empty = nothing shown.
-- **Orbits and sparkles** (`novidea_hero_orbits()`): two thin tilted gold rings with a soft glow behind the picture, and five
-  four-point sparkles that twinkle three times after load, in turn, then rest. Still with "reduce motion". Hidden from assistive technology.
+- **Orbits and accents** (`novidea_hero_orbits()`, revised 27/12/2026): two thin tilted gold rings with a soft glow and glowing
+  gold nodes on them, a small lilac line chart near the window's top corner, two thin white outline squares and a few gold
+  particles. Nodes and particles glow three times after load, then rest; still with "reduce motion". No four-point "AI" stars
+  (owner, 27/12/2026). Hidden from assistive technology.
 - **Buttons:** gold `btn-accent` main button and a gold-outline `btn-outline-accent` second button (white text; gold fill with
   indigo text on hover).
 - **Header:** on pages that open with the hero or a page header (`body.has-dark-hero`, theme `inc/setup.php`) the header is solid
@@ -57,39 +59,11 @@ The owner replaced the white heroes with dark ones, from a reference screenshot.
   Other pages (blog, legal, 404) keep the white header. The mobile menu panel is unchanged.
 - A navy section right after the dark hero gets a white 10% hairline between the two.
 - **3D artwork** (27/12/2026, owner): on the dark hero the HTML artwork is one plane tilted in perspective
-  (`perspective(170cqw) rotateX(26deg) rotateY(26deg) rotateZ(-9deg) scale(0.92)`, the left side nearer), built as three layers: the
-  window and two slabs stepped down and to the left behind it, each with a lilac edge (thickness) drawn as stacked hard shadows. Callouts
-  float on the same plane with a deeper shadow. Replaces the 23/12/2026 "no 3D tilt" choice; check the text stays sharp when changing it.
-
-The rest of the minimal line stays as above.
-
-## 1. Principles
-
-1. **Same brand, local voice.** This is Novidea, not a sub-brand. Logo, palette, typefaces and visual language come from the brand book.
-2. **Hebrew first.** Every layout is designed in RTL first and then checked in LTR. English is not the base that Hebrew gets flipped from.
-3. **Accessible by default.** When a brand pairing fails WCAG 2.1 AA contrast, we change the pairing and keep the brand colors. We never ship the failing pairing.
-4. **Tokens only.** Every color, size, space, radius, shadow, duration and breakpoint is a token.
-5. **Light pages.** The brand's look comes from flat color, type and the slanted panel, not from heavy imagery or effects. That keeps us within the performance budget (LCP < 2.5s, CLS < 0.1).
-
----
-
-## 2. Logo
-
-### Variants
-
-| Variant | Wordmark | Mark (stripes) | Use on |
-|---|---|---|---|
-| Color, light | Navy `#101338` | Yellow `#FDD011` | White, navy-50, yellow-50 |
-| Color, dark | White | Yellow `#FDD011` | Navy |
-| Black | Black | Black | Single-color print, light backgrounds where color isn't possible |
-| White | White | White | Photos or colored backgrounds where the color version lacks contrast |
-
-Don't place the color logo on yellow, sky or red backgrounds: the yellow mark disappears or clashes. Use the black version there.
-
-**Implementation:** the official SVG's paths, unedited, in the theme's `assets/images/logo-shapes.svg`. `novidea_logo()` in `inc/template-tags.php` inlines it and picks the variant: `variant="light"` (default) or `"dark"` (navy surfaces). Only fills change. The mark's own yellow (`#fccf0f`, token `--color-logo-yellow`) is kept as delivered.
-
-### Clear space and size
-
+  (`perspective(170cqw) rotateX(26deg) rotateY(26deg) rotateZ(-9deg) scale(1.04)`, the left side nearer), built as two layers: the
+  window and one slab stepped down and to the left behind it, each with a lilac edge (thickness) drawn as stacked hard shadows.
+  Callouts float on the same plane with a deeper shadow. About 25% larger than the flat version: on desktop the picture takes 7 of 12
+  columns and the text 5. The hero clips sideways overflow. Replaces the 23/12/2026 "no 3D tilt" choice; check the text stays sharp.
+- **Bars in the artwork:** gold and dark blue (`#F5C131`, `#4F3FB8`) in turn (home "פוליסות לפי ענף", the /ai column chart).
 - **Clear space:** the brand book requires 15 mm of clear space around a logo with a minimum height of 25 mm. On screen we keep the same ratio: clear space on every side is **at least 60% of the logo's rendered height**. Nothing (text, borders, image edges) goes inside it.
 - **Minimum height on screen:** 24 px (mobile header) and 32 px (desktop header). The brand book only sets a print minimum (25 mm), so these screen minimums are our proposal.
 

@@ -296,6 +296,7 @@
   --focus-ring: var(--color-yellow);
   position: relative;
   isolation: isolate;
+  overflow-x: clip; /* the enlarged, tilted artwork and its orbits never cause sideways scrolling */
   color: var(--color-white);
   background-color: #120d33; /* a step deeper than --color-navy, so the glows read */
   background-image:
@@ -333,7 +334,7 @@
    box and a little beyond it; it sits under the picture. */
 .nv-orbits {
   position: absolute;
-  inset: -12% -8%;
+  inset: -16% -18% -16% -24%; /* physical on purpose: wider toward the outer (left) side, like the artwork */
   z-index: -1;
   pointer-events: none;
 }
@@ -357,24 +358,59 @@
   opacity: 0.5;
 }
 
-.nv-orbits__star {
-  fill: var(--color-yellow);
-  opacity: 0.85;
-  transform-box: fill-box;
-  transform-origin: center;
+/* Gold nodes on the rings, with a soft halo */
+.nv-orbits__node {
+  fill: #fff6d6;
+  stroke: var(--color-yellow);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
 }
 
-/* Sparkles twinkle in turn a few times after load, then rest (no loop, so no pause control is needed).
-   Nothing moves with "reduce motion". */
+.nv-orbits__glow {
+  fill: url(#nv-orbit-glow);
+}
+
+/* Light particles */
+.nv-orbits__dot {
+  fill: var(--color-yellow);
+  opacity: 0.7;
+}
+
+/* The small line chart near the window's top corner */
+.nv-orbits__chart {
+  fill: none;
+  stroke: var(--color-lilac);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.85;
+}
+
+.nv-orbits__chart-dot {
+  fill: var(--color-white);
+  stroke: var(--color-lilac);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Thin outline squares, like interface corners floating beside the picture */
+.nv-orbits__frame {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.3);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Nodes, halos and particles glow in turn a few times after load, then rest (no loop, so no pause
+   control is needed). Nothing moves with "reduce motion". */
 @media (prefers-reduced-motion: no-preference) {
-  .nv-orbits__star {
-    animation: nv-orbit-twinkle 2.4s ease-in-out calc(0.8s + var(--i) * 0.45s) 3;
+  :is(.nv-orbits__glow, .nv-orbits__dot) {
+    animation: nv-orbit-glow 2.4s ease-in-out calc(0.8s + var(--i) * 0.4s) 3;
   }
 }
 
-@keyframes nv-orbit-twinkle {
-  0%, 100% { opacity: 0.85; scale: 1; }
-  50% { opacity: 0.25; scale: 0.55; }
+@keyframes nv-orbit-glow {
+  50% { opacity: 0.2; }
 }
 
 /* A navy section right after the dark hero: a hairline keeps the two dark bands apart */
@@ -393,15 +429,27 @@
 
 .nv-hero-dark .nv-art__stage {
   isolation: isolate;
-  transform: perspective(170cqw) rotateX(26deg) rotateY(26deg) rotateZ(-9deg) scale(0.92);
-  transform-origin: 55% 50%;
+  transform: perspective(170cqw) rotateX(26deg) rotateY(26deg) rotateZ(-9deg) scale(1.04);
+  transform-origin: 50% 50%;
   --nv-edge: #cfc8e8;
   --nv-edge-dark: #b4abd6;
 }
 
-/* The two slabs behind the window: same size as the window (every artwork uses the same window box),
-   stepped down and to the left. */
-.nv-hero-dark .nv-art__stage::before,
+/* About 25% larger than before (owner, 27/12/2026): the picture takes 7 of 12 columns on desktop
+   (was 6) and the tilted stage is scaled 1.04 (was 0.92). */
+@media (min-width: 992px) {
+  /* :is() with the grid parent, so this beats the blocks' own column rules (style.css loads later) */
+  .nv-hero-dark :is(.hero__grid, .page-header__grid) > :is(.hero__text, .page-header__text) {
+    grid-column: 1 / span 5;
+  }
+
+  .nv-hero-dark :is(.hero__grid, .page-header__grid) > :is(.hero__media, .page-header__media) {
+    grid-column: 6 / span 7;
+  }
+}
+
+/* The slab behind the window (owner, 27/12/2026: two layers, the middle one removed): same size as the
+   window (every artwork uses the same window box), stepped down and to the left. */
 .nv-hero-dark .nv-art__stage::after {
   content: "";
   position: absolute;
@@ -413,20 +461,7 @@
   border-radius: 1.279cqw;
   background: linear-gradient(160deg, #ffffff, #ece9f8);
   border: max(1px, 0.091cqw) solid #e3e0ee;
-}
-
-.nv-hero-dark .nv-art__stage::before {
-  translate: -1.6cqw 3cqw;
-  box-shadow:
-    -0.15cqw 0.15cqw 0 var(--nv-edge), -0.3cqw 0.3cqw 0 var(--nv-edge), -0.45cqw 0.45cqw 0 var(--nv-edge),
-    -0.6cqw 0.6cqw 0 var(--nv-edge-dark), -0.75cqw 0.75cqw 0 var(--nv-edge-dark),
-    -1.5cqw 2.5cqw 3cqw rgb(5 3 20 / 0.45);
-}
-
-.nv-hero-dark .nv-art__stage::after {
-  z-index: -2;
-  translate: -3.2cqw 6cqw;
-  opacity: 0.85;
+  translate: -2.4cqw 4.4cqw;
   box-shadow:
     -0.15cqw 0.15cqw 0 var(--nv-edge), -0.3cqw 0.3cqw 0 var(--nv-edge), -0.45cqw 0.45cqw 0 var(--nv-edge),
     -0.6cqw 0.6cqw 0 var(--nv-edge-dark), -0.75cqw 0.75cqw 0 var(--nv-edge-dark),

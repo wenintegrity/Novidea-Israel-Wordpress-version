@@ -32,31 +32,36 @@ function novidea_hero_artwork( string $slug ): string {
 }
 
 /**
- * Decorative gold orbits and sparkles behind the hero and page-header picture (owner, 27/12/2026;
- * design-system.md §10.6). Two thin tilted rings with a gold fade, and four-point sparkles that twinkle
- * a few times after load (common.css). Hidden from assistive technology.
+ * Decorative layer behind the hero and page-header picture (owner's reference, 27/12/2026;
+ * design-system.md §0.1): two thin tilted gold rings with glowing gold nodes on them, a few soft light
+ * particles, a small line chart near the window's top corner and two thin outline squares. The nodes and
+ * particles glow a few times after load (common.css). Hidden from assistive technology.
  */
 function novidea_hero_orbits(): string {
-	$star = static fn ( float $x, float $y, float $r, int $i ): string => sprintf(
-		'<path class="nv-orbits__star" style="--i:%4$d" d="M%1$s %5$sQ%6$s %7$s %8$s %2$sQ%6$s %9$s %1$s %10$sQ%11$s %9$s %12$s %2$sQ%11$s %7$s %1$s %5$sZ"/>',
-		$x,
-		$y,
-		$r,
-		$i,
-		$y - $r,
-		$x + $r * 0.18,
-		$y - $r * 0.18,
-		$x + $r,
-		$y + $r * 0.18,
-		$y + $r,
-		$x - $r * 0.18,
-		$x - $r
+	// A point on an ellipse (cx, cy, rx, ry) at angle $deg, in the ellipse's own (unrotated) frame.
+	$on = static fn ( float $cx, float $cy, float $rx, float $ry, float $deg ): array => array(
+		round( $cx + $rx * cos( deg2rad( $deg ) ), 1 ),
+		round( $cy + $ry * sin( deg2rad( $deg ) ), 1 ),
 	);
+	$node = static function ( array $p, float $r, int $i ): string {
+		return sprintf( '<circle class="nv-orbits__glow" style="--i:%3$d" cx="%1$s" cy="%2$s" r="%4$s"/><circle class="nv-orbits__node" style="--i:%3$d" cx="%1$s" cy="%2$s" r="%5$s"/>', $p[0], $p[1], $i, $r * 3, $r );
+	};
+	$dot = static fn ( float $x, float $y, float $r, int $i ): string => sprintf( '<circle class="nv-orbits__dot" style="--i:%3$d" cx="%1$s" cy="%2$s" r="%4$s"/>', $x, $y, $i, $r );
+
+	$chart  = array( array( 790, 175 ), array( 830, 140 ), array( 862, 158 ), array( 905, 108 ), array( 950, 92 ) );
+	$points = implode( ' ', array_map( static fn ( $p ) => $p[0] . ',' . $p[1], $chart ) );
+
 	return '<span class="nv-orbits" aria-hidden="true"><svg viewBox="0 0 1000 700" preserveAspectRatio="none" focusable="false">'
-		. '<defs><linearGradient id="nv-orbit-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5c131" stop-opacity="0"/><stop offset="0.45" stop-color="#f5c131" stop-opacity="0.9"/><stop offset="1" stop-color="#f5c131" stop-opacity="0.1"/></linearGradient></defs>'
-		. '<ellipse class="nv-orbits__ring" cx="500" cy="380" rx="470" ry="150" transform="rotate(-14 500 380)"/>'
-		. '<ellipse class="nv-orbits__ring nv-orbits__ring--b" cx="520" cy="330" rx="420" ry="230" transform="rotate(-24 520 330)"/>'
-		. $star( 960, 40, 16, 0 ) . $star( 70, 560, 12, 1 ) . $star( 960, 470, 9, 2 ) . $star( 140, 95, 8, 3 ) . $star( 620, 660, 10, 4 )
+		. '<defs><linearGradient id="nv-orbit-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5c131" stop-opacity="0"/><stop offset="0.45" stop-color="#f5c131" stop-opacity="0.9"/><stop offset="1" stop-color="#f5c131" stop-opacity="0.1"/></linearGradient>'
+		. '<radialGradient id="nv-orbit-glow"><stop offset="0" stop-color="#f5c131" stop-opacity="0.55"/><stop offset="1" stop-color="#f5c131" stop-opacity="0"/></radialGradient></defs>'
+		. '<g transform="rotate(-14 500 380)"><ellipse class="nv-orbits__ring" cx="500" cy="380" rx="470" ry="150"/>'
+		. $node( $on( 500, 380, 470, 150, 200 ), 5, 0 ) . $node( $on( 500, 380, 470, 150, 35 ), 4, 2 ) . '</g>'
+		. '<g transform="rotate(-24 520 330)"><ellipse class="nv-orbits__ring nv-orbits__ring--b" cx="520" cy="330" rx="420" ry="230"/>'
+		. $node( $on( 520, 330, 420, 230, 300 ), 4, 1 ) . '</g>'
+		. '<polyline class="nv-orbits__chart" points="' . $points . '"/>'
+		. implode( '', array_map( static fn ( $p ) => sprintf( '<circle class="nv-orbits__chart-dot" cx="%s" cy="%s" r="4"/>', $p[0], $p[1] ), $chart ) )
+		. '<rect class="nv-orbits__frame" x="165" y="250" width="30" height="30" rx="3"/><rect class="nv-orbits__frame" x="205" y="560" width="18" height="18" rx="2"/>'
+		. $dot( 120, 120, 3, 3 ) . $dot( 960, 420, 2.5, 4 ) . $dot( 640, 670, 3, 5 ) . $dot( 30, 620, 2, 6 ) . $dot( 880, 640, 2, 7 ) . $dot( 300, 40, 2, 8 )
 		. '</svg></span>';
 }
 
