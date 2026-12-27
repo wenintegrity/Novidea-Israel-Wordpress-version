@@ -44,14 +44,14 @@ $artwork   = novidea_hero_artwork( (string) get_post_field( 'post_name', get_the
 			<?php if ( '' !== $artwork ) : ?>
 				<div class="hero__media hero__media--picture">
 					<?php
-					echo novidea_hero_orbits(); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG.
+					echo novidea_hero_orbits( (string) get_post_field( 'post_name', get_the_ID() ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG.
 					// HTML artwork from assets/heroes/<slug>.html (home: home.html) replaces the picture, like the page headers.
 					echo $artwork; // phpcs:ignore WordPress.Security.EscapeOutput -- trusted plugin file, see novidea_hero_artwork().
 					?>
 				</div>
 			<?php elseif ( novidea_has_picture( $picture ) ) : ?>
 				<div class="hero__media hero__media--picture"><?php // No hover tilt, like the inner pages (owner, 23/12/2026). ?>
-					<?php echo novidea_hero_orbits(); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG. ?>
+					<?php echo novidea_hero_orbits( (string) get_post_field( 'post_name', get_the_ID() ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG. ?>
 					<div class="hero__art"><?php // One box for the picture and the AI star, so the star always sits on the picture. ?>
 					<?php
 					// Likely LCP element: load eagerly, high priority.

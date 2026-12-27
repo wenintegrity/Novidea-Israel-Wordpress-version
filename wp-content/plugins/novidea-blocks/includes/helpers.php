@@ -32,36 +32,94 @@ function novidea_hero_artwork( string $slug ): string {
 }
 
 /**
- * Decorative layer behind the hero and page-header picture (owner's reference, 27/12/2026;
- * design-system.md §0.1): two thin tilted gold rings with glowing gold nodes on them, a few soft light
- * particles, a small line chart near the window's top corner and two thin outline squares. The nodes and
- * particles glow a few times after load (common.css). Hidden from assistive technology.
+ * Decorative layer behind the hero and page-header picture (owner, 27/12/2026; design-system.md §0.1).
+ * Every page shares two thin tilted gold rings with glowing nodes and a few gold particles; each page adds
+ * a small set of marks that relate to its content (minimal, low opacity):
+ *   home          a line chart (three segments) and two outline squares
+ *   ai            four-point "AI" stars
+ *   solution      separate systems (small squares) whose lines meet in one point: one platform
+ *   capabilities  a renewal-cycle arrow and a small grid of modules
+ *   why-novidea   360° arcs and a shield outline (security)
+ *   israel        a map pin with a ping and a dotted route
+ * The viewBox is about the shape of the box it covers (1000×560), so circles stay round. Nodes, particles
+ * and stars glow a few times after load (common.css). Hidden from assistive technology.
+ *
+ * @param string $slug The page's slug (post_name); unknown slugs get the shared layer only.
  */
-function novidea_hero_orbits(): string {
+function novidea_hero_orbits( string $slug = '' ): string {
 	// A point on an ellipse (cx, cy, rx, ry) at angle $deg, in the ellipse's own (unrotated) frame.
-	$on = static fn ( float $cx, float $cy, float $rx, float $ry, float $deg ): array => array(
+	$on   = static fn ( float $cx, float $cy, float $rx, float $ry, float $deg ): array => array(
 		round( $cx + $rx * cos( deg2rad( $deg ) ), 1 ),
 		round( $cy + $ry * sin( deg2rad( $deg ) ), 1 ),
 	);
-	$node = static function ( array $p, float $r, int $i ): string {
-		return sprintf( '<circle class="nv-orbits__glow" style="--i:%3$d" cx="%1$s" cy="%2$s" r="%4$s"/><circle class="nv-orbits__node" style="--i:%3$d" cx="%1$s" cy="%2$s" r="%5$s"/>', $p[0], $p[1], $i, $r * 3, $r );
-	};
-	$dot = static fn ( float $x, float $y, float $r, int $i ): string => sprintf( '<circle class="nv-orbits__dot" style="--i:%3$d" cx="%1$s" cy="%2$s" r="%4$s"/>', $x, $y, $i, $r );
+	$node = static fn ( array $p, float $r, int $i ): string => sprintf(
+		'<circle class="nv-orbits__glow" style="--i:%3$d" cx="%1$s" cy="%2$s" r="%4$s"/><circle class="nv-orbits__node" style="--i:%3$d" cx="%1$s" cy="%2$s" r="%5$s"/>',
+		$p[0],
+		$p[1],
+		$i,
+		$r * 3,
+		$r
+	);
+	$dot  = static fn ( float $x, float $y, float $r, int $i ): string => sprintf( '<circle class="nv-orbits__dot" style="--i:%3$d" cx="%1$s" cy="%2$s" r="%4$s"/>', $x, $y, $i, $r );
+	$star = static fn ( float $x, float $y, float $r, int $i ): string => sprintf(
+		'<path class="nv-orbits__star" style="--i:%1$d" d="M%2$s %3$sQ%4$s %5$s %6$s %7$sQ%4$s %8$s %2$s %9$sQ%10$s %8$s %11$s %7$sQ%10$s %5$s %2$s %3$sZ"/>',
+		$i,
+		$x,
+		$y - $r,
+		$x + $r * 0.18,
+		$y - $r * 0.18,
+		$x + $r,
+		$y,
+		$y + $r * 0.18,
+		$y + $r,
+		$x - $r * 0.18,
+		$x - $r
+	);
+	$line = static fn ( array $pts, string $class = 'nv-orbits__mark' ): string => '<polyline class="' . $class . '" points="' . implode( ' ', array_map( static fn ( $p ) => $p[0] . ',' . $p[1], $pts ) ) . '"/>';
 
-	$chart  = array( array( 790, 175 ), array( 830, 140 ), array( 862, 158 ), array( 905, 108 ), array( 950, 92 ) );
-	$points = implode( ' ', array_map( static fn ( $p ) => $p[0] . ',' . $p[1], $chart ) );
+	switch ( sanitize_key( $slug ) ) {
+		case 'home':
+			$chart = array( array( 790, 140 ), array( 835, 108 ), array( 872, 124 ), array( 930, 76 ) );
+			$marks = $line( $chart, 'nv-orbits__chart' )
+				. implode( '', array_map( static fn ( $p ) => sprintf( '<circle class="nv-orbits__chart-dot" cx="%s" cy="%s" r="4"/>', $p[0], $p[1] ), $chart ) )
+				. '<rect class="nv-orbits__mark" x="215" y="40" width="26" height="26" rx="3"/><rect class="nv-orbits__mark" x="255" y="515" width="16" height="16" rx="2"/>';
+			break;
+		case 'ai':
+			$marks = $star( 930, 40, 16, 0 ) . $star( 230, 520, 12, 1 ) . $star( 820, 535, 9, 2 ) . $star( 240, 40, 8, 3 ) . $star( 560, 545, 10, 4 );
+			break;
+		case 'solution':
+			$marks = $line( array( array( 234, 68 ), array( 420, 100 ) ) ) . $line( array( array( 304, 48 ), array( 420, 100 ) ) ) . $line( array( array( 374, 60 ), array( 420, 100 ) ) )
+				. '<rect class="nv-orbits__mark" x="220" y="54" width="28" height="28" rx="4"/><rect class="nv-orbits__mark" x="290" y="34" width="28" height="28" rx="4"/><rect class="nv-orbits__mark" x="360" y="46" width="28" height="28" rx="4"/>'
+				. $node( array( 420, 100 ), 5, 5 );
+			break;
+		case 'capabilities':
+			$marks = '<path class="nv-orbits__mark" d="M955 70a30 30 0 1 1-12-24"/><path class="nv-orbits__mark" d="M935 38l9 9-11 5"/>'
+				. '<g class="nv-orbits__grid">'
+				. '<rect x="560" y="505" width="16" height="16" rx="3"/><rect x="584" y="505" width="16" height="16" rx="3"/><rect x="608" y="505" width="16" height="16" rx="3"/>'
+				. '<rect x="560" y="529" width="16" height="16" rx="3"/><rect class="nv-orbits__grid-on" x="584" y="529" width="16" height="16" rx="3"/><rect x="608" y="529" width="16" height="16" rx="3"/></g>';
+			break;
+		case 'why-novidea':
+			$marks = '<path class="nv-orbits__mark" d="M912 96a22 22 0 1 1 22 22"/><path class="nv-orbits__mark" d="M898 96a36 36 0 1 1 36 36"/><path class="nv-orbits__mark nv-orbits__mark--faint" d="M884 96a50 50 0 1 1 50 50"/>'
+				. '<path class="nv-orbits__mark" d="M260 480l26 10v20c0 18-12 30-26 36-14-6-26-18-26-36v-20z"/><path class="nv-orbits__mark" d="M250 514l8 8 14-16"/>';
+			break;
+		case 'israel':
+			$marks = '<path class="nv-orbits__mark" d="M930 98c-14-16-24-28-24-42a24 24 0 0 1 48 0c0 14-10 26-24 42z"/><circle class="nv-orbits__mark" cx="930" cy="56" r="8"/>'
+				. '<ellipse class="nv-orbits__mark nv-orbits__mark--faint" cx="930" cy="104" rx="26" ry="7"/>'
+				. '<path class="nv-orbits__mark nv-orbits__mark--dotted" d="M220 515C380 550 560 548 720 535"/>' . $node( array( 220, 515 ), 4, 5 );
+			break;
+		default:
+			$marks = '';
+	}
 
-	return '<span class="nv-orbits" aria-hidden="true"><svg viewBox="0 0 1000 700" preserveAspectRatio="none" focusable="false">'
+	return '<span class="nv-orbits" aria-hidden="true"><svg viewBox="0 0 1000 560" preserveAspectRatio="none" focusable="false">'
 		. '<defs><linearGradient id="nv-orbit-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5c131" stop-opacity="0"/><stop offset="0.45" stop-color="#f5c131" stop-opacity="0.9"/><stop offset="1" stop-color="#f5c131" stop-opacity="0.1"/></linearGradient>'
 		. '<radialGradient id="nv-orbit-glow"><stop offset="0" stop-color="#f5c131" stop-opacity="0.55"/><stop offset="1" stop-color="#f5c131" stop-opacity="0"/></radialGradient></defs>'
-		. '<g transform="rotate(-14 500 380)"><ellipse class="nv-orbits__ring" cx="500" cy="380" rx="470" ry="150"/>'
-		. $node( $on( 500, 380, 470, 150, 200 ), 5, 0 ) . $node( $on( 500, 380, 470, 150, 35 ), 4, 2 ) . '</g>'
-		. '<g transform="rotate(-24 520 330)"><ellipse class="nv-orbits__ring nv-orbits__ring--b" cx="520" cy="330" rx="420" ry="230"/>'
-		. $node( $on( 520, 330, 420, 230, 300 ), 4, 1 ) . '</g>'
-		. '<polyline class="nv-orbits__chart" points="' . $points . '"/>'
-		. implode( '', array_map( static fn ( $p ) => sprintf( '<circle class="nv-orbits__chart-dot" cx="%s" cy="%s" r="4"/>', $p[0], $p[1] ), $chart ) )
-		. '<rect class="nv-orbits__frame" x="165" y="250" width="30" height="30" rx="3"/><rect class="nv-orbits__frame" x="205" y="560" width="18" height="18" rx="2"/>'
-		. $dot( 120, 120, 3, 3 ) . $dot( 960, 420, 2.5, 4 ) . $dot( 640, 670, 3, 5 ) . $dot( 30, 620, 2, 6 ) . $dot( 880, 640, 2, 7 ) . $dot( 300, 40, 2, 8 )
+		. '<g transform="rotate(-14 500 304)"><ellipse class="nv-orbits__ring" cx="500" cy="304" rx="470" ry="120"/>'
+		. $node( $on( 500, 304, 470, 120, 200 ), 5, 0 ) . $node( $on( 500, 304, 470, 120, 35 ), 4, 2 ) . '</g>'
+		. '<g transform="rotate(-24 520 264)"><ellipse class="nv-orbits__ring nv-orbits__ring--b" cx="520" cy="264" rx="420" ry="184"/>'
+		. $node( $on( 520, 264, 420, 184, 300 ), 4, 1 ) . '</g>'
+		. $marks
+		. $dot( 190, 110, 3, 3 ) . $dot( 870, 330, 2.5, 4 ) . $dot( 880, 512, 2, 7 ) . $dot( 300, 32, 2, 8 )
 		. '</svg></span>';
 }
 
