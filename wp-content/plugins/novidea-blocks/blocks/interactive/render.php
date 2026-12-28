@@ -28,6 +28,7 @@ $page_slug  = is_front_page() ? 'home' : (string) get_post_field( 'post_name', g
 $variants   = array(
 	'home'         => 1,
 	'platform'     => 2,
+	'solution'     => 2,
 	'capabilities' => 3,
 	'ai'           => 4,
 );

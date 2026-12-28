@@ -27,6 +27,7 @@ return array(
 		"Interactive demo: a client's pension portfolio in real time" => 'הדגמה אינטראקטיבית: התיק הפנסיוני של לקוח בזמן אמת',
 		'Interactive demo: a conversation with Novi' => 'הדגמה אינטראקטיבית: שיחה עם נובי',
 		'Interactive demo: from the client record to an email written with AI' => 'הדגמה אינטראקטיבית: מכרטיס הלקוח למייל שנכתב בעזרת AI',
+		'Interactive demo: from a lead to a price quote from every insurer' => 'הדגמה אינטראקטיבית: מליד להצעת מחיר מכל חברות הביטוח',
 		"block title\4Interactive demo"  => 'הדגמה אינטראקטיבית',
 		"block description\4An interactive product demo (Novidea Asset Studio), with a title beside it (1/3 and 2/3) or at full width." => 'הדגמת מוצר אינטראקטיבית (Novidea Asset Studio), עם כותרת לצידה (1/3 ו-2/3) או ברוחב מלא.',
 		'quote'                          => 'ציטוט',

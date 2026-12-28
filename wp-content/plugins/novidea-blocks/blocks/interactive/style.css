@@ -28,6 +28,10 @@
   aspect-ratio: 5 / 3;
 }
 
+.nv-interactive__frame--quote-flow {
+  aspect-ratio: 16 / 10; /* the sketch is laid out for 1280 x 780 plus its margin */
+}
+
 .nv-interactive__frame--product-flow {
   min-block-size: 460px; /* the sketch needs about this much height for its header and product frame */
 }

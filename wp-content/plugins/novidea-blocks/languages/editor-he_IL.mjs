@@ -129,6 +129,7 @@ const messages = {
 		'הדגמת מוצר אינטראקטיבית. היא נטענת כשהגולשים מתקרבים אליה בגלילה ונעצרת כשהיא מחוץ למסך. לכל היותר שתיים בעמוד.',
 	'Beside the demo, or above it at full width. Optional.': 'לצד ההדגמה, או מעליה ברוחב מלא. לא חובה.',
 	'Client record and AI email (2 steps)': 'כרטיס לקוח ומייל AI (2 שלבים)',
+	'Lead, price comparison and quote (3 steps)': 'ליד, השוואת מחירים והצעה (3 שלבים)',
 	Demo: 'הדגמה',
 	'Description for screen readers': 'תיאור לקוראי מסך',
 	'Full width': 'רוחב מלא',

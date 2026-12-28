@@ -148,6 +148,7 @@ export const SCHEMAS = {
 					{ value: 'pension-portfolio', label: __( 'Pension portfolio (3 steps)', 'novidea-blocks' ) },
 					{ value: 'novi-assistant', label: __( 'Novi assistant (4 steps)', 'novidea-blocks' ) },
 					{ value: 'product-flow', label: __( 'Client record and AI email (2 steps)', 'novidea-blocks' ) },
+					{ value: 'quote-flow', label: __( 'Lead, price comparison and quote (3 steps)', 'novidea-blocks' ) },
 				],
 			},
 			{

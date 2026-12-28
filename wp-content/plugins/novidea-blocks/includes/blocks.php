@@ -30,6 +30,9 @@ function novidea_interactive_assets(): array {
 		'product-flow'      => array(
 			'title' => __( 'Interactive demo: from the client record to an email written with AI', 'novidea-blocks' ),
 		),
+		'quote-flow'        => array(
+			'title' => __( 'Interactive demo: from a lead to a price quote from every insurer', 'novidea-blocks' ),
+		),
 	);
 }
 
