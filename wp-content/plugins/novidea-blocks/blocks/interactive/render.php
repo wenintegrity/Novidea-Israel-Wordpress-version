@@ -22,6 +22,16 @@ $title      = trim( (string) ( $attributes['title'] ?? '' ) );
 $heading_id = $title ? ( $anchor ? "{$anchor}-title" : wp_unique_id( 'nv-interactive-title-' ) ) : null;
 $frame_name = trim( (string) ( $attributes['frameTitle'] ?? '' ) );
 $frame_name = $frame_name ? $frame_name : $assets[ $asset ]['title'];
+// Backdrop panel: each page places its demo in a different corner, on a different gradient
+// (owner, 28/12/2026; design-system.md §0.3). Known pages are fixed; any other page gets a stable pick.
+$page_slug  = is_front_page() ? 'home' : (string) get_post_field( 'post_name', get_the_ID() );
+$variants   = array(
+	'home'         => 1,
+	'platform'     => 2,
+	'capabilities' => 3,
+	'ai'           => 4,
+);
+$backdrop   = $variants[ $page_slug ] ?? ( absint( crc32( $page_slug ) ) % 4 ) + 1;
 $in_editor  = function_exists( 'wp_is_serving_rest_request' ) ? wp_is_serving_rest_request() : ( defined( 'REST_REQUEST' ) && REST_REQUEST );
 
 $version = max(
@@ -60,7 +70,7 @@ printf(
 				</div>
 			<?php endif; ?>
 			<div class="col-12<?php echo $split && $title ? ' col-lg-8' : ''; ?>">
-				<div class="nv-backdrop nv-interactive__backdrop">
+				<div class="nv-backdrop nv-backdrop--<?php echo (int) $backdrop; ?> nv-interactive__backdrop">
 					<div class="nv-interactive__frame nv-interactive__frame--<?php echo esc_attr( $asset ); ?>" data-nv-interactive>
 						<?php
 						printf(
