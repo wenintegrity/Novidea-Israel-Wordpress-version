@@ -18,7 +18,7 @@
 (function () {
 	'use strict';
 
-	var ASSETS = ['pension-portfolio', 'novi-assistant', 'product-flow'];
+	var ASSETS = ['pension-portfolio', 'novi-assistant', 'product-flow', 'quote-flow'];
 	var ENTRANCE_MS = 1800;
 	var BURST_MS = 1200;
 

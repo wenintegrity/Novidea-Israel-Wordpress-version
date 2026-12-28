@@ -15,7 +15,7 @@
 	},
 	"attributes": {
 		"anchor": { "type": "string", "default": "" },
-		"asset": { "type": "string", "enum": [ "pension-portfolio", "novi-assistant", "product-flow" ], "default": "pension-portfolio" },
+		"asset": { "type": "string", "enum": [ "pension-portfolio", "novi-assistant", "product-flow", "quote-flow" ], "default": "pension-portfolio" },
 		"layout": { "type": "string", "enum": [ "split", "full" ], "default": "split" },
 		"title": { "type": "string", "default": "" },
 		"frameTitle": { "type": "string", "default": "" },
