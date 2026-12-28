@@ -24,7 +24,7 @@ Part 1 says how they apply to this WordPress site. Where they differ, `AGENTS.md
 | Page script: lazy mount, off-screen pause, pause button | `assets/js/interactive.js` |
 
 **To add or replace a demo:** put the sketch in `sketches/<id>.js` (header comment: source file and date), add the
-id to `novidea_interactive_assets()`, to `ASSETS` in `frame.js`, to the `asset` enum in `block.json` and to the
+id to `novidea_interactive_assets()`, to `ASSETS` in `frame.js` (then bump `frame.js?v=` in `frame.html`), to the `asset` enum in `block.json` and to the
 editor options in `src/schemas.js`, give it a shape in `style.css`, then `npm run build` and the Hebrew strings.
 Replacing a sketch under the same id needs only the file: the `?v=` cache-buster comes from its modification time.
 Sketches use p5 global mode (`setup`/`draw`), draw text with `textAlign(RIGHT, …)` for Hebrew, and must not
@@ -44,9 +44,10 @@ Decisions and the rules behind them:
    new origin, no `preconnect`. WordPress ops: compress everything in
    `/wp-content/plugins/novidea-blocks/assets/interactive/` (Brotli or gzip). Cache by URL: requests with a
    version in the query (`frame.html?…&v=`, `vendor/p5.min.js?ver=`, `sketches/<id>.js?ver=`) may get
-   `Cache-Control: public, max-age=31536000, immutable`; `frame.js`, `frame.css` and `vendor/rubik.css` are
-   linked from the static `frame.html` without a version, so they must revalidate (`no-cache` with ETag or
-   Last-Modified), or an update would never reach visitors. Stay on 1.9.4, the version the sketches were made
+   `Cache-Control: public, max-age=31536000, immutable`. `frame.js` and `frame.css` carry a hand-bumped
+   version in the static `frame.html` (`frame.js?v=N`, `frame.css?v=N`): bump it on every change, because the
+   host and Cloudflare cache them for a year (28/12/2026: a new demo stayed blank behind a stale `frame.js`).
+   `vendor/rubik.css` has no version and changes only with `npm run build:frame-fonts`: rename or version it then. Stay on 1.9.4, the version the sketches were made
    for; a newer p5 (Part 3 shows 1.11) is an upgrade to test, not a drop-in.
 3. **Budgets: use the stricter number.** The site's Lighthouse budget (`AGENTS.md` §3.4: Performance ≥ 90,
    Accessibility = 100, LCP < 2.5s) still applies on pages with embeds. For CLS use this guide's target
