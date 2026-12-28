@@ -88,6 +88,13 @@ Not applied, on purpose: the dark hero's glows and gradients, the /ai stars and 
 27/12/2026), bold headings and two type families (Rubik for Hebrew, Poppins for English), and product-only rules (modals,
 skeletons, table rows, empty/loading/error states). Copy changes (buzzwords) go through the Content agent with the owner's approval.
 
+### 0.3 Backdrop panel behind the interactive demos (28/12/2026, owner, after zapier.com)
+
+- Every interactive demo (the product illustration in the sections under the hero, not the hero artwork) sits on one large rounded panel (`--radius-card`) filled with a soft brand gradient: lilac to violet, with a bright gold glow in the top corner (the same corners as the dark hero's lights). Decorative only, no content in it.
+- **Interactive demos:** `.nv-backdrop` wraps the demo frame (padding about 5% of the width, 1rem minimum); the pause button stays under the panel.
+- Not on the heroes: their artwork keeps the dark hero treatment (§0.1).
+- Gradient positions are physical on purpose: it is a picture, the same in both directions.
+
 ## 1. Principles
 
 1. **Same brand, local voice.** This is Novidea, not a sub-brand. Logo, palette, typefaces and visual language come from the brand book.

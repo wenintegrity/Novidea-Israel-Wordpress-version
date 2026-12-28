@@ -35,7 +35,7 @@
 		if (!frame) {
 			return;
 		}
-		var toggle = wrap.parentNode.querySelector('[data-nv-interactive-toggle]');
+		var toggle = wrap.closest('.nv-interactive').querySelector('[data-nv-interactive-toggle]');
 		var label = toggle && toggle.querySelector('[data-nv-interactive-label]');
 		var active = false;
 		var paused = reduce;

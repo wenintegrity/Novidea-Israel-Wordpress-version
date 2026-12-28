@@ -60,22 +60,24 @@ printf(
 				</div>
 			<?php endif; ?>
 			<div class="col-12<?php echo $split && $title ? ' col-lg-8' : ''; ?>">
-				<div class="nv-interactive__frame nv-interactive__frame--<?php echo esc_attr( $asset ); ?>" data-nv-interactive>
-					<?php
-					printf(
-						'<iframe%s></iframe>',
-						novidea_attrs( // phpcs:ignore WordPress.Security.EscapeOutput -- escaped by novidea_attrs().
-							array(
-								'title'          => $frame_name,
-								'sandbox'        => 'allow-scripts',
-								'referrerpolicy' => 'no-referrer',
-								'tabindex'       => '-1',
-								'src'            => $in_editor ? $src : null,
-								'data-src'       => $in_editor ? null : $src,
+				<div class="nv-backdrop nv-interactive__backdrop">
+					<div class="nv-interactive__frame nv-interactive__frame--<?php echo esc_attr( $asset ); ?>" data-nv-interactive>
+						<?php
+						printf(
+							'<iframe%s></iframe>',
+							novidea_attrs( // phpcs:ignore WordPress.Security.EscapeOutput -- escaped by novidea_attrs().
+								array(
+									'title'          => $frame_name,
+									'sandbox'        => 'allow-scripts',
+									'referrerpolicy' => 'no-referrer',
+									'tabindex'       => '-1',
+									'src'            => $in_editor ? $src : null,
+									'data-src'       => $in_editor ? null : $src,
+								)
 							)
-						)
-					);
-					?>
+						);
+						?>
+					</div>
 				</div>
 				<?php if ( ! $in_editor ) : ?>
 					<button type="button" class="nv-interactive__toggle is-pending" title="<?php esc_attr_e( 'Pause animation', 'novidea-blocks' ); ?>" data-nv-interactive-toggle data-label-pause="<?php esc_attr_e( 'Pause animation', 'novidea-blocks' ); ?>" data-label-play="<?php esc_attr_e( 'Play animation', 'novidea-blocks' ); ?>">

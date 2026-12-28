@@ -382,7 +382,7 @@
 /* Four-point "AI" stars (/ai) */
 .nv-orbits__star {
   fill: var(--color-yellow);
-  opacity: 0.55;
+  opacity: 0.3;
 }
 
 /* The page's own marks (squares, arcs, shield, pin, route, modules): thin lilac lines, low opacity */
@@ -520,4 +520,18 @@
     inset 0 0.3cqw 0.55cqw rgb(26 20 64 / 0.22),
     inset 0 -0.12cqw 0 rgb(255 255 255 / 0.9);
   border: max(1px, 0.091cqw) solid rgb(26 20 64 / 0.08);
+}
+
+/* ---------- Backdrop panel behind the interactive demos (owner, 28/12/2026, after zapier.com; design-system.md §0.3) ----------
+   Each interactive demo (the product illustration in the sections under the hero) sits on one large rounded panel filled
+   with a soft brand gradient: lilac to violet, with a gold glow in the top corner, like the hero's
+   corner lights. Decorative only. Gradient positions are physical on purpose: it is a picture. */
+.nv-backdrop {
+  position: relative;
+  padding: clamp(1rem, 5%, 3.5rem);
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(38% 50% at 100% 0%, rgb(255 212 84 / 0.9), rgb(255 212 84 / 0) 72%),
+    radial-gradient(60% 80% at 0% 100%, rgb(79 63 184 / 0.5), transparent 72%),
+    linear-gradient(140deg, #d9d2ff, var(--color-lilac) 55%, #8d7ef0);
 }
