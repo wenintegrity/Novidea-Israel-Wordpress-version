@@ -1,8 +1,9 @@
 <?php
 /**
- * Styles and scripts. Bootstrap 5.3.9 comes from jsDelivr with Subresource Integrity
- * (docs/decisions/0001-bootstrap-5-via-cdn.md): the RTL build on Hebrew pages, the LTR build otherwise.
- * The brand layer loads after it, so it wins.
+ * Styles and scripts. Bootstrap 5.3.9 CSS is a trimmed copy served from the theme
+ * (docs/decisions/0004-trimmed-bootstrap-css.md, built by npm run build:bootstrap): the RTL build on
+ * Hebrew pages, the LTR build otherwise. Bootstrap's JavaScript and the block editor's full stylesheet
+ * still come from jsDelivr with Subresource Integrity (ADR 0001). The brand layer loads after Bootstrap.
  *
  * @package novidea-israel
  */
@@ -45,12 +46,12 @@ add_action(
 	'wp_enqueue_scripts',
 	static function (): void {
 		$bs  = novidea_bootstrap();
-		$css = $bs['css'][ is_rtl() ? 'rtl' : 'ltr' ];
 		$uri = get_template_directory_uri();
 
-		// Bootstrap first, then the brand layer (handles depend on each other in this order).
-		wp_enqueue_style( 'bootstrap', $css['href'], array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- version is in the URL; SRI needs the exact URL.
-		wp_style_add_data( 'bootstrap', 'integrity', $css['integrity'] );
+		// Bootstrap first (trimmed, same origin: no render-blocking request to another host), then the
+		// brand layer (handles depend on each other in this order).
+		$bs_css = 'assets/css/vendor/' . ( is_rtl() ? 'bootstrap.rtl.trim.css' : 'bootstrap.trim.css' );
+		wp_enqueue_style( 'bootstrap', "{$uri}/{$bs_css}", array(), novidea_asset_version( $bs_css ) );
 
 		foreach ( array( 'fonts', 'tokens', 'brand', 'layout' ) as $i => $name ) {
 			$path = "assets/css/{$name}.css";

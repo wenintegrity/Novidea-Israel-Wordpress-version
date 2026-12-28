@@ -17,7 +17,8 @@ add_action(
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'html5', array( 'search-form', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
 
-		// Editor canvas: same CSS as the site, so block previews look like the real page.
+		// Editor canvas: same CSS as the site, so block previews look like the real page. The editor keeps the
+		// full Bootstrap from the CDN (ADR 0004): wp-admin speed is not a concern and it covers every class.
 		add_theme_support( 'editor-styles' );
 		add_editor_style(
 			array(
