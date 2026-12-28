@@ -523,15 +523,53 @@
 }
 
 /* ---------- Backdrop panel behind the interactive demos (owner, 28/12/2026, after zapier.com; design-system.md §0.3) ----------
-   Each interactive demo (the product illustration in the sections under the hero) sits on one large rounded panel filled
-   with a soft brand gradient: lilac to violet, with a gold glow in the top corner, like the hero's
-   corner lights. Decorative only. Gradient positions are physical on purpose: it is a picture. */
+   Each interactive demo (the product illustration in the sections under the hero) sits on a large
+   rounded panel with a soft brand gradient. The demo is set flush into one corner of the panel, never
+   cropped (it stays fully usable); the gradient's glows sit in the open, opposite corner. Each page
+   has its own corner and its own gradient (the variant class comes from render.php by page).
+   Corners and gradient positions are physical on purpose: it is a picture, the same in both directions. */
 .nv-backdrop {
+  --nv-bd-gap: clamp(1.25rem, 8%, 4.5rem); /* the open sides */
   position: relative;
-  padding: clamp(1rem, 5%, 3.5rem);
+  overflow: hidden; /* the demo's flush corner follows the panel's rounded corner */
   border-radius: var(--radius-card);
+}
+
+.nv-backdrop .nv-interactive__frame {
+  border-color: rgb(26 20 64 / 0.12);
+}
+
+/* 1 (home): demo bottom-left; gold top-right, lilac to violet */
+.nv-backdrop--1 {
+  padding: var(--nv-bd-gap) var(--nv-bd-gap) 0 0;
   background:
-    radial-gradient(38% 50% at 100% 0%, rgb(255 212 84 / 0.9), rgb(255 212 84 / 0) 72%),
+    radial-gradient(42% 55% at 100% 0%, rgb(255 212 84 / 0.9), rgb(255 212 84 / 0) 72%),
     radial-gradient(60% 80% at 0% 100%, rgb(79 63 184 / 0.5), transparent 72%),
     linear-gradient(140deg, #d9d2ff, var(--color-lilac) 55%, #8d7ef0);
+}
+
+/* 2 (platform): demo bottom-right; soft gold to deep violet, a white light top-left */
+.nv-backdrop--2 {
+  padding: var(--nv-bd-gap) 0 0 var(--nv-bd-gap);
+  background:
+    radial-gradient(45% 60% at 0% 0%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 70%),
+    radial-gradient(70% 90% at 100% 100%, rgb(79 63 184 / 0.6), transparent 70%),
+    linear-gradient(215deg, #6f60e0, #c9bfff 50%, #fde7a3);
+}
+
+/* 3 (capabilities): demo top-left; pale lilac at the top deepening to violet at the bottom, gold bottom-right */
+.nv-backdrop--3 {
+  padding: 0 var(--nv-bd-gap) var(--nv-bd-gap) 0;
+  background:
+    radial-gradient(40% 55% at 100% 100%, rgb(255 205 70 / 0.9), rgb(255 205 70 / 0) 72%),
+    linear-gradient(200deg, #eeebff, var(--color-lilac) 40%, var(--color-violet));
+}
+
+/* 4 (ai): demo top-right; along the open side, gold at the top to violet at the bottom, pale lilac under the demo */
+.nv-backdrop--4 {
+  padding: 0 0 var(--nv-bd-gap) var(--nv-bd-gap);
+  background:
+    radial-gradient(45% 55% at 0% 0%, rgb(248 205 80 / 0.95), rgb(248 205 80 / 0) 72%),
+    radial-gradient(60% 75% at 0% 100%, rgb(79 63 184 / 0.8), rgb(79 63 184 / 0) 72%),
+    linear-gradient(35deg, #8d7ef0, #d9d2ff 55%, #eeebff);
 }
