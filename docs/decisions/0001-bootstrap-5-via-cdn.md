@@ -5,6 +5,8 @@
 - **Decided by:** Project owner
 - **Roles affected:** Design, Code, Testing
 
+> **Front-end stylesheet changed (28/12/2026):** the site now serves a trimmed copy of the same Bootstrap 5.3.9 CSS from the theme ([ADR 0004](0004-trimmed-bootstrap-css.md)). Bootstrap's JavaScript and the block editor's stylesheet still load from jsDelivr as described here.
+>
 > **WordPress port (22/11/2026):** this decision still applies, unchanged (see ADR 0002). The record below is kept as written. Where its files live now: the CSS file is picked by `is_rtl()` and the versions and SRI hashes are in the theme's `inc/assets.php` (was `src/layouts/BaseLayout.astro` and `src/config/cdn.ts`); the brand layer is the theme's `assets/css/brand.css` and the tokens `assets/css/tokens.css` (was `src/styles/`). The Bootstrap skills in `.claude/skills/` are reference material (most describe Bootstrap 6 or bundlers), not a migration plan.
 
 ## Context

@@ -6,7 +6,7 @@
 
 **Source:** *Novidea Brand Guidelines*, July 2022 (PDF from Novidea marketing; not stored in this repo). Where this document departs from the brand book, it says so and gives the reason. The usual reason is accessibility, which is a legal requirement in Israel (IS 5568 / WCAG 2.1 AA, see `AGENTS.md` §4.3).
 
-**Implemented in:** `wp-content/themes/novidea-israel/assets/css/tokens.css` (tokens) and `wp-content/themes/novidea-israel/assets/css/brand.css` (the brand layer over Bootstrap 5.3.9, which loads from a CDN; see `docs/decisions/0001-bootstrap-5-via-cdn.md` and §13), plus each block's `style.css` in the `novidea-blocks` plugin. Components use tokens only. A raw hex value or pixel size in a component, or an inline `style` attribute, is a bug.
+**Implemented in:** `wp-content/themes/novidea-israel/assets/css/tokens.css` (tokens) and `wp-content/themes/novidea-israel/assets/css/brand.css` (the brand layer over Bootstrap 5.3.9, a trimmed copy served from the theme; see `docs/decisions/0001-bootstrap-5-via-cdn.md`, `0004-trimmed-bootstrap-css.md` and §13), plus each block's `style.css` in the `novidea-blocks` plugin. Components use tokens only. A raw hex value or pixel size in a component, or an inline `style` attribute, is a bug.
 
 Section 12 lists open items that need input from Novidea marketing. Anything marked **(pending)** below depends on one of them.
 
@@ -315,7 +315,7 @@ The brand's signature headline pairs a **bold** phrase with a **regular** phrase
 
 ### 5.2 Breakpoints
 
-Mobile-first, using **Bootstrap 5.3's breakpoints and grid unchanged** (the CDN build can't be reconfigured). The design widths match the visual-regression viewports in `AGENTS.md` §3.4.
+Mobile-first, using **Bootstrap 5.3's breakpoints and grid unchanged** (the prebuilt CSS isn't recompiled, only trimmed; ADR 0004). The design widths match the visual-regression viewports in `AGENTS.md` §3.4.
 
 | Bootstrap tier | Min width | Container max width | Design width | Notes |
 |---|---|---|---|---|
@@ -805,7 +805,7 @@ Surface classes (`.surface-light`, `.surface-navy`, and so on, in the theme's `a
 
 ## 13. Bootstrap 5.3 mapping
 
-Bootstrap 5.3.9 loads from jsDelivr (`docs/decisions/0001-bootstrap-5-via-cdn.md`): `bootstrap.rtl.min.css` when WordPress reports a right-to-left language (`is_rtl()`) and `bootstrap.min.css` otherwise (the theme's `inc/assets.php`). The theme's `assets/css/brand.css` loads after it and maps the brand onto Bootstrap's CSS variables.
+Bootstrap 5.3.9 (`docs/decisions/0001-bootstrap-5-via-cdn.md`) is served as a trimmed copy of its prebuilt CSS, only the rules the site uses (`docs/decisions/0004-trimmed-bootstrap-css.md`, `npm run build:bootstrap`): `assets/css/vendor/bootstrap.rtl.trim.css` when WordPress reports a right-to-left language (`is_rtl()`) and `bootstrap.trim.css` otherwise (the theme's `inc/assets.php`). A Bootstrap class used on the site for the first time needs a rebuild, or it has no styles. The theme's `assets/css/brand.css` loads after it and maps the brand onto Bootstrap's CSS variables.
 
 | Bootstrap | Set to | Why |
 |---|---|---|

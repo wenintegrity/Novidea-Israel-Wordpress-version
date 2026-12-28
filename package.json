@@ -12,12 +12,15 @@
     "migrate:bundle:no-video": "node migration/migrate.mjs --bundle --no-video",
     "build:frame-fonts": "node scripts/build-frame-fonts.mjs",
     "speed": "node scripts/speed-test.mjs",
-    "reset": "node -e \"require('fs').rmSync('wordpress',{recursive:true,force:true});console.log('Local WordPress removed (your theme and plugin in ./wp-content are untouched). Run npm start, then npm run migrate.')\""
+    "reset": "node -e \"require('fs').rmSync('wordpress',{recursive:true,force:true});console.log('Local WordPress removed (your theme and plugin in ./wp-content are untouched). Run npm start, then npm run migrate.')\"",
+    "build:bootstrap": "node scripts/build-bootstrap.mjs"
   },
   "devDependencies": {
     "@wordpress/icons": "^21.0.0",
     "@wordpress/scripts": "^37.2.0",
     "@wp-playground/cli": "3.1.65",
+    "bootstrap": "5.3.9",
+    "purgecss": "7.0.2",
     "yaml": "^2.9.1"
   }
 }
