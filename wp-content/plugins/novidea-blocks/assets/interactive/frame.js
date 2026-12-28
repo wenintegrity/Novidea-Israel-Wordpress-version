@@ -14,6 +14,8 @@
  * Messages are accepted only from the parent page (the frame is sandboxed, without allow-same-origin).
  * frame.css gives the canvas a violet arrow cursor with a gold outline (cursor-arrow.svg). frame.html is loaded
  * with ?v=<this file's version>, so change this file (or this comment) whenever frame.html changes.
+ * frame.html loads this file as frame.js?v=N: bump N there on every change here, or browsers and the CDN
+ * keep running the old copy (it is cached for a year).
  */
 (function () {
 	'use strict';
