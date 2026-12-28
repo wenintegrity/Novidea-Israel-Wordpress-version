@@ -529,47 +529,73 @@
    has its own corner and its own gradient (the variant class comes from render.php by page).
    Corners and gradient positions are physical on purpose: it is a picture, the same in both directions. */
 .nv-backdrop {
-  --nv-bd-gap: clamp(1.25rem, 8%, 4.5rem); /* the open sides */
+  --nv-bd-gap: clamp(1.5rem, 11%, 6rem); /* the open sides */
   position: relative;
-  overflow: hidden; /* the demo's flush corner follows the panel's rounded corner */
+  isolation: isolate;
+  overflow: hidden; /* the demo's flush corner follows the panel's rounded corner; clips the blurred mesh */
   border-radius: var(--radius-card);
+  background-color: var(--nv-bd-base);
+}
+
+/* Mesh gradient (owner, 28/12/2026, after zapier.com): large soft colour blobs and a light diagonal
+   streak, blurred together into one smooth field. Static: painted once, no animation. */
+.nv-backdrop::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -15%;
+  background: var(--nv-bd-mesh);
+  filter: blur(clamp(24px, 4vw, 56px));
 }
 
 .nv-backdrop .nv-interactive__frame {
   border-color: rgb(26 20 64 / 0.12);
 }
 
-/* 1 (home): demo bottom-left; gold top-right, lilac to violet */
+/* 1 (home): demo bottom-left. Violet tones, a pale streak top-left, deep violet top-right, gold low on the right */
 .nv-backdrop--1 {
   padding: var(--nv-bd-gap) var(--nv-bd-gap) 0 0;
-  background:
-    radial-gradient(42% 55% at 100% 0%, rgb(255 212 84 / 0.9), rgb(255 212 84 / 0) 72%),
-    radial-gradient(60% 80% at 0% 100%, rgb(79 63 184 / 0.5), transparent 72%),
-    linear-gradient(140deg, #d9d2ff, var(--color-lilac) 55%, #8d7ef0);
+  --nv-bd-base: #b3a7ff;
+  --nv-bd-mesh:
+    linear-gradient(118deg, transparent 30%, rgb(255 255 255 / 0.4) 44%, transparent 58%),
+    radial-gradient(30% 40% at 20% 16%, #efeaff, transparent 70%),
+    radial-gradient(38% 48% at 74% 10%, #5a49d6, transparent 72%),
+    radial-gradient(32% 42% at 97% 58%, #f6c445, transparent 72%),
+    radial-gradient(42% 44% at 14% 88%, #7d6cf0, transparent 72%);
 }
 
-/* 2 (platform): demo bottom-right; soft gold to deep violet, a white light top-left */
+/* 2 (platform): demo bottom-right. Gold tones, cream streak top-left, deep amber top-right, a cool lilac corner low on the left */
 .nv-backdrop--2 {
   padding: var(--nv-bd-gap) 0 0 var(--nv-bd-gap);
-  background:
-    radial-gradient(45% 60% at 0% 0%, rgb(255 255 255 / 0.75), rgb(255 255 255 / 0) 70%),
-    radial-gradient(70% 90% at 100% 100%, rgb(79 63 184 / 0.6), transparent 70%),
-    linear-gradient(215deg, #6f60e0, #c9bfff 50%, #fde7a3);
+  --nv-bd-base: #f6cd5a;
+  --nv-bd-mesh:
+    linear-gradient(118deg, transparent 28%, rgb(255 248 225 / 0.55) 42%, transparent 56%),
+    radial-gradient(32% 42% at 22% 14%, #fff1c4, transparent 70%),
+    radial-gradient(40% 50% at 80% 8%, #e9a514, transparent 72%),
+    radial-gradient(26% 34% at 6% 80%, #b3a7ff, transparent 72%),
+    radial-gradient(40% 40% at 60% 92%, #f2b92e, transparent 72%);
 }
 
-/* 3 (capabilities): demo top-left; pale lilac at the top deepening to violet at the bottom, gold bottom-right */
+/* 3 (capabilities): demo top-left. Deep indigo to violet, a lilac light top-right, gold bottom-right */
 .nv-backdrop--3 {
   padding: 0 var(--nv-bd-gap) var(--nv-bd-gap) 0;
-  background:
-    radial-gradient(40% 55% at 100% 100%, rgb(255 205 70 / 0.9), rgb(255 205 70 / 0) 72%),
-    linear-gradient(200deg, #eeebff, var(--color-lilac) 40%, var(--color-violet));
+  --nv-bd-base: #6a5ae0;
+  --nv-bd-mesh:
+    linear-gradient(118deg, transparent 40%, rgb(255 255 255 / 0.22) 54%, transparent 68%),
+    radial-gradient(34% 44% at 94% 18%, #c9bfff, transparent 72%),
+    radial-gradient(44% 46% at 18% 94%, #2b2366, transparent 72%),
+    radial-gradient(34% 40% at 86% 98%, #f5c131, transparent 72%),
+    radial-gradient(36% 40% at 55% 60%, #8d7ef0, transparent 72%);
 }
 
-/* 4 (ai): demo top-right; along the open side, gold at the top to violet at the bottom, pale lilac under the demo */
+/* 4 (ai): demo top-right. Lilac and gold split on the diagonal: gold top-left, violet bottom-left, pale lilac under the demo */
 .nv-backdrop--4 {
   padding: 0 0 var(--nv-bd-gap) var(--nv-bd-gap);
-  background:
-    radial-gradient(45% 55% at 0% 0%, rgb(248 205 80 / 0.95), rgb(248 205 80 / 0) 72%),
-    radial-gradient(60% 75% at 0% 100%, rgb(79 63 184 / 0.8), rgb(79 63 184 / 0) 72%),
-    linear-gradient(35deg, #8d7ef0, #d9d2ff 55%, #eeebff);
+  --nv-bd-base: #d9d2ff;
+  --nv-bd-mesh:
+    linear-gradient(118deg, transparent 34%, rgb(255 255 255 / 0.4) 48%, transparent 62%),
+    radial-gradient(40% 52% at 6% 8%, #f8c53a, transparent 72%),
+    radial-gradient(40% 44% at 10% 92%, #4f3fb8, transparent 72%),
+    radial-gradient(34% 36% at 56% 96%, #afa3ff, transparent 72%),
+    radial-gradient(30% 36% at 30% 45%, #efeaff, transparent 72%);
 }

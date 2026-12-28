@@ -92,11 +92,12 @@ skeletons, table rows, empty/loading/error states). Copy changes (buzzwords) go 
 
 - Every interactive demo (the product illustration in the sections under the hero, not the hero artwork) sits on one large rounded panel (`--radius-card`) filled with a soft brand gradient of lilac, violet and gold. Decorative only, no content in it.
 - **Interactive demos:** `.nv-backdrop` wraps the demo frame; the pause button stays under the panel.
-- **Corner and gradient per page** (owner, 28/12/2026): the demo sits flush in one corner of the panel (never cropped), with an open margin (about 8% of the width) on the other two sides, where the glows show. The variant class `nv-backdrop--1…4` comes from `blocks/interactive/render.php` by page; other pages get a stable pick.
-  - 1 home: demo bottom-left; lilac to violet, gold top-right.
-  - 2 platform: demo bottom-right; soft gold to deep violet, a white light top-left.
-  - 3 capabilities: demo top-left; pale lilac deepening to violet at the bottom, gold bottom-right.
-  - 4 ai: demo top-right; gold at the top to violet at the bottom along the open side.
+- **Corner and gradient per page** (owner, 28/12/2026): the demo sits flush in one corner of the panel (never cropped), with an open margin on the other two sides, where the glows show. The variant class `nv-backdrop--1…4` comes from `blocks/interactive/render.php` by page; other pages get a stable pick.
+- **Mesh gradient** (owner, 28/12/2026, after zapier.com): each panel is a field of large soft colour blobs and a light diagonal streak, blurred together (`.nv-backdrop::before`, `--nv-bd-mesh` per variant). One colour family per panel with one contrasting corner, like the reference. Static, painted once. Open margin about 11% of the width.
+  - 1 home: demo bottom-left; violet tones, pale streak top-left, deep violet top-right, gold low on the right.
+  - 2 platform: demo bottom-right; gold tones, cream streak top-left, deep amber top-right, a cool lilac corner.
+  - 3 capabilities: demo top-left; deep indigo to violet, lilac light top-right, gold bottom-right.
+  - 4 ai: demo top-right; lilac and gold on the diagonal, gold top-left, violet bottom-left.
 - Not on the heroes: their artwork keeps the dark hero treatment (§0.1).
 - Gradient positions are physical on purpose: it is a picture, the same in both directions.
 
