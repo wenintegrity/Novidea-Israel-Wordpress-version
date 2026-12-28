@@ -85,7 +85,7 @@ function novidea_hero_orbits( string $slug = '' ): string {
 				. '<rect class="nv-orbits__mark" x="215" y="40" width="26" height="26" rx="3"/><rect class="nv-orbits__mark" x="255" y="515" width="16" height="16" rx="2"/>';
 			break;
 		case 'ai':
-			$marks = $star( 930, 40, 16, 0 ) . $star( 230, 520, 12, 1 ) . $star( 820, 535, 9, 2 ) . $star( 240, 40, 8, 3 ) . $star( 560, 545, 10, 4 );
+			$marks = $star( 930, 40, 16, 0 );
 			break;
 		case 'solution':
 			$marks = $line( array( array( 234, 68 ), array( 420, 100 ) ) ) . $line( array( array( 304, 48 ), array( 420, 100 ) ) ) . $line( array( array( 374, 60 ), array( 420, 100 ) ) )

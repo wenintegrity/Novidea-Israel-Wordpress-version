@@ -1,7 +1,9 @@
 /**
  * Interactive demo "novi-assistant" (novidea/interactive block), Capabilities page.
  * Source: Novidea Asset Studio export "novidea-asset-100-v3.js" (from the owner, 18/12/2026).
- * One change: textFont() uses the site font (Rubik Variable) set by ../frame.js, with sans-serif as fallback.
+ * Changes: textFont() uses the site font (Rubik Variable) set by ../frame.js, with sans-serif as fallback.
+ * 28/12/2026 (owner): steps 3 and 4 rewritten for an Israeli agency. Step 3 shows a client's insurance file
+ * (policies and pension savings), step 4 insights on it; the UK billing example (£, hours) is gone.
  * Replaces the 3-step version of 17/12/2026. Loaded by ../frame.js after p5.js 1.9.4; frame.js pauses it off screen.
  *
  * NOVIDEA — NOVI ASSISTANT INTERACTIVE PRODUCT WALKTHROUGH (RTL / HEBREW)
@@ -15,8 +17,8 @@
  *    - 0.0s–1.5s: Choreographed easeOutExpo entrance from right-to-left into a locked shell.
  *    - >1.5s: Outer shell, frame, and header lock 100% stationary.
  *    - Internal Motion: Drawer width morphs smoothly (Step 1 narrow -> Step 2–4 expanded),
- *      dashboard KPI cards & bar chart reflow dynamically, AI insights stream in Step 3,
- *      and Step 4 highlights verified billing KPIs (£274,374 / 1,524.3 hrs) with hover & click states.
+ *      dashboard KPI cards & bar chart reflow dynamically, the client's insurance file streams in
+ *      Step 3, and Step 4 turns it into insights (duplicate cover, missing cover, fees, renewal).
  * 3. Normalized Bounding Boxes (inside outer shell):
  *    - Top Header: x: 0..1, y: 0..0.075
  *    - Right Icon Rail / Left Rail: mirrored clean workspace rail (x: 0..0.042, y: 0.075..1)
@@ -36,25 +38,26 @@ const COL = {
   coral: '#C23F3F',
   grey: '#A7A9AC',
   textMuted: '#5A607F',
-  shadow: 'rgba(26,20,64,0.05)'
+  shadow: 'rgba(26,20,64,0.05)',
+  violet: '#4F3FB8'
 };
 
 // --- STATIC DATASETS (ZERO PER-FRAME ALLOCATIONS) ---
 const STEPS = [
-  { id: 0, label: '1. עוזר AI', drawerRatio: 0.34, showInsight: 0, highlightKPI: 0 },
-  { id: 1, label: '2. הרחבת תצוגה', drawerRatio: 0.58, showInsight: 0, highlightKPI: 0 },
-  { id: 2, label: '3. ניתוח נתונים', drawerRatio: 0.58, showInsight: 1, highlightKPI: 0 },
-  { id: 3, label: '4. סיכום חיוב', drawerRatio: 0.58, showInsight: 1, highlightKPI: 1 }
+  { id: 0, label: '1. עוזר AI', drawerRatio: 0.34, showInsight: 0, highlightKPI: 0, dwell: 2600 },
+  { id: 1, label: '2. הרחבת תצוגה', drawerRatio: 0.58, showInsight: 0, highlightKPI: 0, dwell: 2600 },
+  { id: 2, label: '3. תיק ביטוחי', drawerRatio: 0.58, showInsight: 1, highlightKPI: 0, dwell: 6500 },
+  { id: 3, label: '4. תובנות', drawerRatio: 0.58, showInsight: 1, highlightKPI: 1, dwell: 7000 }
 ];
 
 const FAQ_CATEGORIES = ['הכל', 'פרמיות', 'סיכונים', 'תביעות', 'פוליסה'];
 
 const FAQ_PROMPTS = {
   'הכל': [
-    'שיפור מסלולי השקעה',
-    'אופטימיזציית הלוואות',
-    'סיכום שעות וחיוב להסכם לקוח',
-    'בדיקת חריגות תעריף בתיק'
+    'מה יש בתיק הביטוחי של הלקוח?',
+    'איתור כפל ביטוחי בתיק',
+    'פערי כיסוי והמלצות ללקוח',
+    'דמי ניהול בחיסכון הפנסיוני'
   ],
   'פרמיות': [
     'השוואת פרמיות רבעוניות בתיק',
@@ -72,7 +75,7 @@ const FAQ_PROMPTS = {
     'סיכום פיצויים ששולמו השנה'
   ],
   'פוליסה': [
-    'בדיקת תנאי הסכם ושעות שירות',
+    'השוואת תנאי פוליסה בין חברות',
     'איתור סעיפים חסרים בפוליסה',
     'תזכורות חידוש לחודש הקרוב'
   ]
@@ -84,15 +87,49 @@ const BAR_DATA = [
   0.76, 0.66, 0.78, 0.84, 0.70, 0.82, 0.75, 0.80
 ];
 
-const TABLE_ROWS = [
-  { type: 'ניתן לחיוב', records: 350, hours: 1524.3, billable: true },
-  { type: 'לא לחיוב (נמחק)', records: 22, hours: 82.5, billable: false }
+// Step 3: the client's file (fictional client, generic insurer names)
+const POLICY_COLS = [
+  { label: 'ענף', frac: 0.15 },
+  { label: 'כיסוי', frac: 0.29 },
+  { label: 'חברה', frac: 0.16 },
+  { label: 'פרמיה שנתית', frac: 0.19 },
+  { label: 'חידוש', frac: 0.21 }
+];
+const POLICIES = [
+  ['רכב', 'חובה ומקיף', 'חברה א׳', '3,150 ₪', '24/10/2027'],
+  ['דירה', 'מבנה ותכולה', 'חברה ב׳', '1,240 ₪', '15/01/2027'],
+  ['בריאות', 'ניתוחים ותרופות', 'חברה ג׳', '2,180 ₪', '01/03/2027'],
+  ['בריאות', 'ניתוחים בישראל', 'חברה א׳', '1,460 ₪', '01/08/2027'],
+  ['חיים', 'ריסק 1,000,000 ₪', 'חברה ב׳', '1,080 ₪', '01/06/2027']
+];
+const SAVINGS_COLS = [
+  { label: 'מוצר', frac: 0.29 },
+  { label: 'חברה מנהלת', frac: 0.19 },
+  { label: 'צבירה', frac: 0.19 },
+  { label: 'דמי ניהול מצבירה', frac: 0.15 },
+  { label: 'סטטוס', frac: 0.18 }
+];
+const SAVINGS = [
+  ['קרן פנסיה מקיפה', 'חברה ד׳', '312,400 ₪', '0.22%', { t: 'פעילה', pill: '#EEEBFF' }],
+  ['קרן השתלמות', 'חברה ד׳', '118,600 ₪', '0.6%', { t: 'פעילה', pill: '#EEEBFF' }],
+  ['קופת גמל', 'חברה א׳', '41,200 ₪', { t: '1.05%', col: '#C23F3F', bold: true }, { t: 'לא פעילה', pill: '#FBECEC', col: '#C23F3F' }]
+];
+const TOTAL_PREMIUM = 9110; // sum of the annual premiums above
+const TOTAL_ACCUM = 472200; // sum of the balances above
+const SAVING = 1460; // the duplicate surgeries policy
+
+// Step 4: insights on the same data
+const INSIGHTS = [
+  { kind: 'dup', title: 'כפל ביטוחי בניתוחים', detail: 'כיסוי ניתוחים בישראל קיים בשתי פוליסות בריאות', action: 'לבדיקת ביטול', col: '#C23F3F', tint: '#FBECEC' },
+  { kind: 'add', title: 'אין ביטוח סיעודי בתיק', detail: 'כדאי להציע ללקוחה ביטוח סיעודי פרטי', action: 'להצעת ביטוח', col: '#4F3FB8', tint: '#EEEBFF' },
+  { kind: 'fee', title: 'דמי ניהול גבוהים בקופת הגמל', detail: 'קופה לא פעילה, 1.05% מהצבירה. אפשר לנייד לקופה זולה יותר', action: 'לבדיקת ניוד', col: '#1A1440', tint: '#FEF6DD' },
+  { kind: 'renew', title: 'חידוש ביטוח הדירה ב-15/01/2027', detail: 'כדאי לעדכן את סכום ביטוח המבנה לפני החידוש', action: 'להצעת חידוש', col: '#1A1440', tint: '#EEF2F6' }
 ];
 
 // --- INTERACTIVE STATE ---
 let currentStep = 0;
 let activeCategory = 'הכל';
-let selectedTableRow = 0;
+let selectedRow = null;
 let hoveredHit = null;
 let clickTargets = [];
 
@@ -101,15 +138,15 @@ let animDrawerRatio = STEPS[0].drawerRatio;
 let animInsightAlpha = 0;
 let animInsightReveal = 0;
 let animHighlight = 0;
-let animCountHours = 0;
-let animCountValue = 0;
+let animPrem = 0;
+let animAccum = 0;
+let animSaving = 0;
 let animBarScale = 0;
 
 // Timing
 let startTimeMs = 0;
 let lastStepChangeMs = 0;
 let userPausedUntilMs = 0;
-const AUTO_STEP_INTERVAL = 2600;
 
 function setup() {
   pixelDensity(min(window.devicePixelRatio || 1, 2));
@@ -144,7 +181,7 @@ function draw() {
   const entrance = easeOutExpo(constrain(elapsed / 1.4, 0, 1));
 
   // Gentle auto-advance when idle so a 5-second loop showcases the 4-step flow
-  if (now > userPausedUntilMs && now - lastStepChangeMs > AUTO_STEP_INTERVAL) {
+  if (now > userPausedUntilMs && now - lastStepChangeMs > STEPS[currentStep].dwell) {
     currentStep = (currentStep + 1) % STEPS.length;
     lastStepChangeMs = now;
     if (currentStep === 2) animInsightReveal = 0.05;
@@ -158,11 +195,10 @@ function draw() {
   animHighlight = lerp(animHighlight, target.highlightKPI, lRate);
   animBarScale = lerp(animBarScale, entrance, 0.12);
 
-  // Live count-up for Step 3 & Step 4 KPIs
-  const targetHours = target.showInsight ? 1524.3 : 0;
-  const targetVal = target.highlightKPI ? 274374 : (target.showInsight ? 274374 : 0);
-  animCountHours = lerp(animCountHours, targetHours, 0.09);
-  animCountValue = lerp(animCountValue, targetVal, 0.09);
+  // Live count-up for the Step 3 totals and the Step 4 saving
+  animPrem = lerp(animPrem, target.showInsight ? TOTAL_PREMIUM : 0, 0.09);
+  animAccum = lerp(animAccum, target.showInsight ? TOTAL_ACCUM : 0, 0.09);
+  animSaving = lerp(animSaving, target.highlightKPI ? SAVING : 0, 0.09);
 
   // Outer responsive shell geometry (locked stationary after 1.4s entrance)
   const pad = constrain(min(width, height) * 0.022, 10, 26);
@@ -703,214 +739,149 @@ function drawWelcomeFaqView(x, y, w, h, s) {
 }
 
 // =========================================================================
-// DRAWER VIEW B: AI STRUCTURED RESPONSE + TABLE + BILLING KPI (STEPS 3 & 4)
+// DRAWER VIEWS B + C: CLIENT INSURANCE FILE (STEP 3) AND INSIGHTS (STEP 4)
+// Step 3 lists the client's file the way an Israeli agency sees it: policies (branch, coverage, insurer,
+// annual premium, renewal, as in Har HaBituach) and pension savings (product, managing company, balance,
+// management fee, status, as in the pension clearing house). Step 4 turns the same data into insights.
+// Fictional client and generic insurer names (no real customer data). Dates DD/MM/YYYY, amounts in ₪.
 // =========================================================================
+
+// Shorten a string with an ellipsis so it fits maxW at the current text size
+function fitText(str, maxW) {
+  if (textWidth(str) <= maxW) return str;
+  let t = str;
+  while (t.length > 1 && textWidth(t + '…') > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+
+// Right-aligned RTL text (single line, fitted to maxW when given)
+function rtlText(str, xRight, yMid, maxW) {
+  drawingContext.direction = 'rtl';
+  textAlign(RIGHT, CENTER);
+  text(maxW ? fitText(str, maxW) : str, xRight, yMid);
+  drawingContext.direction = 'ltr';
+}
+
+function formatILS(n) {
+  return nf(round(n), 1, 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' ₪';
+}
+
+// The user's question as a chat bubble (inline-end aligned, like the hero)
+function drawQuestionBubble(x, y, w, s, str) {
+  textStyle(NORMAL);
+  textSize(10.5 * s);
+  const bw = min(w * 0.86, textWidth(str) + 34 * s);
+  const bh = 26 * s;
+  noStroke();
+  fill('#EEEBFF');
+  rect(x + w - bw, y, bw, bh, 9 * s, 9 * s, 2 * s, 9 * s);
+  fill(COL.navy);
+  rtlText(str, x + w - 14 * s, y + bh / 2, bw - 22 * s);
+  return bh;
+}
+
+// Navy circle with the gold sparkle, and a bold heading beside it
+function drawAiHeading(x, y, w, s, str) {
+  const iconX = x + w - 10 * s;
+  noStroke();
+  fill(COL.navy);
+  circle(iconX, y + 8 * s, 20 * s);
+  drawSparkle(iconX, y + 8 * s, 5 * s, COL.yellow);
+  fill(COL.navy);
+  textStyle(BOLD);
+  textSize(12 * s);
+  rtlText(str, iconX - 16 * s, y + 8 * s);
+}
+
+// A small table. cols: [{ label, frac }] from inline-end (right) to inline-start; rows: arrays of cells.
+// A cell is a string or { t, col, bold, pill }.
+function drawMiniTable(x, y, w, s, cols, rows, idPrefix, rowH) {
+  const h = rowH * (rows.length + 1);
+  fill(COL.bg);
+  stroke(COL.border);
+  strokeWeight(1);
+  rect(x, y, w, h, 8 * s);
+  noStroke();
+  fill(COL.surfaceAlt);
+  rect(x + 1, y + 1, w - 2, rowH - 1, 7 * s, 7 * s, 0, 0);
+
+  // Column right edges
+  const edges = [];
+  let acc = x + w;
+  for (const c of cols) {
+    edges.push(acc);
+    acc -= c.frac * w;
+  }
+
+  textSize(9.5 * s);
+  textStyle(BOLD);
+  fill(COL.navy);
+  cols.forEach((c, i) => rtlText(c.label, edges[i] - 9 * s, y + rowH / 2, c.frac * w - 14 * s));
+
+  for (let r = 0; r < rows.length; r++) {
+    const ry = y + rowH * (r + 1);
+    const id = idPrefix + r;
+    const hov = isHovered(id);
+    const sel = selectedRow === id;
+    stroke(COL.border);
+    strokeWeight(1);
+    line(x + 1, ry, x + w - 1, ry);
+    if (hov || sel) {
+      noStroke();
+      fill(sel ? 'rgba(175,163,255,0.16)' : 'rgba(26,20,64,0.03)');
+      rect(x + 1, ry + 0.5, w - 2, rowH - 1, r === rows.length - 1 ? 7 * s : 0);
+    }
+    noStroke();
+    rows[r].forEach((cell, i) => {
+      const cw = cols[i].frac * w - 14 * s;
+      const c = typeof cell === 'string' ? { t: cell } : cell;
+      textSize(9.5 * s);
+      textStyle(c.bold || i === 0 ? BOLD : NORMAL);
+      if (c.pill) {
+        const pw = min(cw, textWidth(c.t) + 14 * s);
+        fill(c.pill);
+        rect(edges[i] - 9 * s - pw, ry + rowH / 2 - 8 * s, pw, 16 * s, 8 * s);
+        fill(c.col || COL.navy);
+        rtlText(c.t, edges[i] - 16 * s, ry + rowH / 2, pw - 12 * s);
+      } else {
+        fill(c.col || (i === 0 ? COL.navy : COL.textMuted));
+        rtlText(c.t, edges[i] - 9 * s, ry + rowH / 2, cw);
+      }
+    });
+    addTarget(id, x, ry, w, rowH, () => {
+      selectedRow = id;
+      userPausedUntilMs = millis() + 6500;
+    });
+  }
+  return h;
+}
+
+// Section label above a table
+function drawSectionLabel(x, y, w, s, str) {
+  noStroke();
+  fill(COL.navy);
+  textStyle(BOLD);
+  textSize(10.5 * s);
+  rtlText(str, x + w, y + 7 * s);
+}
+
 function drawInsightResponseView(x, y, w, h, s, now) {
   const pad = 20 * s;
+  const innerX = x + pad;
   const innerW = w - pad * 2;
-  let cy = y + 16 * s;
+  const bodyH = h - 34 * s; // room for the collapsed FAQ bar
 
-  // --- AI Header: Sparkle + "הפרטים שמצאתי" ---
-  const rev1 = easeOutExpo(constrain(animInsightReveal * 1.4, 0, 1));
-  if (rev1 > 0.02) {
-    const iconX = x + w - pad - 10 * s;
-    noStroke();
-    fill(COL.navy);
-    circle(iconX, cy + 8 * s, 20 * s);
-    drawSparkle(iconX, cy + 8 * s, 5 * s, COL.yellow);
-
-    fill(COL.navy);
-    textStyle(BOLD);
-    textSize(12 * s);
-    textAlign(RIGHT, CENTER);
-    drawingContext.direction = 'rtl';
-    text('הפרטים שמצאתי', iconX - 16 * s, cy + 8 * s);
-    drawingContext.direction = 'ltr';
-  }
-  cy += 28 * s;
-
-  // --- Section 1 & 2 Narrative ---
-  const rev2 = easeOutExpo(constrain((animInsightReveal - 0.15) * 1.5, 0, 1));
-  if (rev2 > 0.02) {
+  // Step 3 fades out as step 4 comes in
+  if (animHighlight < 0.98) {
     drawingContext.save();
-    drawingContext.globalAlpha *= rev2;
-    drawingContext.direction = 'rtl';
-    textAlign(RIGHT, TOP);
-    noStroke();
-
-    fill(COL.navy);
-    textStyle(BOLD);
-    textSize(11 * s);
-    text('1. ההסכם בחשבון:', x + w - pad, cy);
-    cy += 16 * s;
-
-    fill(COL.textMuted);
-    textStyle(NORMAL);
-    textSize(10.5 * s);
-    const line1 = 'Mediterranean Shipping Co - General Servicing — חיוב שעתי, תעריף £180 לשעה (יוני 2026 – מאי 2027).';
-    text(line1, x + pad, cy, innerW, 34 * s);
-    cy += (w < 430 ? 36 * s : 24 * s);
-
-    fill(COL.navy);
-    textStyle(BOLD);
-    textSize(11 * s);
-    text('2. רישומי זמן (12 החודשים האחרונים, לא כולל טיימרים פתוחים):', x + w - pad, cy);
-    drawingContext.direction = 'ltr';
+    drawingContext.globalAlpha *= 1 - animHighlight;
+    drawPortfolioView(innerX, y, innerW, bodyH, s);
     drawingContext.restore();
   }
-  cy += 22 * s;
-
-  // --- Structured RTL Data Table ---
-  const rev3 = easeOutExpo(constrain((animInsightReveal - 0.25) * 1.5, 0, 1));
-  const rowH = 30 * s;
-  const tableH = rowH * 3;
-  if (rev3 > 0.02) {
+  if (animHighlight > 0.02) {
     drawingContext.save();
-    drawingContext.globalAlpha *= rev3;
-
-    // Table Container
-    fill(COL.bg);
-    stroke(COL.border);
-    strokeWeight(1);
-    rect(x + pad, cy, innerW, tableH, 8 * s);
-
-    // Table Header
-    fill(COL.surfaceAlt);
-    noStroke();
-    rect(x + pad + 1, cy + 1, innerW - 2, rowH - 1, 7 * s, 7 * s, 0, 0);
-
-    // Column boundaries (RTL: right col = סוג חיוב, mid = מספר רשומות, left = שעות)
-    const c1 = x + w - pad - innerW * 0.38;
-    const c2 = x + pad + innerW * 0.30;
-    stroke(COL.border);
-    strokeWeight(1);
-    line(c1, cy, c1, cy + tableH);
-    line(c2, cy, c2, cy + tableH);
-    line(x + pad, cy + rowH, x + w - pad, cy + rowH);
-    line(x + pad, cy + rowH * 2, x + w - pad, cy + rowH * 2);
-
-    // Header labels
-    noStroke();
-    fill(COL.navy);
-    textStyle(BOLD);
-    textSize(10.5 * s);
-    textAlign(RIGHT, CENTER);
-    drawingContext.direction = 'rtl';
-    text('סוג חיוב', x + w - pad - 12 * s, cy + rowH / 2);
-    text('מספר רשומות', c1 - 12 * s, cy + rowH / 2);
-    text('שעות', c2 - 12 * s, cy + rowH / 2);
-    drawingContext.direction = 'ltr';
-
-    // Data Rows (interactive)
-    for (let r = 0; r < TABLE_ROWS.length; r++) {
-      const rowData = TABLE_ROWS[r];
-      const ry = cy + rowH * (r + 1);
-      const isSel = selectedTableRow === r && animHighlight > 0.2;
-      const hov = isHovered('trow-' + r);
-
-      if (isSel || hov) {
-        fill(isSel ? 'rgba(127,182,214,0.10)' : 'rgba(26,20,64,0.03)');
-        noStroke();
-        rect(x + pad + 2, ry + 1, innerW - 4, rowH - 2, r === 1 ? 6 * s : 0);
-      }
-
-      // Status dot (Sky Blue for billable, Coral Red for non-billable)
-      noStroke();
-      fill(rowData.billable ? COL.sky : COL.coral);
-      circle(x + w - pad - 14 * s, ry + rowH / 2, 6 * s);
-
-      fill(COL.navy);
-      textStyle(rowData.billable ? BOLD : NORMAL);
-      textSize(10.5 * s);
-      textAlign(RIGHT, CENTER);
-      drawingContext.direction = 'rtl';
-      text(rowData.type, x + w - pad - 24 * s, ry + rowH / 2);
-      drawingContext.direction = 'ltr';
-
-      textStyle(NORMAL);
-      fill(COL.textMuted);
-      text(rowData.records, c1 - 12 * s, ry + rowH / 2);
-
-      // Animated live hours for billable row
-      fill(rowData.billable ? COL.navy : COL.textMuted);
-      textStyle(rowData.billable ? BOLD : NORMAL);
-      const dispHours = rowData.billable ? nf(animCountHours, 1, 1).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : rowData.hours;
-      text(dispHours, c2 - 12 * s, ry + rowH / 2);
-
-      addTarget('trow-' + r, x + pad, ry, innerW, rowH, () => {
-        selectedTableRow = r;
-        setStep(3);
-      });
-    }
-
-    drawingContext.restore();
-  }
-  cy += tableH + 14 * s;
-
-  // --- Key Notes & Step 4 Highlighted Billing Summary Card ---
-  const rev4 = easeOutExpo(constrain((animInsightReveal - 0.38) * 1.6, 0, 1));
-  if (rev4 > 0.02 && cy + 88 * s < y + h) {
-    drawingContext.save();
-    drawingContext.globalAlpha *= rev4;
-
-    // Notes block
-    drawingContext.direction = 'rtl';
-    textAlign(RIGHT, TOP);
-    noStroke();
-    fill(COL.navy);
-    textStyle(BOLD);
-    textSize(10.5 * s);
-    text('כמה הערות חשובות:', x + w - pad, cy);
-    cy += 16 * s;
-
-    fill(COL.textMuted);
-    textStyle(NORMAL);
-    textSize(10 * s);
-    text('בהסכם מוצג סיכום מצטבר של 1,879.8 שעות, בעוד שהפילוח שלעיל מציג את 12 החודשים האחרונים.', x + pad, cy, innerW, 30 * s);
-    drawingContext.direction = 'ltr';
-    cy += (w < 460 ? 32 * s : 22 * s);
-
-    // Step 4 Executive KPI Callout Card (highlights with Signature Yellow & Deep Navy)
-    const kpiBoxH = 58 * s;
-    const isStep4 = animHighlight > 0.25;
-    fill(isStep4 ? COL.navy : COL.bg);
-    stroke(isStep4 ? COL.navy : COL.border);
-    strokeWeight(1.2);
-    rect(x + pad, cy, innerW, kpiBoxH, 10 * s);
-
-    // Yellow right accent bar (RTL anchor)
-    noStroke();
-    fill(COL.yellow);
-    rect(x + w - pad - 5 * s, cy + 8 * s, 5 * s, kpiBoxH - 16 * s, 3 * s);
-
-    // Big KPI Value (£274,374)
-    const formattedVal = '£' + nf(round(animCountValue), 1, 0).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    fill(isStep4 ? COL.yellow : COL.navy);
-    textStyle(BOLD);
-    textSize(18 * s);
-    textAlign(RIGHT, CENTER);
-    text(formattedVal, x + w - pad - 18 * s, cy + 21 * s);
-
-    fill(isStep4 ? COL.bg : COL.textMuted);
-    textStyle(NORMAL);
-    textSize(10 * s);
-    drawingContext.direction = 'rtl';
-    text('שווי חיוב גולמי משוער (1,524.3 שעות × £180 לשעה)', x + w - pad - 18 * s, cy + 41 * s);
-    drawingContext.direction = 'ltr';
-
-    // Sky Blue pill badge on left side of KPI card
-    if (innerW > 320) {
-      const tagW = 86 * s;
-      const tagH = 22 * s;
-      fill(isStep4 ? 'rgba(127,182,214,0.18)' : COL.surfaceAlt);
-      rect(x + pad + 12 * s, cy + (kpiBoxH - tagH) / 2, tagW, tagH, 11 * s);
-      fill(isStep4 ? COL.sky : COL.navy);
-      textStyle(BOLD);
-      textSize(9.5 * s);
-      textAlign(CENTER, CENTER);
-      text('מוכן לחיוב', x + pad + 12 * s + tagW / 2, cy + kpiBoxH / 2);
-    }
-
+    drawingContext.globalAlpha *= animHighlight;
+    drawInsightsView(innerX, y, innerW, bodyH, s);
     drawingContext.restore();
   }
 
@@ -919,22 +890,225 @@ function drawInsightResponseView(x, y, w, h, s, now) {
   stroke(COL.border);
   strokeWeight(1);
   line(x + pad, faqBarY - 6 * s, x + w - pad, faqBarY - 6 * s);
-
   noStroke();
-  fill(isHovered('faq-toggle') ? COL.sky : COL.textMuted);
+  fill(isHovered('faq-toggle') ? COL.violet : COL.textMuted);
   textStyle(BOLD);
   textSize(10.5 * s);
-  textAlign(RIGHT, CENTER);
-  drawingContext.direction = 'rtl';
-  text('שאלות נפוצות', x + w - pad, faqBarY + 6 * s);
-  drawingContext.direction = 'ltr';
-
-  // Up chevron on left
+  rtlText('שאלות נפוצות', x + w - pad, faqBarY + 6 * s);
   stroke(COL.textMuted);
   strokeWeight(1.3);
   line(x + pad, faqBarY + 8 * s, x + pad + 4 * s, faqBarY + 4 * s);
   line(x + pad + 4 * s, faqBarY + 4 * s, x + pad + 8 * s, faqBarY + 8 * s);
   addTarget('faq-toggle', x + pad, faqBarY - 6 * s, innerW, 24 * s, () => setStep(1));
+}
+
+// STEP 3: the client's insurance file
+function drawPortfolioView(x, y, w, h, s) {
+  let cy = y + 14 * s;
+  cy += drawQuestionBubble(x, cy, w, s, 'מה יש בתיק הביטוחי של נועה ברק?') + 12 * s;
+
+  const rev1 = easeOutExpo(constrain(animInsightReveal * 1.4, 0, 1));
+  if (rev1 > 0.02) {
+    drawingContext.save();
+    drawingContext.globalAlpha *= rev1;
+    drawAiHeading(x, cy, w, s, 'התיק הביטוחי של נועה ברק');
+    drawingContext.restore();
+  }
+  cy += 26 * s;
+
+  const rowH = constrain(25 * s, 14, 30);
+  const rev2 = easeOutExpo(constrain((animInsightReveal - 0.12) * 1.5, 0, 1));
+  if (rev2 > 0.02) {
+    drawingContext.save();
+    drawingContext.globalAlpha *= rev2;
+    drawSectionLabel(x, cy, w, s, 'פוליסות ביטוח (5)');
+    cy += 18 * s;
+    cy += drawMiniTable(x, cy, w, s, POLICY_COLS, POLICIES, 'pol-', rowH) + 10 * s;
+    drawingContext.restore();
+  } else {
+    cy += 18 * s + rowH * (POLICIES.length + 1) + 10 * s;
+  }
+
+  const rev3 = easeOutExpo(constrain((animInsightReveal - 0.28) * 1.5, 0, 1));
+  if (rev3 > 0.02 && cy + 18 * s + rowH * (SAVINGS.length + 1) < y + h) {
+    drawingContext.save();
+    drawingContext.globalAlpha *= rev3;
+    drawSectionLabel(x, cy, w, s, 'פנסיה וחיסכון (3)');
+    cy += 18 * s;
+    cy += drawMiniTable(x, cy, w, s, SAVINGS_COLS, SAVINGS, 'sav-', rowH) + 10 * s;
+    drawingContext.restore();
+  } else {
+    cy += 18 * s + rowH * (SAVINGS.length + 1) + 10 * s;
+  }
+
+  // Totals: two chips, counting up
+  const rev4 = easeOutExpo(constrain((animInsightReveal - 0.42) * 1.6, 0, 1));
+  const chipH = 30 * s;
+  if (rev4 > 0.02 && cy + chipH < y + h) {
+    drawingContext.save();
+    drawingContext.globalAlpha *= rev4;
+    const gap = 8 * s;
+    const chipW = (w - gap) / 2;
+    const chips = [
+      { label: 'סה״כ פרמיות בשנה', val: formatILS(animPrem) },
+      { label: 'סה״כ צבירה', val: formatILS(animAccum) }
+    ];
+    chips.forEach((c, i) => {
+      const cx = x + w - (i + 1) * chipW - i * gap;
+      noStroke();
+      fill(COL.surfaceAlt);
+      rect(cx, cy, chipW, chipH, 8 * s);
+      fill(COL.textMuted);
+      textStyle(NORMAL);
+      textSize(9.5 * s);
+      rtlText(c.label, cx + chipW - 10 * s, cy + chipH / 2, chipW * 0.55);
+      fill(COL.navy);
+      textStyle(BOLD);
+      textSize(11.5 * s);
+      textAlign(LEFT, CENTER);
+      text(c.val, cx + 10 * s, cy + chipH / 2);
+    });
+    cy += chipH + 8 * s;
+    if (cy + 12 * s < y + h) {
+      fill(COL.textMuted);
+      textStyle(NORMAL);
+      textSize(9 * s);
+      rtlText('מקורות: תיק לקוח, הר הביטוח, המסלקה הפנסיונית', x + w, cy + 5 * s, w);
+    }
+    drawingContext.restore();
+  }
+}
+
+// STEP 4: insights on the same data
+function drawInsightsView(x, y, w, h, s) {
+  let cy = y + 14 * s;
+  cy += drawQuestionBubble(x, cy, w, s, 'אילו המלצות יש לך לתיק של נועה?') + 12 * s;
+  drawAiHeading(x, cy, w, s, 'מצאתי 4 נקודות לבדיקה');
+  cy += 28 * s;
+
+  const cardH = constrain(56 * s, 34, 64);
+  const gap = 10 * s;
+  const kpiH = 52 * s;
+  const showPill = w > 330 * s;
+  const pillW = 78 * s;
+
+  for (let i = 0; i < INSIGHTS.length; i++) {
+    if (cy + cardH > y + h - kpiH - 8 * s) break;
+    const it = INSIGHTS[i];
+    const id = 'ins-' + i;
+    const hov = isHovered(id);
+    const sel = selectedRow === id;
+    // Staggered entrance as step 4 comes in
+    const t = easeOutExpo(constrain((animHighlight - i * 0.1) * 2, 0, 1));
+    drawingContext.save();
+    drawingContext.globalAlpha *= t;
+    const dx = (1 - t) * 14 * s;
+
+    fill(COL.bg);
+    stroke(sel || hov ? COL.sky : COL.border);
+    strokeWeight(sel ? 1.5 : 1);
+    rect(x - dx, cy, w, cardH, 8 * s);
+
+    // Kind tile: tint square with a mark (inline-end)
+    const tile = 22 * s;
+    const tx = x + w - dx - 10 * s - tile;
+    const ty = cy + (cardH - tile) / 2;
+    noStroke();
+    fill(it.tint);
+    rect(tx, ty, tile, tile, 6 * s);
+    fill(it.col);
+    if (it.kind === 'add') {
+      rect(tx + tile / 2 - 1 * s, ty + 6 * s, 2 * s, tile - 12 * s, 1 * s);
+      rect(tx + 6 * s, ty + tile / 2 - 1 * s, tile - 12 * s, 2 * s, 1 * s);
+    } else if (it.kind === 'dup') {
+      noFill();
+      stroke(it.col);
+      strokeWeight(1.4 * s);
+      rect(tx + 5 * s, ty + 5 * s, 9 * s, 9 * s, 2 * s);
+      rect(tx + 8.5 * s, ty + 8.5 * s, 9 * s, 9 * s, 2 * s);
+      noStroke();
+    } else if (it.kind === 'fee') {
+      rect(tx + 6 * s, ty + 13 * s, 2.6 * s, 4 * s, 1 * s);
+      rect(tx + 10 * s, ty + 9 * s, 2.6 * s, 8 * s, 1 * s);
+      rect(tx + 14 * s, ty + 5 * s, 2.6 * s, 12 * s, 1 * s);
+    } else {
+      noFill();
+      stroke(it.col);
+      strokeWeight(1.4 * s);
+      circle(tx + tile / 2, ty + tile / 2, 12 * s);
+      line(tx + tile / 2, ty + tile / 2, tx + tile / 2, ty + tile / 2 - 4 * s);
+      line(tx + tile / 2, ty + tile / 2, tx + tile / 2 + 3 * s, ty + tile / 2);
+      noStroke();
+    }
+
+    // Title and detail
+    const textR = tx - 10 * s;
+    const textW = textR - (x - dx) - (showPill ? pillW + 18 * s : 10 * s);
+    fill(COL.navy);
+    textStyle(BOLD);
+    textSize(10.5 * s);
+    rtlText(it.title, textR, cy + cardH * 0.34, textW);
+    fill(COL.textMuted);
+    textStyle(NORMAL);
+    textSize(9.5 * s);
+    rtlText(it.detail, textR, cy + cardH * 0.7, textW);
+
+    // Action pill (inline-start)
+    if (showPill) {
+      const ph = 20 * s;
+      const px = x - dx + 10 * s;
+      const py = cy + (cardH - ph) / 2;
+      const phov = hov || sel;
+      fill(phov ? COL.yellow : COL.surfaceAlt);
+      rect(px, py, pillW, ph, ph / 2);
+      fill(COL.navy);
+      textStyle(BOLD);
+      textSize(9 * s);
+      textAlign(CENTER, CENTER);
+      drawingContext.direction = 'rtl';
+      text(fitText(it.action, pillW - 10 * s), px + pillW / 2, py + ph / 2);
+      drawingContext.direction = 'ltr';
+    }
+    drawingContext.restore();
+
+    addTarget(id, x, cy, w, cardH, () => {
+      selectedRow = id;
+      userPausedUntilMs = millis() + 6500;
+    });
+    cy += cardH + gap;
+  }
+
+  // Summary card: possible saving and sales opportunities
+  const ky = min(cy + 4 * s, y + h - kpiH);
+  if (ky + kpiH <= y + h + 1) {
+    fill(COL.navy);
+    noStroke();
+    rect(x, ky, w, kpiH, 10 * s);
+    fill(COL.yellow);
+    textStyle(BOLD);
+    textSize(16 * s);
+    drawingContext.direction = 'rtl';
+    textAlign(RIGHT, CENTER);
+    text('עד ' + formatILS(animSaving) + ' בשנה', x + w - 16 * s, ky + kpiH * 0.36);
+    drawingContext.direction = 'ltr';
+    fill(COL.bg);
+    textStyle(NORMAL);
+    textSize(9.5 * s);
+    rtlText('חיסכון אפשרי ללקוחה מביטול כפל הניתוחים', x + w - 16 * s, ky + kpiH * 0.72, w * 0.62);
+    if (w > 330 * s) {
+      const tagW = 104 * s;
+      const tagH = 22 * s;
+      fill('rgba(175,163,255,0.22)');
+      rect(x + 12 * s, ky + (kpiH - tagH) / 2, tagW, tagH, tagH / 2);
+      fill(COL.sky);
+      textStyle(BOLD);
+      textSize(9.5 * s);
+      textAlign(CENTER, CENTER);
+      drawingContext.direction = 'rtl';
+      text('2 הזדמנויות מכירה', x + 12 * s + tagW / 2, ky + kpiH / 2);
+      drawingContext.direction = 'ltr';
+    }
+  }
 }
 
 // =========================================================================
