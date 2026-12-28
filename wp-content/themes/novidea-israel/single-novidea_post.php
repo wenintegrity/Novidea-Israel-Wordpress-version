@@ -103,7 +103,7 @@ while ( have_posts() ) :
 										<?php echo esc_html( $novidea_author['name'] ); ?>
 									<?php endif; ?>
 									<?php if ( '' !== $novidea_author['role'] ) : ?>
-										<span class="text-secondary-nv">· <?php echo esc_html( $novidea_author['role'] ); ?></span>
+										<span class="text-secondary-nv"><?php echo esc_html_x( ',', 'between the author name and role', 'novidea-israel' ); ?> <?php echo esc_html( $novidea_author['role'] ); ?></span>
 									<?php endif; ?>
 								</p>
 								<p class="mb-0"><?php echo esc_html( $novidea_author['bio'] ); ?></p>

@@ -68,6 +68,53 @@ The owner replaced the white heroes with dark ones, from a reference screenshot.
 - **Bars in the artwork:** gold and dark blue (`#F5C131`, `#4F3FB8`) in turn (home "פוליסות לפי ענף", the /ai column chart).
 - **Callouts:** a thinner 3D edge than the window (three steps toward the bottom-left) and a floating shadow; the icon tile looks
   pressed in (inner shadow at the top, light rim at the bottom).
+
+The rest of the minimal line stays as above.
+
+### 0.2 Unslop review (28/12/2026, owner)
+
+From the owner's "unslop UI" recommendations (six posts, merged), only what fits a marketing site:
+- **No coloured side lines:** quote attribution (was a red line, 22/12/2026), blog quote citations, and the lead-form notices
+  (now a soft status tint with a full hairline: gold for the consent notice, red for errors).
+- **No middle dots as separators** in site text: the quote's role and company sit on their own lines; the blog author is
+  "name, role". The product illustrations in the hero artwork keep theirs: they show the product screen.
+- **One size fewer:** the customer names use the body size (were 1.05rem).
+- **Scrollbar:** thin and quiet (`scrollbar-width: thin`, a light indigo thumb), still visible.
+
+Already met (checked): no eyebrow text in use, "בקרוב" badges only on what is not available yet, layout shift 0 on home,
+/solution and the blog, whole cards clickable (link cards, blog cards), one date format (DD/MM/YYYY), action-named buttons.
+
+Not applied, on purpose: the dark hero's glows and gradients, the /ai stars and the AI menu sparkle (owner's choices,
+27/12/2026), bold headings and two type families (Rubik for Hebrew, Poppins for English), and product-only rules (modals,
+skeletons, table rows, empty/loading/error states). Copy changes (buzzwords) go through the Content agent with the owner's approval.
+
+## 1. Principles
+
+1. **Same brand, local voice.** This is Novidea, not a sub-brand. Logo, palette, typefaces and visual language come from the brand book.
+2. **Hebrew first.** Every layout is designed in RTL first and then checked in LTR. English is not the base that Hebrew gets flipped from.
+3. **Accessible by default.** When a brand pairing fails WCAG 2.1 AA contrast, we change the pairing and keep the brand colors. We never ship the failing pairing.
+4. **Tokens only.** Every color, size, space, radius, shadow, duration and breakpoint is a token.
+5. **Light pages.** The brand's look comes from flat color, type and the slanted panel, not from heavy imagery or effects. That keeps us within the performance budget (LCP < 2.5s, CLS < 0.1).
+
+---
+
+## 2. Logo
+
+### Variants
+
+| Variant | Wordmark | Mark (stripes) | Use on |
+|---|---|---|---|
+| Color, light | Navy `#101338` | Yellow `#FDD011` | White, navy-50, yellow-50 |
+| Color, dark | White | Yellow `#FDD011` | Navy |
+| Black | Black | Black | Single-color print, light backgrounds where color isn't possible |
+| White | White | White | Photos or colored backgrounds where the color version lacks contrast |
+
+Don't place the color logo on yellow, sky or red backgrounds: the yellow mark disappears or clashes. Use the black version there.
+
+**Implementation:** the official SVG's paths, unedited, in the theme's `assets/images/logo-shapes.svg`. `novidea_logo()` in `inc/template-tags.php` inlines it and picks the variant: `variant="light"` (default) or `"dark"` (navy surfaces). Only fills change. The mark's own yellow (`#fccf0f`, token `--color-logo-yellow`) is kept as delivered.
+
+### Clear space and size
+
 - **Clear space:** the brand book requires 15 mm of clear space around a logo with a minimum height of 25 mm. On screen we keep the same ratio: clear space on every side is **at least 60% of the logo's rendered height**. Nothing (text, borders, image edges) goes inside it.
 - **Minimum height on screen:** 24 px (mobile header) and 32 px (desktop header). The brand book only sets a print minimum (25 mm), so these screen minimums are our proposal.
 

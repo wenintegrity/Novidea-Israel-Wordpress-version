@@ -362,9 +362,7 @@
 
 .blog-content :is(.wp-block-quote, .wp-block-pullquote) cite {
   display: block;
-  margin-block-start: var(--space-5);
-  padding-inline-start: var(--space-4);
-  border-inline-start: 4px solid var(--color-red);
+  margin-block-start: var(--space-5); /* no coloured side line (unslop review, 28/12/2026) */
   color: var(--text-secondary);
   font-size: var(--text-sm);
   font-style: normal;
