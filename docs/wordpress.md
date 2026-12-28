@@ -193,11 +193,11 @@ Only code travels this way. Content (pages, menus, Customizer text, media) is in
 | Basic | Browser cache | On | Long cache headers for static files |
 | Basic | Gzip | On | Cloudways already sends Brotli; harmless |
 | File optimization | Minify HTML | On | Smaller pages |
-| File optimization | Minify CSS, Combine CSS | On | Our small stylesheets, the trimmed Bootstrap included (ADR 0004), become one request |
+| File optimization | Minify CSS, Combine CSS | On (Combine since 28/12/2026) | Our small stylesheets, the trimmed Bootstrap included (ADR 0004), become one request. Checked on all live pages: same computed styles as the separate files |
 | File optimization | Include inline CSS | Off | Block styles stay per block |
 | File optimization | Minify JS | On | Smaller scripts |
 | File optimization | Combine JS, Include inline JS, Move JS to footer, Defer JS, Delay JS | Off | Our scripts already load with `defer`; delaying JS would break the cookie banner and the HubSpot form after consent |
-| Preload | Preload links | On (already) | Faster next page |
+| Preload | Preload links | Off (since 28/12/2026) | Its script was a long task on every page (Lighthouse); pages are cached and small, so the next page is fast without it |
 | Preload | Preload fonts | Off | The theme preloads them |
 | Advanced | Lazy load images | Off | WordPress already adds native `loading="lazy"` |
 | Heartbeat | Front end | Disable | No front-end use |
