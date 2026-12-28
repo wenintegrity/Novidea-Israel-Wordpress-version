@@ -172,6 +172,7 @@
 .video {
   display: block;
   inline-size: 100%;
+  block-size: auto; /* the width/height attributes only reserve space; the ratio sets the height */
   aspect-ratio: 16 / 9;
   background-color: var(--color-navy);
   box-shadow: 0 1px 2px rgb(26 20 64 / 0.04), 0 12px 32px rgb(26 20 64 / 0.06); /* product frame (minimal line) */

@@ -186,7 +186,12 @@ function novidea_brand_icon( string $id, string $variant = 'light', string $clas
 	if ( ! $dark && empty( $icon['light'] ) ) {
 		return '';
 	}
-	$file    = $dark ? "{$id}.on-dark.png" : "{$id}.png";
+	$file = $dark ? "{$id}.on-dark.png" : "{$id}.png";
+	// The 128 px WebP copy when there is one (scripts/build-icon-webp.mjs); the PNG is the 350 px master.
+	$webp = substr( $file, 0, -4 ) . '.webp';
+	if ( file_exists( NOVIDEA_BLOCKS_DIR . '/assets/icons/' . $webp ) ) {
+		$file = $webp;
+	}
 	$classes = trim( 'brand-icon ' . ( ! empty( $icon['directional'] ) ? 'icon-directional ' : '' ) . $class );
 	return sprintf(
 		'<img src="%s" alt="" width="64" height="64" loading="lazy" decoding="async" class="%s">',
@@ -287,14 +292,16 @@ function novidea_has_picture( $picture ): bool {
 /**
  * Video from the media library with native controls. Without a file it shows a "coming soon"
  * placeholder of the same size, so the layout doesn't change when the video arrives. Media controls
- * are never mirrored in RTL.
+ * are never mirrored in RTL. Nothing loads before the visitor plays it: preload="none", and loading="lazy"
+ * also defers the poster where supported (Chrome/Edge 150; others ignore it). Poster: the 1024 px size,
+ * the player is at most about 680 px wide (28/12/2026, Lighthouse).
  *
  * @param array $video {id, url, title, posterId, posterUrl, captionsId, captionsUrl}.
  */
 function novidea_video( array $video ): string {
 	$title    = (string) ( $video['title'] ?? '' );
 	$src      = ! empty( $video['id'] ) ? wp_get_attachment_url( (int) $video['id'] ) : ( $video['url'] ?? '' );
-	$poster   = ! empty( $video['posterId'] ) ? wp_get_attachment_image_url( (int) $video['posterId'], '1536x1536' ) : ( $video['posterUrl'] ?? '' );
+	$poster   = ! empty( $video['posterId'] ) ? wp_get_attachment_image_url( (int) $video['posterId'], 'large' ) : ( $video['posterUrl'] ?? '' );
 	$captions = ! empty( $video['captionsId'] ) ? wp_get_attachment_url( (int) $video['captionsId'] ) : ( $video['captionsUrl'] ?? '' );
 
 	if ( ! $src ) {
@@ -316,7 +323,7 @@ function novidea_video( array $video ): string {
 	) : '';
 
 	return sprintf(
-		'<video class="video" controls preload="metadata" playsinline%s aria-label="%s"><source src="%s" type="%s">%s<p>%s <a href="%s">%s</a></p></video>',
+		'<video class="video" controls preload="none" loading="lazy" width="1280" height="720" playsinline%s aria-label="%s"><source src="%s" type="%s">%s<p>%s <a href="%s">%s</a></p></video>',
 		$poster ? ' poster="' . esc_url( $poster ) . '"' : '',
 		esc_attr( $title ),
 		esc_url( $src ),
