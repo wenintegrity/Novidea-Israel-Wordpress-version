@@ -1,6 +1,7 @@
 /**
  * Interactive demo "product-flow" (novidea/interactive block), Platform page.
  * Source: Novidea Asset Studio export "novdiea-israel3-js" (from the owner, 17/12/2026).
+ * 28/12/2026: the title and subtitle drawn above the product frame were removed (the block shows the title).
  * Two changes: textFont() uses the site font (Rubik Variable) set by ../frame.js, with sans-serif as
  * fallback; the two email addresses in the composer are now example.com placeholders
  * (no real or personal addresses on the site). Loaded by ../frame.js after p5.js 1.9.4.
@@ -132,7 +133,7 @@ function computeLayout() {
   const padY = max(16, min(32, height * 0.03));
   const maxW = min(width - padX * 2, 1340);
   const frameX = (width - maxW) * 0.5;
-  const headerH = clamp(height * 0.11, 66, 92);
+  const headerH = clamp(height * 0.075, 44, 58); // switcher only: the title is the block's own heading (28/12/2026)
   const shellY = padY + headerH + 10;
   const shellH = max(360, height - shellY - padY);
 
@@ -230,24 +231,13 @@ function drawHeroHeader(tEnter) {
   push();
   drawingContext.globalAlpha = tEnter;
 
-  // RTL Hero Title & Subtitle (Right-aligned, NO eyebrow pills/badges)
-  const rightX = x + w;
-  fill(COL.navy);
-  noStroke();
-  textAlign(RIGHT, TOP);
-  textStyle(BOLD);
-  textSize(clamp(22 * s, 17, 28));
-  text('ניהול לקוחות ותקשורת חכמה במקום אחד', rightX, y + 4);
-
-  fill(COL.greyText);
-  textStyle(NORMAL);
-  textSize(clamp(13.5 * s, 11, 16));
-  text('מעבר חלק מכרטיס לקוח 360° לשליחת הודעות מבוססות AI ישירות מתוך המערכת', rightX, y + clamp(36 * s, 28, 42));
+  // No title or subtitle here (owner, 28/12/2026): the block shows "ניהול לקוחות ותקשורת חכמה במקום אחד" as its
+  // heading beside the demo, like the other demos. Only the step switcher stays.
 
   // RTL Step Switcher Pills (Positioned cleanly on left of header)
   const swW = clamp(290 * s, 220, 320);
   const swH = clamp(40 * s, 34, 44);
-  const swX = x;
+  const swX = x + w - swW; // inline-end: with no title, the switcher starts the row
   const swY = y + (h - swH) * 0.45;
 
   // Switcher track
