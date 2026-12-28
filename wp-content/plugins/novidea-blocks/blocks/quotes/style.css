@@ -61,11 +61,10 @@
   content: close-quote;
 }
 
+/* No coloured side line (unslop review, 28/12/2026; was a red line, 22/12/2026) */
 .quote__by {
   display: grid;
   gap: var(--space-1);
-  padding-inline-start: var(--space-4);
-  border-inline-start: 3px solid var(--color-red); /* separator line, red like the title bars (owner, 22/12/2026) */
 }
 
 .quote__name {

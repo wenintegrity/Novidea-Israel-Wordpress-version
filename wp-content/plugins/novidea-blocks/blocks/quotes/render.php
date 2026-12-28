@@ -37,10 +37,13 @@ $position = static fn ( int $n ) => sprintf( __( 'Quote %1$d of %2$d', 'novidea-
 							</blockquote>
 							<figcaption class="quote__by">
 								<span class="quote__name"><?php echo esc_html( $item['name'] ?? '' ); ?></span>
-								<span class="quote__role">
-									<?php // A middle dot, not a comma: it reads right whichever language each part is in. ?>
-									<bdi><?php echo esc_html( $item['role'] ?? '' ); ?></bdi> · <bdi><?php echo esc_html( $item['company'] ?? '' ); ?></bdi>
-								</span>
+								<?php // Role and company on their own lines: no separator symbol, and each reads right in its own language. ?>
+								<?php if ( ! empty( $item['role'] ) ) : ?>
+									<span class="quote__role"><bdi><?php echo esc_html( $item['role'] ); ?></bdi></span>
+								<?php endif; ?>
+								<?php if ( ! empty( $item['company'] ) ) : ?>
+									<span class="quote__role"><bdi><?php echo esc_html( $item['company'] ); ?></bdi></span>
+								<?php endif; ?>
 							</figcaption>
 						</figure>
 					</div>

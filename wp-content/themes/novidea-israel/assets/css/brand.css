@@ -321,6 +321,13 @@ a:hover { text-decoration-thickness: 2px; }
    `clip` (not `hidden`) keeps the sticky header working. */
 body { overflow-x: clip; }
 
+/* A thin, quiet scrollbar that still shows there is more (unslop review, 28/12/2026). Browsers without
+   these properties keep their own scrollbar. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in oklab, var(--color-navy) 35%, white) transparent;
+}
+
 /* Entrance keyframes for the CSS-only load entrances (hero and page header). Scroll entrances use
    the theme's assets/js/animate-on-scroll.js. */
 @keyframes nv-enter-up {

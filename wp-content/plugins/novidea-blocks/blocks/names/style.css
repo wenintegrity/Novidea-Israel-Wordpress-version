@@ -14,7 +14,7 @@
   /* Minimal line (25/12/2026): a quiet row, no boxes; names in grey semibold with tight spacing */
   text-align: center;
   color: var(--color-grey-700);
-  font-size: 1.05rem;
+  font-size: inherit; /* body size: one size fewer on the page (unslop review, 28/12/2026; was 1.05rem) */
   font-weight: 600;
   letter-spacing: -0.02em;
 }
