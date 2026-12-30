@@ -8,7 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Section surfaces (design-system.md §3.3) a block may use. */
-const NOVIDEA_SURFACES = array( 'light', 'subtle', 'tint', 'navy', 'fade' );
+const NOVIDEA_SURFACES = array( 'light', 'subtle', 'tint', 'navy', 'fade', 'lilac' ); // lilac: feature cards only (its block.json enum).
 
 /** A surface from block attributes, falling back to $default when unknown. */
 function novidea_surface( $value, string $default = 'light' ): string {

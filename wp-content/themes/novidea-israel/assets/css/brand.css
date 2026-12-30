@@ -256,6 +256,7 @@ a:hover { text-decoration-thickness: 2px; }
 .surface-fade,
 .surface-subtle,
 .surface-tint,
+.surface-lilac,
 .surface-sky {
   color: var(--color-navy);
   --focus-ring: var(--color-navy);
@@ -270,6 +271,8 @@ a:hover { text-decoration-thickness: 2px; }
 .surface-subtle { background-color: var(--color-white); --text-secondary: var(--color-grey-700); }
 .surface-tint { background-color: var(--color-yellow-50); --text-secondary: var(--color-navy); }
 .surface-sky { background-color: var(--color-lilac); --text-secondary: var(--color-navy); }
+/* Light lilac band with white cards (designer's /solution sketch, 30/12/2026). Feature cards only. */
+.surface-lilac { background-color: var(--color-lilac-50); --text-secondary: var(--color-grey-700); }
 .surface-navy {
   background-color: var(--color-navy);
   color: var(--color-white);
@@ -292,6 +295,7 @@ a:hover { text-decoration-thickness: 2px; }
 .section.surface-light + .section.surface-light,
 .section.surface-subtle + .section.surface-subtle,
 .section.surface-tint + .section.surface-tint,
+.section.surface-lilac + .section.surface-lilac,
 .section.surface-navy + .section.surface-navy { padding-block-start: 0; }
 
 .icon { inline-size: var(--icon-sm); block-size: var(--icon-sm); flex-shrink: 0; }

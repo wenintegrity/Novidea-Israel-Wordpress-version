@@ -8,6 +8,13 @@
   --card-b: var(--nv-feature-fill);
 }
 
+/* Light lilac section: white cards, and the bento visuals inside them in the lilac of the section */
+.nv-features.surface-lilac {
+  --card-a: var(--color-white);
+  --card-b: var(--color-white);
+  --fv-fill: var(--color-lilac-50);
+}
+
 .nv-features.surface-navy {
   --card-a: var(--color-navy-800);
   --card-b: rgb(255 255 255 / 0.1);
@@ -361,7 +368,7 @@
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-inner);
-  background-color: var(--color-white);
+  background-color: var(--fv-fill, var(--color-white));
 }
 
 .fv-switch {
@@ -398,7 +405,7 @@
   margin-block-start: auto;
   padding: var(--space-5);
   border-radius: var(--radius-inner);
-  background-color: var(--color-white);
+  background-color: var(--fv-fill, var(--color-white));
   font-size: var(--text-sm);
   text-align: center;
 }
@@ -427,7 +434,7 @@
   margin-block-start: auto;
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-inner);
-  background-color: var(--color-white);
+  background-color: var(--fv-fill, var(--color-white));
   font-size: var(--text-sm);
 }
 
@@ -456,7 +463,7 @@
   margin-block-start: auto;
   padding: var(--space-4) var(--space-5);
   border-radius: var(--radius-inner);
-  background-color: var(--color-white);
+  background-color: var(--fv-fill, var(--color-white));
 }
 
 .fv--signature svg {
