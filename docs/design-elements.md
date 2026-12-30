@@ -22,6 +22,7 @@ Light, flat and quiet. White cards with large rounded corners and a thin grey ed
 | `--radius-card-lg` | 2.25rem (36px) | content cards site-wide (feature, link, location, form cards) |
 | `--card-pad` | `clamp(1.75rem, 3vw, 2.5rem)` | inner space of those cards |
 | `--card-edge` | `--color-grey-100` (#ecedee) | their hairline |
+| `--measure` | 48ch | the longest line of running text: about 60–65 Hebrew characters at 19px (a Hebrew letter is about 0.65ch, so 68ch gave up to 94). Section intros, text blocks, feature card text |
 | `--radius-card` | 0.75rem (12px) | rows, tiles, inner panels, notices |
 | `--color-grey-50` | light grey | the panel behind a visual |
 | `--color-green` | #1f7a4d | done, connected, positive change |
@@ -109,5 +110,6 @@ It replaced a small "sent" notification at the bottom. All canvas text uses the 
 
 - **Cache-busting:** the version of each block stylesheet is its file's change time. WordPress names a block's second stylesheet `…-style-2`, so the version filter must match that suffix too, or browsers keep the old file for a year.
 - **Specificity under a cache plugin:** combined and inlined styles can change order between local and live. Don't rely on order for overrides.
+- **Reading:** body text 19px, line height 1.7, secondary text at least 7:1 on white; lines capped by `--measure`.
 - **Contrast:** text on a green pill must be full white (0.85 opacity was 4.3:1, under AA).
 - **Measured on live /solution (Lighthouse, mobile, 30/12/2026):** Performance 100, Best Practices 100, SEO 100, Accessibility 96 before the contrast fix (the only failure). First and largest paint 1.5s, no blocking time, no layout shift, 155 KB in total.
