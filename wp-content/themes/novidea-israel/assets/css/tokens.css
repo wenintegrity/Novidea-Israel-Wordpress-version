@@ -38,6 +38,15 @@
   --color-lilac-50: #f5f4fa; /* "lilac" section surface, from the designer's /solution sketch (30/12/2026); indigo text 16:1 */
   --color-lilac-200: #ddd8ea; /* empty progress track in the bento visuals (designer's /solution sketch) */
   --color-coral: #ff7a5c; /* bento visuals only: one bar, a progress fill, the signature line (designer's /solution sketch); never text */
+  /* Drawn landscape in the Salesforce bento card only (owner, 30/12/2026): illustration, never text */
+  --color-sky-bright: #1a9be6;
+  --color-sky-light: #9ad7f7;
+  --color-mountain-far: #c6d6f2;
+  --color-mountain: #9e9cc8;
+  --color-hill: #8cc57a;
+  --color-hill-dark: #5d9c57;
+  --color-lake: #4fb0ea;
+  --color-pine: #2e6a47;
   --color-red-700: #c23f3f; /* error text: 5.2:1 on white */
   --color-red-800: #a83434; /* hover of red buttons: white text 6.6:1 */
   --color-grey-700: #55565f; /* body text grey: 7.3:1 on white, 6.7:1 on warm white */

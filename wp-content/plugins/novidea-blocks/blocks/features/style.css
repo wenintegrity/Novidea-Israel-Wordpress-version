@@ -388,16 +388,37 @@
 
 }
 
-/* Visuals, as in the designer's sketch (restored, owner 30/12/2026): soft lilac panels with 18 px
-   corners, bold labels, indigo, gold, lilac and coral marks. */
+/* Visuals in the parallax design line (owner, 30/12/2026; blocks/journey/style.css): a light grey
+   panel with white rows, chips and tiles, hairlines, one green tick, indigo for "on". Built in their
+   final state; the ones with data-nv-play move on hover or keyboard focus (touch: once in view, set by
+   assets/js/inview.js as is-inview). Only opacity, transforms, stroke and colours move. */
 .fv {
-  --fv-panel: var(--color-lilac-50);
+  --fv-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fv-line: var(--color-grey-100);
   margin: 0;
+  padding: 1rem;
+  border-radius: 1.125rem;
+  background-color: var(--color-grey-50);
+  box-shadow: inset 0 0 0 1px var(--fv-line);
   color: var(--color-navy);
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
-/* Rows with a switch that is on */
+/* White parts on the grey panel */
+.fv--switches li,
+.fv--chips li,
+.fv--status li,
+.fv-kpi,
+.fv-chart,
+.fv-sheet,
+.fv--progress li {
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--fv-line), 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+/* ---------- Switches: every other one on; hovering turns the others on ---------- */
 .fv--switches {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(15.5rem, 100%), 1fr));
@@ -410,60 +431,65 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: 1rem 1.25rem;
-  border-radius: 1.125rem;
-  background-color: var(--fv-panel);
+  min-block-size: 3rem;
+  padding: 0.6rem var(--space-4);
 }
 
 .fv-switch {
+  position: relative;
   flex: none;
-  display: flex;
-  justify-content: flex-end; /* the knob at the end: "on" in both directions */
   inline-size: 2.375rem;
   block-size: 1.375rem;
-  padding: 3px;
   border-radius: var(--radius-full);
-  background-color: var(--color-lilac);
+  background-color: var(--color-grey-100);
 }
 
 .fv-switch::after {
   content: "";
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px; /* off: the knob at the start */
   inline-size: 1rem;
   block-size: 1rem;
   border-radius: var(--radius-full);
   background-color: var(--color-white);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.15);
 }
 
-/* Labels in two columns */
+.fv--switches .is-on .fv-switch {
+  background-color: var(--color-navy);
+}
+
+.fv--switches .is-on .fv-switch::after {
+  inset-inline-start: calc(100% - 1rem - 3px); /* on: the knob at the end */
+}
+
+/* ---------- Chips (two columns) ---------- */
 .fv--chips {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.625rem;
 }
 
-/* Bar chart */
+/* ---------- Bars ---------- */
 .fv--bars {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: end;
   gap: 0.75rem;
-  padding: 1.25rem;
-  border-radius: 1.125rem;
-  background-color: var(--fv-panel);
-  font-size: 0.9375rem;
   text-align: center;
 }
 
 .fv--bars li {
   display: grid;
-  grid-template-rows: 7.25rem auto; /* the tallest bar, 116 px */
+  grid-template-rows: 7.25rem auto;
   gap: 0.5rem;
 }
 
 .fv-bar {
   align-self: end;
   block-size: var(--fv-h);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-inner);
   background-color: var(--color-navy);
 }
 
@@ -471,22 +497,22 @@
 .fv--bars li:nth-child(3) .fv-bar { background-color: var(--color-lilac); }
 .fv--bars li:nth-child(4) .fv-bar { background-color: var(--color-coral); }
 
-/* Progress bars */
+/* ---------- Progress (BPM): white rows with a bar each ---------- */
 .fv--progress {
   display: grid;
-  gap: 0.875rem;
-  padding: 1.125rem 1.25rem;
-  border-radius: 1.125rem;
-  background-color: var(--fv-panel);
-  font-size: 0.9375rem;
+  gap: 0.625rem;
+}
+
+.fv--progress li {
+  padding: 0.6rem var(--space-4) 0.75rem;
 }
 
 .fv-track {
   display: block;
-  block-size: 0.625rem;
-  margin-block-start: 0.25rem;
+  block-size: 0.5rem;
+  margin-block-start: 0.4rem;
   border-radius: var(--radius-full);
-  background-color: var(--color-lilac-200);
+  background-color: var(--color-grey-100);
 }
 
 .fv-track span {
@@ -494,47 +520,58 @@
   inline-size: var(--fv-w);
   block-size: 100%;
   border-radius: var(--radius-full);
-  background-color: var(--color-yellow);
+  background-color: var(--color-navy);
 }
 
 .fv--progress li:nth-child(2) .fv-track span { background-color: var(--color-coral); }
 .fv--progress li:nth-child(3) .fv-track span { background-color: var(--color-lilac); }
-.fv--progress li:nth-child(4) .fv-track span { background-color: var(--color-navy); }
+.fv--progress li:nth-child(4) .fv-track span { background-color: var(--color-yellow); }
 
-/* Signature */
-.fv--signature {
-  padding: 1.125rem 1.25rem;
-  border-radius: 1.125rem;
-  background-color: var(--fv-panel);
+/* ---------- Signature: a white sheet, the signature, then the green "signed and filed" pill ---------- */
+.fv-sheet {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
 }
 
-.fv--signature svg {
+.fv-sheet > svg {
   display: block;
   max-inline-size: 100%;
   block-size: auto;
+  padding-block-end: var(--space-2);
+  border-block-end: 1px solid var(--fv-line);
 }
 
-.fv--signature span {
-  display: block;
-  margin-block-start: 0.375rem;
-  padding-block-start: 0.625rem;
-  border-block-start: 2px solid var(--color-coral);
-  font-size: 0.9375rem;
+.fv-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-green);
+  color: var(--color-white);
 }
 
-/* Connected cards: at most 24rem wide; five or six of them in two columns of three from tablets,
-   the thin line only between rows */
+.fv-done .icon,
+.fv-pill .icon {
+  inline-size: 1em;
+  block-size: 1em;
+  stroke-width: 2.5;
+}
+
+/* ---------- Connected cards: icon chip, name, status pill, joined by a thin line ---------- */
 .feature-card__media .fv--status {
   justify-self: center;
   inline-size: 100%;
-  max-inline-size: 24rem;
+  max-inline-size: 26rem;
 }
 
 @media (min-width: 768px) {
   .feature-card__media .fv--status:has(li:nth-child(5)) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-6);
-    max-inline-size: 44rem;
+    column-gap: var(--space-3);
+    max-inline-size: 50rem;
   }
 
   .fv--status:has(li:nth-child(5)) li:nth-child(-n + 2)::before {
@@ -542,21 +579,6 @@
   }
 }
 
-/* Connected cards and the ring chart keep their own white cards with a hairline */
-.fv--donut,
-.fv--status li {
-  border: 1px solid var(--color-grey-100);
-  border-radius: var(--radius-card);
-  background-color: var(--color-white);
-}
-
-.fv--donut,
-.fv--status {
-  font-size: var(--text-sm);
-  font-weight: 500;
-}
-
-/* Connected cards: a dark icon tile, the name and a small status pill, joined by a thin line */
 .fv--status {
   display: grid;
   gap: var(--space-4);
@@ -567,16 +589,17 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
+  min-block-size: 3rem;
+  padding: 0.6rem var(--space-4);
 }
 
 .fv--status li + li::before {
   content: "";
   position: absolute;
   inset-block-end: 100%;
-  inset-inline-start: calc(var(--space-3) + 0.875rem - 0.5px); /* under the middle of the tile */
+  inset-inline-start: calc(var(--space-3) + 0.75rem - 0.5px); /* under the middle of the icon chip */
   inline-size: 1px;
-  block-size: calc(var(--space-4) + 2px);
+  block-size: var(--space-4);
   background-color: var(--color-navy-200);
 }
 
@@ -584,11 +607,12 @@
   flex: none;
   display: grid;
   place-items: center;
-  inline-size: 1.75rem;
-  block-size: 1.75rem;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
   border-radius: var(--radius-inner);
-  background-color: var(--color-navy);
-  color: var(--color-white);
+  background-color: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--fv-line);
+  color: var(--color-navy);
 }
 
 .fv-tile .icon {
@@ -601,36 +625,209 @@
   min-inline-size: 0;
 }
 
+.fv--status .fv-name {
+  white-space: nowrap; /* "המסלקה הפנסיונית" on one line */
+}
+
+.fv--status li {
+  padding-inline: var(--space-3);
+}
+
+/* The two states share one grid cell; at rest only "connected" shows */
+.fv-state {
+  display: grid;
+  justify-items: end;
+}
+
 .fv-pill {
-  flex: none;
+  grid-area: 1 / 1;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.125rem var(--space-2);
-  border-radius: var(--radius-inner);
+  gap: 0.3rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-grey-50);
+  box-shadow: inset 0 0 0 1px var(--fv-line);
+  color: var(--color-grey-700);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.fv-pill--ok {
+  color: var(--color-green);
+}
+
+.fv-pill--wait {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---------- Dashboard: two figures, then a coloured line chart ---------- */
+.fv--dashboard {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.fv-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+}
+
+.fv-kpi {
+  display: grid;
+  justify-items: start;
+  gap: 0.15rem;
+  padding: 0.6rem var(--space-4) 0.75rem;
+}
+
+.fv-kpi-label {
+  color: var(--color-grey-700);
+  font-size: var(--text-xs);
+}
+
+.fv-kpi-num {
+  font-size: var(--text-h4);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.fv-change {
+  padding: 0 0.4rem;
+  border-radius: var(--radius-full);
   background-color: var(--color-grey-50);
   color: var(--color-grey-700);
   font-size: var(--text-xs);
 }
 
-.fv-pill .icon {
-  inline-size: 0.875em;
-  block-size: 0.875em;
+.fv-change.is-up {
+  color: var(--color-green);
 }
 
-/* Ring chart (owner, 30/12/2026, after a product dashboard): a thin ring with small gaps and a legend
-   with shares. A chart: it never mirrors. The segments draw in, one after another, when the card
-   scrolls into view (assets/js/inview.js). */
+.fv-chart {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0.6rem var(--space-4) var(--space-3);
+}
+
+.fv-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: var(--text-xs);
+}
+
+.fv-keys li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.0625rem 0.5rem;
+  border-radius: var(--radius-full);
+  box-shadow: inset 0 0 0 1px var(--fv-line);
+}
+
+.fv-dot {
+  flex: none;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-radius: var(--radius-full);
+  background-color: var(--fv-c, var(--color-navy));
+}
+
+/* Series colours: indigo, green, coral, lilac (charts only) */
+.fv-keys li:nth-child(1),
+.fv-series .fv-line:nth-child(1) { --fv-c: var(--color-navy); }
+.fv-keys li:nth-child(2),
+.fv-series .fv-line:nth-child(2) { --fv-c: var(--color-green); }
+.fv-keys li:nth-child(3),
+.fv-series .fv-line:nth-child(3) { --fv-c: var(--color-coral); }
+.fv-keys li:nth-child(4),
+.fv-series .fv-line:nth-child(4) { --fv-c: var(--color-lilac); }
+
+.fv-lines {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  overflow: visible;
+}
+
+.fv-grid {
+  fill: none;
+  stroke: var(--fv-line);
+  stroke-width: 1;
+  stroke-dasharray: 3 4;
+}
+
+.fv-area {
+  fill: var(--color-navy);
+  fill-opacity: 0.06;
+  stroke: none;
+}
+
+.fv-line {
+  fill: none;
+  stroke: var(--fv-c);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* ---------- Landscape: a drawn scene with the labels as chips over it ---------- */
+.fv--landscape {
+  position: relative;
+  display: grid;
+  align-content: end;
+  min-block-size: 13rem;
+  overflow: hidden;
+  padding: var(--space-4);
+  background: linear-gradient(var(--color-sky-bright), var(--color-sky-light) 75%);
+}
+
+.fv-scene {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.fv-l {
+  transition: translate 0.6s var(--fv-ease);
+}
+
+.fv-l--far { fill: var(--color-mountain-far); }
+.fv-rock { fill: var(--color-mountain); }
+.fv-snow { fill: var(--color-white); }
+.fv-hill { fill: var(--color-hill); }
+.fv-lake { fill: var(--color-lake); }
+.fv-hill-dark { fill: var(--color-hill-dark); }
+.fv-pines { fill: var(--color-pine); }
+
+.fv-tags {
+  position: relative; /* above the scene */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  transition: translate 0.6s var(--fv-ease);
+}
+
+.fv-tags li {
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+  box-shadow: 0 2px 8px rgb(16 18 59 / 0.12);
+}
+
+/* ---------- Ring chart (kept): a thin ring with small gaps and a legend ---------- */
 .fv--donut {
   display: flex;
-  flex-wrap: wrap; /* the ring above the legend when the card is narrow */
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   gap: var(--space-5) var(--space-6);
   padding: var(--space-5);
-  border: 1px solid var(--color-grey-100);
-  border-radius: var(--radius-card);
-  background-color: var(--fv-fill, var(--color-white));
+  font-weight: 500;
 }
 
 .fv-ring {
@@ -654,10 +851,6 @@
 .fv-seg:nth-child(4),
 .fv-legend li:nth-child(4) .fv-dot { stroke: var(--color-sky); background-color: var(--color-sky); } /* sky: charts only */
 
-.feature-card__media .fv--donut {
-  padding: var(--space-5);
-}
-
 .fv-legend {
   display: grid;
   flex: 1 1 12rem;
@@ -672,17 +865,7 @@
   gap: var(--space-2);
 }
 
-.fv-dot {
-  flex: none;
-  inline-size: 0.5rem;
-  block-size: 0.5rem;
-  border-radius: var(--radius-full);
-  background-color: var(--color-navy);
-}
-
 .fv-legend .fv-name {
-  flex: 1;
-  min-inline-size: 0;
   white-space: nowrap;
 }
 
@@ -691,7 +874,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  /* Switches slide; the ones that are off turn on while playing (and back off after hover) */
+  .fv-switch,
+  .fv-switch::after {
+    transition: background-color 0.3s var(--fv-ease), inset-inline-start 0.3s var(--fv-ease);
+    transition-delay: calc(var(--k, 0) * 0.15s);
+  }
+
   .fv--donut.is-waiting .fv-seg {
     stroke-dasharray: 0 101.5;
   }
@@ -701,6 +892,91 @@
   }
 }
 
+/* Playing: hovered or focused on devices with a pointer, or in view on touch screens (is-inview) */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--switches[data-nv-play] .fv-switch,
+  .fv--switches.is-inview .fv-switch {
+    background-color: var(--color-navy);
+  }
+
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--switches[data-nv-play] .fv-switch::after,
+  .fv--switches.is-inview .fv-switch::after {
+    inset-inline-start: calc(100% - 1rem - 3px);
+  }
+
+  /* Dashboard: the figures, then the chart card, then each line draws, then the fill */
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--dashboard .fv-kpi,
+  .fv--dashboard.is-inview .fv-kpi { animation: fv-show 0.3s var(--fv-ease) backwards; }
+
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--dashboard .fv-kpi + .fv-kpi,
+  .fv--dashboard.is-inview .fv-kpi + .fv-kpi { animation-delay: 0.08s; }
+
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--dashboard .fv-chart,
+  .fv--dashboard.is-inview .fv-chart { animation: fv-show 0.3s 0.15s var(--fv-ease) backwards; }
+
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--dashboard .fv-line,
+  .fv--dashboard.is-inview .fv-line { animation: fv-stroke 0.9s calc(0.5s + var(--i) * 0.15s) ease-in-out backwards; }
+
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--dashboard .fv-area,
+  .fv--dashboard.is-inview .fv-area { animation: fv-fade 0.4s calc(1.1s + var(--n) * 0.15s) backwards; }
+
+  /* Landscape: the layers drift apart (far little, near most), the chips lift */
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--landscape .fv-l--far,
+  .fv--landscape.is-inview .fv-l--far { translate: -2px 0; }
+
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--landscape .fv-l--mid,
+  .fv--landscape.is-inview .fv-l--mid { translate: -5px 0; }
+
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--landscape .fv-l--near,
+  .fv--landscape.is-inview .fv-l--near { translate: -9px 0; }
+
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--landscape .fv-tags,
+  .fv--landscape.is-inview .fv-tags { translate: 0 -2px; }
+
+  /* Signature: drawn again, then "signed and filed" pops in */
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--signature path,
+  .fv--signature.is-inview path { animation: fv-stroke 0.9s ease-in-out backwards; }
+
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--signature .fv-done,
+  .fv--signature.is-inview .fv-done { animation: fv-pop 0.3s 0.95s backwards; }
+
+  /* Connected cards: "connecting", then "connected", one row after another */
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--status .fv-pill--wait,
+  .fv--status.is-inview .fv-pill--wait { animation: fv-hold calc(0.5s + var(--i) * 0.12s); }
+
+  :is(.feature-card:hover, .feature-card:focus-within) .fv--status .fv-pill--ok,
+  .fv--status.is-inview .fv-pill--ok { animation: fv-pop 0.3s calc(0.5s + var(--i) * 0.12s) backwards; }
+}
+
+/* On touch screens, hover and focus don't play the visuals (is-inview does, once) */
+@media (hover: none) {
+  .feature-card .fv[data-nv-play]:not(.is-inview) * {
+    animation: none !important; /* a tap gives focus-within; only the in-view pass should play */
+  }
+}
+
 @keyframes fv-draw {
   from { stroke-dasharray: 0 101.5; }
+}
+
+@keyframes fv-show {
+  from { opacity: 0; filter: blur(2px); translate: 0 4px; }
+}
+
+/* pathLength="1", so the dash is the whole line */
+@keyframes fv-stroke {
+  from { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes fv-fade {
+  from { opacity: 0; }
+}
+
+@keyframes fv-pop {
+  from { opacity: 0; scale: 0.6; }
+}
+
+@keyframes fv-hold {
+  from, to { opacity: 1; visibility: visible; }
 }
