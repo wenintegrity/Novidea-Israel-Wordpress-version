@@ -22,12 +22,6 @@ function novidea_surface( $value, string $default = 'light' ): string {
  */
 function novidea_hero_artwork( string $slug ): string {
 	$slug = sanitize_key( $slug );
-	// Swapped for now (owner, 30/12/2026): /solution shows the why-novidea artwork and the other way round.
-	$swap = array(
-		'solution'    => 'why-novidea',
-		'why-novidea' => 'solution',
-	);
-	$slug = $swap[ $slug ] ?? $slug;
 	$file = NOVIDEA_BLOCKS_DIR . '/assets/heroes/' . $slug . '.html';
 	if ( '' === $slug || ! is_readable( $file ) ) {
 		return '';
