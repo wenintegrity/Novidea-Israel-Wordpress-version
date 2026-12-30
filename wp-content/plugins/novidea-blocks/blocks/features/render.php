@@ -59,6 +59,12 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 					$out .= '<li>' . esc_html( $label ) . '<span class="fv-track"><span style="--fv-w: ' . (int) $widths[ $i ] . '%"></span></span></li>';
 				}
 				return '<ul class="fv fv--progress list-unstyled" aria-hidden="true">' . $out . '</ul>';
+			case 'status':
+				$pill = '<span class="fv-pill">' . novidea_ui_icon( 'check' ) . esc_html__( 'Connected', 'novidea-blocks' ) . '</span>';
+				foreach ( $labels as $label ) {
+					$out .= '<li><span class="fv-tile">' . novidea_ui_icon( 'link' ) . '</span><span class="fv-name">' . esc_html( $label ) . '</span>' . $pill . '</li>';
+				}
+				return '<ul class="fv fv--status list-unstyled" aria-hidden="true">' . $out . '</ul>';
 			case 'signature':
 				return '<div class="fv fv--signature" aria-hidden="true"><svg viewBox="0 0 220 54" width="180" height="44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" focusable="false"><path d="M8 38c18-34 34-36 30-14s-16 24-8 8 26-22 26-8 10 12 18 0 18-10 18 2 14 8 24-2 24-10 34 0 30 8 60-6"/></svg><span>' . esc_html( $labels[0] ) . '</span></div>';
 		}

@@ -349,6 +349,11 @@
   padding-block-start: 0;
 }
 
+.feature-card__media .fv--status {
+  max-inline-size: 24rem;
+  padding: 0;
+}
+
 .feature-card__media .fv--switches,
 .feature-card__media .fv--chips {
   max-inline-size: 34rem;
@@ -380,14 +385,28 @@
 
 }
 
+/* Minimal visuals (owner, 30/12/2026, after a reference site): white cards with a hairline, small
+   regular text, thin marks and one indigo accent. */
 .fv {
   margin: auto 0 0;
   padding-block-start: var(--space-5);
   color: var(--color-navy);
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: 500;
 }
 
-/* Rows with a switch that is on */
+.fv--switches li,
+.fv--chips li,
+.fv--bars,
+.fv--progress,
+.fv--signature,
+.fv--status li {
+  border: 1px solid var(--color-grey-100);
+  border-radius: var(--radius-card);
+  background-color: var(--fv-fill, var(--color-white));
+}
+
+/* Rows with a small switch that is on */
 .fv--switches {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
@@ -400,26 +419,24 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-inner);
-  background-color: var(--fv-fill, var(--color-white));
+  padding: var(--space-2) var(--space-3);
 }
 
 .fv-switch {
   flex: none;
   display: flex;
   justify-content: flex-end; /* the knob at the end: "on" in both directions */
-  inline-size: 2.375rem;
-  block-size: 1.375rem;
-  padding: 3px;
+  inline-size: 1.75rem;
+  block-size: 1rem;
+  padding: 2px;
   border-radius: var(--radius-full);
-  background-color: var(--color-lilac);
+  background-color: var(--color-navy);
 }
 
 .fv-switch::after {
   content: "";
-  inline-size: 1rem;
-  block-size: 1rem;
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
   border-radius: var(--radius-full);
   background-color: var(--color-white);
 }
@@ -431,51 +448,50 @@
   gap: var(--space-2);
 }
 
-/* Bar chart */
+/* Bar chart: thin rounded bars, the first indigo and the rest grey */
 .fv--bars {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-3);
-  margin-block-start: auto;
-  padding: var(--space-5);
-  border-radius: var(--radius-inner);
-  background-color: var(--fv-fill, var(--color-white));
-  font-size: var(--text-sm);
+  padding: var(--space-4) var(--space-5);
+  color: var(--color-grey-700);
   text-align: center;
 }
 
 .fv--bars li {
   display: grid;
-  grid-template-rows: 7rem auto;
+  grid-template-rows: 6rem auto;
+  justify-items: center;
   gap: var(--space-2);
 }
 
 .fv-bar {
   align-self: end;
+  inline-size: 0.875rem;
   block-size: var(--fv-h);
-  border-radius: var(--radius-inner);
+  border-radius: var(--radius-full);
+  background-color: var(--color-grey-100);
+}
+
+.fv--bars li:first-child {
+  color: var(--color-navy);
+}
+
+.fv--bars li:first-child .fv-bar {
   background-color: var(--color-navy);
 }
 
-.fv--bars li:nth-child(2) .fv-bar { background-color: var(--color-yellow); }
-.fv--bars li:nth-child(3) .fv-bar { background-color: var(--color-lilac); }
-.fv--bars li:nth-child(4) .fv-bar { background-color: var(--color-sky); } /* sky: charts only */
-
-/* Progress bars */
+/* Progress: hairline tracks */
 .fv--progress {
   display: grid;
   gap: var(--space-3);
-  margin-block-start: auto;
   padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-inner);
-  background-color: var(--fv-fill, var(--color-white));
-  font-size: var(--text-sm);
 }
 
 .fv-track {
   display: block;
-  block-size: 0.625rem;
-  margin-block-start: var(--space-1);
+  block-size: 4px;
+  margin-block-start: var(--space-2);
   border-radius: var(--radius-full);
   background-color: var(--color-grey-100);
 }
@@ -485,19 +501,12 @@
   inline-size: var(--fv-w);
   block-size: 100%;
   border-radius: var(--radius-full);
-  background-color: var(--color-yellow);
+  background-color: var(--color-navy);
 }
 
-.fv--progress li:nth-child(2) .fv-track span { background-color: var(--color-lilac); }
-.fv--progress li:nth-child(3) .fv-track span { background-color: var(--color-sky); }
-.fv--progress li:nth-child(4) .fv-track span { background-color: var(--color-navy); }
-
-/* Signature */
+/* Signature: a thin stroke over a hairline */
 .fv--signature {
-  margin-block-start: auto;
   padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-inner);
-  background-color: var(--fv-fill, var(--color-white));
 }
 
 .fv--signature svg {
@@ -506,10 +515,76 @@
   block-size: auto;
 }
 
+.fv--signature path {
+  stroke-width: 1.75;
+}
+
 .fv--signature span {
   display: block;
   margin-block-start: var(--space-2);
   padding-block-start: var(--space-2);
-  border-block-start: 2px solid var(--color-yellow);
-  font-size: var(--text-sm);
+  border-block-start: 1px solid var(--color-grey-100);
+  color: var(--color-grey-700);
+}
+
+/* Connected cards: a dark icon tile, the name and a small status pill, joined by a thin line */
+.fv--status {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.fv--status li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.fv--status li + li::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: calc(var(--space-3) + 0.875rem - 0.5px); /* under the middle of the tile */
+  inline-size: 1px;
+  block-size: calc(var(--space-4) + 2px);
+  background-color: var(--color-navy-200);
+}
+
+.fv-tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: var(--radius-inner);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.fv-tile .icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.fv-name {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.fv-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-inner);
+  background-color: var(--color-grey-50);
+  color: var(--color-grey-700);
+  font-size: var(--text-xs);
+}
+
+.fv-pill .icon {
+  inline-size: 0.875em;
+  block-size: 0.875em;
 }

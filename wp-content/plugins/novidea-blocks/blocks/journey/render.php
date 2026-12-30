@@ -34,27 +34,54 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 		ob_start();
 		switch ( $scene ) {
 			case 'meeting':
-				$days  = array(
+				// A month view of next month (so it never goes stale): Sunday to Thursday are free (grey),
+				// the second Tuesday is picked (indigo). Israeli week: the first column is Sunday.
+				$heads = array(
 					__( 'Sun', 'novidea-blocks' ),
 					__( 'Mon', 'novidea-blocks' ),
 					__( 'Tue', 'novidea-blocks' ),
 					__( 'Wed', 'novidea-blocks' ),
 					__( 'Thu', 'novidea-blocks' ),
+					__( 'Fri', 'novidea-blocks' ),
+					__( 'Sat', 'novidea-blocks' ),
 				);
-				$hours = array( '09:00', '10:00', '11:30', '14:00' );
+				$tz     = wp_timezone();
+				$first  = new DateTimeImmutable( 'first day of next month', $tz );
+				$first  = $first->setTime( 12, 0 );
+				$lead   = (int) $first->format( 'w' ); // 0 = Sunday.
+				$length = (int) $first->format( 't' );
+				$picked = 1 + ( ( 2 - $lead + 7 ) % 7 ) + 7; // The second Tuesday.
+				$hours  = array( '09:00', '10:00', '11:30', '14:00' );
+				$when   = $first->setDate( (int) $first->format( 'Y' ), (int) $first->format( 'n' ), $picked );
 				?>
-				<div class="jscene__days" aria-hidden="true">
-					<?php foreach ( $days as $i => $day ) : ?>
-						<span<?php echo 2 === $i ? ' class="is-on"' : ''; ?>><?php echo esc_html( $day ); ?></span>
-					<?php endforeach; ?>
-				</div>
-				<div class="jscene__hours" aria-hidden="true">
-					<?php foreach ( $hours as $i => $hour ) : ?>
-						<span<?php echo 1 === $i ? ' class="is-on"' : ''; ?>><?php echo esc_html( $hour ); ?></span>
-					<?php endforeach; ?>
+				<div class="jscene__book" aria-hidden="true">
+					<div class="jscene__cal">
+						<div class="jscene__month"><span><?php echo esc_html( wp_date( 'F Y', $first->getTimestamp() ) ); ?></span><span class="jscene__nav">‹ ›</span></div>
+						<div class="jscene__grid">
+							<?php foreach ( $heads as $head ) : ?>
+								<span class="jscene__head"><?php echo esc_html( $head ); ?></span>
+							<?php endforeach; ?>
+							<?php for ( $i = 0; $i < $lead; $i++ ) : ?>
+								<span></span>
+							<?php endfor; ?>
+							<?php
+							for ( $day = 1; $day <= $length; $day++ ) :
+								$weekday = ( $lead + $day - 1 ) % 7;
+								$class   = $day === $picked ? 'is-on' : ( $weekday <= 4 ? 'is-free' : '' );
+								?>
+								<span class="jscene__day<?php echo $class ? ' ' . esc_attr( $class ) : ''; ?>"><?php echo esc_html( number_format_i18n( $day ) ); ?></span>
+							<?php endfor; ?>
+						</div>
+					</div>
+					<div class="jscene__hours">
+						<?php foreach ( $hours as $i => $hour ) : ?>
+							<span<?php echo 1 === $i ? ' class="is-on"' : ''; ?>><?php echo esc_html( $hour ); ?></span>
+						<?php endforeach; ?>
+					</div>
 				</div>
 				<div class="jscene__card is-ok jscene__confirm">
-					<p class="jscene__big"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Advice meeting, Tuesday at 10:00, booked', 'novidea-blocks' ); ?></p>
+					<?php /* translators: %s: a date as DD/MM, e.g. 09/02. */ ?>
+					<p class="jscene__big"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( sprintf( __( 'Advice meeting, Tuesday %s at 10:00, booked', 'novidea-blocks' ), $when->format( 'd/m' ) ) ); ?></p>
 					<p class="jscene__muted"><?php esc_html_e( 'The lead came in and a reminder went to the client', 'novidea-blocks' ); ?></p>
 				</div>
 				<?php
@@ -67,14 +94,15 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 					__( 'Personal data interfaces', 'novidea-blocks' ),
 				);
 				?>
-				<ul class="jscene__rows list-unstyled">
+				<ul class="jscene__notes list-unstyled">
 					<?php foreach ( $sources as $i => $source ) : ?>
-						<li class="jscene__row" style="--i: <?php echo (int) $i; ?>">
-							<?php echo esc_html( $source ); ?>
+						<li class="jscene__note" style="--i: <?php echo (int) $i; ?>">
+							<span class="jscene__tile"><?php echo novidea_ui_icon( 'file' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+							<span class="jscene__name"><?php echo esc_html( $source ); ?></span>
 							<span class="jscene__status">
 								<span class="jscene__st jscene__st--wait" aria-hidden="true"><?php esc_html_e( 'Waiting', 'novidea-blocks' ); ?></span>
 								<span class="jscene__st jscene__st--sent" aria-hidden="true"><?php esc_html_e( 'Request sent', 'novidea-blocks' ); ?></span>
-								<span class="jscene__st jscene__st--ok"><?php esc_html_e( 'Received', 'novidea-blocks' ); ?></span>
+								<span class="jscene__st jscene__st--ok"><?php echo novidea_ui_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Received', 'novidea-blocks' ); ?></span>
 							</span>
 						</li>
 					<?php endforeach; ?>

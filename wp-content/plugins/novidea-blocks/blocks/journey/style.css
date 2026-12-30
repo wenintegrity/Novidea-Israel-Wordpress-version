@@ -1,8 +1,13 @@
 /* Process steps on scroll (designer's sketch for /solution, 30/12/2026), in the minimal line: soft
-   lilac fills, indigo and gold, 12 px cards. Behaviour: assets/js/journey.js. */
+   lilac step list, neutral grey product screens, indigo and gold, 12 px cards. Behaviour: assets/js/journey.js. */
 
 .nv-journey {
   --journey-fill: color-mix(in oklab, var(--color-lilac-100) 60%, var(--color-white));
+}
+
+/* The product screens are neutral grey (owner, 30/12/2026); the step list keeps the lilac */
+.journey__window {
+  --journey-fill: var(--color-grey-50);
 }
 
 .nv-journey__title {
@@ -186,25 +191,6 @@
   margin: 0;
 }
 
-.jscene__days {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-2);
-  text-align: center;
-  font-weight: 500;
-}
-
-.jscene__days span {
-  padding-block: var(--space-4);
-  border-radius: var(--radius-inner);
-  background-color: var(--journey-fill);
-}
-
-.jscene__days .is-on {
-  background-color: var(--color-yellow);
-  font-weight: 700;
-}
-
 .jscene__card {
   padding: var(--space-6);
   border-radius: var(--radius-card);
@@ -363,25 +349,103 @@
   gap: var(--space-2);
 }
 
-/* Meeting: hours under the days */
+.jscene__card.jscene__confirm {
+  padding: var(--space-4) var(--space-5);
+}
+
+.jscene__confirm .jscene__big {
+  font-size: var(--text-body-lg);
+}
+
+/* Meeting: a month view (free days grey, the picked day indigo) with the hours beside it */
+.jscene__book {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 576px) {
+  .jscene__book {
+    grid-template-columns: minmax(0, 1fr) 6.5rem;
+    align-items: start;
+  }
+}
+
+.jscene__month {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block-end: var(--space-3);
+  font-weight: 600;
+}
+
+.jscene__nav {
+  color: var(--color-grey-700);
+  letter-spacing: 0.4em;
+}
+
+.jscene__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.jscene__head {
+  padding-block-end: var(--space-1);
+  color: var(--color-grey-700);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.jscene__day {
+  display: grid;
+  place-items: center;
+  block-size: 2rem;
+  border-radius: var(--radius-inner);
+  color: var(--color-grey-700);
+}
+
+.jscene__day.is-free {
+  background-color: var(--color-grey-100);
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.jscene__day.is-on {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  font-weight: 700;
+}
+
 .jscene__hours {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-2);
   text-align: center;
+  font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 576px) {
+  .jscene__hours {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block-start: 3.4rem; /* lines the first hour up with the first week */
+  }
 }
 
 .jscene__hours span {
   padding-block: var(--space-2);
-  border: 1px solid var(--color-navy-200);
+  border: 1px solid var(--color-grey-100);
   border-radius: var(--radius-inner);
   background-color: var(--color-white);
 }
 
 .jscene__hours .is-on {
-  border-color: var(--color-yellow);
-  background-color: var(--color-yellow);
+  border-color: var(--color-navy);
+  background-color: var(--color-navy);
+  color: var(--color-white);
   font-weight: 700;
 }
 
@@ -414,6 +478,89 @@
 .jscene__st--wait { background-color: var(--color-grey-100); color: var(--color-grey-700); }
 .jscene__st--sent { background-color: var(--color-yellow); color: var(--color-navy); }
 .jscene__row .jscene__st--ok { background-color: var(--color-green); color: var(--color-white); }
+
+/* Data: notification cards (owner, 30/12/2026, after a reference site): a dark icon tile, the source
+   and a small status pill that turns from waiting (grey) to sent (gold dot) to received (green tick),
+   the cards joined by a thin line */
+.jscene__notes {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.jscene__note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-grey-100);
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+  font-weight: 500;
+}
+
+.jscene__note + .jscene__note::before {
+  content: "";
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: calc(var(--space-4) + 1rem - 0.5px); /* under the middle of the tile */
+  inline-size: 1px;
+  block-size: calc(var(--space-4) + 2px);
+  background-color: var(--color-navy-200);
+}
+
+.jscene__tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--radius-inner);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.jscene__tile .icon {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+}
+
+.jscene__name {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.jscene__note .jscene__st {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem var(--space-2);
+  border-radius: var(--radius-inner);
+  background-color: var(--color-grey-50);
+  color: var(--color-grey-700);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+.jscene__note .jscene__st--sent::before {
+  content: "";
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-yellow);
+}
+
+.jscene__note .jscene__st--ok {
+  color: var(--color-green);
+  font-weight: 600;
+}
+
+.jscene__note .jscene__st--ok .icon {
+  inline-size: 0.9em;
+  block-size: 0.9em;
+  stroke-width: 2.5;
+}
 
 /* Simulator: the line under the cards ("analysing…", then the result) */
 .jscene__status--line {
@@ -507,9 +654,9 @@
 
 @media (prefers-reduced-motion: no-preference) {
   /* Meeting: pick a day, the hours appear, pick an hour, the booking shows */
-  .is-playing .jscene__days .is-on { animation: jpick 0.45s 0.5s backwards; }
+  .is-playing .jscene__day.is-on { animation: jday 0.45s 0.5s backwards; }
   .is-playing .jscene__hours { animation: jin 0.4s 1s backwards; }
-  .is-playing .jscene__hours .is-on { animation: jpick 0.45s 1.7s backwards; }
+  .is-playing .jscene__hours .is-on { animation: jday 0.45s 1.7s backwards; }
   .is-playing .jscene__confirm { animation: jin 0.5s 2.3s backwards; }
 
   /* Data: each source waits, is requested, is received; then the record is ready */
@@ -544,9 +691,9 @@
   from { opacity: 0; translate: 0 0.75rem; }
 }
 
-@keyframes jpick {
-  0% { background-color: var(--journey-fill); border-color: var(--color-navy-200); scale: 1; }
-  60% { scale: 1.08; }
+@keyframes jday {
+  0% { border-color: var(--color-grey-100); background-color: var(--color-grey-100); color: var(--color-navy); scale: 1; }
+  60% { scale: 1.1; }
   100% { scale: 1; }
 }
 
