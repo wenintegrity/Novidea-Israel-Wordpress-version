@@ -17,7 +17,7 @@ The five steps on /solution:
 |---|---|---|---|
 | 1 | תיאום הפגישה | `meeting` | A month calendar: a day is picked, the hours appear, an hour is picked, then "✓ הפגישה נקבעה 12/01 · 10:00" |
 | 2 | משיכת נתונים לקראת הייעוץ | `data` | Three sources (הר הביטוח, המסלקה הפנסיונית, ממשקי הפרט). Each status pill goes ממתין → נשלחה בקשה → התקבל, all three together, then "✓ תיק הלקוח מוכן לייעוץ" |
-| 3 | קליטת תוצרי הסימולטור | `simulator` | Two cards, "תוצרי הסימולטור" → "תיק הלקוח". "מנתח…" with dots, then four fields get green ticks one by one, then "✓ ארבעה שדות עודכנו בתיק הלקוח" |
+| 3 | קליטת תוצרי הסימולטור | `simulator` | Two cards, "תוצרי הסימולטור" → "תיק הלקוח". "מנתח…" with dots, then four fields land one by one, each with its green tick, then "✓ תיק לקוח עודכן" (only after the fourth tick) |
 | 4 | הצעת מחיר | `quotes` | Three insurer rows. Loading bars turn into prices one by one, then the best one is outlined and tagged "המשתלמת ביותר" |
 | 5 | הפקה | `issued` | A workflow of three cards joined by a line that draws itself: הפקת פוליסה (a document fills in) → חתימה דיגיטלית (a signature draws) → שליחה למבוטח (an email with policy.pdf, then "✓ נשלח למבוטח") |
 
@@ -49,7 +49,7 @@ Every scene is built only from these parts. A scene lays them out; it never rest
 | **Icon chip** | 24px square, 8px corners, white with a hairline, 16px indigo line icon | every row and card header |
 | **Status pill** | 13px semibold, padding 2px 8px, fully round, grey fill with a hairline. Done state: green text with ✓ | ממתין / נשלחה בקשה / התקבל, the "best value" tag (gold fill) |
 | **Done badge** | green circle (`#1f7a4d`), 20px (16px in lists), white ✓ (stroke 3) | one finished item: a workflow card, a record field |
-| **Result pill** | green fill, white 15px semibold text, ✓ at 1em (stroke 2.5), padding 0.3rem 0.85rem, fully round, as wide as its words, 35px tall, aligned to the column start, 0.75rem extra space above | the one line that ends a scene: הפגישה נקבעה, תיק הלקוח מוכן לייעוץ, ארבעה שדות עודכנו, נשלח למבוטח |
+| **Result pill** | green fill, white 15px semibold text, ✓ at 1em (stroke 2.5), padding 0.3rem 0.85rem, fully round, as wide as its words, 35px tall, aligned to the column start, 0.75rem extra space above | the one line that ends a scene: הפגישה נקבעה, תיק הלקוח מוכן לייעוץ, תיק לקוח עודכן, נשלח למבוטח |
 | **Selected / best** | indigo (`#1a1440`): a filled day or hour, a 1px ring on the card in progress, a 1.5px ring on the best quote | one item per scene |
 | **Joining line** | 1px, light indigo (`#dcd8e6`), from the item above | data rows, workflow cards |
 
@@ -114,7 +114,7 @@ Script: `assets/js/journey.js`. It's vanilla, deferred, with no library.
 **Timelines** (seconds from the step becoming current):
 - **Meeting:** day picked 0.5 → hours appear 1.0 → hour picked 1.7 → result 2.3.
 - **Data:** each pill runs `jfirst/jmid/jlast` over 2.8s, starting 0.3 + 0.15 × row (ממתין ×3, then נשלחה בקשה ×3, then התקבל ×3) → result 3.6.
-- **Simulator:** "thinking" for 0–1.3 → each field ticks in at 1.4 + 0.35 × row → result at 2.9.
+- **Simulator:** "thinking" for 0–1.3 → each field lands at 1.4 + 0.35 × row and its tick pops 0.3 later (last tick done at 3.05) → result at 3.6, a clear beat after the last tick. Scope the step 5 tick rule to its own cards (`.jscene__node .jscene__done`): left global, it also timed the simulator's ticks (1.35s apart) and the fourth one popped after the result.
 - **Quotes:** each loading bar turns into its price at 1.0 + 0.5 × row → best row outlined 2.2 → "best value" tag 2.5.
 - **Issued (about 4s):**
 
