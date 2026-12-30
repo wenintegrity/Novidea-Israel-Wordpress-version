@@ -751,7 +751,7 @@
   .jscene__dots i:nth-child(2) { --d: 1; }
   .jscene__dots i:nth-child(3) { --d: 2; }
   .is-playing .jscene__list--done li { animation: jin 0.35s calc(1.4s + var(--i) * 0.35s) backwards; }
-  .is-playing .jscene__status--line .jscene__st--ok { animation: jlast 3.4s backwards; } /* pops at 3.1s, after the fourth field (2.8s) (owner, 30/12/2026) */
+  .is-playing .jscene__status--line .jscene__st--ok { animation: jlast 4s backwards; } /* pops at 3.6s, a clear beat after the fourth field lands (2.8s) (owner, 30/12/2026) */
 
   /* Quotes: prices load one by one, then the best one is highlighted */
   .is-playing .jscene__rows--quotes .jscene__skeleton {

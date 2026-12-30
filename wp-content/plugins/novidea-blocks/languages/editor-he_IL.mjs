@@ -5,6 +5,8 @@ import { writeFileSync } from 'node:fs';
 
 const messages = {
 	'Light lilac, white cards': 'לילך בהיר, כרטיסים לבנים',
+	'In a white card': 'בתוך כרטיס לבן',
+	'The quote sits in a large white card with rounded corners. Best on a light or grey background.': 'הציטוט מוצג בכרטיס לבן גדול עם פינות מעוגלות. מתאים לרקע בהיר או אפור.',
 	'Diagram: top row (optional)': 'תרשים: שורה עליונה (לא חובה)',
 	'A diagram under the text: a row of boxes, a navy bar and a row of gold boxes, joined by lines. Up to 6 boxes in a row; 4 fit best on phones. Leave the three diagram fields empty for no diagram.': 'תרשים מתחת לטקסט: שורת תיבות, פס כחול כהה ושורת תיבות זהב, מחוברים בקווים. עד 6 תיבות בשורה; 4 מתאימות הכי טוב לטלפון. בלי תרשים: משאירים את שלושת שדות התרשים ריקים.',
 	'Add box': 'הוספת תיבה',

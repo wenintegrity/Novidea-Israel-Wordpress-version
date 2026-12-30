@@ -72,8 +72,27 @@
 }
 
 .quote__role {
-  font-size: var(--text-sm);
+  font-size: var(--text-body); /* larger (owner, 30/12/2026) */
   color: var(--text-secondary);
+}
+
+.quote__sep {
+  margin-inline: 0.5em;
+}
+
+/* The quote in a large white card (owner, 30/12/2026, like the framed text sections) */
+.quotes-card {
+  max-inline-size: 72rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 1rem + 4vw, 5rem) clamp(1.5rem, 0.5rem + 5vw, 6rem);
+  border-radius: clamp(1.5rem, 1rem + 2vw, 3rem);
+  background-color: var(--color-white);
+  color: var(--color-navy);
+  --text-secondary: var(--color-grey-700);
+}
+
+.quotes-card .quotes {
+  margin-inline: auto;
 }
 
 /* Controls under the quote: previous · dots · next */

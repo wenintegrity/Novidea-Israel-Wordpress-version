@@ -471,6 +471,12 @@ export const SCHEMAS = {
 					{ key: 'company', type: 'text', label: __( 'Company', 'novidea-blocks' ) },
 				],
 			},
+			{
+				key: 'card',
+				type: 'toggle',
+				label: __( 'In a white card', 'novidea-blocks' ),
+				help: __( 'The quote sits in a large white card with rounded corners. Best on a light or grey background.', 'novidea-blocks' ),
+			},
 			surface( 'navy' ),
 			anchor,
 		],
