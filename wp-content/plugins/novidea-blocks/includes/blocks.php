@@ -123,15 +123,24 @@ add_action(
 		);
 
 		foreach ( novidea_block_names() as $name ) {
-			$type = register_block_type( NOVIDEA_BLOCKS_DIR . '/blocks/' . $name );
-			// block.json has no version, so WordPress would add ?ver=<WordPress version> to the block's
-			// style.css, which never changes: browsers keep the old file for a year (the host caches
-			// static files that long). Version it by the file's change time instead (30/12/2026).
-			if ( $type && wp_style_is( "novidea-{$name}-style", 'registered' ) ) {
-				wp_styles()->registered[ "novidea-{$name}-style" ]->ver = novidea_blocks_version( "blocks/{$name}/style.css" );
-			}
+			register_block_type( NOVIDEA_BLOCKS_DIR . '/blocks/' . $name );
 		}
 	}
+);
+
+// block.json has no version, so WordPress adds ?ver=<WordPress version> to each block's style.css, which
+// never changes: browsers keep the old file for a year (the host caches static files that long). Set the
+// file's change time as the version when the link is printed, whenever the style was registered (30/12/2026).
+add_filter(
+	'style_loader_src',
+	static function ( $src, $handle ) {
+		if ( is_string( $src ) && preg_match( '/^novidea-([a-z0-9-]+)-style$/', (string) $handle, $match ) && false !== strpos( $src, '/novidea-blocks/blocks/' . $match[1] . '/' ) ) {
+			$src = add_query_arg( 'ver', novidea_blocks_version( 'blocks/' . $match[1] . '/style.css' ), $src );
+		}
+		return $src;
+	},
+	10,
+	2
 );
 
 // Inserter category.
