@@ -179,13 +179,13 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 							<span class="jscene__doc-line" style="--i: <?php echo (int) $i; ?>; --w: <?php echo (int) $width; ?>%"></span>
 						<?php endforeach; ?>
 						<div class="jscene__sign">
-							<svg viewBox="0 0 120 36" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path pathLength="1" d="M6 26c8-18 16-20 14-8s-8 13-4 4 13-12 14-4 5 7 10 0 9-6 10 2 8 5 14-2 14-6 20 0 18 5 32-4"/></svg>
+							<svg viewBox="0 0 120 36" width="90" height="27" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path pathLength="1" d="M6 26c8-18 16-20 14-8s-8 13-4 4 13-12 14-4 5 7 10 0 9-6 10 2 8 5 14-2 14-6 20 0 18 5 32-4"/></svg>
 						</div>
 					</div>
 					<span class="jscene__fly"></span>
 					<div class="jscene__mail">
 						<span class="jscene__mail-icon">
-							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
+							<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
 							<span class="jscene__mail-ok"><?php echo novidea_ui_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
 						</span>
 						<span class="jscene__mail-label"><?php esc_html_e( 'Email to the policyholder', 'novidea-blocks' ); ?></span>

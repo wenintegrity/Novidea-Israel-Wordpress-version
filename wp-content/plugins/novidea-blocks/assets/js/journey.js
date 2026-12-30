@@ -176,13 +176,31 @@
 				const headerHeight = header
 					? header.getBoundingClientRect().bottom
 					: 0;
-				const free =
+				let free =
 					window.innerHeight - headerHeight - pin.offsetHeight;
+				// Short screens (laptops): if only the title is in the way, stick higher so the title slides
+				// under the header and the steps and the window stay in view (owner, 30/12/2026).
+				let lift = 0;
+				if ( free < 32 ) {
+					const pinTop = pin.getBoundingClientRect().top;
+					const rows = [ '.journey__text', '.journey__stage' ]
+						.map( function ( selector ) {
+							const el = pin.querySelector( selector );
+							return el ? el.getBoundingClientRect().top - pinTop : 0;
+						} );
+					const above = Math.max( 0, Math.min.apply( null, rows ) );
+					if ( free + above >= 32 ) {
+						lift = above;
+						free += above;
+					}
+				}
 				pinned = wide.matches && free >= 32;
 				root.classList.toggle( 'is-pinned', pinned );
 				pin.style.setProperty(
 					'--journey-top',
-					pinned ? Math.round( headerHeight + free / 2 ) + 'px' : ''
+					pinned
+						? Math.round( headerHeight + free / 2 - lift ) + 'px'
+						: ''
 				);
 				if ( pinned ) {
 					current = -1; // show the step again, so its animations are captured for the scroll
