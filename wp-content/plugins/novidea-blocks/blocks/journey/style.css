@@ -751,7 +751,9 @@
   .jscene__dots i:nth-child(2) { --d: 1; }
   .jscene__dots i:nth-child(3) { --d: 2; }
   .is-playing .jscene__list--done li { animation: jin 0.35s calc(1.4s + var(--i) * 0.35s) backwards; }
-  .is-playing .jscene__status--line .jscene__st--ok { animation: jlast 4s backwards; } /* pops at 3.6s, a clear beat after the fourth field lands (2.8s) (owner, 30/12/2026) */
+  /* Each tick pops just after its field lands; the fourth is done at 3.05s (owner, 30/12/2026) */
+  .is-playing .jscene__list--done .jscene__done { animation: jpop 0.3s calc(1.7s + var(--i) * 0.35s) backwards; }
+  .is-playing .jscene__status--line .jscene__st--ok { animation: jlast 4s backwards; } /* pops at 3.6s, after the fourth tick (owner, 30/12/2026) */
 
   /* Quotes: prices load one by one, then the best one is highlighted */
   .is-playing .jscene__rows--quotes .jscene__skeleton {
@@ -764,7 +766,7 @@
   /* Issued: each node opens, works, gets its tick; then the line to the next one draws (3.6s) */
   .is-playing .jscene__node { animation: jshow 0.28s calc(0.1s + var(--i) * 1.35s) var(--ease-flow) backwards, jring 1.1s calc(0.1s + var(--i) * 1.35s) backwards; }
   .is-playing .jscene__node + .jscene__node::before { animation: jdraw 0.3s calc(var(--i) * 1.35s - 0.25s) var(--ease-flow) backwards; }
-  .is-playing .jscene__done { animation: jpop 0.3s calc(1s + var(--i) * 1.35s) backwards; }
+  .is-playing .jscene__node .jscene__done { animation: jpop 0.3s calc(1s + var(--i) * 1.35s) backwards; }
   .is-playing .jscene__doc-title { animation: jfade 0.3s 0.4s backwards; }
   .is-playing .jscene__doc-line { animation: jgrow 0.35s 0.55s var(--ease-flow) backwards; }
   .is-playing .jscene__doc-line + .jscene__doc-line { animation-delay: 0.7s; }

@@ -36,11 +36,12 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 	function novidea_feature_visual( string $type, array $labels, bool $in_scene = false ): string {
 		$labels = array_slice( $labels, 0, in_array( $type, array( 'switches', 'chips', 'status' ), true ) ? 6 : 4 );
 		// Visuals that move on hover (touch: once in view, assets/js/inview.js). Built in their final state.
-		$play = in_array( $type, array( 'switches', 'dashboard', 'signature' ), true ); // The landscape stays still (owner, 30/12/2026).
+		$play = in_array( $type, array( 'switches', 'dashboard', 'signature' ), true );
+		$once = 'signature' === $type; // Plays once, then stays signed (owner, 30/12/2026). // The landscape stays still (owner, 30/12/2026).
 		if ( $play ) {
 			wp_enqueue_script( 'novidea-inview' );
 		}
-		$attr = $play ? ' data-nv-play aria-hidden="true"' : ' aria-hidden="true"';
+		$attr = $once ? ' data-nv-once aria-hidden="true"' : ( $play ? ' data-nv-play aria-hidden="true"' : ' aria-hidden="true"' );
 		if ( ! $labels ) {
 			return '';
 		}

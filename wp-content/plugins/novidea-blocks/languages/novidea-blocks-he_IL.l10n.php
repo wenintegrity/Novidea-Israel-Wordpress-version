@@ -195,7 +195,7 @@ return array(
 		'Insurer' => 'חברת ביטוח',
 		'Insurer updated' => 'חברת הביטוח עודכנה',
 		'Analysing the simulator results' => 'מנתח את תוצרי הסימולטור',
-		'Four fields updated in the client record' => 'ארבעה שדות עודכנו בתיק הלקוח',
+		'Client record updated'          => 'תיק לקוח עודכן',
 		'Best value' => 'המשתלמת ביותר',
 		'Digital signature' => 'חתימה דיגיטלית',
 	),
