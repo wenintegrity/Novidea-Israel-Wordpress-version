@@ -7,10 +7,18 @@
   gap: var(--space-3);
   block-size: 100%;
   padding: var(--card-pad);
-  /* Background and hover: .nv-hairline (common.css), minimal line 25/12/2026. Corners and edge: the
-     /solution card, site-wide (owner, 30/12/2026) */
+  /* Background and hover: .nv-hairline (common.css), minimal line 25/12/2026 */
+}
+
+/* Corners and edge: the /solution card, site-wide (owner, 30/12/2026). Two classes, so they win over
+   .nv-hairline whatever order the cache plugin puts the stylesheets in. */
+.link-card.nv-hairline {
   border-color: var(--card-edge);
   border-radius: var(--radius-card-lg);
+}
+
+.link-card.nv-hairline:is(:hover, :focus-within) {
+  border-color: color-mix(in oklab, var(--color-violet) 45%, var(--color-navy-200));
 }
 
 .link-card:focus-within {
