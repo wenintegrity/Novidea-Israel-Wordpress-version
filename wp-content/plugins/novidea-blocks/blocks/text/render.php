@@ -68,7 +68,7 @@ printf(
 			<?php endif; ?>
 		</div>
 		<?php if ( $diagram ) : ?>
-			<div class="nv-diagram" data-animate="fade-up" data-animate-delay="0.1">
+			<div class="nv-panel nv-diagram-panel" data-animate="fade-up" data-animate-delay="0.1"><div class="nv-panel__inner"><div class="nv-diagram">
 				<?php foreach ( array( 'top', 'center', 'bottom' ) as $part ) : ?>
 					<?php if ( 'center' === $part ) : ?>
 						<?php if ( $diagram['center'] ) : ?>
@@ -85,7 +85,7 @@ printf(
 						</ul>
 					<?php endif; ?>
 				<?php endforeach; ?>
-			</div>
+			</div></div></div>
 		<?php endif; ?>
 	</div>
 </section>
