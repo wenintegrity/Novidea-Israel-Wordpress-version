@@ -6,8 +6,11 @@
   flex-direction: column;
   gap: var(--space-3);
   block-size: 100%;
-  padding: var(--space-8) var(--space-6);
-  /* Border, background and hover: .nv-hairline (common.css), minimal line 25/12/2026 */
+  padding: var(--card-pad);
+  /* Background and hover: .nv-hairline (common.css), minimal line 25/12/2026. Corners and edge: the
+     /solution card, site-wide (owner, 30/12/2026) */
+  border-color: var(--card-edge);
+  border-radius: var(--radius-card-lg);
 }
 
 .link-card:focus-within {
