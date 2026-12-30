@@ -1,12 +1,7 @@
-/* Process steps on scroll (designer's sketch for /solution, 30/12/2026), in the minimal line: soft
-   lilac step list, neutral grey product screens, indigo and gold, 12 px cards. Behaviour: assets/js/journey.js. */
+/* Process steps on scroll (designer's sketch for /solution, 30/12/2026), in the minimal line: neutral
+   grey fills (owner, 30/12/2026), indigo and gold, 12 px cards. Behaviour: assets/js/journey.js. */
 
 .nv-journey {
-  --journey-fill: color-mix(in oklab, var(--color-lilac-100) 60%, var(--color-white));
-}
-
-/* The product screens are neutral grey (owner, 30/12/2026); the step list keeps the lilac */
-.journey__window {
   --journey-fill: var(--color-grey-50);
 }
 
@@ -72,7 +67,7 @@
   inline-size: 2.25rem;
   block-size: 2.25rem;
   border-radius: var(--radius-full);
-  background-color: var(--color-lilac-100);
+  background-color: var(--color-grey-100);
   font-size: var(--text-sm);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
