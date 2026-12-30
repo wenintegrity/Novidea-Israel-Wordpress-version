@@ -569,15 +569,16 @@
     radial-gradient(42% 44% at 14% 88%, #7d6cf0, transparent 72%);
 }
 
-/* 2 (platform): Gold tones, cream streak top-left, deep amber top-right, a cool lilac corner low on the left */
+/* 2 (platform, /solution): violet and lilac, the home mix mirrored: deep violet top-left, light lilac at the side */
 .nv-backdrop--2 {
-  --nv-bd-base: #f6cd5a;
+  /* Violet and lilac, like the home demo, mirrored (owner, 30/12/2026: no yellow demo backgrounds) */
+  --nv-bd-base: #b3a7ff;
   --nv-bd-mesh:
-    linear-gradient(118deg, transparent 28%, rgb(255 248 225 / 0.55) 42%, transparent 56%),
-    radial-gradient(32% 42% at 22% 14%, #fff1c4, transparent 70%),
-    radial-gradient(40% 50% at 80% 8%, #e9a514, transparent 72%),
-    radial-gradient(26% 34% at 6% 80%, #b3a7ff, transparent 72%),
-    radial-gradient(40% 40% at 60% 92%, #f2b92e, transparent 72%);
+    linear-gradient(62deg, transparent 30%, rgb(255 255 255 / 0.4) 44%, transparent 58%),
+    radial-gradient(30% 40% at 80% 16%, #efeaff, transparent 70%),
+    radial-gradient(38% 48% at 26% 10%, #5a49d6, transparent 72%),
+    radial-gradient(32% 42% at 3% 58%, #d9d2ff, transparent 72%),
+    radial-gradient(42% 44% at 86% 88%, #7d6cf0, transparent 72%);
 }
 
 /* 3 (capabilities): Deep indigo to violet, a lilac light top-right, gold bottom-right */

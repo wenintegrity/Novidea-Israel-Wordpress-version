@@ -350,8 +350,7 @@
 }
 
 .jscene__when {
-  font-weight: 400;
-  opacity: 0.85;
+  font-weight: 400; /* full white: 0.85 opacity on the green pill was 4.3:1, under AA (Lighthouse, 30/12/2026) */
   font-variant-numeric: tabular-nums;
 }
 

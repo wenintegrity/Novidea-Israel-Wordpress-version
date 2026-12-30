@@ -70,7 +70,6 @@ p { text-wrap: pretty; } /* no lone last word in paragraphs; ignored where unsup
 .headline-rest { font-weight: 400; }
 
 /* English capitals are applied by CSS, never typed in content */
-:lang(en) .caps { text-transform: uppercase; letter-spacing: var(--tracking-caps); }
 
 .lead-nv { font-size: var(--text-body-lg); line-height: var(--leading-body); }
 .text-sm-nv { font-size: var(--text-sm); line-height: var(--leading-sm); }
@@ -236,19 +235,6 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-btn-active-color: var(--color-navy);
   --bs-btn-active-bg: var(--color-white);
   --bs-btn-active-border-color: var(--color-white);
-}
-
-/* outline-indigo: secondary on the lilac banner */
-.btn-outline-indigo {
-  --bs-btn-color: var(--color-navy);
-  --bs-btn-bg: transparent;
-  --bs-btn-border-color: var(--color-navy);
-  --bs-btn-hover-color: var(--color-white);
-  --bs-btn-hover-bg: var(--color-navy);
-  --bs-btn-hover-border-color: var(--color-navy);
-  --bs-btn-active-color: var(--color-white);
-  --bs-btn-active-bg: var(--color-navy-800);
-  --bs-btn-active-border-color: var(--color-navy-800);
 }
 
 /* ---------- Surfaces (design-system.md §3.3) ---------- */
