@@ -79,11 +79,7 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 						<?php endforeach; ?>
 					</div>
 				</div>
-				<div class="jscene__card is-ok jscene__confirm">
-					<?php /* translators: %s: a date as DD/MM, e.g. 09/02. */ ?>
-					<p class="jscene__big"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( sprintf( __( 'Advice meeting, Tuesday %s at 10:00, booked', 'novidea-blocks' ), $when->format( 'd/m' ) ) ); ?></p>
-					<p class="jscene__muted"><?php esc_html_e( 'The lead came in and a reminder went to the client', 'novidea-blocks' ); ?></p>
-				</div>
+				<p class="jscene__confirm is-ok"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Meeting booked', 'novidea-blocks' ); ?> <bdi class="jscene__when"><?php echo esc_html( $when->format( 'd/m' ) . ' · ' . $hours[1] ); ?></bdi></p>
 				<?php
 				break;
 
