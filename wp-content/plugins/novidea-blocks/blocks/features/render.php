@@ -59,6 +59,19 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 					$out .= '<li>' . esc_html( $label ) . '<span class="fv-track"><span style="--fv-w: ' . (int) $widths[ $i ] . '%"></span></span></li>';
 				}
 				return '<ul class="fv fv--progress list-unstyled" aria-hidden="true">' . $out . '</ul>';
+			case 'donut':
+				// An illustrative ring chart: fixed shares (no real data), drawn in when it scrolls into view.
+				$shares = array( array(), array( 100 ), array( 62, 38 ), array( 52, 39, 9 ), array( 39, 28, 20, 13 ) )[ count( $labels ) ];
+				$rings  = '';
+				$offset = 0;
+				foreach ( $labels as $i => $label ) {
+					$share  = $shares[ $i ];
+					$rings .= sprintf( '<circle class="fv-seg" cx="21" cy="21" r="15.9155" style="--v: %1$d; --o: %2$d" stroke-dasharray="%3$s %4$s" stroke-dashoffset="%5$d" />', $share, $offset, $share - 1.5, 101.5 - $share, -$offset );
+					$out   .= '<li><span class="fv-dot"></span><span class="fv-name">' . esc_html( $label ) . '</span><span class="fv-pct">' . esc_html( number_format_i18n( $share ) ) . '%</span></li>';
+					$offset += $share;
+				}
+				wp_enqueue_script( 'novidea-inview' );
+				return '<div class="fv fv--donut" data-nv-inview aria-hidden="true"><svg class="fv-ring" viewBox="0 0 42 42" focusable="false"><g transform="rotate(-90 21 21)">' . $rings . '</g></svg><ul class="fv-legend list-unstyled">' . $out . '</ul></div>';
 			case 'status':
 				$pill = '<span class="fv-pill">' . novidea_ui_icon( 'check' ) . esc_html__( 'Connected', 'novidea-blocks' ) . '</span>';
 				foreach ( $labels as $label ) {
