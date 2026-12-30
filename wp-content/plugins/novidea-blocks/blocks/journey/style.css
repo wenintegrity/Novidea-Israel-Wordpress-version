@@ -244,14 +244,6 @@
   font-weight: 600;
 }
 
-.jscene__badge {
-  flex: none;
-  padding: 0.125rem var(--space-3);
-  border-radius: var(--radius-full);
-  background-color: var(--color-navy);
-  color: var(--color-white);
-  font-size: var(--text-sm);
-}
 
 .jscene__pair {
   display: grid;
@@ -301,21 +293,13 @@
   white-space: nowrap;
 }
 
-.jscene__done {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
-  padding-block: var(--space-10);
-  text-align: center;
-}
 
 .jscene__check {
+  flex: none;
   display: grid;
   place-items: center;
-  inline-size: 4rem;
-  block-size: 4rem;
-  margin-block-end: var(--space-2);
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
   border-radius: var(--radius-full);
   background-color: var(--color-yellow);
   color: var(--color-navy);
@@ -347,4 +331,263 @@
   .jscene__card {
     padding-inline: var(--space-4);
   }
+}
+
+/* ---------- Animated scenes (owner, 30/12/2026) ----------
+   Every scene is built in its final state. journey.js adds is-playing to the current window once the
+   section has been in view, and the parts play from the start, staggered with --i (set per row in
+   render.php); each new step replays. No script or reduced motion: the final state only. */
+
+/* Success: green with white text */
+.jscene .is-ok {
+  background-color: var(--color-green);
+  color: var(--color-white);
+}
+
+.jscene .is-ok .jscene__muted {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.jscene__tick {
+  flex: none;
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  stroke-width: 2.5;
+}
+
+.jscene__big,
+.jscene__ready,
+.jscene__list--done li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Meeting: hours under the days */
+.jscene__hours {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.jscene__hours span {
+  padding-block: var(--space-2);
+  border: 1px solid var(--color-navy-200);
+  border-radius: var(--radius-inner);
+  background-color: var(--color-white);
+}
+
+.jscene__hours .is-on {
+  border-color: var(--color-yellow);
+  background-color: var(--color-yellow);
+  font-weight: 700;
+}
+
+/* Status that changes in place: the states share one grid cell (the widest sets the size) */
+.jscene__status {
+  display: grid;
+  justify-items: end;
+  align-items: center;
+}
+
+.jscene__st {
+  grid-area: 1 / 1;
+}
+
+.jscene__st--wait,
+.jscene__st--sent,
+.jscene__thinking,
+.jscene__skeleton {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.jscene__row .jscene__st {
+  padding: 0.125rem var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  white-space: nowrap;
+}
+
+.jscene__st--wait { background-color: var(--color-grey-100); color: var(--color-grey-700); }
+.jscene__st--sent { background-color: var(--color-yellow); color: var(--color-navy); }
+.jscene__row .jscene__st--ok { background-color: var(--color-green); color: var(--color-white); }
+
+/* Simulator: the line under the cards ("analysing…", then the result) */
+.jscene__status--line {
+  justify-items: start;
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.jscene__status--line .jscene__st--ok {
+  color: var(--color-green);
+  font-weight: 600;
+}
+
+.jscene__thinking {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-grey-700);
+}
+
+.jscene__dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.jscene__dots i {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-lilac);
+}
+
+.jscene__list--done .jscene__tick {
+  color: var(--color-yellow);
+}
+
+/* Quotes: a loading bar before each price, a flag on the best one */
+.jscene__rows--quotes .jscene__row .jscene__price {
+  padding: 0;
+  font-size: var(--text-h4);
+}
+
+.jscene__rows--quotes .jscene__row .jscene__skeleton {
+  inline-size: 5.5rem;
+  block-size: 1rem;
+  padding: 0;
+  background: linear-gradient(90deg, var(--color-navy-200), var(--color-white), var(--color-navy-200)) 0 0 / 200% 100%;
+}
+
+.jscene__flag {
+  display: inline-block;
+  margin-inline-start: var(--space-2);
+  padding: 0.0625rem var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  font-size: var(--text-xs);
+  vertical-align: middle;
+}
+
+/* Issued: three tasks ticked off, then the result */
+.jscene__tasks {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  font-weight: 600;
+}
+
+.jscene__tasks li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.jscene__box {
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 2px solid var(--color-green);
+  border-radius: 0.375rem;
+  background-color: var(--color-green);
+  color: var(--color-white);
+}
+
+.jscene__done {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Meeting: pick a day, the hours appear, pick an hour, the booking shows */
+  .is-playing .jscene__days .is-on { animation: jpick 0.45s 0.5s backwards; }
+  .is-playing .jscene__hours { animation: jin 0.4s 1s backwards; }
+  .is-playing .jscene__hours .is-on { animation: jpick 0.45s 1.7s backwards; }
+  .is-playing .jscene__confirm { animation: jin 0.5s 2.3s backwards; }
+
+  /* Data: each source waits, is requested, is received; then the record is ready */
+  .is-playing .jscene--data .jscene__st--wait { animation: jfirst 1.6s calc(0.3s + var(--i) * 0.5s) backwards; }
+  .is-playing .jscene--data .jscene__st--sent { animation: jmid 1.6s calc(0.3s + var(--i) * 0.5s) backwards; }
+  .is-playing .jscene--data .jscene__st--ok { animation: jlast 1.6s calc(0.3s + var(--i) * 0.5s) backwards; }
+  .is-playing .jscene__ready { animation: jin 0.5s 3s backwards; }
+
+  /* Simulator: thinking, then the fields land in the client record one by one */
+  .is-playing .jscene__thinking { animation: jfirst 2.8s backwards; }
+  .is-playing .jscene__dots i { animation: jdot 0.9s calc(var(--d, 0) * 0.15s) infinite ease-in-out; }
+  .jscene__dots i:nth-child(2) { --d: 1; }
+  .jscene__dots i:nth-child(3) { --d: 2; }
+  .is-playing .jscene__list--done li { animation: jin 0.35s calc(1.4s + var(--i) * 0.35s) backwards; }
+  .is-playing .jscene__status--line .jscene__st--ok { animation: jlast 2.9s backwards; }
+
+  /* Quotes: prices load one by one, then the best one is highlighted */
+  .is-playing .jscene__rows--quotes .jscene__skeleton {
+    animation: jfirst calc(1s + var(--i) * 0.5s) backwards, jshimmer 1s linear infinite;
+  }
+  .is-playing .jscene__rows--quotes .jscene__price { animation: jlast calc(1s + var(--i) * 0.5s) backwards; }
+  .is-playing .jscene__rows--quotes .is-best { animation: jbest 0.5s 2.2s backwards; }
+  .is-playing .jscene__flag { animation: jin 0.4s 2.5s backwards; }
+
+  /* Issued: sign, issue, send; then the policy is issued */
+  .is-playing .jscene__box { animation: jbox 0.35s calc(0.4s + var(--i) * 0.6s) backwards; }
+  .is-playing .jscene__box .jscene__tick { animation: jpop 0.35s calc(0.4s + var(--i) * 0.6s) backwards; }
+  .is-playing .jscene__done { animation: jin 0.5s 2.3s backwards; }
+}
+
+@keyframes jin {
+  from { opacity: 0; translate: 0 0.75rem; }
+}
+
+@keyframes jpick {
+  0% { background-color: var(--journey-fill); border-color: var(--color-navy-200); scale: 1; }
+  60% { scale: 1.08; }
+  100% { scale: 1; }
+}
+
+@keyframes jfirst {
+  0%, 45% { opacity: 1; visibility: visible; }
+  50%, 100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes jmid {
+  0%, 45% { opacity: 0; visibility: hidden; }
+  50%, 88% { opacity: 1; visibility: visible; }
+  92%, 100% { opacity: 0; visibility: hidden; }
+}
+
+@keyframes jlast {
+  0%, 90% { opacity: 0; scale: 0.85; }
+  100% { opacity: 1; scale: 1; }
+}
+
+@keyframes jdot {
+  0%, 100% { translate: 0 0; opacity: 0.5; }
+  50% { translate: 0 -4px; opacity: 1; }
+}
+
+@keyframes jshimmer {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+
+@keyframes jbest {
+  from { background-color: var(--journey-fill); }
+}
+
+@keyframes jbox {
+  from { background-color: var(--color-white); border-color: var(--color-navy-200); }
+}
+
+@keyframes jpop {
+  from { opacity: 0; scale: 0.4; }
+}
+
+.jscene__ready {
+  justify-content: flex-start; /* the tick beside the text, not at the far end */
 }

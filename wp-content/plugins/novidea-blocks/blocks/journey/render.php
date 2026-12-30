@@ -21,28 +21,41 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 		return array( 'meeting', 'data', 'simulator', 'quotes', 'issued' );
 	}
 
-	/** One mockup's inner markup. All text is illustration, translated through the plugin's text domain. */
+	/**
+	 * One mockup's inner markup. All text is illustration, translated through the plugin's text domain.
+	 *
+	 * Each scene is built in its final state; style.css animates it from the start whenever its window
+	 * becomes the current one (.journey__window.is-active), so it replays on every visit. Under reduced
+	 * motion, or without the script, the final state is all there is. Intermediate states (a status
+	 * before "received", a loading bar before a price) are aria-hidden, so screen readers read the result.
+	 */
 	function novidea_journey_scene( string $scene ): string {
-		$received = '<span class="jscene__badge">' . esc_html__( 'Received', 'novidea-blocks' ) . '</span>';
+		$check = novidea_ui_icon( 'check', 'jscene__tick' );
 		ob_start();
 		switch ( $scene ) {
 			case 'meeting':
-				$days = array(
+				$days  = array(
 					__( 'Sun', 'novidea-blocks' ),
 					__( 'Mon', 'novidea-blocks' ),
 					__( 'Tue', 'novidea-blocks' ),
 					__( 'Wed', 'novidea-blocks' ),
 					__( 'Thu', 'novidea-blocks' ),
 				);
+				$hours = array( '09:00', '10:00', '11:30', '14:00' );
 				?>
 				<div class="jscene__days" aria-hidden="true">
 					<?php foreach ( $days as $i => $day ) : ?>
 						<span<?php echo 2 === $i ? ' class="is-on"' : ''; ?>><?php echo esc_html( $day ); ?></span>
 					<?php endforeach; ?>
 				</div>
-				<div class="jscene__card is-dark">
-					<p class="jscene__big"><?php esc_html_e( 'Advice meeting, Tuesday 10:00', 'novidea-blocks' ); ?></p>
-					<p class="jscene__muted"><?php esc_html_e( 'The lead came in, the meeting is booked and a reminder went to the client', 'novidea-blocks' ); ?></p>
+				<div class="jscene__hours" aria-hidden="true">
+					<?php foreach ( $hours as $i => $hour ) : ?>
+						<span<?php echo 1 === $i ? ' class="is-on"' : ''; ?>><?php echo esc_html( $hour ); ?></span>
+					<?php endforeach; ?>
+				</div>
+				<div class="jscene__card is-ok jscene__confirm">
+					<p class="jscene__big"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Advice meeting, Tuesday at 10:00, booked', 'novidea-blocks' ); ?></p>
+					<p class="jscene__muted"><?php esc_html_e( 'The lead came in and a reminder went to the client', 'novidea-blocks' ); ?></p>
 				</div>
 				<?php
 				break;
@@ -55,11 +68,18 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 				);
 				?>
 				<ul class="jscene__rows list-unstyled">
-					<?php foreach ( $sources as $source ) : ?>
-						<li class="jscene__row"><?php echo esc_html( $source ); ?><?php echo $received; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?></li>
+					<?php foreach ( $sources as $i => $source ) : ?>
+						<li class="jscene__row" style="--i: <?php echo (int) $i; ?>">
+							<?php echo esc_html( $source ); ?>
+							<span class="jscene__status">
+								<span class="jscene__st jscene__st--wait" aria-hidden="true"><?php esc_html_e( 'Waiting', 'novidea-blocks' ); ?></span>
+								<span class="jscene__st jscene__st--sent" aria-hidden="true"><?php esc_html_e( 'Request sent', 'novidea-blocks' ); ?></span>
+								<span class="jscene__st jscene__st--ok"><?php esc_html_e( 'Received', 'novidea-blocks' ); ?></span>
+							</span>
+						</li>
 					<?php endforeach; ?>
 				</ul>
-				<p class="jscene__row is-dark"><?php esc_html_e( 'The client record is ready for the advice meeting', 'novidea-blocks' ); ?></p>
+				<p class="jscene__row is-ok jscene__ready"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'The client record is ready for the advice meeting', 'novidea-blocks' ); ?></p>
 				<?php
 				break;
 
@@ -67,6 +87,7 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 				$fields = array(
 					array( __( 'Selected products', 'novidea-blocks' ), __( 'Products updated', 'novidea-blocks' ) ),
 					array( __( 'Coverages', 'novidea-blocks' ), __( 'Coverages updated', 'novidea-blocks' ) ),
+					array( __( 'Insurer', 'novidea-blocks' ), __( 'Insurer updated', 'novidea-blocks' ) ),
 					array( __( 'Terms', 'novidea-blocks' ), __( 'Terms updated', 'novidea-blocks' ) ),
 				);
 				?>
@@ -83,12 +104,16 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 					<div class="jscene__card is-dark">
 						<p class="jscene__title"><?php esc_html_e( 'Client record', 'novidea-blocks' ); ?></p>
 						<ul class="jscene__list jscene__list--done list-unstyled">
-							<?php foreach ( $fields as $field ) : ?>
-								<li><?php echo esc_html( $field[1] ); ?></li>
+							<?php foreach ( $fields as $i => $field ) : ?>
+								<li style="--i: <?php echo (int) $i; ?>"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( $field[1] ); ?></li>
 							<?php endforeach; ?>
 						</ul>
 					</div>
 				</div>
+				<p class="jscene__status jscene__status--line">
+					<span class="jscene__st jscene__thinking" aria-hidden="true"><span class="jscene__dots"><i></i><i></i><i></i></span><?php esc_html_e( 'Analysing the simulator results', 'novidea-blocks' ); ?></span>
+					<span class="jscene__st jscene__st--ok"><?php esc_html_e( 'Four fields updated in the client record', 'novidea-blocks' ); ?></span>
+				</p>
 				<?php
 				break;
 
@@ -101,10 +126,18 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 				?>
 				<ul class="jscene__rows jscene__rows--quotes list-unstyled">
 					<?php foreach ( $quotes as $i => $quote ) : ?>
-						<li class="jscene__row<?php echo 0 === $i ? ' is-best' : ''; ?>">
-							<span><?php echo esc_html( $quote[0] ); ?> · <bdi><?php echo esc_html( $quote[1] ); ?></bdi></span>
-							<?php /* translators: %s: an annual premium, already formatted (8,359). */ ?>
-							<span class="jscene__price"><?php echo esc_html( sprintf( __( '%s ₪', 'novidea-blocks' ), number_format_i18n( $quote[2] ) ) ); ?></span>
+						<li class="jscene__row<?php echo 0 === $i ? ' is-best' : ''; ?>" style="--i: <?php echo (int) $i; ?>">
+							<span>
+								<?php echo esc_html( $quote[0] ); ?> · <bdi><?php echo esc_html( $quote[1] ); ?></bdi>
+								<?php if ( 0 === $i ) : ?>
+									<span class="jscene__flag"><?php esc_html_e( 'Best value', 'novidea-blocks' ); ?></span>
+								<?php endif; ?>
+							</span>
+							<span class="jscene__status">
+								<span class="jscene__st jscene__skeleton" aria-hidden="true"></span>
+								<?php /* translators: %s: an annual premium, already formatted (8,359). */ ?>
+								<span class="jscene__st jscene__price"><?php echo esc_html( sprintf( __( '%s ₪', 'novidea-blocks' ), number_format_i18n( $quote[2] ) ) ); ?></span>
+							</span>
 						</li>
 					<?php endforeach; ?>
 				</ul>
@@ -112,11 +145,23 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 				break;
 
 			case 'issued':
+				$tasks = array(
+					__( 'Digital signature', 'novidea-blocks' ),
+					__( 'Issuing the policy', 'novidea-blocks' ),
+					__( 'Sent to the policyholder', 'novidea-blocks' ),
+				);
 				?>
+				<ul class="jscene__tasks list-unstyled">
+					<?php foreach ( $tasks as $i => $task ) : ?>
+						<li style="--i: <?php echo (int) $i; ?>"><span class="jscene__box"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php echo esc_html( $task ); ?></li>
+					<?php endforeach; ?>
+				</ul>
 				<div class="jscene__card is-dark jscene__done">
 					<span class="jscene__check"><?php echo novidea_ui_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-					<p class="jscene__big"><?php esc_html_e( 'Policy issued', 'novidea-blocks' ); ?></p>
-					<p class="jscene__muted"><?php esc_html_e( 'The documents were saved in the client record and sent to the policyholder', 'novidea-blocks' ); ?></p>
+					<div>
+						<p class="jscene__big"><?php esc_html_e( 'Policy issued', 'novidea-blocks' ); ?></p>
+						<p class="jscene__muted"><?php esc_html_e( 'The documents were saved in the client record and sent to the policyholder', 'novidea-blocks' ); ?></p>
+					</div>
 				</div>
 				<?php
 				break;
