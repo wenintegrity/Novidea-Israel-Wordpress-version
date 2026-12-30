@@ -162,6 +162,7 @@ return array(
 		'Fri'                            => 'ו׳',
 		'Connected'                      => 'מחובר',
 		'Connecting'                     => 'מתחבר',
+		'Customer quotes'                => 'ציטוטי לקוחות',
 		'Month to date'                  => 'מתחילת החודש',
 		'Filter'                         => 'סינון',
 		'from last period'               => 'מהתקופה הקודמת',
