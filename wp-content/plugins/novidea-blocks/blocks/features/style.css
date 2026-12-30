@@ -1024,12 +1024,11 @@
   :is(.feature-card:hover, .feature-card:focus-within) .fv--signature .fv-done,
   .fv--signature.is-inview .fv-done { animation: fv-pop 0.3s 0.95s backwards; }
 
-  /* Connected cards: "connecting", then "connected", one row after another */
-  :is(.feature-card:hover, .feature-card:focus-within) .fv--status .fv-pill--wait,
-  .fv--status.is-inview .fv-pill--wait { animation: fv-hold calc(0.5s + var(--i) * 0.12s); }
-
-  :is(.feature-card:hover, .feature-card:focus-within) .fv--status .fv-pill--ok,
-  .fv--status.is-inview .fv-pill--ok { animation: fv-pop 0.3s calc(0.5s + var(--i) * 0.12s) backwards; }
+  /* Connected cards, once in view (no hover): the two late rows show "connecting", then "connected" */
+  .fv--status.is-waiting .is-late .fv-pill--wait { opacity: 1; visibility: visible; }
+  .fv--status.is-waiting .is-late .fv-pill--ok { opacity: 0; }
+  .fv--status.is-inview .is-late .fv-pill--wait { animation: fv-hold calc(0.9s + var(--k) * 0.6s); }
+  .fv--status.is-inview .is-late .fv-pill--ok { animation: fv-pop 0.3s calc(0.9s + var(--k) * 0.6s) backwards; }
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
