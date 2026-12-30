@@ -209,6 +209,7 @@
 }
 
 .feature__body {
+  max-inline-size: var(--measure); /* wide cards wrap at a comfortable line length (owner, 30/12/2026) */
   color: var(--text-secondary);
 }
 
