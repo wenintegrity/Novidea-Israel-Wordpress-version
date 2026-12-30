@@ -597,3 +597,23 @@
     radial-gradient(34% 36% at 56% 96%, #afa3ff, transparent 72%),
     radial-gradient(30% 36% at 30% 45%, #efeaff, transparent 72%);
 }
+
+/* ---------- Framed panel (owner, 30/12/2026, after a reference site) ----------
+   A white card with a hairline border, a small gap, then a grey inner panel with its own hairline that
+   holds the content (a diagram, a mockup). Reusable: .nv-panel > .nv-panel__inner. The outer radius is
+   the inner radius plus the gap, so the two corners run parallel. */
+.nv-panel {
+  --nv-panel-gap: var(--space-2);
+  padding: var(--nv-panel-gap);
+  border: 1px solid var(--color-grey-100);
+  border-radius: calc(var(--radius-card) + var(--nv-panel-gap));
+  background-color: var(--color-white);
+}
+
+.nv-panel__inner {
+  padding: clamp(1rem, 0.4rem + 2.6vw, 2.75rem);
+  border: 1px solid var(--color-grey-100);
+  border-radius: var(--radius-card);
+  background-color: var(--color-grey-50);
+}
+

@@ -39,6 +39,7 @@
   --color-red-800: #a83434; /* hover of red buttons: white text 6.6:1 */
   --color-grey-700: #55565f; /* body text grey: 7.3:1 on white, 6.7:1 on warm white */
   --color-grey-100: #ecedee;
+  --color-grey-50: #f4f4f5; /* inner panel fill (framed panel, 30/12/2026); indigo text 15.6:1 */
 
   /* Fonts (switched by locale below) */
   --font-body-en: 'Poppins', system-ui, sans-serif;
