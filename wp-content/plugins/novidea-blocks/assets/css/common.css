@@ -617,7 +617,7 @@
   padding: var(--nv-panel-gap);
   border: 1px solid var(--color-grey-100);
   border-radius: calc(var(--radius-card) + var(--nv-panel-gap));
-  background-color: var(--color-white);
+  background-color: var(--nv-frame-gap-color, var(--color-white)); /* the section colour, like the frame ring */
 }
 
 .nv-panel__inner {
@@ -637,13 +637,17 @@
   --nv-frame-gap: var(--space-2);
   --nv-frame-gap-color: var(--color-white);
   --nv-frame-line: var(--color-grey-100);
-  --nv-frame:
-    0 0 0 var(--nv-frame-gap) var(--nv-frame-gap-color),
-    0 0 0 calc(var(--nv-frame-gap) + 1px) var(--nv-frame-line);
 }
 
+/* The gap takes the colour of its section (owner, 30/12/2026), so only the hairline shows as a frame */
+.surface-light { --nv-frame-gap-color: var(--color-page); }
+.surface-subtle,
+.surface-fade { --nv-frame-gap-color: var(--color-white); }
+.surface-tint { --nv-frame-gap-color: var(--color-yellow-50); }
+.surface-lilac { --nv-frame-gap-color: var(--color-lilac-50); --nv-frame-line: var(--color-navy-200); }
+
 .surface-navy {
-  --nv-frame-gap-color: rgb(255 255 255 / 0.06);
+  --nv-frame-gap-color: var(--color-navy);
   --nv-frame-line: rgb(255 255 255 / 0.16);
 }
 
@@ -652,5 +656,8 @@
 .nv-text .text-block__picture,
 .section-picture,
 .text-block__video .video {
-  box-shadow: var(--nv-frame);
+  /* Written out here, not as one variable on :root, so each section's gap colour applies */
+  box-shadow:
+    0 0 0 var(--nv-frame-gap) var(--nv-frame-gap-color),
+    0 0 0 calc(var(--nv-frame-gap) + 1px) var(--nv-frame-line);
 }
