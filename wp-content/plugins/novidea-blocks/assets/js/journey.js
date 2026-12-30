@@ -12,6 +12,7 @@
  * - Pinned (desktop, motion allowed, the pin fits the screen): the step follows the scroll position
  *   through the section; a step button scrolls to its part of the section.
  * - Otherwise: the step buttons switch the window.
+ * Each step's scene animates (is-playing) once the section has been in view.
  * Modern Web Guidance: scrollspy (aria-current mirrors the visual state, not colour alone) and
  * scrollytelling (no motion under prefers-reduced-motion).
  */
@@ -40,6 +41,7 @@
 			let current = -1;
 			let pinned = false;
 			let ticking = false;
+			let seen = false; // the scene animations start only once the section has been in view
 
 			function show( index ) {
 				if ( index === current ) {
@@ -55,8 +57,24 @@
 				} );
 				windows.forEach( function ( win, i ) {
 					win.classList.toggle( 'is-active', i === index );
+					win.classList.toggle( 'is-playing', seen && i === index );
 				} );
 			}
+
+			// First time the section is well in view: play the current step's scene.
+			const seenObserver = new IntersectionObserver(
+				function ( entries ) {
+					if ( entries[ 0 ].isIntersecting ) {
+						seen = true;
+						seenObserver.disconnect();
+						if ( current >= 0 ) {
+							windows[ current ].classList.add( 'is-playing' );
+						}
+					}
+				},
+				{ rootMargin: '0px 0px -40% 0px' } // its top has passed 60% of the screen height (it can be taller than the screen)
+			);
+			seenObserver.observe( root );
 
 			/** Pixels from the top of the viewport where the pin sticks (its CSS inset-block-start). */
 			function stickTop() {
