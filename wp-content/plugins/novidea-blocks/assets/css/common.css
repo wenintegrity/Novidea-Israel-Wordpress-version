@@ -525,16 +525,17 @@
 
 /* ---------- Backdrop panel behind the interactive demos (owner, 28/12/2026, after zapier.com; design-system.md §0.3) ----------
    Each interactive demo (the product illustration in the sections under the hero) sits on a large
-   rounded panel with a soft brand gradient. The demo is set flush into one corner of the panel, never
-   cropped (it stays fully usable); the gradient's glows sit in the open, opposite corner. Each page
-   has its own corner and its own gradient (the variant class comes from render.php by page).
-   Corners and gradient positions are physical on purpose: it is a picture, the same in both directions. */
+   rounded panel with a soft brand gradient. The demo sits in the middle of the panel with the same space
+   on every side (owner, 30/12/2026; it was flush in one corner), never cropped. Each page has its own
+   gradient (the variant class comes from render.php by page). Gradient positions are physical on
+   purpose: it is a picture, the same in both directions. */
 .nv-backdrop {
-  --nv-bd-gap: clamp(1.5rem, 11%, 6rem); /* the open sides */
+  --nv-bd-gap: clamp(1.25rem, 6%, 3.5rem); /* the same space on every side of the demo */
   position: relative;
   isolation: isolate;
-  overflow: hidden; /* the demo's flush corner follows the panel's rounded corner; clips the blurred mesh */
+  overflow: hidden; /* clips the blurred mesh to the rounded panel */
   border-radius: var(--radius-card);
+  padding: var(--nv-bd-gap);
   background-color: var(--nv-bd-base);
 }
 
@@ -553,9 +554,8 @@
   border-color: rgb(26 20 64 / 0.12);
 }
 
-/* 1 (home): demo bottom-left. Violet tones, a pale streak top-left, deep violet top-right, gold low on the right */
+/* 1 (home): Violet tones, a pale streak top-left, deep violet top-right, gold low on the right */
 .nv-backdrop--1 {
-  padding: var(--nv-bd-gap) var(--nv-bd-gap) 0 0;
   --nv-bd-base: #b3a7ff;
   --nv-bd-mesh:
     linear-gradient(118deg, transparent 30%, rgb(255 255 255 / 0.4) 44%, transparent 58%),
@@ -565,9 +565,8 @@
     radial-gradient(42% 44% at 14% 88%, #7d6cf0, transparent 72%);
 }
 
-/* 2 (platform): demo bottom-right. Gold tones, cream streak top-left, deep amber top-right, a cool lilac corner low on the left */
+/* 2 (platform): Gold tones, cream streak top-left, deep amber top-right, a cool lilac corner low on the left */
 .nv-backdrop--2 {
-  padding: var(--nv-bd-gap) 0 0 var(--nv-bd-gap);
   --nv-bd-base: #f6cd5a;
   --nv-bd-mesh:
     linear-gradient(118deg, transparent 28%, rgb(255 248 225 / 0.55) 42%, transparent 56%),
@@ -577,9 +576,8 @@
     radial-gradient(40% 40% at 60% 92%, #f2b92e, transparent 72%);
 }
 
-/* 3 (capabilities): demo top-left. Deep indigo to violet, a lilac light top-right, gold bottom-right */
+/* 3 (capabilities): Deep indigo to violet, a lilac light top-right, gold bottom-right */
 .nv-backdrop--3 {
-  padding: 0 var(--nv-bd-gap) var(--nv-bd-gap) 0;
   --nv-bd-base: #6a5ae0;
   --nv-bd-mesh:
     linear-gradient(118deg, transparent 40%, rgb(255 255 255 / 0.22) 54%, transparent 68%),
@@ -589,9 +587,8 @@
     radial-gradient(36% 40% at 55% 60%, #8d7ef0, transparent 72%);
 }
 
-/* 4 (ai): demo top-right. Lilac and gold split on the diagonal: gold top-left, violet bottom-left, pale lilac under the demo */
+/* 4 (ai): Lilac and gold split on the diagonal: gold top-left, violet bottom-left, pale lilac under the demo */
 .nv-backdrop--4 {
-  padding: 0 0 var(--nv-bd-gap) var(--nv-bd-gap);
   --nv-bd-base: #d9d2ff;
   --nv-bd-mesh:
     linear-gradient(118deg, transparent 34%, rgb(255 255 255 / 0.4) 48%, transparent 62%),
