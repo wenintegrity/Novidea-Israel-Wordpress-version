@@ -123,7 +123,13 @@ add_action(
 		);
 
 		foreach ( novidea_block_names() as $name ) {
-			register_block_type( NOVIDEA_BLOCKS_DIR . '/blocks/' . $name );
+			$type = register_block_type( NOVIDEA_BLOCKS_DIR . '/blocks/' . $name );
+			// block.json has no version, so WordPress would add ?ver=<WordPress version> to the block's
+			// style.css, which never changes: browsers keep the old file for a year (the host caches
+			// static files that long). Version it by the file's change time instead (30/12/2026).
+			if ( $type && wp_style_is( "novidea-{$name}-style", 'registered' ) ) {
+				wp_styles()->registered[ "novidea-{$name}-style" ]->ver = novidea_blocks_version( "blocks/{$name}/style.css" );
+			}
 		}
 	}
 );
