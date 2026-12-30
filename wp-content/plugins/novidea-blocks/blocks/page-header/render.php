@@ -37,8 +37,8 @@ $has_picture = '' !== $artwork || novidea_has_picture( $picture );
 					?>
 				</div>
 			<?php elseif ( $has_picture ) : ?>
-				<?php wp_enqueue_script( 'novidea-tilt' ); ?>
-				<div class="page-header__media nv-tilt">
+				<?php // No tilt on hover: hero pictures stay in one position (owner, 30/12/2026). ?>
+				<div class="page-header__media">
 					<?php
 					echo novidea_hero_orbits( (string) get_post_field( 'post_name', get_the_ID() ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG.
 					// Likely LCP element: load eagerly, high priority.
