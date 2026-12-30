@@ -344,12 +344,21 @@
   gap: var(--space-2);
 }
 
-.jscene__card.jscene__confirm {
-  padding: var(--space-4) var(--space-5);
+/* Meeting booked: one short green line (owner, 30/12/2026) */
+.jscene__confirm {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  inline-size: fit-content; /* as wide as its words, not the whole screen */
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-card);
+  font-weight: 600;
 }
 
-.jscene__confirm .jscene__big {
-  font-size: var(--text-body-lg);
+.jscene__when {
+  font-weight: 400;
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Meeting: a month view (free days grey, the picked day indigo) with the hours beside it */
@@ -655,10 +664,11 @@
   .is-playing .jscene__confirm { animation: jin 0.5s 2.3s backwards; }
 
   /* Data: each source waits, is requested, is received; then the record is ready */
-  .is-playing .jscene--data .jscene__st--wait { animation: jfirst 1.6s calc(0.3s + var(--i) * 0.5s) backwards; }
-  .is-playing .jscene--data .jscene__st--sent { animation: jmid 1.6s calc(0.3s + var(--i) * 0.5s) backwards; }
-  .is-playing .jscene--data .jscene__st--ok { animation: jlast 1.6s calc(0.3s + var(--i) * 0.5s) backwards; }
-  .is-playing .jscene__ready { animation: jin 0.5s 3s backwards; }
+  /* By phase: all three wait, then all three are sent, then all three are received (owner, 30/12/2026) */
+  .is-playing .jscene--data .jscene__st--wait { animation: jfirst 2.8s calc(0.3s + var(--i) * 0.15s) backwards; }
+  .is-playing .jscene--data .jscene__st--sent { animation: jmid 2.8s calc(0.3s + var(--i) * 0.15s) backwards; }
+  .is-playing .jscene--data .jscene__st--ok { animation: jlast 2.8s calc(0.3s + var(--i) * 0.15s) backwards; }
+  .is-playing .jscene__ready { animation: jin 0.5s 3.6s backwards; }
 
   /* Simulator: thinking, then the fields land in the client record one by one */
   .is-playing .jscene__thinking { animation: jfirst 2.8s backwards; }
@@ -732,4 +742,6 @@
 
 .jscene__ready {
   justify-content: flex-start; /* the tick beside the text, not at the far end */
+  inline-size: fit-content; /* the same short green line as "meeting booked" */
+  padding: var(--space-2) var(--space-4);
 }
