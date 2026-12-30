@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 /** Names of the blocks in blocks/, in inserter order. */
 function novidea_block_names(): array {
-	return array( 'hero', 'page-header', 'text', 'interactive', 'features', 'names', 'links', 'quotes', 'location', 'prose', 'lead-form' );
+	return array( 'hero', 'page-header', 'text', 'journey', 'interactive', 'features', 'names', 'links', 'quotes', 'location', 'prose', 'lead-form' );
 }
 
 /**
@@ -101,6 +101,15 @@ add_action(
 			NOVIDEA_BLOCKS_URL . 'assets/js/interactive.js',
 			array(),
 			novidea_blocks_version( 'assets/js/interactive.js' ),
+			array( 'strategy' => 'defer', 'in_footer' => true )
+		);
+
+		// Process steps on scroll: one window per step, pinned on desktop. Enqueued by the journey block's render.php.
+		wp_register_script(
+			'novidea-journey',
+			NOVIDEA_BLOCKS_URL . 'assets/js/journey.js',
+			array(),
+			novidea_blocks_version( 'assets/js/journey.js' ),
 			array( 'strategy' => 'defer', 'in_footer' => true )
 		);
 

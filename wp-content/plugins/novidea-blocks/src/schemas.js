@@ -129,6 +129,78 @@ export const SCHEMAS = {
 				type: 'video',
 				label: __( 'Video', 'novidea-blocks' ),
 			},
+			{
+				key: 'diagramTop',
+				type: 'strings',
+				label: __( 'Diagram: top row (optional)', 'novidea-blocks' ),
+				help: __(
+					'A diagram under the text: a row of boxes, a navy bar and a row of gold boxes, joined by lines. Up to 6 boxes in a row; 4 fit best on phones. Leave the three diagram fields empty for no diagram.',
+					'novidea-blocks'
+				),
+				addLabel: __( 'Add box', 'novidea-blocks' ),
+			},
+			{
+				key: 'diagramCenter',
+				type: 'text',
+				label: __( 'Diagram: middle bar', 'novidea-blocks' ),
+			},
+			{
+				key: 'diagramBottom',
+				type: 'strings',
+				label: __( 'Diagram: bottom row', 'novidea-blocks' ),
+				addLabel: __( 'Add box', 'novidea-blocks' ),
+			},
+			surface(),
+			anchor,
+		],
+	},
+
+	'novidea/journey': {
+		required: 'steps',
+		help: __(
+			'Numbered steps beside a product window. On desktop the window stays in place and changes with each step as the visitor scrolls; on phones the steps are buttons.',
+			'novidea-blocks'
+		),
+		fields: [
+			title(),
+			{
+				key: 'subtitle',
+				type: 'text',
+				label: __( 'Heading above the steps', 'novidea-blocks' ),
+			},
+			{
+				key: 'intro',
+				type: 'textarea',
+				label: __( 'Text above the steps', 'novidea-blocks' ),
+			},
+			{
+				key: 'steps',
+				type: 'repeater',
+				label: __( 'Steps', 'novidea-blocks' ),
+				help: __( 'Each step shows one of the built-in product screens. 3 to 6 steps work best.', 'novidea-blocks' ),
+				addLabel: __( 'Add step', 'novidea-blocks' ),
+				itemLabel: ( item ) => item.label,
+				newItem: { label: '', scene: 'meeting' },
+				fields: [
+					{
+						key: 'label',
+						type: 'text',
+						label: __( 'Step name', 'novidea-blocks' ),
+					},
+					{
+						key: 'scene',
+						type: 'select',
+						label: __( 'Screen beside the step', 'novidea-blocks' ),
+						options: [
+							{ value: 'meeting', label: __( 'Meeting booked (calendar)', 'novidea-blocks' ) },
+							{ value: 'data', label: __( 'Data received (Har HaBituach, clearing house)', 'novidea-blocks' ) },
+							{ value: 'simulator', label: __( 'Simulator results into the client record', 'novidea-blocks' ) },
+							{ value: 'quotes', label: __( 'Price quotes from three insurers', 'novidea-blocks' ) },
+							{ value: 'issued', label: __( 'Policy issued', 'novidea-blocks' ) },
+						],
+					},
+				],
+			},
 			surface(),
 			anchor,
 		],
@@ -206,6 +278,7 @@ export const SCHEMAS = {
 					{ value: 'gradient', label: __( 'Gradient background', 'novidea-blocks' ) },
 					{ value: 'gradient-across', label: __( 'Gradient background, side to side', 'novidea-blocks' ) },
 					{ value: 'gradient-diagonal', label: __( 'Gradient background, diagonal', 'novidea-blocks' ) },
+					{ value: 'bento', label: __( 'Bento: cards of different widths, with small visuals', 'novidea-blocks' ) },
 				],
 			},
 			{
@@ -237,7 +310,7 @@ export const SCHEMAS = {
 				label: __( 'Cards', 'novidea-blocks' ),
 				addLabel: __( 'Add card', 'novidea-blocks' ),
 				itemLabel: ( item ) => item.title || item.body,
-				newItem: { icon: '', title: '', body: '', soon: false, soonNote: '', categories: [] },
+				newItem: { icon: '', title: '', body: '', soon: false, soonNote: '', categories: [], visual: '', visualItems: [] },
 				fields: [
 					icon,
 					title(),
@@ -256,6 +329,26 @@ export const SCHEMAS = {
 						type: 'text',
 						label: __( 'Coming soon addition (optional)', 'novidea-blocks' ),
 						help: __( 'An upcoming addition to an available feature, shown with a "coming soon" label.', 'novidea-blocks' ),
+					},
+					{
+						key: 'visual',
+						type: 'select',
+						label: __( 'Small visual (bento style only)', 'novidea-blocks' ),
+						help: __( 'Shown at the bottom of the card instead of the icon. Its labels are the lines below.', 'novidea-blocks' ),
+						options: [
+							{ value: '', label: __( 'None (icon)', 'novidea-blocks' ) },
+							{ value: 'switches', label: __( 'Rows with switches', 'novidea-blocks' ) },
+							{ value: 'bars', label: __( 'Bar chart (up to 4 bars)', 'novidea-blocks' ) },
+							{ value: 'chips', label: __( 'Labels in two columns', 'novidea-blocks' ) },
+							{ value: 'signature', label: __( 'Signature (one label)', 'novidea-blocks' ) },
+							{ value: 'progress', label: __( 'Progress bars (up to 4)', 'novidea-blocks' ) },
+						],
+					},
+					{
+						key: 'visualItems',
+						type: 'strings',
+						label: __( 'Labels of the visual', 'novidea-blocks' ),
+						addLabel: __( 'Add label', 'novidea-blocks' ),
 					},
 					{
 						key: 'categories',

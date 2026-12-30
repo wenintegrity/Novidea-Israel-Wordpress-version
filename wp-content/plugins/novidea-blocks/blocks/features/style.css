@@ -285,3 +285,190 @@
 .nv-features.surface-navy .features--gradient .feature__body {
   color: var(--color-grey-700);
 }
+
+/* ---------- Bento (designer's sketch for /solution, 30/12/2026) ----------
+   Cards of different widths: 1 column on phones, 2 from md (every sixth card full width), and a
+   12-column grid from lg: 7 + 5, 4 + 4 + 4, 12, repeating. Each card may end with a small decorative
+   visual (.fv) in white on the card's soft lilac fill. */
+.features--bento .feature-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-8);
+}
+
+.features--bento .feature__title {
+  margin-block-end: 0;
+}
+
+@media (min-width: 768px) {
+  .features--bento > li:nth-child(6n + 6) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 992px) {
+  .features--bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .features--bento > li:nth-child(6n + 1) { grid-column: span 7; }
+  .features--bento > li:nth-child(6n + 2) { grid-column: span 5; }
+  .features--bento > li:nth-child(6n + 3),
+  .features--bento > li:nth-child(6n + 4),
+  .features--bento > li:nth-child(6n + 5) { grid-column: span 4; }
+  .features--bento > li:nth-child(6n + 6) { grid-column: 1 / -1; }
+
+  /* The full-width card: text on the start side, the visual beside it */
+  .features--bento > li:nth-child(6n + 6) .feature-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-16);
+    align-content: center;
+  }
+
+  .features--bento > li:nth-child(6n + 6) .feature-card > :not(.fv) {
+    grid-column: 1;
+  }
+
+  .features--bento > li:nth-child(6n + 6) .fv {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    align-self: center;
+    margin-block-start: 0;
+  }
+}
+
+.fv {
+  margin: auto 0 0;
+  padding-block-start: var(--space-5);
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+/* Rows with a switch that is on */
+.fv--switches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: var(--space-2);
+}
+
+.fv--switches li,
+.fv--chips li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-inner);
+  background-color: var(--color-white);
+}
+
+.fv-switch {
+  flex: none;
+  display: flex;
+  justify-content: flex-end; /* the knob at the end: "on" in both directions */
+  inline-size: 2.375rem;
+  block-size: 1.375rem;
+  padding: 3px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-lilac);
+}
+
+.fv-switch::after {
+  content: "";
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-white);
+}
+
+/* Labels in two columns */
+.fv--chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+/* Bar chart */
+.fv--bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin-block-start: auto;
+  padding: var(--space-5);
+  border-radius: var(--radius-inner);
+  background-color: var(--color-white);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+.fv--bars li {
+  display: grid;
+  grid-template-rows: 7rem auto;
+  gap: var(--space-2);
+}
+
+.fv-bar {
+  align-self: end;
+  block-size: var(--fv-h);
+  border-radius: var(--radius-inner);
+  background-color: var(--color-navy);
+}
+
+.fv--bars li:nth-child(2) .fv-bar { background-color: var(--color-yellow); }
+.fv--bars li:nth-child(3) .fv-bar { background-color: var(--color-lilac); }
+.fv--bars li:nth-child(4) .fv-bar { background-color: var(--color-sky); } /* sky: charts only */
+
+/* Progress bars */
+.fv--progress {
+  display: grid;
+  gap: var(--space-3);
+  margin-block-start: auto;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-inner);
+  background-color: var(--color-white);
+  font-size: var(--text-sm);
+}
+
+.fv-track {
+  display: block;
+  block-size: 0.625rem;
+  margin-block-start: var(--space-1);
+  border-radius: var(--radius-full);
+  background-color: var(--color-grey-100);
+}
+
+.fv-track span {
+  display: block;
+  inline-size: var(--fv-w);
+  block-size: 100%;
+  border-radius: var(--radius-full);
+  background-color: var(--color-yellow);
+}
+
+.fv--progress li:nth-child(2) .fv-track span { background-color: var(--color-lilac); }
+.fv--progress li:nth-child(3) .fv-track span { background-color: var(--color-sky); }
+.fv--progress li:nth-child(4) .fv-track span { background-color: var(--color-navy); }
+
+/* Signature */
+.fv--signature {
+  margin-block-start: auto;
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-inner);
+  background-color: var(--color-white);
+}
+
+.fv--signature svg {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.fv--signature span {
+  display: block;
+  margin-block-start: var(--space-2);
+  padding-block-start: var(--space-2);
+  border-block-start: 2px solid var(--color-yellow);
+  font-size: var(--text-sm);
+}

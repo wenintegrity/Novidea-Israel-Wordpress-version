@@ -27,3 +27,83 @@
 
 /* Paragraphs keep a readable line length; the heading keeps the full column (design review D3) */
 .nv-text__body p { max-inline-size: var(--measure); }
+
+/* ---------- Diagram under the text (designer's "one system, one client record", 30/12/2026) ----------
+   Top boxes in soft lilac, an indigo bar, bottom boxes in gold, joined by gold lines. Sized to the
+   minimal line: 12 px boxes, body-size labels. */
+.nv-diagram {
+  --diagram-gap: clamp(0.375rem, 0.1rem + 1.2vw, 1.25rem);
+  --diagram-line: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+  margin-block-start: var(--space-12);
+  font-size: clamp(var(--text-sm), 0.75rem + 0.6vw, var(--text-body));
+  font-weight: 600;
+  text-align: center;
+}
+
+.nv-diagram__row {
+  display: grid;
+  grid-template-columns: repeat(var(--diagram-cols, 4), minmax(0, 1fr));
+  gap: var(--diagram-gap);
+  margin: 0;
+}
+
+.nv-diagram__row li {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 3.5rem;
+  padding: var(--space-3) var(--space-1);
+  border-radius: var(--radius-card);
+  background-color: var(--color-lilac-100);
+  color: var(--color-navy); /* also on an indigo section */
+  overflow-wrap: anywhere;
+}
+
+.nv-diagram__row--bottom li {
+  background-color: var(--color-yellow); /* indigo text 10.3:1 */
+}
+
+/* The joining lines: below each top box, above each bottom box. Centred with auto margins so they
+   sit in the middle in both directions. */
+.nv-diagram__row li::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inline-size: 2px;
+  block-size: var(--diagram-line);
+  margin-inline: auto;
+  background-color: var(--color-yellow);
+}
+
+.nv-diagram__row--top {
+  margin-block-end: var(--diagram-line);
+}
+
+.nv-diagram__row--top li::after {
+  inset-block-start: 100%;
+}
+
+.nv-diagram__row--bottom {
+  margin-block-start: var(--diagram-line);
+}
+
+.nv-diagram__row--bottom li::after {
+  inset-block-end: 100%;
+}
+
+.nv-diagram__core {
+  margin: 0;
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-card);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  font-weight: 700;
+}
+
+/* On an indigo section the bar gets a lighter indigo, so it still stands out */
+.surface-navy .nv-diagram__core {
+  background-color: var(--color-navy-800);
+}
+

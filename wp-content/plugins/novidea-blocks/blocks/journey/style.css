@@ -1,0 +1,350 @@
+/* Process steps on scroll (designer's sketch for /solution, 30/12/2026), in the minimal line: soft
+   lilac fills, indigo and gold, 12 px cards. Behaviour: assets/js/journey.js. */
+
+.nv-journey {
+  --journey-fill: color-mix(in oklab, var(--color-lilac-100) 60%, var(--color-white));
+}
+
+.nv-journey__title {
+  grid-column: 1 / -1;
+  margin-block-end: var(--space-2);
+}
+
+.journey__pin {
+  display: grid;
+  gap: var(--space-10);
+}
+
+@media (min-width: 992px) {
+  .journey__pin {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-8) var(--space-16);
+    align-items: center;
+  }
+}
+
+/* ---------- Steps ---------- */
+.journey__subtitle {
+  margin-block-end: var(--space-3);
+}
+
+.journey__intro {
+  margin-block-end: var(--space-6);
+  color: var(--color-grey-700);
+}
+
+.journey__steps {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.journey__step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  inline-size: 100%;
+  min-block-size: 3.25rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-navy);
+  font-size: var(--text-body);
+  font-weight: 500;
+  text-align: start;
+  transition: background-color var(--duration-base) var(--ease-out);
+}
+
+.journey__step:hover {
+  background-color: var(--journey-fill);
+}
+
+.journey__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-lilac-100);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--duration-base) var(--ease-out);
+}
+
+/* Current step: filled row, gold number and bold label (not colour alone) */
+.journey__step[aria-current] {
+  background-color: var(--journey-fill);
+  font-weight: 700;
+}
+
+.journey__step[aria-current] .journey__num {
+  background-color: var(--color-yellow);
+}
+
+/* ---------- Product window ---------- */
+.journey__stage {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.journey__window {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-navy-200);
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 2px rgb(26 20 64 / 0.04), 0 12px 32px rgb(26 20 64 / 0.06); /* product frame, like .text-block__picture */
+  overflow: hidden;
+}
+
+.journey__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  border-block-end: 1px solid var(--color-grey-100);
+  font-weight: 600;
+}
+
+.journey__dots {
+  display: flex;
+  gap: 0.375rem;
+}
+
+.journey__dots span {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-yellow);
+}
+
+.journey__dots span:nth-child(2) { background-color: var(--color-lilac); }
+.journey__dots span:nth-child(3) { background-color: var(--color-navy-200); }
+
+.journey__scene {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+}
+
+@media (min-width: 992px) {
+  .journey__scene {
+    min-block-size: 22rem;
+  }
+}
+
+/* Script running: one window at a time, all in the same grid cell (the tallest sets the height, so
+   switching never moves the page) */
+.journey.is-ready .journey__window {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 0.75rem;
+  transition: opacity 350ms var(--ease-out), translate 350ms var(--ease-out), visibility 0s linear 350ms;
+}
+
+.journey.is-ready .journey__window.is-active {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition-delay: 0s;
+}
+
+/* Desktop with motion allowed (the script sets is-pinned): steps and window stay under the header
+   while the track below them scrolls past; each part of the track shows the next step. */
+.journey__track {
+  display: none;
+}
+
+.journey.is-pinned .journey__pin {
+  position: sticky;
+  inset-block-start: var(--journey-top, calc(var(--header-height) + var(--space-8))); /* journey.js centres it under the header */
+}
+
+.journey.is-pinned .journey__track {
+  display: block;
+  block-size: calc((var(--journey-steps) - 1) * 45vh);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey.is-ready .journey__window {
+    translate: none;
+    transition: none;
+  }
+}
+
+/* ---------- Mockups (scenes) ---------- */
+.jscene p {
+  margin: 0;
+}
+
+.jscene__days {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-2);
+  text-align: center;
+  font-weight: 500;
+}
+
+.jscene__days span {
+  padding-block: var(--space-4);
+  border-radius: var(--radius-inner);
+  background-color: var(--journey-fill);
+}
+
+.jscene__days .is-on {
+  background-color: var(--color-yellow);
+  font-weight: 700;
+}
+
+.jscene__card {
+  padding: var(--space-6);
+  border-radius: var(--radius-card);
+  background-color: var(--journey-fill);
+}
+
+.jscene .is-dark {
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.jscene__big {
+  font-size: var(--text-h4);
+  line-height: var(--leading-h4);
+  font-weight: 700;
+}
+
+.jscene .jscene__muted {
+  margin-block-start: var(--space-2);
+  color: var(--color-navy-muted);
+}
+
+.jscene__rows {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.jscene__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-card);
+  background-color: var(--journey-fill);
+  font-weight: 600;
+}
+
+.jscene__badge {
+  flex: none;
+  padding: 0.125rem var(--space-3);
+  border-radius: var(--radius-full);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  font-size: var(--text-sm);
+}
+
+.jscene__pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+.jscene__arrow {
+  align-self: center;
+  color: var(--color-navy);
+}
+
+.jscene__arrow .icon {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+}
+
+.jscene__title {
+  font-size: var(--text-body-lg);
+  font-weight: 700;
+}
+
+.jscene__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  color: var(--color-grey-700);
+}
+
+.jscene__list--done {
+  color: var(--color-yellow); /* gold on indigo: 10.3:1 */
+}
+
+.jscene__rows--quotes .jscene__row {
+  padding-block: var(--space-5);
+  font-variant-numeric: tabular-nums;
+}
+
+.jscene__rows--quotes .is-best {
+  background-color: var(--color-yellow);
+}
+
+.jscene__price {
+  font-size: var(--text-h4);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.jscene__done {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-10);
+  text-align: center;
+}
+
+.jscene__check {
+  display: grid;
+  place-items: center;
+  inline-size: 4rem;
+  block-size: 4rem;
+  margin-block-end: var(--space-2);
+  border-radius: var(--radius-full);
+  background-color: var(--color-yellow);
+  color: var(--color-navy);
+}
+
+.jscene__check .icon {
+  inline-size: 1.875rem;
+  block-size: 1.875rem;
+  stroke-width: 3;
+}
+
+/* Phones: the two simulator cards stack, the arrow points down */
+@media (max-width: 575.98px) {
+  .jscene__pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .jscene__arrow {
+    justify-self: center;
+    rotate: 90deg; /* → turned to ↓ */
+  }
+
+  /* In RTL the icon is already mirrored (←), so it turns the other way to point down */
+  .jscene__arrow:dir(rtl) {
+    rotate: -90deg;
+  }
+
+  .jscene__row,
+  .jscene__card {
+    padding-inline: var(--space-4);
+  }
+}

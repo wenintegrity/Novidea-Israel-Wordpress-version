@@ -1,0 +1,209 @@
+<?php
+/**
+ * Process steps on scroll (designer's sketch for /solution, 30/12/2026): a title, a short intro and
+ * numbered steps on the start side; a product window on the end side shows one built-in mockup per
+ * step (scene). Editors write the step names and pick each step's scene; the mockups are fixed markup.
+ *
+ * Without JavaScript every window is shown, one under the other. assets/js/journey.js then shows one
+ * window at a time: on desktop (and without reduced motion) the steps and the window stay pinned under
+ * the header while the visitor scrolls through the section, and each part of the scroll shows the next
+ * step; on smaller screens, or with reduced motion, the step buttons switch the window.
+ *
+ * @var array $attributes
+ * @package novidea-blocks
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+if ( ! function_exists( 'novidea_journey_scenes' ) ) {
+	/** Scene ids the editor can choose, in the order of the sketch. */
+	function novidea_journey_scenes(): array {
+		return array( 'meeting', 'data', 'simulator', 'quotes', 'issued' );
+	}
+
+	/** One mockup's inner markup. All text is illustration, translated through the plugin's text domain. */
+	function novidea_journey_scene( string $scene ): string {
+		$received = '<span class="jscene__badge">' . esc_html__( 'Received', 'novidea-blocks' ) . '</span>';
+		ob_start();
+		switch ( $scene ) {
+			case 'meeting':
+				$days = array(
+					__( 'Sun', 'novidea-blocks' ),
+					__( 'Mon', 'novidea-blocks' ),
+					__( 'Tue', 'novidea-blocks' ),
+					__( 'Wed', 'novidea-blocks' ),
+					__( 'Thu', 'novidea-blocks' ),
+				);
+				?>
+				<div class="jscene__days" aria-hidden="true">
+					<?php foreach ( $days as $i => $day ) : ?>
+						<span<?php echo 2 === $i ? ' class="is-on"' : ''; ?>><?php echo esc_html( $day ); ?></span>
+					<?php endforeach; ?>
+				</div>
+				<div class="jscene__card is-dark">
+					<p class="jscene__big"><?php esc_html_e( 'Advice meeting, Tuesday 10:00', 'novidea-blocks' ); ?></p>
+					<p class="jscene__muted"><?php esc_html_e( 'The lead came in, the meeting is booked and a reminder went to the client', 'novidea-blocks' ); ?></p>
+				</div>
+				<?php
+				break;
+
+			case 'data':
+				$sources = array(
+					__( 'Har HaBituach', 'novidea-blocks' ),
+					__( 'Pension clearing house', 'novidea-blocks' ),
+					__( 'Personal data interfaces', 'novidea-blocks' ),
+				);
+				?>
+				<ul class="jscene__rows list-unstyled">
+					<?php foreach ( $sources as $source ) : ?>
+						<li class="jscene__row"><?php echo esc_html( $source ); ?><?php echo $received; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above. ?></li>
+					<?php endforeach; ?>
+				</ul>
+				<p class="jscene__row is-dark"><?php esc_html_e( 'The client record is ready for the advice meeting', 'novidea-blocks' ); ?></p>
+				<?php
+				break;
+
+			case 'simulator':
+				$fields = array(
+					array( __( 'Selected products', 'novidea-blocks' ), __( 'Products updated', 'novidea-blocks' ) ),
+					array( __( 'Coverages', 'novidea-blocks' ), __( 'Coverages updated', 'novidea-blocks' ) ),
+					array( __( 'Terms', 'novidea-blocks' ), __( 'Terms updated', 'novidea-blocks' ) ),
+				);
+				?>
+				<div class="jscene__pair">
+					<div class="jscene__card">
+						<p class="jscene__title"><?php esc_html_e( 'Simulator results', 'novidea-blocks' ); ?></p>
+						<ul class="jscene__list list-unstyled">
+							<?php foreach ( $fields as $field ) : ?>
+								<li><?php echo esc_html( $field[0] ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+					<span class="jscene__arrow" aria-hidden="true"><?php echo novidea_ui_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					<div class="jscene__card is-dark">
+						<p class="jscene__title"><?php esc_html_e( 'Client record', 'novidea-blocks' ); ?></p>
+						<ul class="jscene__list jscene__list--done list-unstyled">
+							<?php foreach ( $fields as $field ) : ?>
+								<li><?php echo esc_html( $field[1] ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					</div>
+				</div>
+				<?php
+				break;
+
+			case 'quotes':
+				$quotes = array(
+					array( __( 'Insurer A', 'novidea-blocks' ), 'Best Plus', 8359 ),
+					array( __( 'Insurer B', 'novidea-blocks' ), 'Basic', 8912 ),
+					array( __( 'Insurer C', 'novidea-blocks' ), 'Top Price', 9261 ),
+				);
+				?>
+				<ul class="jscene__rows jscene__rows--quotes list-unstyled">
+					<?php foreach ( $quotes as $i => $quote ) : ?>
+						<li class="jscene__row<?php echo 0 === $i ? ' is-best' : ''; ?>">
+							<span><?php echo esc_html( $quote[0] ); ?> · <bdi><?php echo esc_html( $quote[1] ); ?></bdi></span>
+							<?php /* translators: %s: an annual premium, already formatted (8,359). */ ?>
+							<span class="jscene__price"><?php echo esc_html( sprintf( __( '%s ₪', 'novidea-blocks' ), number_format_i18n( $quote[2] ) ) ); ?></span>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+				<?php
+				break;
+
+			case 'issued':
+				?>
+				<div class="jscene__card is-dark jscene__done">
+					<span class="jscene__check"><?php echo novidea_ui_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					<p class="jscene__big"><?php esc_html_e( 'Policy issued', 'novidea-blocks' ); ?></p>
+					<p class="jscene__muted"><?php esc_html_e( 'The documents were saved in the client record and sent to the policyholder', 'novidea-blocks' ); ?></p>
+				</div>
+				<?php
+				break;
+		}
+		return (string) ob_get_clean();
+	}
+}
+
+$anchor     = novidea_anchor( $attributes['anchor'] ?? '' );
+$title      = trim( (string) ( $attributes['title'] ?? '' ) );
+$subtitle   = trim( (string) ( $attributes['subtitle'] ?? '' ) );
+$intro      = trim( (string) ( $attributes['intro'] ?? '' ) );
+$heading_id = $anchor ? "{$anchor}-title" : null;
+$sub_tag    = $title ? 'h3' : 'h2';
+$uid        = wp_unique_id( 'nv-journey-' );
+$scenes     = novidea_journey_scenes();
+$steps      = array();
+foreach ( is_array( $attributes['steps'] ?? null ) ? $attributes['steps'] : array() as $i => $step ) {
+	$label = is_array( $step ) ? trim( (string) ( $step['label'] ?? '' ) ) : '';
+	if ( '' === $label ) {
+		continue;
+	}
+	$scene   = (string) ( $step['scene'] ?? '' );
+	$steps[] = array(
+		'label' => $label,
+		// A step without a valid scene gets the sketch's scene for its position.
+		'scene' => in_array( $scene, $scenes, true ) ? $scene : $scenes[ min( count( $steps ), count( $scenes ) - 1 ) ],
+	);
+}
+if ( ! $steps ) {
+	return;
+}
+
+wp_enqueue_script( 'novidea-journey' );
+
+printf(
+	'<section%s>',
+	novidea_attrs( // phpcs:ignore WordPress.Security.EscapeOutput -- escaped by novidea_attrs().
+		array(
+			'id'              => $anchor ? $anchor : null,
+			'tabindex'        => $anchor ? '-1' : null,
+			'class'           => 'section nv-journey surface-' . novidea_surface( $attributes['surface'] ?? '' ),
+			'aria-labelledby' => $title ? $heading_id : null,
+		)
+	)
+);
+?>
+	<div class="container">
+		<div class="journey" data-nv-journey style="--journey-steps: <?php echo (int) count( $steps ); ?>">
+			<div class="journey__pin">
+				<?php // The title is inside the pinned part, so it stays in view while the steps change. ?>
+				<?php if ( $title ) : ?>
+					<h2<?php echo $heading_id ? ' id="' . esc_attr( $heading_id ) . '"' : ''; ?> class="title-accent nv-journey__title"><?php echo esc_html( $title ); ?></h2>
+				<?php endif; ?>
+				<div class="journey__text">
+					<?php if ( $subtitle ) : ?>
+						<<?php echo $sub_tag; // phpcs:ignore WordPress.Security.EscapeOutput -- h2 or h3. ?> class="h4 journey__subtitle"><?php echo esc_html( $subtitle ); ?></<?php echo $sub_tag; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+					<?php endif; ?>
+					<?php if ( $intro ) : ?>
+						<p class="journey__intro"><?php echo esc_html( $intro ); ?></p>
+					<?php endif; ?>
+					<ol class="journey__steps list-unstyled" aria-label="<?php esc_attr_e( 'Process steps', 'novidea-blocks' ); ?>">
+						<?php foreach ( $steps as $i => $step ) : ?>
+							<li>
+								<button type="button" class="journey__step" data-step="<?php echo (int) $i; ?>" aria-controls="<?php echo esc_attr( "{$uid}-{$i}" ); ?>"<?php echo 0 === $i ? ' aria-current="step"' : ''; ?>>
+									<span class="journey__num" aria-hidden="true"><?php echo esc_html( number_format_i18n( $i + 1 ) ); ?></span>
+									<span><?php echo esc_html( $step['label'] ); ?></span>
+								</button>
+							</li>
+						<?php endforeach; ?>
+					</ol>
+				</div>
+				<div class="journey__stage">
+					<?php foreach ( $steps as $i => $step ) : ?>
+						<div class="journey__window<?php echo 0 === $i ? ' is-active' : ''; ?>" id="<?php echo esc_attr( "{$uid}-{$i}" ); ?>" role="group" aria-label="<?php echo esc_attr( $step['label'] ); ?>" data-window="<?php echo (int) $i; ?>">
+							<div class="journey__bar">
+								<span><?php echo esc_html( $step['label'] ); ?></span>
+								<span class="journey__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+							</div>
+							<div class="journey__scene jscene jscene--<?php echo esc_attr( $step['scene'] ); ?>">
+								<?php echo novidea_journey_scene( $step['scene'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped inside. ?>
+							</div>
+						</div>
+					<?php endforeach; ?>
+				</div>
+			</div>
+			<div class="journey__track" aria-hidden="true"></div>
+		</div>
+	</div>
+</section>
