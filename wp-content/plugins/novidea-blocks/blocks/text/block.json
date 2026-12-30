@@ -5,7 +5,7 @@
 	"title": "Text section",
 	"category": "novidea",
 	"icon": "text",
-	"description": "Title and paragraphs, with an optional picture or video beside them.",
+	"description": "Title and paragraphs, with an optional picture or video beside them, and an optional diagram below.",
 	"keywords": [ "paragraph", "video", "picture" ],
 	"textdomain": "novidea-blocks",
 	"supports": {
@@ -19,6 +19,9 @@
 		"paragraphs": { "type": "array", "default": [] },
 		"picture": { "type": "object", "default": {} },
 		"video": { "type": "object", "default": {} },
+		"diagramTop": { "type": "array", "default": [] },
+		"diagramCenter": { "type": "string", "default": "" },
+		"diagramBottom": { "type": "array", "default": [] },
 		"surface": { "type": "string", "enum": [ "light", "subtle", "tint", "navy", "fade" ], "default": "light" }
 	},
 	"render": "file:./render.php",

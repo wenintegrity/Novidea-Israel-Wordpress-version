@@ -1,7 +1,8 @@
 <?php
 /**
  * Text section: optional title, paragraphs, and an optional picture or video beside them (a picture
- * takes precedence if both are set). A video gets 7 of 12 columns (text 5) so the player is large
+ * takes precedence if both are set), and an optional diagram below them (top boxes, a middle bar,
+ * bottom boxes, joined by lines). A video gets 7 of 12 columns (text 5) so the player is large
  * enough to watch; a picture gets 5.
  *
  * @var array $attributes
@@ -18,6 +19,13 @@ $video      = is_array( $attributes['video'] ?? null ) ? $attributes['video'] : 
 $has_pic    = novidea_has_picture( $picture );
 $has_video  = ! $has_pic && ( ! empty( $video['id'] ) || ! empty( $video['url'] ) || ! empty( $video['title'] ) );
 $text_cols  = $has_video ? 'col-lg-5' : ( $has_pic ? 'col-lg-6' : 'col-lg-9' );
+// Optional diagram under the text: top boxes, a middle bar, bottom boxes (up to 6 per row).
+$diagram = array(
+	'top'    => array_slice( novidea_strings( $attributes['diagramTop'] ?? array() ), 0, 6 ),
+	'center' => trim( (string) ( $attributes['diagramCenter'] ?? '' ) ),
+	'bottom' => array_slice( novidea_strings( $attributes['diagramBottom'] ?? array() ), 0, 6 ),
+);
+$diagram = ( $diagram['top'] || $diagram['center'] || $diagram['bottom'] ) ? $diagram : null;
 
 printf(
 	'<section%s>',
@@ -59,5 +67,25 @@ printf(
 				</div>
 			<?php endif; ?>
 		</div>
+		<?php if ( $diagram ) : ?>
+			<div class="nv-diagram" data-animate="fade-up" data-animate-delay="0.1">
+				<?php foreach ( array( 'top', 'center', 'bottom' ) as $part ) : ?>
+					<?php if ( 'center' === $part ) : ?>
+						<?php if ( $diagram['center'] ) : ?>
+							<p class="nv-diagram__core"><?php echo esc_html( $diagram['center'] ); ?></p>
+						<?php endif; ?>
+						<?php continue; ?>
+					<?php endif; ?>
+					<?php if ( $diagram[ $part ] ) : ?>
+						<?php // The lines join each box to the middle bar; one row of lines per row of boxes. ?>
+						<ul class="nv-diagram__row nv-diagram__row--<?php echo esc_attr( $part ); ?> list-unstyled" style="--diagram-cols: <?php echo (int) count( $diagram[ $part ] ); ?>">
+							<?php foreach ( $diagram[ $part ] as $box ) : ?>
+								<li><?php echo esc_html( $box ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+				<?php endforeach; ?>
+			</div>
+		<?php endif; ?>
 	</div>
 </section>

@@ -11,6 +11,11 @@
  * side) and "gradient-diagonal" (top-start corner to bottom-end corner), and "outline-plain" (the gradient
  * border without numbers: icons stay). All of them use the lilac and gold palette (design-system.md §10.8).
  *
+ * "bento" (designer's sketch for /solution, 30/12/2026): white cards of different widths in a 12-column grid
+ * (7 + 5, then 4 + 4 + 4, then one full row, repeating every six cards), each with an optional small
+ * visual at its foot (`visual`: switches, bars, chips, signature or progress; labels in `visualItems`)
+ * in place of the icon. The visuals are decorative: their labels repeat what the card text says.
+ *
  * Optional category filter: the block's `filters` ({id, label}) become toggle buttons above the cards,
  * and each card lists its category ids in `categories`. The buttons are hidden until the view script
  * (assets/js/features-filter.js) runs, so without JavaScript every card is shown. Categories without
@@ -22,6 +27,44 @@
 
 defined( 'ABSPATH' ) || exit;
 
+if ( ! function_exists( 'novidea_feature_visual' ) ) {
+	/** A bento card's small visual. Decorative (aria-hidden): the card text already says what it shows. */
+	function novidea_feature_visual( string $type, array $labels ): string {
+		$labels = array_slice( $labels, 0, 'switches' === $type || 'chips' === $type ? 6 : 4 );
+		if ( ! $labels ) {
+			return '';
+		}
+		$out = '';
+		switch ( $type ) {
+			case 'switches':
+				foreach ( $labels as $label ) {
+					$out .= '<li>' . esc_html( $label ) . '<span class="fv-switch"></span></li>';
+				}
+				return '<ul class="fv fv--switches list-unstyled" aria-hidden="true">' . $out . '</ul>';
+			case 'chips':
+				foreach ( $labels as $label ) {
+					$out .= '<li>' . esc_html( $label ) . '</li>';
+				}
+				return '<ul class="fv fv--chips list-unstyled" aria-hidden="true">' . $out . '</ul>';
+			case 'bars':
+				$heights = array( 100, 62, 81, 41 );
+				foreach ( $labels as $i => $label ) {
+					$out .= '<li><span class="fv-bar" style="--fv-h: ' . (int) $heights[ $i ] . '%"></span>' . esc_html( $label ) . '</li>';
+				}
+				return '<ul class="fv fv--bars list-unstyled" aria-hidden="true">' . $out . '</ul>';
+			case 'progress':
+				$widths = array( 82, 56, 68, 44 );
+				foreach ( $labels as $i => $label ) {
+					$out .= '<li>' . esc_html( $label ) . '<span class="fv-track"><span style="--fv-w: ' . (int) $widths[ $i ] . '%"></span></span></li>';
+				}
+				return '<ul class="fv fv--progress list-unstyled" aria-hidden="true">' . $out . '</ul>';
+			case 'signature':
+				return '<div class="fv fv--signature" aria-hidden="true"><svg viewBox="0 0 220 54" width="180" height="44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" focusable="false"><path d="M8 38c18-34 34-36 30-14s-16 24-8 8 26-22 26-8 10 12 18 0 18-10 18 2 14 8 24-2 24-10 34 0 30 8 60-6"/></svg><span>' . esc_html( $labels[0] ) . '</span></div>';
+		}
+		return '';
+	}
+}
+
 $anchor     = novidea_anchor( $attributes['anchor'] ?? '' );
 $title      = trim( (string) ( $attributes['title'] ?? '' ) );
 $intro      = trim( (string) ( $attributes['intro'] ?? '' ) );
@@ -29,7 +72,7 @@ $picture    = $attributes['picture'] ?? array();
 $has_pic    = novidea_has_picture( $picture );
 $surface    = novidea_surface( $attributes['surface'] ?? '' );
 $three      = 2 !== (int) ( $attributes['columns'] ?? 3 );
-$card_style = in_array( $attributes['cardStyle'] ?? '', array( 'outline', 'outline-plain', 'gradient', 'gradient-across', 'gradient-diagonal' ), true ) ? $attributes['cardStyle'] : 'plain';
+$card_style = in_array( $attributes['cardStyle'] ?? '', array( 'outline', 'outline-plain', 'gradient', 'gradient-across', 'gradient-diagonal', 'bento' ), true ) ? $attributes['cardStyle'] : 'plain';
 $number     = 0;
 $heading_id = $anchor ? "{$anchor}-title" : null;
 $item_tag   = $title ? 'h3' : 'h2';
@@ -115,7 +158,10 @@ printf(
 		<?php endif; ?>
 		<?php // A CSS grid (style.css), not Bootstrap's row/col: each li is exactly one card box, so the filter's view transition moves the card itself. ?>
 		<ul class="features list-unstyled mb-0<?php echo $three ? ' features--3' : ''; ?> features--<?php echo esc_attr( $card_style ); ?><?php echo 0 === strpos( $card_style, 'gradient-' ) ? ' features--gradient' : ''; ?><?php echo 'outline-plain' === $card_style ? ' features--outline' : ''; ?>" data-animate-children="<?php echo 'outline' === $card_style ? 'soft' : 'fade-up'; ?>">
-			<?php foreach ( $items as $key => $item ) : ?>
+			<?php
+			foreach ( $items as $key => $item ) :
+				$visual = '';
+				?>
 				<li<?php echo $filters ? ' data-categories="' . esc_attr( implode( ' ', $item_cats[ $key ] ) ) . '"' : ''; ?>>
 					<div class="feature-card">
 						<?php
@@ -123,6 +169,11 @@ printf(
 						if ( 'outline' === $card_style ) {
 							// Decorative: the list order is already there for assistive technology.
 							printf( '<span class="feature-card__number" aria-hidden="true">%s</span>', esc_html( sprintf( '%02d', $number ) ) );
+						} elseif ( 'bento' === $card_style ) {
+							$visual = novidea_feature_visual( (string) ( $item['visual'] ?? '' ), novidea_strings( $item['visualItems'] ?? array() ) );
+							if ( ! $visual && ! empty( $item['icon'] ) ) {
+								echo novidea_brand_icon( (string) $item['icon'], $icon_var, 'feature-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput
+							}
 						} elseif ( ! empty( $item['icon'] ) ) {
 							echo novidea_brand_icon( (string) $item['icon'], $icon_var, 'feature-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput
 						}
@@ -139,6 +190,11 @@ printf(
 						<?php if ( ! empty( $item['soonNote'] ) ) : ?>
 							<p class="feature__soon mb-0"><?php echo $soon_badge; // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php echo esc_html( $item['soonNote'] ); ?></p>
 						<?php endif; ?>
+						<?php
+						if ( 'bento' === $card_style && $visual ) {
+							echo $visual; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in novidea_feature_visual().
+						}
+						?>
 					</div>
 				</li>
 			<?php endforeach; ?>
