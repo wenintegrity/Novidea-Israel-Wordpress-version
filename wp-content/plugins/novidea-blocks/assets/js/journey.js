@@ -12,10 +12,9 @@
  * - Pinned (desktop, motion allowed, the pin fits the screen): the step follows the scroll position
  *   through the section; a step button scrolls to its part of the section.
  * - Otherwise: the step buttons switch the window.
- * Each step's scene is a set of CSS animations (is-playing). Pinned, they follow the scroll: they are
- * paused and their time is set from the position inside the step's part of the section, so
- * scrolling back plays them backwards (owner, 30/12/2026). Otherwise they play once the section has
- * been in view.
+ * Each step's scene is a set of CSS animations (is-playing). They play on their own, in time, each time
+ * their step becomes current, not tied to the scroll position (owner, 30/12/2026); the first one waits
+ * until the section has been in view.
  * Modern Web Guidance: scrollspy (aria-current mirrors the visual state, not colour alone) and
  * scrollytelling (no motion under prefers-reduced-motion).
  */
@@ -45,45 +44,6 @@
 			let pinned = false;
 			let ticking = false;
 			let seen = false; // the scene animations start only once the section has been in view
-			let scrub = []; // the current scene's paused animations (pinned mode)
-			let scrubEnd = 0; // when the last of them ends, in ms
-
-			/** Pause the scene's one-off animations so the scroll can drive them (looping ones keep running). */
-			function capture( win ) {
-				scrub = [];
-				scrubEnd = 0;
-				if ( typeof window.CSSAnimation === 'undefined' ) {
-					return;
-				}
-				win.getAnimations( { subtree: true } ).forEach( function ( anim ) {
-					if ( ! ( anim instanceof window.CSSAnimation ) ) {
-						return;
-					}
-					const end = anim.effect.getComputedTiming().endTime;
-					if ( ! isFinite( end ) ) {
-						return;
-					}
-					anim.pause();
-					scrub.push( anim );
-					scrubEnd = Math.max( scrubEnd, end );
-				} );
-			}
-
-			/** Set the scene's time from the position inside its step (0 to 1); it is complete at 75%. */
-			function seek( local ) {
-				const time = Math.min( Math.max( local / 0.75, 0 ), 1 ) * scrubEnd;
-				scrub.forEach( function ( anim ) {
-					anim.currentTime = time;
-				} );
-			}
-
-			/** Leaving pinned mode: let the paused animations finish on their own. */
-			function release() {
-				scrub.forEach( function ( anim ) {
-					anim.play();
-				} );
-				scrub = [];
-			}
 
 			function show( index ) {
 				if ( index === current ) {
@@ -101,12 +61,9 @@
 					win.classList.toggle( 'is-active', i === index );
 					win.classList.toggle(
 						'is-playing',
-						( pinned || seen ) && i === index
+						seen && i === index
 					);
 				} );
-				if ( pinned ) {
-					capture( windows[ index ] );
-				}
 			}
 
 			// First time the section is well in view: play the current step's scene.
@@ -145,7 +102,6 @@
 					Math.min( Math.max( progress, 0 ), 0.9999 ) * count;
 				const index = Math.floor( position );
 				show( index );
-				seek( position - index );
 			}
 
 			function onScroll() {
@@ -203,11 +159,9 @@
 						: ''
 				);
 				if ( pinned ) {
-					current = -1; // show the step again, so its animations are captured for the scroll
 					observer.observe( root );
 					update();
 				} else {
-					release();
 					observer.unobserve( root );
 					window.removeEventListener( 'scroll', onScroll );
 				}
@@ -219,12 +173,12 @@
 						show( i );
 						return;
 					}
-					// Scroll to where this step's scene is complete (80% of its part); the scroll handler shows it.
+					// Scroll to the middle of this step's part of the section; the scroll handler shows it.
 					const top =
 						window.scrollY +
 						root.getBoundingClientRect().top -
 						stickTop() +
-						( range() * ( i + 0.8 ) ) / count;
+						( range() * ( i + 0.5 ) ) / count;
 					window.scrollTo( { top, behavior: 'smooth' } );
 				} );
 			} );
