@@ -293,6 +293,33 @@
   color: var(--color-grey-700);
 }
 
+/* ---------- One card for every style (owner, 30/12/2026): the /solution card ----------
+   White, 36 px corners, a grey hairline (none on the light lilac section), the designer's padding and
+   title size. Every card style (bento, outline, gradient…) on light sections; the indigo section keeps
+   its own dark cards. */
+.nv-features:not(.surface-navy) .feature-card {
+  padding: var(--card-pad);
+  border: var(--border-thin) solid var(--card-edge);
+  border-radius: var(--radius-card-lg);
+  background-color: var(--color-white);
+}
+
+.nv-features.surface-lilac .feature-card {
+  border-color: transparent;
+}
+
+.nv-features:not(.surface-navy) .feature__title {
+  margin-block: 0 var(--space-3);
+  font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+  line-height: 1.25;
+}
+
+/* "Coming soon" in the corner follows the larger padding */
+.nv-features:not(.surface-navy) .feature-card > :is(.feature-icon, .feature-card__number) + .badge-soon {
+  inset-block-start: calc(var(--card-pad) + (64px - 1.8em) / 2);
+  inset-inline-end: var(--card-pad);
+}
+
 /* ---------- Bento (designer's sketch for /solution, 30/12/2026; restored to it, owner 30/12/2026) ----------
    Cards of different widths: 1 column on phones, 2 from md (every sixth card full width), and a
    12-column grid from lg: 7 + 5, 4 + 4 + 4, 12, repeating. A white card with large corners: the title
@@ -305,20 +332,6 @@
 .features--bento .feature-card {
   display: flex;
   flex-direction: column;
-  padding: clamp(1.75rem, 3vw, 2.5rem);
-  border-radius: 2.25rem;
-  background-color: var(--color-white);
-}
-
-/* On a white section the white card needs an edge; on the designer's light lilac it needs none */
-.nv-features:not(.surface-lilac) .features--bento .feature-card {
-  border: 1px solid var(--color-grey-100);
-}
-
-.features--bento .feature__title {
-  margin-block: 0 var(--space-3);
-  font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
-  line-height: 1.25;
 }
 
 /* The title and text stay together at the top; the visual sits at the bottom, at least 32 px below */
@@ -898,7 +911,7 @@
 
 /* Salesforce card (owner, 30/12/2026): the landscape fills the whole card, still; the title and text
    sit on it in a white layer at the bottom, at the same size as the other cards, without chips */
-.features--bento .feature-card--scene {
+.nv-features .features--bento .feature-card--scene {
   position: relative;
   isolation: isolate;
   display: flex;
