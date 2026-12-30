@@ -354,6 +354,19 @@
   padding: 0;
 }
 
+/* Five or six connected cards: two columns of three from tablets, the thin line only between rows */
+@media (min-width: 768px) {
+  .feature-card__media .fv--status:has(li:nth-child(5)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    max-inline-size: 44rem;
+  }
+
+  .fv--status:has(li:nth-child(5)) li:nth-child(-n + 2)::before {
+    display: none;
+  }
+}
+
 .feature-card__media .fv--switches,
 .feature-card__media .fv--chips {
   max-inline-size: 34rem;

@@ -32,7 +32,7 @@ const messages = {
 	'Labels in two columns': 'תוויות בשתי עמודות',
 	'Signature (one label)': 'חתימה (תווית אחת)',
 	'Progress bars (up to 4)': 'פסי התקדמות (עד 4)',
-	'Connected cards (up to 4)': 'כרטיסי חיבור (עד 4)',
+	'Connected cards (up to 6)': 'כרטיסי חיבור (עד 6)',
 	'Labels of the visual': 'תוויות האיור',
 	'Add label': 'הוספת תווית',
 	'(empty)': '(ריק)',

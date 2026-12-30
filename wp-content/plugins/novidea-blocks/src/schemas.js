@@ -346,7 +346,7 @@ export const SCHEMAS = {
 							{ value: 'chips', label: __( 'Labels in two columns', 'novidea-blocks' ) },
 							{ value: 'signature', label: __( 'Signature (one label)', 'novidea-blocks' ) },
 							{ value: 'progress', label: __( 'Progress bars (up to 4)', 'novidea-blocks' ) },
-							{ value: 'status', label: __( 'Connected cards (up to 4)', 'novidea-blocks' ) },
+							{ value: 'status', label: __( 'Connected cards (up to 6)', 'novidea-blocks' ) },
 						],
 					},
 					{

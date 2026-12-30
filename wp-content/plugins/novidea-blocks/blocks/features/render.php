@@ -31,7 +31,7 @@ defined( 'ABSPATH' ) || exit;
 if ( ! function_exists( 'novidea_feature_visual' ) ) {
 	/** A bento card's small visual. Decorative (aria-hidden): the card text already says what it shows. */
 	function novidea_feature_visual( string $type, array $labels ): string {
-		$labels = array_slice( $labels, 0, 'switches' === $type || 'chips' === $type ? 6 : 4 );
+		$labels = array_slice( $labels, 0, in_array( $type, array( 'switches', 'chips', 'status' ), true ) ? 6 : 4 );
 		if ( ! $labels ) {
 			return '';
 		}
