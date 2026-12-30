@@ -169,39 +169,22 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 				break;
 
 			case 'issued':
-				// In order: the policy is issued on a tablet, signed, then sent to the policyholder by email.
 				$tasks = array(
-					__( 'Issuing the policy', 'novidea-blocks' ),
 					__( 'Digital signature', 'novidea-blocks' ),
+					__( 'Issuing the policy', 'novidea-blocks' ),
 					__( 'Sent to the policyholder', 'novidea-blocks' ),
 				);
 				?>
-				<div class="jscene__issue">
-					<ul class="jscene__tasks list-unstyled">
-						<?php foreach ( $tasks as $i => $task ) : ?>
-							<li style="--i: <?php echo (int) $i; ?>"><span class="jscene__box"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php echo esc_html( $task ); ?></li>
-						<?php endforeach; ?>
-					</ul>
-					<div class="jscene__send" aria-hidden="true">
-						<div class="jscene__tablet">
-							<div class="jscene__doc">
-								<p class="jscene__doc-title"><?php esc_html_e( 'Insurance policy', 'novidea-blocks' ); ?></p>
-								<?php foreach ( array( 90, 70, 82, 55 ) as $i => $width ) : ?>
-									<span class="jscene__doc-line" style="--i: <?php echo (int) $i; ?>; --w: <?php echo (int) $width; ?>%"></span>
-								<?php endforeach; ?>
-								<div class="jscene__sign">
-									<svg viewBox="0 0 120 36" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path pathLength="1" d="M6 26c8-18 16-20 14-8s-8 13-4 4 13-12 14-4 5 7 10 0 9-6 10 2 8 5 14-2 14-6 20 0 18 5 32-4"/></svg>
-								</div>
-							</div>
-						</div>
-						<span class="jscene__fly"></span>
-						<div class="jscene__mail">
-							<span class="jscene__mail-icon">
-								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
-								<span class="jscene__mail-ok"><?php echo novidea_ui_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-							</span>
-							<span class="jscene__mail-label"><?php esc_html_e( 'Email to the policyholder', 'novidea-blocks' ); ?></span>
-						</div>
+				<ul class="jscene__tasks list-unstyled">
+					<?php foreach ( $tasks as $i => $task ) : ?>
+						<li style="--i: <?php echo (int) $i; ?>"><span class="jscene__box"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php echo esc_html( $task ); ?></li>
+					<?php endforeach; ?>
+				</ul>
+				<div class="jscene__card is-dark jscene__done">
+					<span class="jscene__check"><?php echo novidea_ui_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					<div>
+						<p class="jscene__big"><?php esc_html_e( 'Policy issued', 'novidea-blocks' ); ?></p>
+						<p class="jscene__muted"><?php esc_html_e( 'The documents were saved in the client record and sent to the policyholder', 'novidea-blocks' ); ?></p>
 					</div>
 				</div>
 				<?php
