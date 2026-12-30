@@ -48,8 +48,12 @@ printf(
 				$logo = is_array( $customer['logo'] ?? null ) ? $customer['logo'] : array();
 				if ( novidea_has_picture( $logo ) ) :
 					$logo['alt'] = $customer['name'];
+					// Very wide, flat logos (4:1 or wider, e.g. WTW Willis, Howden) look small at the card width:
+					// they get the card's full width (owner, 30/12/2026).
+					$meta = ! empty( $logo['id'] ) ? wp_get_attachment_metadata( (int) $logo['id'] ) : array();
+					$wide = ! empty( $meta['width'] ) && ! empty( $meta['height'] ) && $meta['width'] / $meta['height'] >= 4;
 					?>
-					<li class="name name--logo">
+					<li class="name name--logo<?php echo $wide ? ' name--wide' : ''; ?>">
 						<?php
 						echo novidea_picture( // phpcs:ignore WordPress.Security.EscapeOutput
 							$logo,

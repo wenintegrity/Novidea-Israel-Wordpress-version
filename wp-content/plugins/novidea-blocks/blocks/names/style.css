@@ -31,6 +31,11 @@
   opacity: 0.75;
 }
 
+/* Very wide, flat logos use the card's full width, so they look as big as the others */
+.nv-names .name--wide {
+  padding-inline: 0;
+}
+
 .nv-names .name--more {
   font-weight: 500;
   color: var(--text-secondary);
