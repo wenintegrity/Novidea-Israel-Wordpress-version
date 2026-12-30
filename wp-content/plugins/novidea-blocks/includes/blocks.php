@@ -134,7 +134,7 @@ add_action(
 add_filter(
 	'style_loader_src',
 	static function ( $src, $handle ) {
-		if ( is_string( $src ) && preg_match( '/^novidea-([a-z0-9-]+)-style$/', (string) $handle, $match ) && false !== strpos( $src, '/novidea-blocks/blocks/' . $match[1] . '/' ) ) {
+		if ( is_string( $src ) && preg_match( '/^novidea-([a-z0-9-]+?)-style(?:-[0-9]+)?$/', (string) $handle, $match ) && false !== strpos( $src, '/novidea-blocks/blocks/' . $match[1] . '/' ) ) {
 			$src = add_query_arg( 'ver', novidea_blocks_version( 'blocks/' . $match[1] . '/style.css' ), $src );
 		}
 		return $src;
