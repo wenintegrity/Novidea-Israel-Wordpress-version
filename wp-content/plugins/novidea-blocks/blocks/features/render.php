@@ -11,10 +11,11 @@
  * side) and "gradient-diagonal" (top-start corner to bottom-end corner), and "outline-plain" (the gradient
  * border without numbers: icons stay). All of them use the lilac and gold palette (design-system.md §10.8).
  *
- * "bento" (designer's sketch for /solution, 30/12/2026): white cards of different widths in a 12-column grid
+ * "bento" (designer's sketch for /solution, 30/12/2026): framed white cards of different widths in a 12-column grid
  * (7 + 5, then 4 + 4 + 4, then one full row, repeating every six cards), each with an optional small
  * visual at its foot (`visual`: switches, bars, chips, signature or progress; labels in `visualItems`)
- * in place of the icon. The visuals are decorative: their labels repeat what the card text says.
+ * in place of the icon, shown in a grey framed panel at the top of the card (owner, 30/12/2026, after a
+ * reference site). The visuals are decorative: their labels repeat what the card text says.
  *
  * Optional category filter: the block's `filters` ({id, label}) become toggle buttons above the cards,
  * and each card lists its category ids in `categories`. The buttons are hidden until the view script
@@ -172,7 +173,7 @@ printf(
 						} elseif ( 'bento' === $card_style ) {
 							$visual = novidea_feature_visual( (string) ( $item['visual'] ?? '' ), novidea_strings( $item['visualItems'] ?? array() ) );
 							if ( ! $visual && ! empty( $item['icon'] ) ) {
-								echo novidea_brand_icon( (string) $item['icon'], $icon_var, 'feature-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput
+								$visual = novidea_brand_icon( (string) $item['icon'], $icon_var, 'feature-icon' ); // The icon fills the panel instead.
 							}
 						} elseif ( ! empty( $item['icon'] ) ) {
 							echo novidea_brand_icon( (string) $item['icon'], $icon_var, 'feature-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput
@@ -192,7 +193,8 @@ printf(
 						<?php endif; ?>
 						<?php
 						if ( 'bento' === $card_style && $visual ) {
-							echo $visual; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in novidea_feature_visual().
+							// Last in the markup (the text comes first for screen readers), shown on top by CSS (order).
+							echo '<div class="feature-card__media">' . $visual . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in novidea_feature_visual() / novidea_brand_icon().
 						}
 						?>
 					</div>
