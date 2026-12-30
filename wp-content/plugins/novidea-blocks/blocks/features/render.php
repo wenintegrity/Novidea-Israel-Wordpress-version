@@ -149,7 +149,7 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 				foreach ( array( array( 18, 214, 46 ), array( 40, 210, 34 ), array( 62, 216, 40 ), array( 338, 216, 42 ), array( 362, 210, 50 ), array( 388, 214, 36 ) ) as $t ) {
 					$trees .= $pine( $t[0], $t[1], $t[2] );
 				}
-				// The chips: in the bento Salesforce card they move into the text layer (render below), so not here.
+				// The chips: none in the bento Salesforce card, where the picture fills the card (owner, 30/12/2026).
 				$chips = '';
 				if ( ! $in_scene ) {
 					foreach ( $labels as $label ) {
@@ -298,15 +298,7 @@ printf(
 						<?php endif; ?>
 						<?php
 						if ( $scene ) {
-							// The chips sit in the text layer at the bottom of the card (owner, 30/12/2026).
-							$tags = array_slice( novidea_strings( $item['visualItems'] ?? array() ), 0, 4 );
-							if ( $tags ) {
-								echo '<ul class="fv-tags list-unstyled" aria-hidden="true">';
-								foreach ( $tags as $tag ) {
-									echo '<li>' . esc_html( $tag ) . '</li>';
-								}
-								echo '</ul>';
-							}
+							// No chips in the full-card scene (owner, 30/12/2026): the title and text only.
 							echo '</div>';
 						}
 						if ( 'bento' === $card_style && $visual ) {
