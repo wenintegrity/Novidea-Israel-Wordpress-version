@@ -29,8 +29,11 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! function_exists( 'novidea_feature_visual' ) ) {
-	/** A bento card's small visual. Decorative (aria-hidden): the card text already says what it shows. */
-	function novidea_feature_visual( string $type, array $labels ): string {
+	/**
+	 * A bento card's small visual. Decorative (aria-hidden): the card text already says what it shows.
+	 * $in_scene: the visual fills the whole card (the Salesforce landscape), its chips go in the text layer.
+	 */
+	function novidea_feature_visual( string $type, array $labels, bool $in_scene = false ): string {
 		$labels = array_slice( $labels, 0, in_array( $type, array( 'switches', 'chips', 'status' ), true ) ? 6 : 4 );
 		// Visuals that move on hover (touch: once in view, assets/js/inview.js). Built in their final state.
 		$play = in_array( $type, array( 'switches', 'dashboard', 'signature', 'status' ), true ); // The landscape stays still (owner, 30/12/2026).
@@ -91,20 +94,36 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 			case 'signature':
 				return '<div class="fv fv--signature"' . $attr . '><div class="fv-sheet"><svg viewBox="0 0 220 54" width="180" height="44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" focusable="false"><path pathLength="1" d="M8 38c18-34 34-36 30-14s-16 24-8 8 26-22 26-8 10 12 18 0 18-10 18 2 14 8 24-2 24-10 34 0 30 8 60-6"/></svg><span class="fv-done">' . novidea_ui_icon( 'check' ) . esc_html( $labels[0] ) . '</span></div></div>';
 			case 'dashboard':
-				// An illustrative mini dashboard (owner, 30/12/2026, after a product "insights" screen): two
-				// figures, then a line chart whose lines draw in. Fixed demo values, no real data. A chart:
-				// it never mirrors.
-				$kpis  = array( array( 128, 12, 'up' ), array( 86, 5, 'down' ) );
-				$tiles = '';
-				// No labels on the dashboard (owner, 30/12/2026): figures and coloured lines only.
-				for ( $i = 0, $max = min( 2, count( $labels ) ); $i < $max; $i++ ) {
-					$tiles .= sprintf(
-						'<div class="fv-kpi"><span class="fv-kpi-num">%1$s</span><span class="fv-change is-%2$s"><bdi>%3$s %4$s%%</bdi></span></div>',
-						esc_html( number_format_i18n( $kpis[ $i ][0] ) ),
-						esc_attr( $kpis[ $i ][2] ),
-						'up' === $kpis[ $i ][2] ? '↑' : '↓',
-						esc_html( number_format_i18n( $kpis[ $i ][1] ) )
+				// An illustrative mini dashboard (owner, 30/12/2026, after a product "insights" screen): date
+				// and filter chips, a strip of four figures with their change from the last period (no metric
+				// titles), then a line chart with date and number axes whose lines draw in. Fixed demo values,
+				// no real data. A chart: it never mirrors.
+				$filters = '<div class="fv-filters"><span class="fv-filter">' . novidea_ui_icon( 'calendar' ) . esc_html__( 'Month to date', 'novidea-blocks' ) . '</span><span class="fv-filter">' . novidea_ui_icon( 'filter' ) . esc_html__( 'Filter', 'novidea-blocks' ) . '</span></div>';
+				$stats   = '';
+				foreach ( array( array( 4.4, 1, 0 ), array( 128, 0, 12 ), array( 10, 0, -33 ), array( 89.7, 1, -5 ) ) as $kpi ) {
+					$trend  = $kpi[2] > 0 ? 'up' : ( $kpi[2] < 0 ? 'down' : 'flat' );
+					$arrow  = array(
+						'up'   => '↑ ',
+						'down' => '↓ ',
+						'flat' => '',
 					);
+					$stats .= sprintf(
+						'<div class="fv-stat"><span class="fv-stat-num">%1$s</span><span class="fv-change is-%2$s"><bdi>%3$s%4$s%%</bdi></span><span class="fv-stat-note">%5$s</span></div>',
+						esc_html( number_format_i18n( $kpi[0], $kpi[1] ) ),
+						esc_attr( $trend ),
+						esc_html( $arrow[ $trend ] ),
+						esc_html( number_format_i18n( abs( $kpi[2] ) ) ),
+						esc_html__( 'from last period', 'novidea-blocks' )
+					);
+				}
+				// Axes: numbers on the gridlines (y = 30, 60, 90 of 120) and four dates of one month along the bottom.
+				$y_axis = '';
+				foreach ( array( 10, 7.5, 5 ) as $n => $value ) {
+					$y_axis .= '<span style="--y: ' . ( 25 * ( $n + 1 ) ) . '%">' . esc_html( number_format_i18n( $value, floor( $value ) === (float) $value ? 0 : 1 ) ) . '</span>';
+				}
+				$x_axis = '';
+				foreach ( array( 5, 11, 20, 28 ) as $day ) {
+					$x_axis .= '<span style="--x: ' . round( ( $day - 1 ) / 29 * 100, 1 ) . '%">' . esc_html( wp_date( 'j M', gmmktime( 12, 0, 0, 11, $day, 2026 ), new DateTimeZone( 'UTC' ) ) ) . '</span>';
 				}
 				$paths = array(
 					'M0 72C40 62 62 38 100 32S162 70 204 62 272 34 320 40',
@@ -118,7 +137,7 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 				}
 				$area = '<path class="fv-area" style="--n: ' . count( $labels ) . '" d="' . esc_attr( $paths[0] ) . 'L320 120L0 120Z"/>';
 				$grid = '<path class="fv-grid" d="M0 30H320M0 60H320M0 90H320"/>';
-				return '<div class="fv fv--dashboard"' . $attr . '><div class="fv-kpis">' . $tiles . '</div><div class="fv-chart"><svg class="fv-lines" viewBox="0 0 320 120" focusable="false">' . $grid . $area . '<g class="fv-series">' . $lines . '</g>' . '</svg></div></div>';
+				return '<div class="fv fv--dashboard"' . $attr . '>' . $filters . '<div class="fv-stats">' . $stats . '</div><div class="fv-chart"><div class="fv-y">' . $y_axis . '</div><svg class="fv-lines" viewBox="0 0 320 120" focusable="false">' . $grid . $area . '<g class="fv-series">' . $lines . '</g></svg><div class="fv-x">' . $x_axis . '</div></div></div>';
 			case 'landscape':
 				// A flat illustrated landscape (owner, 30/12/2026): bright blue sky, mountains, hills, a lake and
 				// pines, drawn here (no logo, no cloud). The layers drift apart on hover. Labels float as chips.
@@ -130,15 +149,19 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 				foreach ( array( array( 18, 214, 46 ), array( 40, 210, 34 ), array( 62, 216, 40 ), array( 338, 216, 42 ), array( 362, 210, 50 ), array( 388, 214, 36 ) ) as $t ) {
 					$trees .= $pine( $t[0], $t[1], $t[2] );
 				}
+				// The chips: in the bento Salesforce card they move into the text layer (render below), so not here.
 				$chips = '';
-				foreach ( $labels as $label ) {
-					$chips .= '<li>' . esc_html( $label ) . '</li>';
+				if ( ! $in_scene ) {
+					foreach ( $labels as $label ) {
+						$chips .= '<li>' . esc_html( $label ) . '</li>';
+					}
+					$chips = '<ul class="fv-tags list-unstyled">' . $chips . '</ul>';
 				}
 				return '<div class="fv fv--landscape"' . $attr . '><svg class="fv-scene" viewBox="-20 0 440 220" preserveAspectRatio="xMidYMax slice" focusable="false">'
 					. '<path class="fv-l fv-l--far" d="M-20 132L40 92 78 114 122 66 162 104 204 56 248 98 292 70 336 106 372 82 440 104V220H-20Z"/>'
 					. '<g class="fv-l fv-l--mid"><path class="fv-rock" d="M-20 152L56 104 92 130 150 78 206 136 252 94 302 140 352 100 440 138V220H-20Z"/><path class="fv-snow" d="M150 78L138 93 146 90 151 96 157 89 164 94ZM252 94L243 106 249 103 253 108 259 104ZM56 104L47 113 53 111 58 116 63 112Z"/></g>'
 					. '<g class="fv-l fv-l--near"><path class="fv-hill" d="M-20 168C60 142 120 152 180 162S300 140 440 156V220H-20Z"/><path class="fv-lake" d="M70 180C150 170 262 171 342 180 262 189 150 190 70 180Z"/><path class="fv-hill-dark" d="M-20 196C80 178 160 188 220 198S330 182 440 190V220H-20Z"/><g class="fv-pines">' . $trees . '</g></g>'
-					. '</svg><ul class="fv-tags list-unstyled">' . $chips . '</ul></div>';
+					. '</svg>' . $chips . '</div>';
 		}
 		return '';
 	}
@@ -250,7 +273,7 @@ printf(
 							// Decorative: the list order is already there for assistive technology.
 							printf( '<span class="feature-card__number" aria-hidden="true">%s</span>', esc_html( sprintf( '%02d', $number ) ) );
 						} elseif ( 'bento' === $card_style ) {
-							$visual = novidea_feature_visual( (string) ( $item['visual'] ?? '' ), novidea_strings( $item['visualItems'] ?? array() ) );
+							$visual = novidea_feature_visual( (string) ( $item['visual'] ?? '' ), novidea_strings( $item['visualItems'] ?? array() ), $scene );
 							if ( ! $visual && ! empty( $item['icon'] ) ) {
 								$visual = novidea_brand_icon( (string) $item['icon'], $icon_var, 'feature-icon' ); // The icon fills the panel instead.
 							}
@@ -275,6 +298,15 @@ printf(
 						<?php endif; ?>
 						<?php
 						if ( $scene ) {
+							// The chips sit in the text layer at the bottom of the card (owner, 30/12/2026).
+							$tags = array_slice( novidea_strings( $item['visualItems'] ?? array() ), 0, 4 );
+							if ( $tags ) {
+								echo '<ul class="fv-tags list-unstyled" aria-hidden="true">';
+								foreach ( $tags as $tag ) {
+									echo '<li>' . esc_html( $tag ) . '</li>';
+								}
+								echo '</ul>';
+							}
 							echo '</div>';
 						}
 						if ( 'bento' === $card_style && $visual ) {
