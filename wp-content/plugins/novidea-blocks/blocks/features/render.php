@@ -67,11 +67,13 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 				}
 				return '<ul class="fv fv--bars list-unstyled" aria-hidden="true">' . $out . '</ul>';
 			case 'progress':
-				$widths = array( 82, 56, 68, 44 );
+				// A sequence (owner, 30/12/2026): once in view, each row's bar fills from red to green, then
+				// gets its tick, and the next row starts. Built complete (all green) for no script or no motion.
+				wp_enqueue_script( 'novidea-inview' );
 				foreach ( $labels as $i => $label ) {
-					$out .= '<li>' . esc_html( $label ) . '<span class="fv-track"><span style="--fv-w: ' . (int) $widths[ $i ] . '%"></span></span></li>';
+					$out .= '<li style="--i: ' . (int) $i . '"><span class="fv-step">' . esc_html( $label ) . '<span class="fv-tick">' . novidea_ui_icon( 'check' ) . '</span></span><span class="fv-track"><span></span></span></li>';
 				}
-				return '<ul class="fv fv--progress list-unstyled" aria-hidden="true">' . $out . '</ul>';
+				return '<ul class="fv fv--progress list-unstyled" data-nv-inview aria-hidden="true">' . $out . '</ul>';
 			case 'donut':
 				// An illustrative ring chart: fixed shares (no real data), drawn in when it scrolls into view.
 				$shares = array( array(), array( 100 ), array( 62, 38 ), array( 52, 39, 9 ), array( 39, 28, 20, 13 ) )[ count( $labels ) ];
@@ -106,7 +108,7 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 				// no real data. A chart: it never mirrors.
 				$filters = '<div class="fv-filters"><span class="fv-filter">' . novidea_ui_icon( 'calendar' ) . esc_html__( 'Month to date', 'novidea-blocks' ) . '</span><span class="fv-filter">' . novidea_ui_icon( 'filter' ) . esc_html__( 'Filter', 'novidea-blocks' ) . '</span></div>';
 				$stats   = '';
-				foreach ( array( array( 4.4, 1, 0 ), array( 128, 0, 12 ), array( 10, 0, -33 ), array( 89.7, 1, -5 ) ) as $kpi ) {
+				foreach ( array( array( 4.4, 1, 0 ), array( 128, 0, 12 ), array( 10, 0, 7 ), array( 89.7, 1, -5 ) ) as $kpi ) {
 					$trend  = $kpi[2] > 0 ? 'up' : ( $kpi[2] < 0 ? 'down' : 'flat' );
 					$arrow  = array(
 						'up'   => '↑ ',
