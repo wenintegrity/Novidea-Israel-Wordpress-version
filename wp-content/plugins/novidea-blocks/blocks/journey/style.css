@@ -228,7 +228,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 0.25rem;
+  overflow: hidden; /* the grey panel inside runs to the card's edges, no corners of its own */
   border-radius: 1rem;
   background-color: var(--color-white);
   box-shadow: inset 0 0 0 1px var(--color-grey-100), 0 1px 2px rgb(0 0 0 / 0.04);
@@ -237,6 +237,9 @@
 /* Inside a white card, the inner panel is grey (Cal.com: a grey row inside a white card) */
 .jscene__plate .jscene__surface,
 .jscene__node .jscene__node-body {
+  flex: 1;
+  border-block-start: 1px solid var(--color-grey-100);
+  border-radius: 0;
   background-color: var(--journey-fill);
   box-shadow: none;
 }
@@ -245,7 +248,7 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.15rem 0.35rem 0.3rem;
+  padding: 0.4rem var(--space-3);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -323,6 +326,16 @@
   font-size: var(--text-sm);
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* More air between the scene and its result (owner, 30/12/2026); .jscene p resets margins, so this is as specific */
+.jscene .jscene__result {
+  margin-block-start: var(--space-3);
+}
+
+.jscene .jscene__status--line .jscene__result,
+.jscene .jscene__node .jscene__result {
+  margin-block-start: 0; /* the line has the margin; inside a step 5 card it sits beside the email */
 }
 
 .jscene__tick {
@@ -518,7 +531,7 @@
   block-size: 1.25rem;
 }
 
-.jscene__list {
+.jscene .jscene__list {
   flex: 1;
   display: grid;
   align-content: start;
@@ -552,7 +565,7 @@
 
 .jscene__status--line {
   justify-items: start;
-  margin: 0;
+  margin: var(--space-3) 0 0; /* the same air above the result as in the other scenes */
   font-size: var(--text-sm);
 }
 
@@ -633,7 +646,7 @@
   align-items: center;
   gap: var(--space-3);
   min-block-size: 2.4rem;
-  padding: 0.45rem 0.75rem;
+  padding: 0.45rem var(--space-3);
   font-size: var(--text-xs);
 }
 
