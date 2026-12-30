@@ -981,7 +981,7 @@
 
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  /* Switches slide; the ones that are off turn on while playing (and back off after hover) */
+  /* Switches slide; the ones that are off turn on when their row is hovered, and stay on */
   .fv-switch,
   .fv-switch::after {
     transition: background-color 0.3s var(--fv-ease), inset-inline-start 0.3s var(--fv-ease);
@@ -1018,10 +1018,8 @@
   .fv--dashboard.is-inview .fv-line { animation: fv-stroke 0.9s calc(0.1s + var(--i) * 0.15s) ease-in-out backwards; }
 
   /* Signature: drawn again, then "signed and filed" pops in */
-  :is(.feature-card:hover, .feature-card:focus-within) .fv--signature path,
   .fv--signature.is-inview path { animation: fv-stroke 0.9s ease-in-out backwards; }
 
-  :is(.feature-card:hover, .feature-card:focus-within) .fv--signature .fv-done,
   .fv--signature.is-inview .fv-done { animation: fv-pop 0.3s 0.95s backwards; }
 
   /* Connected cards, once in view (no hover): the two late rows show "connecting", then "connected" */
@@ -1031,19 +1029,12 @@
   .fv--status.is-inview .is-late .fv-pill--ok { animation: fv-pop 0.3s calc(0.9s + var(--k) * 0.6s) backwards; }
 }
 
-@media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .fv--switches li:hover .fv-switch {
-    background-color: var(--color-lilac);
-  }
-
-  .fv--switches li:hover .fv-switch::after {
-    inset-inline-start: calc(100% - 1rem - 3px);
-  }
-}
+/* Open API: hovering a row turns its switch on, and it stays on (owner, 30/12/2026): assets/js/inview.js
+   adds is-on to the row, the transition above moves the knob. */
 
 /* On touch screens, hover and focus don't play the visuals (is-inview does, once) */
 @media (hover: none) {
-  .feature-card .fv[data-nv-play]:not(.is-inview) * {
+  .feature-card .fv:is([data-nv-play], [data-nv-once]):not(.is-inview) * {
     animation: none !important; /* a tap gives focus-within; only the in-view pass should play */
   }
 }

@@ -136,7 +136,7 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 				</div>
 				<p class="jscene__status jscene__status--line">
 					<span class="jscene__st jscene__thinking" aria-hidden="true"><span class="jscene__dots"><i></i><i></i><i></i></span><?php esc_html_e( 'Analysing the simulator results', 'novidea-blocks' ); ?></span>
-					<span class="jscene__st jscene__st--ok jscene__result"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Four fields updated in the client record', 'novidea-blocks' ); ?></span>
+					<span class="jscene__st jscene__st--ok jscene__result"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Client record updated', 'novidea-blocks' ); ?></span>
 				</p>
 				<?php
 				break;
