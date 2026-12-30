@@ -617,3 +617,30 @@
   background-color: var(--color-grey-50);
 }
 
+
+/* ---------- Frame ring (owner, 30/12/2026, after a reference site) ----------
+   The framed-panel look (.nv-panel above) for elements that keep their own fill: the demos' gradient
+   panels, the product window of the scroll steps, section pictures and videos. A white gap, then a
+   hairline, drawn as two spread shadows: no extra markup, no layout change, and the rings follow the
+   element's rounded corners. Heroes and page headers are left out on purpose (owner). */
+:root {
+  --nv-frame-gap: var(--space-2);
+  --nv-frame-gap-color: var(--color-white);
+  --nv-frame-line: var(--color-grey-100);
+  --nv-frame:
+    0 0 0 var(--nv-frame-gap) var(--nv-frame-gap-color),
+    0 0 0 calc(var(--nv-frame-gap) + 1px) var(--nv-frame-line);
+}
+
+.surface-navy {
+  --nv-frame-gap-color: rgb(255 255 255 / 0.06);
+  --nv-frame-line: rgb(255 255 255 / 0.16);
+}
+
+.nv-backdrop,
+.nv-journey .journey__window, /* block styles load after this file: one more class wins */
+.nv-text .text-block__picture,
+.section-picture,
+.text-block__video .video {
+  box-shadow: var(--nv-frame);
+}
