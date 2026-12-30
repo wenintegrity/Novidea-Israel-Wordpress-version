@@ -34,6 +34,7 @@
   --color-lilac: #afa3ff;
   /* Soft lilac: highlighted cards. Grey-700 text on it is 6.2:1. */
   --color-lilac-100: #eeebff;
+  --color-lilac-50: #f5f4fa; /* "lilac" section surface, from the designer's /solution sketch (30/12/2026); indigo text 16:1 */
   --color-red-700: #c23f3f; /* error text: 5.2:1 on white */
   --color-red-800: #a83434; /* hover of red buttons: white text 6.6:1 */
   --color-grey-700: #55565f; /* body text grey: 7.3:1 on white, 6.7:1 on warm white */

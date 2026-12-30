@@ -7,7 +7,8 @@
  */
 import { __ } from '@wordpress/i18n';
 
-const surface = ( fallback ) => ( {
+// withLilac: only blocks whose block.json surface enum has "lilac" (feature cards).
+const surface = ( fallback, withLilac = false ) => ( {
 	key: 'surface',
 	type: 'select',
 	label: __( 'Background', 'novidea-blocks' ),
@@ -21,6 +22,9 @@ const surface = ( fallback ) => ( {
 		{ value: 'tint', label: __( 'Light yellow', 'novidea-blocks' ) },
 		{ value: 'navy', label: __( 'Navy', 'novidea-blocks' ) },
 		{ value: 'fade', label: __( 'White to grey to white', 'novidea-blocks' ) },
+		...( withLilac
+			? [ { value: 'lilac', label: __( 'Light lilac, white cards', 'novidea-blocks' ) } ]
+			: [] ),
 	],
 } );
 
@@ -360,7 +364,7 @@ export const SCHEMAS = {
 				],
 			},
 			picture,
-			surface(),
+			surface( undefined, true ),
 			anchor,
 		],
 	},
