@@ -3,7 +3,12 @@
 /* White card on the subtle surface */
 .lead-card {
   padding: var(--space-8) var(--space-6);
-  /* Background: .nv-panel (common.css). Corners and edge: the /solution card, site-wide (owner, 30/12/2026) */
+  /* Background: .nv-panel (common.css) */
+}
+
+/* Corners and edge: the /solution card, site-wide (owner, 30/12/2026). Two classes, so they win over
+   .nv-panel whatever order the cache plugin puts the stylesheets in. */
+.lead-card.nv-panel {
   border-color: var(--card-edge);
   border-radius: var(--radius-card-lg);
 }
