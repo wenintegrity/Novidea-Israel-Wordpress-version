@@ -169,36 +169,38 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 				break;
 
 			case 'issued':
-				// The policy document is generated, signed, then a copy flies to the policyholder's email. The
-				// callout under it names the stage (the last one is the one screen readers get).
+				// Issuing as a workflow, top to bottom (owner, 30/12/2026; Cal.com "workflows" pattern): the policy
+				// is generated, signed, then sent to the policyholder. Each node opens in turn and gets a tick; the
+				// line between nodes draws itself. The node titles and the "sent" line are the text screen readers get.
+				$done = '<span class="jscene__done" aria-hidden="true">' . novidea_ui_icon( 'check' ) . '</span>';
 				?>
-				<div class="jscene__make" aria-hidden="true">
-					<div class="jscene__paper">
-						<p class="jscene__doc-title"><?php esc_html_e( 'Insurance policy', 'novidea-blocks' ); ?></p>
-						<?php foreach ( array( 90, 70, 82, 55 ) as $i => $width ) : ?>
-							<span class="jscene__doc-line" style="--i: <?php echo (int) $i; ?>; --w: <?php echo (int) $width; ?>%"></span>
-						<?php endforeach; ?>
-						<div class="jscene__sign">
-							<svg viewBox="0 0 120 36" width="90" height="27" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path pathLength="1" d="M6 26c8-18 16-20 14-8s-8 13-4 4 13-12 14-4 5 7 10 0 9-6 10 2 8 5 14-2 14-6 20 0 18 5 32-4"/></svg>
+				<ol class="jscene__flow">
+					<li class="jscene__node" style="--i: 0">
+						<p class="jscene__node-head"><span class="jscene__chip"><?php echo novidea_ui_icon( 'file' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php esc_html_e( 'Issue the policy', 'novidea-blocks' ); ?><?php echo $done; // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+						<div class="jscene__node-body jscene__doc" aria-hidden="true">
+							<span class="jscene__doc-title"><?php esc_html_e( 'Insurance policy', 'novidea-blocks' ); ?></span>
+							<span class="jscene__doc-line" style="--w: 88%"></span>
+							<span class="jscene__doc-line" style="--w: 62%"></span>
 						</div>
-					</div>
-					<span class="jscene__fly"></span>
-					<div class="jscene__mail">
-						<span class="jscene__mail-icon">
-							<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>
-							<span class="jscene__mail-ok"><?php echo novidea_ui_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
-						</span>
-						<span class="jscene__mail-label"><?php esc_html_e( 'Email to the policyholder', 'novidea-blocks' ); ?></span>
-					</div>
-				</div>
-				<div class="jscene__card is-dark jscene__callout">
-					<span class="jscene__pips" aria-hidden="true"><i></i><i></i><i></i></span>
-					<p class="jscene__phases">
-						<span class="jscene__ph jscene__ph--1" aria-hidden="true"><?php esc_html_e( 'Issuing the policy', 'novidea-blocks' ); ?></span>
-						<span class="jscene__ph jscene__ph--2" aria-hidden="true"><?php esc_html_e( 'Digital signature', 'novidea-blocks' ); ?></span>
-						<span class="jscene__ph jscene__ph--3"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'A copy was sent to the policyholder', 'novidea-blocks' ); ?></span>
-					</p>
-				</div>
+					</li>
+					<li class="jscene__node" style="--i: 1">
+						<p class="jscene__node-head"><span class="jscene__chip"><?php echo novidea_ui_icon( 'pen' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php esc_html_e( 'Digital signature', 'novidea-blocks' ); ?><?php echo $done; // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+						<div class="jscene__node-body jscene__signed" aria-hidden="true">
+							<svg class="jscene__sign" viewBox="0 0 120 36" width="80" height="24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path pathLength="1" d="M6 26c8-18 16-20 14-8s-8 13-4 4 13-12 14-4 5 7 10 0 9-6 10 2 8 5 14-2 14-6 20 0 18 5 32-4"/></svg>
+							<span class="jscene__muted"><?php esc_html_e( 'Signed', 'novidea-blocks' ); ?> · <bdi>10:42</bdi></span>
+						</div>
+					</li>
+					<li class="jscene__node" style="--i: 2">
+						<p class="jscene__node-head"><span class="jscene__chip"><?php echo novidea_ui_icon( 'mail' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php esc_html_e( 'Send to the policyholder', 'novidea-blocks' ); ?><?php echo $done; // phpcs:ignore WordPress.Security.EscapeOutput ?></p>
+						<div class="jscene__node-body jscene__email">
+							<span class="jscene__email-row" aria-hidden="true">
+								<span class="jscene__subject"><?php esc_html_e( 'Your policy is ready', 'novidea-blocks' ); ?></span>
+								<bdi class="jscene__attach" dir="ltr">policy.pdf</bdi>
+							</span>
+							<span class="jscene__sent is-ok"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Sent to the policyholder', 'novidea-blocks' ); ?></span>
+						</div>
+					</li>
+				</ol>
 				<?php
 				break;
 		}
