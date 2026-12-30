@@ -82,10 +82,11 @@
 
 /* The quote in a large white card (owner, 30/12/2026, like the framed text sections) */
 .quotes-card {
-  max-inline-size: 72rem;
-  margin-inline: auto;
+  /* As wide as the container, so it lines up with the cards around it (owner, 30/12/2026), with the
+     cards' thin lilac line */
+  border: var(--border-thin) solid var(--card-edge);
   padding: clamp(2rem, 1rem + 4vw, 5rem) clamp(1.5rem, 0.5rem + 5vw, 6rem);
-  border-radius: clamp(1.5rem, 1rem + 2vw, 3rem);
+  border-radius: var(--radius-card-lg);
   background-color: var(--color-white);
   color: var(--color-navy);
   --text-secondary: var(--color-grey-700);

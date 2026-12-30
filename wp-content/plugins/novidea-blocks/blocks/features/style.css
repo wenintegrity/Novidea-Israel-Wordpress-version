@@ -295,7 +295,7 @@
 }
 
 /* ---------- One card for every style (owner, 30/12/2026): the /solution card ----------
-   White, 36 px corners, a grey hairline (none on the light lilac section), the designer's padding and
+   White, 36 px corners, a thin lilac line (--card-edge, every section), the designer's padding and
    title size. Every card style (bento, outline, gradient…) on light sections; the indigo section keeps
    its own dark cards. */
 .nv-features:not(.surface-navy) .feature-card {
@@ -303,10 +303,6 @@
   border: var(--border-thin) solid var(--card-edge);
   border-radius: var(--radius-card-lg);
   background-color: var(--color-white);
-}
-
-.nv-features.surface-lilac .feature-card {
-  border-color: transparent;
 }
 
 .nv-features:not(.surface-navy) .feature__title {
