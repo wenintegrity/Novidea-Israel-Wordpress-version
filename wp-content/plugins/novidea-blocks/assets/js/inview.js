@@ -1,16 +1,24 @@
 /**
- * Plays a small CSS animation when an element scrolls into view (the bento ring chart).
+ * Plays small CSS animations when an element scrolls into view (the bento visuals).
  *
- * Markup API: data-nv-inview on the element. This script adds "is-waiting" (the CSS holds the start
- * state), then swaps it for "is-inview" once the element is on screen. Without JavaScript, or with
- * "reduce motion" turned on, nothing is added and the final state simply shows.
+ * Markup API:
+ * - data-nv-inview: this script adds "is-waiting" (the CSS holds the start state), then swaps it for
+ *   "is-inview" once the element is on screen (the ring chart).
+ * - data-nv-play: the visual plays on hover or keyboard focus (pure CSS). On touch screens, which have
+ *   no hover, this script adds "is-inview" once it is on screen, so it plays once (owner, 30/12/2026).
+ * Without JavaScript, or with "reduce motion" turned on, nothing is added and the final state shows.
  */
 (function () {
 	'use strict';
 
-	var els = document.querySelectorAll('[data-nv-inview]');
-	if (!els.length || !('IntersectionObserver' in window)) return;
+	if (!('IntersectionObserver' in window)) return;
 	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+	var els = Array.prototype.slice.call(document.querySelectorAll('[data-nv-inview]'));
+	if (window.matchMedia('(hover: none)').matches) {
+		els = els.concat(Array.prototype.slice.call(document.querySelectorAll('[data-nv-play]')));
+	}
+	if (!els.length) return;
 
 	var observer = new IntersectionObserver(
 		function (entries) {
@@ -25,7 +33,9 @@
 	);
 
 	els.forEach(function (el) {
-		el.classList.add('is-waiting');
+		if (el.hasAttribute('data-nv-inview')) {
+			el.classList.add('is-waiting');
+		}
 		observer.observe(el);
 	});
 })();

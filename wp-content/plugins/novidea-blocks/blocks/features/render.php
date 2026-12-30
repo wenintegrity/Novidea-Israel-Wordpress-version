@@ -32,16 +32,25 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 	/** A bento card's small visual. Decorative (aria-hidden): the card text already says what it shows. */
 	function novidea_feature_visual( string $type, array $labels ): string {
 		$labels = array_slice( $labels, 0, in_array( $type, array( 'switches', 'chips', 'status' ), true ) ? 6 : 4 );
+		// Visuals that move on hover (touch: once in view, assets/js/inview.js). Built in their final state.
+		$play = in_array( $type, array( 'switches', 'dashboard', 'landscape', 'signature', 'status' ), true );
+		if ( $play ) {
+			wp_enqueue_script( 'novidea-inview' );
+		}
+		$attr = $play ? ' data-nv-play aria-hidden="true"' : ' aria-hidden="true"';
 		if ( ! $labels ) {
 			return '';
 		}
 		$out = '';
 		switch ( $type ) {
 			case 'switches':
-				foreach ( $labels as $label ) {
-					$out .= '<li>' . esc_html( $label ) . '<span class="fv-switch"></span></li>';
+				// Every other switch is on; hovering turns the others on too (owner, 30/12/2026).
+				foreach ( $labels as $i => $label ) {
+					$out .= 0 === $i % 2
+						? '<li class="is-on">' . esc_html( $label ) . '<span class="fv-switch"></span></li>'
+						: '<li style="--k: ' . (int) floor( $i / 2 ) . '">' . esc_html( $label ) . '<span class="fv-switch"></span></li>';
 				}
-				return '<ul class="fv fv--switches list-unstyled" aria-hidden="true">' . $out . '</ul>';
+				return '<ul class="fv fv--switches list-unstyled"' . $attr . '>' . $out . '</ul>';
 			case 'chips':
 				foreach ( $labels as $label ) {
 					$out .= '<li>' . esc_html( $label ) . '</li>';
@@ -73,13 +82,65 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 				wp_enqueue_script( 'novidea-inview' );
 				return '<div class="fv fv--donut" data-nv-inview aria-hidden="true"><svg class="fv-ring" viewBox="0 0 42 42" focusable="false"><g transform="rotate(-90 21 21)">' . $rings . '</g></svg><ul class="fv-legend list-unstyled">' . $out . '</ul></div>';
 			case 'status':
-				$pill = '<span class="fv-pill">' . novidea_ui_icon( 'check' ) . esc_html__( 'Connected', 'novidea-blocks' ) . '</span>';
-				foreach ( $labels as $label ) {
-					$out .= '<li><span class="fv-tile">' . novidea_ui_icon( 'link' ) . '</span><span class="fv-name">' . esc_html( $label ) . '</span>' . $pill . '</li>';
+				// Each row's pill shows "connecting" for a moment, then "connected" (on hover).
+				$pill = '<span class="fv-state"><span class="fv-pill fv-pill--wait">' . esc_html__( 'Connecting', 'novidea-blocks' ) . '…</span><span class="fv-pill fv-pill--ok">' . novidea_ui_icon( 'check' ) . esc_html__( 'Connected', 'novidea-blocks' ) . '</span></span>';
+				foreach ( $labels as $i => $label ) {
+					$out .= '<li style="--i: ' . (int) $i . '"><span class="fv-tile">' . novidea_ui_icon( 'link' ) . '</span><span class="fv-name">' . esc_html( $label ) . '</span>' . $pill . '</li>';
 				}
-				return '<ul class="fv fv--status list-unstyled" aria-hidden="true">' . $out . '</ul>';
+				return '<ul class="fv fv--status list-unstyled"' . $attr . '>' . $out . '</ul>';
 			case 'signature':
-				return '<div class="fv fv--signature" aria-hidden="true"><svg viewBox="0 0 220 54" width="180" height="44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" focusable="false"><path d="M8 38c18-34 34-36 30-14s-16 24-8 8 26-22 26-8 10 12 18 0 18-10 18 2 14 8 24-2 24-10 34 0 30 8 60-6"/></svg><span>' . esc_html( $labels[0] ) . '</span></div>';
+				return '<div class="fv fv--signature"' . $attr . '><div class="fv-sheet"><svg viewBox="0 0 220 54" width="180" height="44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" focusable="false"><path pathLength="1" d="M8 38c18-34 34-36 30-14s-16 24-8 8 26-22 26-8 10 12 18 0 18-10 18 2 14 8 24-2 24-10 34 0 30 8 60-6"/></svg><span class="fv-done">' . novidea_ui_icon( 'check' ) . esc_html( $labels[0] ) . '</span></div></div>';
+			case 'dashboard':
+				// An illustrative mini dashboard (owner, 30/12/2026, after a product "insights" screen): two
+				// figures, then a line chart whose lines draw in. Fixed demo values, no real data. A chart:
+				// it never mirrors.
+				$kpis  = array( array( 128, 12, 'up' ), array( 86, 5, 'down' ) );
+				$tiles = '';
+				foreach ( array_slice( $labels, 0, 2 ) as $i => $label ) {
+					$tiles .= sprintf(
+						'<div class="fv-kpi"><span class="fv-kpi-label">%1$s</span><span class="fv-kpi-num">%2$s</span><span class="fv-change is-%3$s"><bdi>%4$s %5$s%%</bdi></span></div>',
+						esc_html( $label ),
+						esc_html( number_format_i18n( $kpis[ $i ][0] ) ),
+						esc_attr( $kpis[ $i ][2] ),
+						'up' === $kpis[ $i ][2] ? '↑' : '↓',
+						esc_html( number_format_i18n( $kpis[ $i ][1] ) )
+					);
+				}
+				$paths = array(
+					'M0 72C40 62 62 38 100 32S162 70 204 62 272 34 320 40',
+					'M0 88C40 82 62 58 100 54S162 82 204 76 272 56 320 60',
+					'M0 98C40 100 80 90 120 88S190 98 230 92 290 82 320 86',
+					'M0 110C50 106 80 100 112 102S182 112 222 108 290 106 320 110',
+				);
+				$lines = '';
+				$keys  = '';
+				foreach ( $labels as $i => $label ) {
+					$lines .= '<path class="fv-line" style="--i: ' . (int) $i . '" pathLength="1" d="' . esc_attr( $paths[ $i ] ) . '"/>';
+					$keys  .= '<li><span class="fv-dot"></span>' . esc_html( $label ) . '</li>';
+				}
+				$area = '<path class="fv-area" style="--n: ' . count( $labels ) . '" d="' . esc_attr( $paths[0] ) . 'L320 120L0 120Z"/>';
+				$grid = '<path class="fv-grid" d="M0 30H320M0 60H320M0 90H320"/>';
+				return '<div class="fv fv--dashboard"' . $attr . '><div class="fv-kpis">' . $tiles . '</div><div class="fv-chart"><ul class="fv-keys list-unstyled">' . $keys . '</ul><svg class="fv-lines" viewBox="0 0 320 120" focusable="false">' . $grid . $area . '<g class="fv-series">' . $lines . '</g>' . '</svg></div></div>';
+			case 'landscape':
+				// A flat illustrated landscape (owner, 30/12/2026): bright blue sky, mountains, hills, a lake and
+				// pines, drawn here (no logo, no cloud). The layers drift apart on hover. Labels float as chips.
+				$pine  = static function ( int $x, int $y, int $h ): string {
+					$w = (int) round( $h * 0.32 );
+					return sprintf( '<path d="M%1$d %2$dL%3$d %4$dH%5$dZM%1$d %6$dL%7$d %8$dH%9$dZ"/>', $x, $y - $h, $x - $w, $y, $x + $w, $y - (int) round( $h * 1.25 ), $x - (int) round( $w * 0.7 ), $y - (int) round( $h * 0.45 ), $x + (int) round( $w * 0.7 ) );
+				};
+				$trees = '';
+				foreach ( array( array( 18, 214, 46 ), array( 40, 210, 34 ), array( 62, 216, 40 ), array( 338, 216, 42 ), array( 362, 210, 50 ), array( 388, 214, 36 ) ) as $t ) {
+					$trees .= $pine( $t[0], $t[1], $t[2] );
+				}
+				$chips = '';
+				foreach ( $labels as $label ) {
+					$chips .= '<li>' . esc_html( $label ) . '</li>';
+				}
+				return '<div class="fv fv--landscape"' . $attr . '><svg class="fv-scene" viewBox="-20 0 440 220" preserveAspectRatio="xMidYMid slice" focusable="false">'
+					. '<path class="fv-l fv-l--far" d="M-20 132L40 92 78 114 122 66 162 104 204 56 248 98 292 70 336 106 372 82 440 104V220H-20Z"/>'
+					. '<g class="fv-l fv-l--mid"><path class="fv-rock" d="M-20 152L56 104 92 130 150 78 206 136 252 94 302 140 352 100 440 138V220H-20Z"/><path class="fv-snow" d="M150 78L138 93 146 90 151 96 157 89 164 94ZM252 94L243 106 249 103 253 108 259 104ZM56 104L47 113 53 111 58 116 63 112Z"/></g>'
+					. '<g class="fv-l fv-l--near"><path class="fv-hill" d="M-20 168C60 142 120 152 180 162S300 140 440 156V220H-20Z"/><path class="fv-lake" d="M70 180C150 170 262 171 342 180 262 189 150 190 70 180Z"/><path class="fv-hill-dark" d="M-20 196C80 178 160 188 220 198S330 182 440 190V220H-20Z"/><g class="fv-pines">' . $trees . '</g></g>'
+					. '</svg><ul class="fv-tags list-unstyled">' . $chips . '</ul></div>';
 		}
 		return '';
 	}

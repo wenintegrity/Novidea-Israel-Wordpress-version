@@ -161,6 +161,7 @@ return array(
 		'Thu'                            => 'ה׳',
 		'Fri'                            => 'ו׳',
 		'Connected'                      => 'מחובר',
+		'Connecting'                     => 'מתחבר',
 		'Meeting booked'                 => 'הפגישה נקבעה',
 		'Insurance policy'               => 'פוליסת ביטוח',
 		'Issue the policy'               => 'הפקת פוליסה',

@@ -34,6 +34,8 @@ const messages = {
 	'Progress bars (up to 4)': 'פסי התקדמות (עד 4)',
 	'Connected cards (up to 6)': 'כרטיסי חיבור (עד 6)',
 	'Ring chart (up to 4)': 'תרשים טבעת (עד 4)',
+	'Dashboard (up to 4 series)': 'דשבורד (עד 4 סדרות)',
+	'Landscape with chips (up to 4)': 'נוף עם תגיות (עד 4)',
 	'Labels of the visual': 'תוויות האיור',
 	'Add label': 'הוספת תווית',
 	'(empty)': '(ריק)',

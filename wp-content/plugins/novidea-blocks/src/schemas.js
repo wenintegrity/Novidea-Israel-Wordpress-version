@@ -348,6 +348,8 @@ export const SCHEMAS = {
 							{ value: 'progress', label: __( 'Progress bars (up to 4)', 'novidea-blocks' ) },
 							{ value: 'status', label: __( 'Connected cards (up to 6)', 'novidea-blocks' ) },
 							{ value: 'donut', label: __( 'Ring chart (up to 4)', 'novidea-blocks' ) },
+							{ value: 'dashboard', label: __( 'Dashboard (up to 4 series)', 'novidea-blocks' ) },
+							{ value: 'landscape', label: __( 'Landscape with chips (up to 4)', 'novidea-blocks' ) },
 						],
 					},
 					{
