@@ -308,6 +308,13 @@
   background-color: var(--color-white);
 }
 
+/* On the light lilac section the cards take the section colour (owner, 30/12/2026): the frame and the
+   panel mark the card, with a slightly stronger hairline so the edge still shows on the lilac */
+.nv-features.surface-lilac .features--bento .feature-card {
+  border-color: var(--color-navy-200);
+  background-color: transparent;
+}
+
 .features--bento .feature-card > :not(.feature-card__media) {
   margin-inline: var(--space-4);
 }
