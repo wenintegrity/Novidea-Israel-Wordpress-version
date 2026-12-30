@@ -347,6 +347,7 @@ export const SCHEMAS = {
 							{ value: 'signature', label: __( 'Signature (one label)', 'novidea-blocks' ) },
 							{ value: 'progress', label: __( 'Progress bars (up to 4)', 'novidea-blocks' ) },
 							{ value: 'status', label: __( 'Connected cards (up to 6)', 'novidea-blocks' ) },
+							{ value: 'donut', label: __( 'Ring chart (up to 4)', 'novidea-blocks' ) },
 						],
 					},
 					{

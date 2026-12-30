@@ -113,6 +113,15 @@ add_action(
 			array( 'strategy' => 'defer', 'in_footer' => true )
 		);
 
+		// Starts a small CSS animation when it scrolls into view (bento ring chart). Enqueued by the features block.
+		wp_register_script(
+			'novidea-inview',
+			NOVIDEA_BLOCKS_URL . 'assets/js/inview.js',
+			array(),
+			novidea_blocks_version( 'assets/js/inview.js' ),
+			array( 'strategy' => 'defer', 'in_footer' => true )
+		);
+
 		foreach ( novidea_block_names() as $name ) {
 			register_block_type( NOVIDEA_BLOCKS_DIR . '/blocks/' . $name );
 		}
