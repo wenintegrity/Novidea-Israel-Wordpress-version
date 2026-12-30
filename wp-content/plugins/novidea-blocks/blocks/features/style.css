@@ -527,17 +527,37 @@
   background-color: var(--color-grey-100);
 }
 
+/* Complete at rest: a full green bar and a tick */
 .fv-track span {
   display: block;
-  inline-size: var(--fv-w);
+  inline-size: 100%;
   block-size: 100%;
   border-radius: var(--radius-full);
-  background-color: var(--color-navy);
+  background-color: var(--color-green);
 }
 
-.fv--progress li:nth-child(2) .fv-track span { background-color: var(--color-coral); }
-.fv--progress li:nth-child(3) .fv-track span { background-color: var(--color-lilac); }
-.fv--progress li:nth-child(4) .fv-track span { background-color: var(--color-yellow); }
+.fv-step {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.fv-tick {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-green);
+  color: var(--color-white);
+}
+
+.fv-tick .icon {
+  inline-size: 0.7rem;
+  block-size: 0.7rem;
+  stroke-width: 3;
+}
 
 /* ---------- Signature: a white sheet, the signature, then the green "signed and filed" pill ---------- */
 .fv-sheet {
@@ -992,6 +1012,12 @@
     transition-delay: calc(var(--k, 0) * 0.15s); /* touch: the others turn on one after another */
   }
 
+  /* BPM: one row after another, the bar fills red to green, then its tick pops (1.4s a row) */
+  .fv--progress.is-waiting .fv-track span { inline-size: 0; }
+  .fv--progress.is-waiting .fv-tick { opacity: 0; }
+  .fv--progress.is-inview .fv-track span { animation: fv-fill 1.1s calc(0.2s + var(--i) * 1.4s) ease-in-out backwards; }
+  .fv--progress.is-inview .fv-tick { animation: fv-pop 0.3s calc(1.3s + var(--i) * 1.4s) backwards; }
+
   .fv--donut.is-waiting .fv-seg {
     stroke-dasharray: 0 101.5;
   }
@@ -1059,6 +1085,13 @@
 
 @keyframes fv-pop {
   from { opacity: 0; scale: 0.6; }
+}
+
+@keyframes fv-fill {
+  from { inline-size: 0; background-color: var(--color-coral); }
+  25% { background-color: var(--color-coral); }
+  60% { background-color: var(--color-yellow); } /* red, amber, green: no muddy middle */
+  to { inline-size: 100%; background-color: var(--color-green); }
 }
 
 @keyframes fv-hold {
