@@ -7,7 +7,9 @@
  * Steps (tabs in the top bar, or the gold button on each screen):
  *   1. פרטי הליד       the lead record: summary strip, lead details, activities
  *   2. השוואת מחירים   quotes arrive from the insurers one after another; the cheapest total is marked
- *   3. הצעה למבוטח     the chosen quote (the cheapest of step 2) ready to send, with the sales stepper
+ *   3. הצעה למבוטח     the chosen quote (the cheapest of step 2) ready to send, with the sales stepper;
+ *                      then it is sent (on its own, or by the gold button) and the client's view, the three
+ *                      chosen quotes in a white card, covers the window on a translucent navy layer
  * The data is consistent across the steps. Fictional client, generic insurer names (חברה א׳…ה׳),
  * example.com address and a 000 phone number. Dates DD/MM/YYYY, amounts in ₪. Strict RTL.
  */
@@ -381,6 +383,9 @@ function draw() {
     if (i === 2) drawOffer(cx - dx, cy, cw, ch, now, i === step);
     drawingContext.restore();
   }
+  // The quote is sent on its own after a while (or by the gold button): the client's view covers the window
+  if (step === 2 && sentAt < 0 && now > pausedUntil && now - stepStart > 3800) sentAt = now;
+  if (step === 2 && sentAt >= 0) drawSent(shellX, shellY, shellW, shellH);
 
   drawingContext.restore();
   updateHover();
@@ -842,21 +847,60 @@ function drawOffer(x, y, w, h, now, live) {
     }
   }
 
-  // Sent confirmation
-  if (sentAt >= 0) {
-    const k = easeOutExpo(constrain((millis() - sentAt) / 500, 0, 1));
-    const tw = 230 * s;
-    const th = 40 * s;
-    const tx = x + (w - tw) / 2;
-    const ty = y + h - 60 * s + (1 - k) * 20 * s;
+}
+
+// --- SENT: what the client receives, over a dimmed window (owner, 30/12/2026) ---
+// The three chosen quotes of step 2 (the cheapest one in gold), in a white card over a translucent navy layer.
+function drawSent(x, y, w, h) {
+  const k = easeOutExpo(constrain((millis() - sentAt) / 600, 0, 1));
+  drawingContext.save();
+  drawingContext.globalAlpha *= k;
+  noStroke();
+  fill(26, 20, 64, 150); // navy at about 60%
+  rect(x, y, w, h);
+
+  // The card is drawn about 1.4 times the window's scale, so it reads as the focus (s is restored at the end)
+  const s0 = s;
+  s = min(s0 * 1.4, w / 820);
+  const pad = 34 * s;
+  const cw = min(w - 60 * s0, 760 * s);
+  const tileH = 96 * s;
+  const ch = pad + 24 * s + 22 * s + 1 + 22 * s + 18 * s + 24 * s + tileH + pad;
+  const cx = x + (w - cw) / 2;
+  const cy = y + (h - ch) / 2 + (1 - k) * 18 * s;
+  const r = cx + cw - pad;
+  panel(cx, cy, cw, ch, 20 * s, C.bg);
+
+  let yy = cy + pad + 12 * s;
+  T('הצעות הביטוח שלך מוכנות', r, yy, 19, C.navy, true, RIGHT);
+  textSize(10 * s);
+  textStyle(BOLD);
+  chip('נשלחת אוטומטית', cx + pad + textWidth('נשלחת אוטומטית') + 18 * s, yy, C.lilacBg, C.navy);
+  yy += 12 * s + 22 * s;
+  stroke(C.border);
+  strokeWeight(1);
+  line(cx + pad, yy, r, yy);
+  noStroke();
+  yy += 22 * s + 9 * s;
+  T('ריכזנו עבורך את שלוש ההצעות שנבחרו לביטוח חובה + מקיף.', r, yy, 12.5, C.text, false, RIGHT, cw - pad * 2);
+  yy += 9 * s + 24 * s;
+
+  const gap = 12 * s;
+  const tw = (cw - pad * 2 - gap * 2) / 3;
+  [0, 1, 3].forEach((qi, i) => {
+    const q = QUOTES[qi];
+    const tx = r - (i + 1) * tw - i * gap;
+    const kt = easeOutExpo(constrain((millis() - sentAt - 250 - i * 120) / 500, 0, 1));
     drawingContext.save();
-    drawingContext.globalAlpha *= k;
-    panel(tx, ty, tw, th, 10 * s, C.navy);
-    panel(tx + tw - 32 * s, ty + 10 * s, 20 * s, 20 * s, 10 * s, C.gold);
-    icon('check', tx + tw - 22 * s, ty + 20 * s, 11 * s, C.navy);
-    T('ההצעה נשלחה למשה לוי', tx + tw - 42 * s, ty + th / 2, 12, C.bg, true, RIGHT);
+    drawingContext.globalAlpha *= kt;
+    const ty = yy + (1 - kt) * 10 * s;
+    panel(tx, ty, tw, tileH, 16 * s, i === 0 ? C.gold : '#F1F0F6');
+    T('חברה ' + q.co + '׳ • ' + q.plan, tx + tw - 20 * s, ty + 32 * s, 12.5, C.navy, true, RIGHT, tw - 40 * s);
+    T(ils(q.comp + q.mand), tx + tw - 20 * s, ty + 64 * s, 22, C.navy, true, RIGHT, tw - 40 * s);
     drawingContext.restore();
-  }
+  });
+  s = s0;
+  drawingContext.restore();
 }
 
 // --- INTERACTION ---
