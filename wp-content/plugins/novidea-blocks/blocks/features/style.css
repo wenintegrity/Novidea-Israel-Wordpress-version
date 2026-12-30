@@ -405,6 +405,12 @@
   font-weight: 600;
 }
 
+/* Visuals built as lists also carry Bootstrap's .list-unstyled, which drops the start padding: put it back,
+   so the white rows don't touch the panel's start edge (owner, 30/12/2026) */
+.fv.list-unstyled {
+  padding-inline-start: 1rem;
+}
+
 /* White parts on the grey panel */
 .fv--switches li,
 .fv--chips li,
