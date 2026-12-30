@@ -293,87 +293,77 @@
   color: var(--color-grey-700);
 }
 
-/* ---------- Bento (designer's sketch for /solution, 30/12/2026) ----------
+/* ---------- Bento (designer's sketch for /solution, 30/12/2026; restored to it, owner 30/12/2026) ----------
    Cards of different widths: 1 column on phones, 2 from md (every sixth card full width), and a
-   12-column grid from lg: 7 + 5, 4 + 4 + 4, 12, repeating. Each card may end with a small decorative
-   visual (.fv) in white on the card's soft lilac fill. */
-/* Framed card (owner, 30/12/2026, after a reference site; same frame as common.css .nv-panel): a white
-   card with a hairline, the visual in a grey framed panel at the top, the title and text below. */
+   12-column grid from lg: 7 + 5, 4 + 4 + 4, 12, repeating. A white card with large corners: the title
+   and text on top, the visual (.fv) at the bottom. The full-width card puts the text beside the
+   visual. Sizes and radii are the designer's (36 px card corners, 18 px inner panels). */
+.features--bento {
+  gap: 1.25rem;
+}
+
 .features--bento .feature-card {
   display: flex;
   flex-direction: column;
-  padding: var(--space-2);
-  border: 1px solid var(--color-grey-100);
-  border-radius: calc(var(--radius-card) + var(--space-2));
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  border-radius: 2.25rem;
   background-color: var(--color-white);
 }
 
-/* On the light lilac section the cards take the section colour (owner, 30/12/2026): the frame and the
-   panel mark the card, with a slightly stronger hairline so the edge still shows on the lilac */
-.nv-features.surface-lilac .features--bento .feature-card {
-  border-color: var(--color-navy-200);
-  background-color: transparent;
-}
-
-.features--bento .feature-card > :not(.feature-card__media) {
-  margin-inline: var(--space-4);
+/* On a white section the white card needs an edge; on the designer's light lilac it needs none */
+.nv-features:not(.surface-lilac) .features--bento .feature-card {
+  border: 1px solid var(--color-grey-100);
 }
 
 .features--bento .feature__title {
-  margin-block: var(--space-5) var(--space-2);
+  margin-block: 0 var(--space-3);
+  font-size: clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem);
+  line-height: 1.25;
 }
 
-.features--bento .feature-card > :last-child:not(.feature-card__media),
-.features--bento .feature-card > :nth-last-child(2):has(+ .feature-card__media) {
-  margin-block-end: var(--space-5);
-}
-
+/* The title and text stay together at the top; the visual sits at the bottom, at least 32 px below */
 .feature-card__media {
-  --fv-fill: var(--color-white); /* the visual's own boxes are white on the grey panel */
-  order: -1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr); /* one track no wider than the panel, so the visual can't stretch it */
+  grid-template-columns: minmax(0, 1fr); /* one track no wider than the card, so the visual can't stretch it */
   min-inline-size: 0;
-  place-items: center;
-  min-block-size: 15rem;
-  padding: var(--space-6);
-  border: 1px solid var(--color-grey-100);
-  border-radius: var(--radius-card);
-  background-color: var(--color-grey-50);
+  margin-block-start: auto;
+  padding-block-start: var(--space-8);
 }
 
-.feature-card__media .fv {
-  inline-size: 100%;
-  max-inline-size: 30rem;
-  margin: 0;
-  padding-block-start: 0;
-}
-
-.feature-card__media .fv--status {
-  max-inline-size: 24rem;
-  padding: 0;
-}
-
-/* Five or six connected cards: two columns of three from tablets, the thin line only between rows */
+/* Full-width card: text beside the visual from tablets */
 @media (min-width: 768px) {
-  .feature-card__media .fv--status:has(li:nth-child(5)) {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: var(--space-6);
-    max-inline-size: 44rem;
+  .features--bento > li:nth-child(6n + 6) .feature-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 0 3.5rem;
   }
 
-  .fv--status:has(li:nth-child(5)) li:nth-child(-n + 2)::before {
-    display: none;
+  .features--bento > li:nth-child(6n + 6) .feature-card > :not(.feature-card__media) {
+    grid-column: 1;
+  }
+
+  .features--bento > li:nth-child(6n + 6) .feature__title {
+    align-self: end;
+    text-wrap: balance;
+  }
+
+  .features--bento > li:nth-child(6n + 6) .feature__body {
+    align-self: start;
+    margin-block-start: 0;
+  }
+
+  .features--bento > li:nth-child(6n + 6) .feature-card__media {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    margin-block-start: 0;
+    padding-block-start: 0;
   }
 }
 
-.feature-card__media .fv--switches,
-.feature-card__media .fv--chips {
-  max-inline-size: 34rem;
-  padding: 0;
-}
-
-/* Wider switch rows in the panel, so labels like "המסלקה הפנסיונית" stay on one line */
+/* Wider switch rows, so labels like "המסלקה הפנסיונית" stay on one line */
 .feature-card__media .fv--switches {
   grid-template-columns: repeat(auto-fit, minmax(min(15.5rem, 100%), 1fr));
 }
@@ -398,32 +388,20 @@
 
 }
 
-/* Minimal visuals (owner, 30/12/2026, after a reference site): white cards with a hairline, small
-   regular text, thin marks and one indigo accent. */
+/* Visuals, as in the designer's sketch (restored, owner 30/12/2026): soft lilac panels with 18 px
+   corners, bold labels, indigo, gold, lilac and coral marks. */
 .fv {
-  margin: auto 0 0;
-  padding-block-start: var(--space-5);
+  --fv-panel: var(--color-lilac-50);
+  margin: 0;
   color: var(--color-navy);
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.fv--switches li,
-.fv--chips li,
-.fv--bars,
-.fv--progress,
-.fv--signature,
-.fv--status li {
-  border: 1px solid var(--color-grey-100);
-  border-radius: var(--radius-card);
-  background-color: var(--fv-fill, var(--color-white));
-}
-
-/* Rows with a small switch that is on */
+/* Rows with a switch that is on */
 .fv--switches {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
-  gap: var(--space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(15.5rem, 100%), 1fr));
+  gap: 0.625rem;
 }
 
 .fv--switches li,
@@ -432,24 +410,26 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
+  padding: 1rem 1.25rem;
+  border-radius: 1.125rem;
+  background-color: var(--fv-panel);
 }
 
 .fv-switch {
   flex: none;
   display: flex;
   justify-content: flex-end; /* the knob at the end: "on" in both directions */
-  inline-size: 1.75rem;
-  block-size: 1rem;
-  padding: 2px;
+  inline-size: 2.375rem;
+  block-size: 1.375rem;
+  padding: 3px;
   border-radius: var(--radius-full);
-  background-color: var(--color-navy);
+  background-color: var(--color-lilac);
 }
 
 .fv-switch::after {
   content: "";
-  inline-size: 0.75rem;
-  block-size: 0.75rem;
+  inline-size: 1rem;
+  block-size: 1rem;
   border-radius: var(--radius-full);
   background-color: var(--color-white);
 }
@@ -458,55 +438,55 @@
 .fv--chips {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: 0.625rem;
 }
 
-/* Bar chart: thin rounded bars, the first indigo and the rest grey */
+/* Bar chart */
 .fv--bars {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
-  color: var(--color-grey-700);
+  align-items: end;
+  gap: 0.75rem;
+  padding: 1.25rem;
+  border-radius: 1.125rem;
+  background-color: var(--fv-panel);
+  font-size: 0.9375rem;
   text-align: center;
 }
 
 .fv--bars li {
   display: grid;
-  grid-template-rows: 6rem auto;
-  justify-items: center;
-  gap: var(--space-2);
+  grid-template-rows: 7.25rem auto; /* the tallest bar, 116 px */
+  gap: 0.5rem;
 }
 
 .fv-bar {
   align-self: end;
-  inline-size: 0.875rem;
   block-size: var(--fv-h);
-  border-radius: var(--radius-full);
-  background-color: var(--color-grey-100);
-}
-
-.fv--bars li:first-child {
-  color: var(--color-navy);
-}
-
-.fv--bars li:first-child .fv-bar {
+  border-radius: 0.75rem;
   background-color: var(--color-navy);
 }
 
-/* Progress: hairline tracks */
+.fv--bars li:nth-child(2) .fv-bar { background-color: var(--color-yellow); }
+.fv--bars li:nth-child(3) .fv-bar { background-color: var(--color-lilac); }
+.fv--bars li:nth-child(4) .fv-bar { background-color: var(--color-coral); }
+
+/* Progress bars */
 .fv--progress {
   display: grid;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
+  gap: 0.875rem;
+  padding: 1.125rem 1.25rem;
+  border-radius: 1.125rem;
+  background-color: var(--fv-panel);
+  font-size: 0.9375rem;
 }
 
 .fv-track {
   display: block;
-  block-size: 4px;
-  margin-block-start: var(--space-2);
+  block-size: 0.625rem;
+  margin-block-start: 0.25rem;
   border-radius: var(--radius-full);
-  background-color: var(--color-grey-100);
+  background-color: var(--color-lilac-200);
 }
 
 .fv-track span {
@@ -514,12 +494,18 @@
   inline-size: var(--fv-w);
   block-size: 100%;
   border-radius: var(--radius-full);
-  background-color: var(--color-navy);
+  background-color: var(--color-yellow);
 }
 
-/* Signature: a thin stroke over a hairline */
+.fv--progress li:nth-child(2) .fv-track span { background-color: var(--color-coral); }
+.fv--progress li:nth-child(3) .fv-track span { background-color: var(--color-lilac); }
+.fv--progress li:nth-child(4) .fv-track span { background-color: var(--color-navy); }
+
+/* Signature */
 .fv--signature {
-  padding: var(--space-4) var(--space-5);
+  padding: 1.125rem 1.25rem;
+  border-radius: 1.125rem;
+  background-color: var(--fv-panel);
 }
 
 .fv--signature svg {
@@ -528,16 +514,46 @@
   block-size: auto;
 }
 
-.fv--signature path {
-  stroke-width: 1.75;
-}
-
 .fv--signature span {
   display: block;
-  margin-block-start: var(--space-2);
-  padding-block-start: var(--space-2);
-  border-block-start: 1px solid var(--color-grey-100);
-  color: var(--color-grey-700);
+  margin-block-start: 0.375rem;
+  padding-block-start: 0.625rem;
+  border-block-start: 2px solid var(--color-coral);
+  font-size: 0.9375rem;
+}
+
+/* Connected cards: at most 24rem wide; five or six of them in two columns of three from tablets,
+   the thin line only between rows */
+.feature-card__media .fv--status {
+  justify-self: center;
+  inline-size: 100%;
+  max-inline-size: 24rem;
+}
+
+@media (min-width: 768px) {
+  .feature-card__media .fv--status:has(li:nth-child(5)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+    max-inline-size: 44rem;
+  }
+
+  .fv--status:has(li:nth-child(5)) li:nth-child(-n + 2)::before {
+    display: none;
+  }
+}
+
+/* Connected cards and the ring chart keep their own white cards with a hairline */
+.fv--donut,
+.fv--status li {
+  border: 1px solid var(--color-grey-100);
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+}
+
+.fv--donut,
+.fv--status {
+  font-size: var(--text-sm);
+  font-weight: 500;
 }
 
 /* Connected cards: a dark icon tile, the name and a small status pill, joined by a thin line */
