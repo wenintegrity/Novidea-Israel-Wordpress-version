@@ -459,10 +459,20 @@
 
 .nv-hero-dark .nv-art__stage {
   isolation: isolate;
-  transform: perspective(170cqw) rotateX(26deg) rotateY(26deg) rotateZ(-9deg) scale(1.04);
+  /* Half the earlier tilt (owner, 30/12/2026: 26/26/-9 made the screen text hard to read); still 3D */
+  transform: perspective(170cqw) rotateX(14deg) rotateY(14deg) rotateZ(-5deg) scale(1.04);
   transform-origin: 50% 50%;
+  transition: transform 0.7s var(--ease-out);
   --nv-edge: #cfc8e8;
   --nv-edge-dark: #b4abd6;
+}
+
+
+/* Pointer over the picture: the artwork eases almost flat, so the screen can be read (owner, 30/12/2026) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nv-hero-dark :is(.hero__media, .page-header__media):hover .nv-art__stage {
+    transform: perspective(170cqw) rotateX(3deg) rotateY(4deg) rotateZ(-1deg) scale(1.04);
+  }
 }
 
 /* About 25% larger than before (owner, 27/12/2026): the picture takes 7 of 12 columns on desktop
