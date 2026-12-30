@@ -297,15 +297,60 @@
    Cards of different widths: 1 column on phones, 2 from md (every sixth card full width), and a
    12-column grid from lg: 7 + 5, 4 + 4 + 4, 12, repeating. Each card may end with a small decorative
    visual (.fv) in white on the card's soft lilac fill. */
+/* Framed card (owner, 30/12/2026, after a reference site; same frame as common.css .nv-panel): a white
+   card with a hairline, the visual in a grey framed panel at the top, the title and text below. */
 .features--bento .feature-card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-8);
+  padding: var(--space-2);
+  border: 1px solid var(--color-grey-100);
+  border-radius: calc(var(--radius-card) + var(--space-2));
+  background-color: var(--color-white);
+}
+
+.features--bento .feature-card > :not(.feature-card__media) {
+  margin-inline: var(--space-4);
 }
 
 .features--bento .feature__title {
-  margin-block-end: 0;
+  margin-block: var(--space-5) var(--space-2);
+}
+
+.features--bento .feature-card > :last-child:not(.feature-card__media),
+.features--bento .feature-card > :nth-last-child(2):has(+ .feature-card__media) {
+  margin-block-end: var(--space-5);
+}
+
+.feature-card__media {
+  --fv-fill: var(--color-white); /* the visual's own boxes are white on the grey panel */
+  order: -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* one track no wider than the panel, so the visual can't stretch it */
+  min-inline-size: 0;
+  place-items: center;
+  min-block-size: 15rem;
+  padding: var(--space-6);
+  border: 1px solid var(--color-grey-100);
+  border-radius: var(--radius-card);
+  background-color: var(--color-grey-50);
+}
+
+.feature-card__media .fv {
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  margin: 0;
+  padding-block-start: 0;
+}
+
+.feature-card__media .fv--switches,
+.feature-card__media .fv--chips {
+  max-inline-size: 34rem;
+  padding: 0;
+}
+
+/* Wider switch rows in the panel, so labels like "המסלקה הפנסיונית" stay on one line */
+.feature-card__media .fv--switches {
+  grid-template-columns: repeat(auto-fit, minmax(min(15.5rem, 100%), 1fr));
 }
 
 @media (min-width: 768px) {
@@ -326,24 +371,6 @@
   .features--bento > li:nth-child(6n + 5) { grid-column: span 4; }
   .features--bento > li:nth-child(6n + 6) { grid-column: 1 / -1; }
 
-  /* The full-width card: text on the start side, the visual beside it */
-  .features--bento > li:nth-child(6n + 6) .feature-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--space-16);
-    align-content: center;
-  }
-
-  .features--bento > li:nth-child(6n + 6) .feature-card > :not(.fv) {
-    grid-column: 1;
-  }
-
-  .features--bento > li:nth-child(6n + 6) .fv {
-    grid-column: 2;
-    grid-row: 1 / span 4;
-    align-self: center;
-    margin-block-start: 0;
-  }
 }
 
 .fv {
