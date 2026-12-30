@@ -36,7 +36,7 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 	function novidea_feature_visual( string $type, array $labels, bool $in_scene = false ): string {
 		$labels = array_slice( $labels, 0, in_array( $type, array( 'switches', 'chips', 'status' ), true ) ? 6 : 4 );
 		// Visuals that move on hover (touch: once in view, assets/js/inview.js). Built in their final state.
-		$play = in_array( $type, array( 'switches', 'dashboard', 'signature', 'status' ), true ); // The landscape stays still (owner, 30/12/2026).
+		$play = in_array( $type, array( 'switches', 'dashboard', 'signature' ), true ); // The landscape stays still (owner, 30/12/2026).
 		if ( $play ) {
 			wp_enqueue_script( 'novidea-inview' );
 		}
@@ -85,12 +85,17 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 				wp_enqueue_script( 'novidea-inview' );
 				return '<div class="fv fv--donut" data-nv-inview aria-hidden="true"><svg class="fv-ring" viewBox="0 0 42 42" focusable="false"><g transform="rotate(-90 21 21)">' . $rings . '</g></svg><ul class="fv-legend list-unstyled">' . $out . '</ul></div>';
 			case 'status':
-				// Each row's pill shows "connecting" for a moment, then "connected" (on hover).
-				$pill = '<span class="fv-state"><span class="fv-pill fv-pill--wait">' . esc_html__( 'Connecting', 'novidea-blocks' ) . '…</span><span class="fv-pill fv-pill--ok">' . novidea_ui_icon( 'check' ) . esc_html__( 'Connected', 'novidea-blocks' ) . '</span></span>';
+				// Once, when the card comes into view (no hover; owner, 30/12/2026): the last row of each of the
+				// last two rows in the end column (with 6: "ביטוח נט" and "גמל נט") goes from "connecting" to
+				// "connected"; the others show "connected" from the start. Final state without the script.
+				wp_enqueue_script( 'novidea-inview' );
+				$count = count( $labels );
+				$late  = $count >= 5 ? array( $count - 3 => 0, $count - 1 => 1 ) : array( $count - 2 => 0, $count - 1 => 1 );
+				$pill  = '<span class="fv-state"><span class="fv-pill fv-pill--wait">' . esc_html__( 'Connecting', 'novidea-blocks' ) . '…</span><span class="fv-pill fv-pill--ok">' . novidea_ui_icon( 'check' ) . esc_html__( 'Connected', 'novidea-blocks' ) . '</span></span>';
 				foreach ( $labels as $i => $label ) {
-					$out .= '<li style="--i: ' . (int) $i . '"><span class="fv-tile">' . novidea_ui_icon( 'link' ) . '</span><span class="fv-name">' . esc_html( $label ) . '</span>' . $pill . '</li>';
+					$out .= '<li' . ( isset( $late[ $i ] ) ? ' class="is-late" style="--k: ' . (int) $late[ $i ] . '"' : '' ) . '><span class="fv-tile">' . novidea_ui_icon( 'link' ) . '</span><span class="fv-name">' . esc_html( $label ) . '</span>' . $pill . '</li>';
 				}
-				return '<ul class="fv fv--status list-unstyled"' . $attr . '>' . $out . '</ul>';
+				return '<ul class="fv fv--status list-unstyled" data-nv-inview aria-hidden="true">' . $out . '</ul>';
 			case 'signature':
 				return '<div class="fv fv--signature"' . $attr . '><div class="fv-sheet"><svg viewBox="0 0 220 54" width="180" height="44" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" focusable="false"><path pathLength="1" d="M8 38c18-34 34-36 30-14s-16 24-8 8 26-22 26-8 10 12 18 0 18-10 18 2 14 8 24-2 24-10 34 0 30 8 60-6"/></svg><span class="fv-done">' . novidea_ui_icon( 'check' ) . esc_html( $labels[0] ) . '</span></div></div>';
 			case 'dashboard':
