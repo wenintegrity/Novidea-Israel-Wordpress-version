@@ -33,7 +33,7 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 	function novidea_feature_visual( string $type, array $labels ): string {
 		$labels = array_slice( $labels, 0, in_array( $type, array( 'switches', 'chips', 'status' ), true ) ? 6 : 4 );
 		// Visuals that move on hover (touch: once in view, assets/js/inview.js). Built in their final state.
-		$play = in_array( $type, array( 'switches', 'dashboard', 'landscape', 'signature', 'status' ), true );
+		$play = in_array( $type, array( 'switches', 'dashboard', 'signature', 'status' ), true ); // The landscape stays still (owner, 30/12/2026).
 		if ( $play ) {
 			wp_enqueue_script( 'novidea-inview' );
 		}
@@ -96,10 +96,10 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 				// it never mirrors.
 				$kpis  = array( array( 128, 12, 'up' ), array( 86, 5, 'down' ) );
 				$tiles = '';
-				foreach ( array_slice( $labels, 0, 2 ) as $i => $label ) {
+				// No labels on the dashboard (owner, 30/12/2026): figures and coloured lines only.
+				for ( $i = 0, $max = min( 2, count( $labels ) ); $i < $max; $i++ ) {
 					$tiles .= sprintf(
-						'<div class="fv-kpi"><span class="fv-kpi-label">%1$s</span><span class="fv-kpi-num">%2$s</span><span class="fv-change is-%3$s"><bdi>%4$s %5$s%%</bdi></span></div>',
-						esc_html( $label ),
+						'<div class="fv-kpi"><span class="fv-kpi-num">%1$s</span><span class="fv-change is-%2$s"><bdi>%3$s %4$s%%</bdi></span></div>',
 						esc_html( number_format_i18n( $kpis[ $i ][0] ) ),
 						esc_attr( $kpis[ $i ][2] ),
 						'up' === $kpis[ $i ][2] ? '↑' : '↓',
@@ -113,14 +113,12 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 					'M0 110C50 106 80 100 112 102S182 112 222 108 290 106 320 110',
 				);
 				$lines = '';
-				$keys  = '';
-				foreach ( $labels as $i => $label ) {
+				foreach ( array_keys( $labels ) as $i ) {
 					$lines .= '<path class="fv-line" style="--i: ' . (int) $i . '" pathLength="1" d="' . esc_attr( $paths[ $i ] ) . '"/>';
-					$keys  .= '<li><span class="fv-dot"></span>' . esc_html( $label ) . '</li>';
 				}
 				$area = '<path class="fv-area" style="--n: ' . count( $labels ) . '" d="' . esc_attr( $paths[0] ) . 'L320 120L0 120Z"/>';
 				$grid = '<path class="fv-grid" d="M0 30H320M0 60H320M0 90H320"/>';
-				return '<div class="fv fv--dashboard"' . $attr . '><div class="fv-kpis">' . $tiles . '</div><div class="fv-chart"><ul class="fv-keys list-unstyled">' . $keys . '</ul><svg class="fv-lines" viewBox="0 0 320 120" focusable="false">' . $grid . $area . '<g class="fv-series">' . $lines . '</g>' . '</svg></div></div>';
+				return '<div class="fv fv--dashboard"' . $attr . '><div class="fv-kpis">' . $tiles . '</div><div class="fv-chart"><svg class="fv-lines" viewBox="0 0 320 120" focusable="false">' . $grid . $area . '<g class="fv-series">' . $lines . '</g>' . '</svg></div></div>';
 			case 'landscape':
 				// A flat illustrated landscape (owner, 30/12/2026): bright blue sky, mountains, hills, a lake and
 				// pines, drawn here (no logo, no cloud). The layers drift apart on hover. Labels float as chips.
@@ -136,7 +134,7 @@ if ( ! function_exists( 'novidea_feature_visual' ) ) {
 				foreach ( $labels as $label ) {
 					$chips .= '<li>' . esc_html( $label ) . '</li>';
 				}
-				return '<div class="fv fv--landscape"' . $attr . '><svg class="fv-scene" viewBox="-20 0 440 220" preserveAspectRatio="xMidYMid slice" focusable="false">'
+				return '<div class="fv fv--landscape"' . $attr . '><svg class="fv-scene" viewBox="-20 0 440 220" preserveAspectRatio="xMidYMax slice" focusable="false">'
 					. '<path class="fv-l fv-l--far" d="M-20 132L40 92 78 114 122 66 162 104 204 56 248 98 292 70 336 106 372 82 440 104V220H-20Z"/>'
 					. '<g class="fv-l fv-l--mid"><path class="fv-rock" d="M-20 152L56 104 92 130 150 78 206 136 252 94 302 140 352 100 440 138V220H-20Z"/><path class="fv-snow" d="M150 78L138 93 146 90 151 96 157 89 164 94ZM252 94L243 106 249 103 253 108 259 104ZM56 104L47 113 53 111 58 116 63 112Z"/></g>'
 					. '<g class="fv-l fv-l--near"><path class="fv-hill" d="M-20 168C60 142 120 152 180 162S300 140 440 156V220H-20Z"/><path class="fv-lake" d="M70 180C150 170 262 171 342 180 262 189 150 190 70 180Z"/><path class="fv-hill-dark" d="M-20 196C80 178 160 188 220 198S330 182 440 190V220H-20Z"/><g class="fv-pines">' . $trees . '</g></g>'
@@ -244,7 +242,8 @@ printf(
 				$visual = '';
 				?>
 				<li<?php echo $filters ? ' data-categories="' . esc_attr( implode( ' ', $item_cats[ $key ] ) ) . '"' : ''; ?>>
-					<div class="feature-card">
+					<?php $scene = 'bento' === $card_style && 'landscape' === ( $item['visual'] ?? '' ); // The picture fills the card (owner, 30/12/2026). ?>
+					<div class="feature-card<?php echo $scene ? ' feature-card--scene' : ''; ?>">
 						<?php
 						++$number;
 						if ( 'outline' === $card_style ) {
@@ -261,6 +260,9 @@ printf(
 						if ( ! empty( $item['soon'] ) ) {
 							echo $soon_badge; // phpcs:ignore WordPress.Security.EscapeOutput
 						}
+						if ( $scene ) {
+							echo '<div class="feature-card__layer">';
+						}
 						?>
 						<?php if ( ! empty( $item['title'] ) ) : ?>
 							<<?php echo $item_tag; // phpcs:ignore WordPress.Security.EscapeOutput -- h2 or h3. ?> class="h4 feature__title"><?php echo esc_html( $item['title'] ); ?></<?php echo $item_tag; // phpcs:ignore WordPress.Security.EscapeOutput ?>>
@@ -272,6 +274,9 @@ printf(
 							<p class="feature__soon mb-0"><?php echo $soon_badge; // phpcs:ignore WordPress.Security.EscapeOutput ?> <?php echo esc_html( $item['soonNote'] ); ?></p>
 						<?php endif; ?>
 						<?php
+						if ( $scene ) {
+							echo '</div>';
+						}
 						if ( 'bento' === $card_style && $visual ) {
 							// Last in the markup (the text comes first for screen readers), shown on top by CSS (order).
 							echo '<div class="feature-card__media">' . $visual . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in novidea_feature_visual() / novidea_brand_icon().
