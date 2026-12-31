@@ -338,20 +338,7 @@
   overflow: visible;
 }
 
-.nv-orbits__ring {
-  fill: none;
-  stroke: url(#nv-orbit-gold);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-  filter: drop-shadow(0 0 3px rgb(245 193 49 / 0.6));
-  opacity: 0.6;
-}
-
-.nv-orbits__ring--b {
-  opacity: 0.3;
-}
-
-/* Gold nodes on the rings, with a soft halo */
+/* Gold nodes where lines meet or start (/solution, /israel), with a soft halo */
 .nv-orbits__node {
   fill: #fff6d6;
   stroke: var(--color-yellow);

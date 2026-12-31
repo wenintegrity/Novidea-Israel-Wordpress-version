@@ -33,7 +33,7 @@ function novidea_hero_artwork( string $slug ): string {
 
 /**
  * Decorative layer behind the hero and page-header picture (owner, 27/12/2026; design-system.md §0.1).
- * Every page shares two thin tilted gold rings with glowing nodes and a few gold particles; each page adds
+ * Every page shares a few small gold particles (the gold rings were removed, owner 31/12/2026); each page adds
  * a small set of marks that relate to its content (minimal, low opacity):
  *   home          a line chart (three segments) and two outline squares
  *   ai            four-point "AI" stars
@@ -47,11 +47,6 @@ function novidea_hero_artwork( string $slug ): string {
  * @param string $slug The page's slug (post_name); unknown slugs get the shared layer only.
  */
 function novidea_hero_orbits( string $slug = '' ): string {
-	// A point on an ellipse (cx, cy, rx, ry) at angle $deg, in the ellipse's own (unrotated) frame.
-	$on   = static fn ( float $cx, float $cy, float $rx, float $ry, float $deg ): array => array(
-		round( $cx + $rx * cos( deg2rad( $deg ) ), 1 ),
-		round( $cy + $ry * sin( deg2rad( $deg ) ), 1 ),
-	);
 	$node = static fn ( array $p, float $r, int $i ): string => sprintf(
 		'<circle class="nv-orbits__glow" style="--i:%3$d" cx="%1$s" cy="%2$s" r="%4$s"/><circle class="nv-orbits__node" style="--i:%3$d" cx="%1$s" cy="%2$s" r="%5$s"/>',
 		$p[0],
@@ -112,12 +107,8 @@ function novidea_hero_orbits( string $slug = '' ): string {
 	}
 
 	return '<span class="nv-orbits" aria-hidden="true"><svg viewBox="0 0 1000 560" preserveAspectRatio="none" focusable="false">'
-		. '<defs><linearGradient id="nv-orbit-gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5c131" stop-opacity="0"/><stop offset="0.45" stop-color="#f5c131" stop-opacity="0.9"/><stop offset="1" stop-color="#f5c131" stop-opacity="0.1"/></linearGradient>'
+		. '<defs>'
 		. '<radialGradient id="nv-orbit-glow"><stop offset="0" stop-color="#f5c131" stop-opacity="0.55"/><stop offset="1" stop-color="#f5c131" stop-opacity="0"/></radialGradient></defs>'
-		. '<g transform="rotate(-14 500 304)"><ellipse class="nv-orbits__ring" cx="500" cy="304" rx="470" ry="120"/>'
-		. $node( $on( 500, 304, 470, 120, 200 ), 5, 0 ) . $node( $on( 500, 304, 470, 120, 35 ), 4, 2 ) . '</g>'
-		. '<g transform="rotate(-24 520 264)"><ellipse class="nv-orbits__ring nv-orbits__ring--b" cx="520" cy="264" rx="420" ry="184"/>'
-		. $node( $on( 520, 264, 420, 184, 300 ), 4, 1 ) . '</g>'
 		. $marks
 		. $dot( 190, 110, 3, 3 ) . $dot( 870, 330, 2.5, 4 ) . $dot( 880, 512, 2, 7 ) . $dot( 300, 32, 2, 8 )
 		. '</svg></span>';
