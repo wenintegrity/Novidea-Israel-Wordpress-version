@@ -16,7 +16,7 @@
  * 2. Motion Architecture:
  *    - 0.0s–1.5s: Choreographed easeOutExpo entrance from right-to-left into a locked shell.
  *    - >1.5s: Outer shell, frame, and header lock 100% stationary.
- *    - Internal Motion: Drawer width morphs smoothly (Step 1 narrow -> Step 2–4 expanded),
+ *    - Internal Motion: Drawer width morphs smoothly (Step 1 narrow -> Step 2–3 expanded),
  *      dashboard KPI cards & bar chart reflow dynamically, the client's insurance file streams in
  *      Step 3, and Step 4 turns it into insights (duplicate cover, missing cover, fees, renewal).
  * 3. Normalized Bounding Boxes (inside outer shell):
@@ -44,10 +44,10 @@ const COL = {
 
 // --- STATIC DATASETS (ZERO PER-FRAME ALLOCATIONS) ---
 const STEPS = [
-  { id: 0, label: '1. עוזר AI', drawerRatio: 0.34, showInsight: 0, highlightKPI: 0, dwell: 2600 },
-  { id: 1, label: '2. הרחבת תצוגה', drawerRatio: 0.58, showInsight: 0, highlightKPI: 0, dwell: 2600 },
-  { id: 2, label: '3. תיק ביטוחי', drawerRatio: 0.58, showInsight: 1, highlightKPI: 0, dwell: 6500 },
-  { id: 3, label: '4. תובנות', drawerRatio: 0.58, showInsight: 1, highlightKPI: 1, dwell: 7000 }
+  // 31/12/2026 (owner): the 'expanded view' step is gone; in step 1 the first question is yellow until step 2.
+  { id: 0, label: '1. עוזר AI', drawerRatio: 0.34, showInsight: 0, highlightKPI: 0, dwell: 4000 },
+  { id: 1, label: '2. תיק ביטוחי', drawerRatio: 0.58, showInsight: 1, highlightKPI: 0, dwell: 6500 },
+  { id: 2, label: '3. תובנות', drawerRatio: 0.58, showInsight: 1, highlightKPI: 1, dwell: 7000 }
 ];
 
 const FAQ_CATEGORIES = ['הכל', 'פרמיות', 'סיכונים', 'תביעות', 'פוליסה'];
@@ -87,7 +87,7 @@ const BAR_DATA = [
   0.76, 0.66, 0.78, 0.84, 0.70, 0.82, 0.75, 0.80
 ];
 
-// Step 3: the client's file (fictional client, generic insurer names)
+// Step 2: the client's file (fictional client, generic insurer names)
 const POLICY_COLS = [
   { label: 'ענף', frac: 0.15 },
   { label: 'כיסוי', frac: 0.29 },
@@ -118,7 +118,7 @@ const TOTAL_PREMIUM = 9110; // sum of the annual premiums above
 const TOTAL_ACCUM = 472200; // sum of the balances above
 const SAVING = 1460; // the duplicate surgeries policy
 
-// Step 4: insights on the same data
+// Step 3: insights on the same data
 const INSIGHTS = [
   { kind: 'dup', title: 'כפל ביטוחי בניתוחים', detail: 'כיסוי ניתוחים בישראל קיים בשתי פוליסות בריאות', action: 'לבדיקת ביטול', col: '#C23F3F', tint: '#FBECEC' },
   { kind: 'add', title: 'אין ביטוח סיעודי בתיק', detail: 'כדאי להציע ללקוחה ביטוח סיעודי פרטי', action: 'להצעת ביטוח', col: '#4F3FB8', tint: '#EEEBFF' },
@@ -180,11 +180,11 @@ function draw() {
   const elapsed = (now - startTimeMs) / 1000;
   const entrance = easeOutExpo(constrain(elapsed / 1.4, 0, 1));
 
-  // Gentle auto-advance when idle so a 5-second loop showcases the 4-step flow
+  // Gentle auto-advance when idle so a 5-second loop showcases the 3-step flow
   if (now > userPausedUntilMs && now - lastStepChangeMs > STEPS[currentStep].dwell) {
     currentStep = (currentStep + 1) % STEPS.length;
     lastStepChangeMs = now;
-    if (currentStep === 2) animInsightReveal = 0.05;
+    if (currentStep === 1) animInsightReveal = 0.05;
   }
 
   const target = STEPS[currentStep];
@@ -195,7 +195,7 @@ function draw() {
   animHighlight = lerp(animHighlight, target.highlightKPI, lRate);
   animBarScale = lerp(animBarScale, entrance, 0.12);
 
-  // Live count-up for the Step 3 totals and the Step 4 saving
+  // Live count-up for the Step 2 totals and the Step 3 saving
   animPrem = lerp(animPrem, target.showInsight ? TOTAL_PREMIUM : 0, 0.09);
   animAccum = lerp(animAccum, target.showInsight ? TOTAL_ACCUM : 0, 0.09);
   animSaving = lerp(animSaving, target.highlightKPI ? SAVING : 0, 0.09);
@@ -257,7 +257,7 @@ function draw() {
 }
 
 // =========================================================================
-// TOP HEADER BAR + INTEGRATED 4-STEP PRODUCT FLOW SWITCHER
+// TOP HEADER BAR + INTEGRATED 3-STEP PRODUCT FLOW SWITCHER
 // =========================================================================
 function drawTopBar(x, y, w, h, s, entrance) {
   fill(COL.bg);
@@ -385,10 +385,10 @@ function drawDashboardArea(x, y, w, h, s, now) {
   const innerW = max(120, w - pad * 2);
   let curY = y + pad;
 
-  // Compression factor between Step 1 (4 cards) and Step 2–4 (2 cards)
+  // Compression factor between Step 1 (4 cards) and Step 2–3 (2 cards)
   const expandT = constrain((animDrawerRatio - 0.34) / (0.58 - 0.34), 0, 1);
 
-  // --- ROW 1: KPI CARDS (4 in Step 1 -> smoothly morphs to 2 in Steps 2–4) ---
+  // --- ROW 1: KPI CARDS (4 in Step 1 -> smoothly morphs to 2 in Steps 2–3) ---
   const kpiH = 74 * s;
   const visibleCount = expandT > 0.55 ? 2 : 4;
   const gap = 10 * s;
@@ -402,7 +402,7 @@ function drawDashboardArea(x, y, w, h, s, now) {
     strokeWeight(hov ? 1.5 : 1);
     rect(cx, curY, cardW, kpiH, 10 * s);
     addTarget('kpi-' + i, cx, curY, cardW, kpiH, () => {
-      setStep(currentStep === 3 ? 0 : currentStep + 1);
+      setStep((currentStep + 1) % STEPS.length);
     });
 
     noStroke();
@@ -502,7 +502,7 @@ function drawDashboardArea(x, y, w, h, s, now) {
       const by = chartAreaBaseY - bh;
 
       const isSweep = abs(b - sweepIdx) < 1.6;
-      const isActiveAccent = (currentStep >= 2 && b >= nBars - 5);
+      const isActiveAccent = (currentStep >= 1 && b >= nBars - 5);
 
       if (isActiveAccent) {
         fill(b === nBars - 1 && animHighlight > 0.5 ? COL.navy : COL.sky);
@@ -533,7 +533,7 @@ function drawDashboardArea(x, y, w, h, s, now) {
 }
 
 // =========================================================================
-// RIGHT PANEL: NOVI ASSISTANT DRAWER (STEPS 1–4)
+// RIGHT PANEL: NOVI ASSISTANT DRAWER (STEPS 1–3)
 // =========================================================================
 function drawNoviDrawer(x, y, w, h, s, now) {
   fill(COL.surface);
@@ -589,7 +589,7 @@ function drawNoviDrawer(x, y, w, h, s, now) {
   line(x + 22 * s, ctrlY - 4 * s, x + 14 * s, ctrlY + 4 * s);
   addTarget('drawer-close', x + 8 * s, y + 6 * s, 22 * s, dHeadH - 12 * s, () => setStep(0));
 
-  // Expand / Collapse icon (toggles Step 1 <-> Step 2)
+  // Expand / Collapse icon (toggles step 1 <-> step 2)
   stroke(isHovered('drawer-expand') ? COL.sky : COL.textMuted);
   line(expandBtnX - 4 * s, ctrlY + 4 * s, expandBtnX + 4 * s, ctrlY - 4 * s);
   line(expandBtnX + 4 * s, ctrlY - 4 * s, expandBtnX + 0.5 * s, ctrlY - 4 * s);
@@ -598,11 +598,11 @@ function drawNoviDrawer(x, y, w, h, s, now) {
     setStep(currentStep === 0 ? 1 : 0);
   });
 
-  // Plus icon (new chat -> Step 2)
+  // Plus icon (new chat -> step 1, the questions)
   stroke(isHovered('drawer-plus') ? COL.navy : COL.textMuted);
   line(plusBtnX - 4.5 * s, ctrlY, plusBtnX + 4.5 * s, ctrlY);
   line(plusBtnX, ctrlY - 4.5 * s, plusBtnX, ctrlY + 4.5 * s);
-  addTarget('drawer-plus', plusBtnX - 10 * s, y + 6 * s, 20 * s, dHeadH - 12 * s, () => setStep(1));
+  addTarget('drawer-plus', plusBtnX - 10 * s, y + 6 * s, 20 * s, dHeadH - 12 * s, () => setStep(0));
 
   // --- DRAWER BODY (CROSSFADE BETWEEN WELCOME/FAQ & AI RESPONSE) ---
   const inputAreaH = 56 * s;
@@ -628,7 +628,7 @@ function drawNoviDrawer(x, y, w, h, s, now) {
 }
 
 // =========================================================================
-// DRAWER VIEW A: WELCOME + FAQ ACCORDION (STEPS 1 & 2)
+// DRAWER VIEW A: WELCOME + FAQ ACCORDION (STEP 1)
 // =========================================================================
 function drawWelcomeFaqView(x, y, w, h, s) {
   const pad = 18 * s;
@@ -705,19 +705,21 @@ function drawWelcomeFaqView(x, y, w, h, s) {
 
   fy += pillH + 10 * s;
 
-  // Interactive Prompt Rows (Clicking jumps directly to Step 3 AI Analysis)
+  // Interactive Prompt Rows (clicking jumps to step 2, the client file)
   for (let p = 0; p < prompts.length; p++) {
     const ry = fy + p * (rowH + rowGap);
     if (ry + rowH > y + h - 4) break;
     const hov = isHovered('prompt-' + p);
 
-    fill(hov ? COL.bg : '#F3F5F8');
-    stroke(hov ? COL.sky : COL.border);
+    // In step 1 the first question is yellow, the one to ask (owner, 31/12/2026)
+    const lead = p === 0 && currentStep === 0;
+    fill(lead ? COL.yellow : (hov ? COL.bg : '#F3F5F8'));
+    stroke(lead ? COL.yellow : (hov ? COL.sky : COL.border));
     strokeWeight(1);
     rect(x + pad, ry, innerW, rowH, 8 * s);
 
     // '+' icon on right (RTL)
-    stroke(hov ? COL.navy : COL.textMuted);
+    stroke(hov || lead ? COL.navy : COL.textMuted);
     strokeWeight(1.4);
     const plusX = x + w - pad - 15 * s;
     const plusY = ry + rowH / 2;
@@ -734,15 +736,15 @@ function drawWelcomeFaqView(x, y, w, h, s) {
     text(prompts[p], plusX - 10 * s, plusY);
     drawingContext.direction = 'ltr';
 
-    addTarget('prompt-' + p, x + pad, ry, innerW, rowH, () => setStep(2));
+    addTarget('prompt-' + p, x + pad, ry, innerW, rowH, () => setStep(1));
   }
 }
 
 // =========================================================================
-// DRAWER VIEWS B + C: CLIENT INSURANCE FILE (STEP 3) AND INSIGHTS (STEP 4)
-// Step 3 lists the client's file the way an Israeli agency sees it: policies (branch, coverage, insurer,
+// DRAWER VIEWS B + C: CLIENT INSURANCE FILE (STEP 2) AND INSIGHTS (STEP 3)
+// Step 2 lists the client's file the way an Israeli agency sees it: policies (branch, coverage, insurer,
 // annual premium, renewal, as in Har HaBituach) and pension savings (product, managing company, balance,
-// management fee, status, as in the pension clearing house). Step 4 turns the same data into insights.
+// management fee, status, as in the pension clearing house). Step 3 turns the same data into insights.
 // Fictional client and generic insurer names (no real customer data). Dates DD/MM/YYYY, amounts in ₪.
 // =========================================================================
 
@@ -871,7 +873,7 @@ function drawInsightResponseView(x, y, w, h, s, now) {
   const innerW = w - pad * 2;
   const bodyH = h - 34 * s; // room for the collapsed FAQ bar
 
-  // Step 3 fades out as step 4 comes in
+  // Step 2 fades out as step 3 comes in
   if (animHighlight < 0.98) {
     drawingContext.save();
     drawingContext.globalAlpha *= 1 - animHighlight;
@@ -885,7 +887,7 @@ function drawInsightResponseView(x, y, w, h, s, now) {
     drawingContext.restore();
   }
 
-  // Collapsed "שאלות נפוצות" bar at bottom (click returns to Step 2)
+  // Collapsed "שאלות נפוצות" bar at bottom (click returns to step 1)
   const faqBarY = y + h - 26 * s;
   stroke(COL.border);
   strokeWeight(1);
@@ -899,10 +901,10 @@ function drawInsightResponseView(x, y, w, h, s, now) {
   strokeWeight(1.3);
   line(x + pad, faqBarY + 8 * s, x + pad + 4 * s, faqBarY + 4 * s);
   line(x + pad + 4 * s, faqBarY + 4 * s, x + pad + 8 * s, faqBarY + 8 * s);
-  addTarget('faq-toggle', x + pad, faqBarY - 6 * s, innerW, 24 * s, () => setStep(1));
+  addTarget('faq-toggle', x + pad, faqBarY - 6 * s, innerW, 24 * s, () => setStep(0));
 }
 
-// STEP 3: the client's insurance file
+// STEP 2: the client's insurance file
 function drawPortfolioView(x, y, w, h, s) {
   let cy = y + 14 * s;
   cy += drawQuestionBubble(x, cy, w, s, 'מה יש בתיק הביטוחי של נועה ברק?') + 12 * s;
@@ -979,7 +981,7 @@ function drawPortfolioView(x, y, w, h, s) {
   }
 }
 
-// STEP 4: insights on the same data
+// STEP 3: insights on the same data
 function drawInsightsView(x, y, w, h, s) {
   let cy = y + 14 * s;
   cy += drawQuestionBubble(x, cy, w, s, 'אילו המלצות יש לך לתיק של נועה?') + 12 * s;
@@ -998,7 +1000,7 @@ function drawInsightsView(x, y, w, h, s) {
     const id = 'ins-' + i;
     const hov = isHovered(id);
     const sel = selectedRow === id;
-    // Staggered entrance as step 4 comes in
+    // Staggered entrance as step 3 comes in
     const t = easeOutExpo(constrain((animHighlight - i * 0.1) * 2, 0, 1));
     drawingContext.save();
     drawingContext.globalAlpha *= t;
@@ -1145,7 +1147,7 @@ function drawInputFooter(x, y, w, h, s) {
 
   // Send Arrow icon on left
   const sx = x + pad + 16 * s;
-  fill(currentStep >= 2 ? COL.sky : COL.textMuted);
+  fill(currentStep >= 1 ? COL.sky : COL.textMuted);
   triangle(sx - 6 * s, py, sx + 5 * s, py - 5 * s, sx + 5 * s, py + 5 * s);
 
   addTarget('chat-input', x + pad, boxY, boxW, boxH, () => {
@@ -1204,7 +1206,7 @@ function setStep(idx) {
   currentStep = constrain(idx, 0, STEPS.length - 1);
   lastStepChangeMs = millis();
   userPausedUntilMs = millis() + 6500;
-  if (currentStep === 2) animInsightReveal = 0.05;
+  if (currentStep === 1) animInsightReveal = 0.05;
 }
 
 function updateHoverCursor() {
