@@ -1,6 +1,6 @@
 /* Office location. Ported from LocationBlock.astro. */
 
-.location-card {
+.location-card.nv-panel {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
@@ -9,7 +9,7 @@
   /* Background: .nv-panel (common.css) */
 }
 
-/* Corners and edge: the /solution card, site-wide (owner, 30/12/2026). Two classes, so they win over
+/* Corners and edge: the /solution card, site-wide (owner, 30/12/2026). Two classes here and for the padding, so they win over
    .nv-panel whatever order the cache plugin puts the stylesheets in. */
 .location-card.nv-panel {
   border-color: var(--card-edge);
@@ -40,7 +40,7 @@
 }
 
 @media (min-width: 768px) {
-  .location-card {
+  .location-card.nv-panel {
     flex-direction: row;
     align-items: flex-start;
     padding: var(--space-10);
