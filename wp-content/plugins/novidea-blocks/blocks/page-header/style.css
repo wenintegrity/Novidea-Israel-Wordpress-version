@@ -1,7 +1,7 @@
 /* Internal page header (design-system.md §10.19): text on the page background, an optional picture
    beside it on a soft lilac glow, like the home hero (§10.6). */
 
-/* Dark hero (owner, 27/12/2026): the indigo surface and its glows come from .nv-hero-dark (common.css) */
+/* Light surface (owner, 31/12/2026): the background, its glows and the text colours come from .nv-hero-light (common.css) */
 .page-header {
   padding-block: var(--space-12);
 }

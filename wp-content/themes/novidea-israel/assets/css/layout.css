@@ -223,7 +223,7 @@
   }
 }
 
-/* Dark header over a dark hero (owner, 27/12/2026): pages that open with the hero or a page header
+/* Dark header over a dark hero (owner, 27/12/2026): the home page, which opens with the hero
    (body.has-dark-hero, inc/setup.php). Solid indigo, so it stays readable when it sticks over white
    sections; white wordmark, light menu, gold bar under the current page. */
 .has-dark-hero .site-header {
