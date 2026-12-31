@@ -18,7 +18,7 @@ $primary   = $attributes['primaryCta'] ?? array();
 $secondary = $attributes['secondaryCta'] ?? array();
 $artwork   = novidea_hero_artwork( (string) get_post_field( 'post_name', get_the_ID() ) );
 ?>
-<section class="hero nv-hero-light" aria-labelledby="hero-title">
+<section class="hero nv-hero-light nv-hero-light--grey" aria-labelledby="hero-title">
 	<div class="container">
 		<div class="hero__grid">
 			<div class="hero__text">

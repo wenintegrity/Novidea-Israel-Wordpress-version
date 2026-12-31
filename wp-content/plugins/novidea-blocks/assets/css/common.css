@@ -284,7 +284,8 @@
 
 
 /* ---------- Light hero (owner, 31/12/2026; design-system.md §0.1, §10.19) ----------
-   The home hero and every page header: plain white, with indigo text. No gradient
+   The home hero and every page header: plain white, or light grey on the main
+   product pages (.nv-hero-light--grey), with indigo text. No gradient
    and no background marks (owner, 31/12/2026). */
 .nv-hero-light {
   --focus-ring: var(--color-navy);
@@ -299,8 +300,19 @@
 
 /* A white section right after the white hero reads as one band with it: no second gap on top (same rule
    as two touching sections of one surface, theme brand.css) */
-.nv-hero-light + .section:is(.surface-subtle, .surface-fade) {
+.nv-hero-light:not(.nv-hero-light--grey) + .section:is(.surface-subtle, .surface-fade) {
   padding-block-start: 0;
+}
+
+/* Light grey hero (owner, 31/12/2026): home, /solution, /capabilities and /ai. A step darker than the
+   page grey, so it stands apart from the white header and from a grey section below it. */
+.nv-hero-light--grey {
+  background-color: var(--color-grey-100);
+}
+
+/* White fill: brick red text directly on this grey is only 4.4:1, on white 5.2:1 */
+.nv-hero-light--grey .btn-outline-primary {
+  --bs-btn-bg: var(--color-white);
 }
 
 /* The first part of the title in violet (home: "נובידאה"); gold is not readable on a light surface */
