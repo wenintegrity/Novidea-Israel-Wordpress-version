@@ -282,13 +282,6 @@
   box-shadow: 0 1px 2px rgb(26 20 64 / 0.04), 0 8px 24px rgb(26 20 64 / 0.06);
 }
 
-/* Panel (forms, info boxes): white, hairline, 12px corners, no shadow, no hover change */
-.nv-panel {
-  background-color: var(--color-white);
-  border: var(--border-thin) solid var(--color-navy-200);
-  border-radius: var(--radius-card);
-}
-
 
 /* ---------- Dark hero (owner, 27/12/2026; design-system.md §10.6, §10.19) ----------
    The home hero and every page header: deep indigo with a gold light in the top-right corner and a
@@ -581,23 +574,23 @@
     radial-gradient(42% 44% at 86% 88%, #7d6cf0, transparent 72%);
 }
 
-/* 3 (capabilities): Deep indigo to violet, a lilac light top-right, gold bottom-right */
+/* 3 (capabilities): deep indigo to violet, a lilac light top-right, a pale lilac glow bottom-right (owner, 30/12/2026: no yellow demo backgrounds) */
 .nv-backdrop--3 {
   --nv-bd-base: #6a5ae0;
   --nv-bd-mesh:
     linear-gradient(118deg, transparent 40%, rgb(255 255 255 / 0.22) 54%, transparent 68%),
     radial-gradient(34% 44% at 94% 18%, #c9bfff, transparent 72%),
     radial-gradient(44% 46% at 18% 94%, #2b2366, transparent 72%),
-    radial-gradient(34% 40% at 86% 98%, #f5c131, transparent 72%),
+    radial-gradient(34% 40% at 86% 98%, #d9d2ff, transparent 72%),
     radial-gradient(36% 40% at 55% 60%, #8d7ef0, transparent 72%);
 }
 
-/* 4 (ai): Lilac and gold split on the diagonal: gold top-left, violet bottom-left, pale lilac under the demo */
+/* 4 (ai): pale lilac, a violet light top-left, deep violet bottom-left, lilac under the demo (owner, 30/12/2026: no yellow demo backgrounds) */
 .nv-backdrop--4 {
   --nv-bd-base: #d9d2ff;
   --nv-bd-mesh:
     linear-gradient(118deg, transparent 34%, rgb(255 255 255 / 0.4) 48%, transparent 62%),
-    radial-gradient(40% 52% at 6% 8%, #f8c53a, transparent 72%),
+    radial-gradient(40% 52% at 6% 8%, #8d7ef0, transparent 72%),
     radial-gradient(40% 44% at 10% 92%, #4f3fb8, transparent 72%),
     radial-gradient(34% 36% at 56% 96%, #afa3ff, transparent 72%),
     radial-gradient(30% 36% at 30% 45%, #efeaff, transparent 72%);
