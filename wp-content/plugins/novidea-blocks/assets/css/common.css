@@ -284,22 +284,17 @@
 
 
 /* ---------- Light hero (owner, 31/12/2026; design-system.md §0.1, §10.19) ----------
-   The home hero and every page header (it replaced the dark indigo hero of 27/12/2026): the palest
-   lilac with a soft gold light in the top-right corner (above the title) and a lilac one in the
-   bottom-left (under the picture), indigo text. Physical corners on purpose: they follow the picture;
-   mirror them if an LTR version needs it. */
+   The home hero and every page header: one flat colour, the palest lilac, with indigo text. No gradient
+   and no background marks (owner, 31/12/2026). */
 .nv-hero-light {
   --focus-ring: var(--color-navy);
   --nv-art-shadow: rgb(26 20 64 / 0.16);
   --nv-art-shadow-far: rgb(26 20 64 / 0.24);
   position: relative;
   isolation: isolate;
-  overflow-x: clip; /* the enlarged, tilted artwork and its orbits never cause sideways scrolling */
+  overflow-x: clip; /* the enlarged, tilted artwork never causes sideways scrolling */
   color: var(--color-navy);
   background-color: var(--color-lilac-50);
-  background-image:
-    radial-gradient(60% 100% at 100% 0%, rgb(245 193 49 / 0.16), transparent 75%),
-    radial-gradient(55% 90% at 0% 100%, rgb(175 163 255 / 0.32), transparent 72%);
 }
 
 /* The first part of the title in violet (home: "נובידאה"); gold is not readable on a light surface */
@@ -320,103 +315,6 @@
 
 .nv-hero-light .lead-nv {
   color: var(--color-grey-700);
-}
-
-/* Orbits and sparkles behind the picture (novidea_hero_orbits()). The SVG is stretched over the media
-   box and a little beyond it; it sits under the picture. */
-.nv-orbits {
-  position: absolute;
-  inset: -16% -18% -16% -24%; /* physical on purpose: wider toward the outer (left) side, like the artwork */
-  z-index: -1;
-  pointer-events: none;
-}
-
-.nv-orbits svg {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  overflow: visible;
-}
-
-/* Gold nodes where lines meet or start (/solution, /israel), with a soft halo */
-.nv-orbits__node {
-  fill: #fff6d6;
-  stroke: var(--color-yellow);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-}
-
-.nv-orbits__glow {
-  fill: url(#nv-orbit-glow);
-}
-
-/* Light particles */
-.nv-orbits__dot {
-  fill: var(--color-yellow);
-  opacity: 0.5;
-}
-
-/* Four-point "AI" stars (/ai) */
-.nv-orbits__star {
-  fill: var(--color-yellow);
-  opacity: 0.3;
-}
-
-/* The page's own marks (squares, arcs, shield, pin, route, modules): thin lilac lines, low opacity */
-.nv-orbits__mark,
-.nv-orbits__grid rect {
-  fill: none;
-  stroke: var(--color-lilac);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.4;
-}
-
-.nv-orbits__mark--faint {
-  opacity: 0.22;
-}
-
-.nv-orbits__mark--dotted {
-  stroke-dasharray: 2 7;
-  opacity: 0.45;
-}
-
-.nv-orbits__grid .nv-orbits__grid-on {
-  fill: var(--color-yellow);
-  stroke: var(--color-yellow);
-  opacity: 0.5;
-}
-
-/* The small line chart near the window's top corner */
-.nv-orbits__chart {
-  fill: none;
-  stroke: var(--color-lilac);
-  stroke-width: 2;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  opacity: 0.55;
-}
-
-.nv-orbits__chart-dot {
-  opacity: 0.7;
-  fill: var(--color-white);
-  stroke: var(--color-lilac);
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-}
-
-/* Nodes, halos and particles glow in turn a few times after load, then rest (no loop, so no pause
-   control is needed). Nothing moves with "reduce motion". */
-@media (prefers-reduced-motion: no-preference) {
-  :is(.nv-orbits__glow, .nv-orbits__dot, .nv-orbits__star) {
-    animation: nv-orbit-glow 2.4s ease-in-out calc(0.8s + var(--i) * 0.4s) 3;
-  }
-}
-
-@keyframes nv-orbit-glow {
-  50% { opacity: 0.2; }
 }
 
 /* ---------- 3D artwork on the heroes (owner's reference, 27/12/2026; design-system.md §0.1) ----------

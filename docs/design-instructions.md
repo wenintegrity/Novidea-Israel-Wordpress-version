@@ -112,13 +112,7 @@ Breakpoints follow Bootstrap 5.3: md 768px, lg 992px, xl 1200px, xxl 1400px. The
 
 **Every hero is light** (owner, 31/12/2026). There is no dark hero any more.
 
-- Background `--color-lilac-50` with two soft corner lights:
-  ```css
-  background-image:
-    radial-gradient(60% 100% at 100% 0%, rgb(245 193 49 / .16), transparent 75%),   /* gold, top corner above the title */
-    radial-gradient(55% 90% at 0% 100%, rgb(175 163 255 / .32), transparent 72%);  /* lilac, bottom corner under the picture */
-  ```
-  **For English:** these corners are physical and follow the Hebrew layout, with the title on the right. Mirror them (`0% 0%` and `100% 100%`) so the gold sits above the title on the left.
+- Background: flat `--color-lilac-50`. No gradient, no lines, dots or other marks behind the picture.
 - Indigo title. The first words can be violet (`h1 strong`); gold isn't readable on light. Lead text `--color-grey-700`. Eyebrow in violet, h4 size, bold, not uppercase. Indigo focus ring.
 - The picture is an HTML/SVG product window with floating callout cards. It has a 3D edge (stacked 1px shadows toward the bottom corner, then a soft indigo shadow at 16–24%) and a white slab behind it. It rises in once on load; there's no loop. Other pictures need a transparent or light background.
 - Home buttons: gold fill (main), plus the brick red outline (second).
@@ -338,7 +332,7 @@ Steps are real `<button>`s with a visible focus state and `aria-current="step"`.
 - Every effect that moves something sits inside `@media (prefers-reduced-motion: no-preference)`, next to its rule. Don't set a global `animation-duration: 0.01ms`.
 - Colour, border and shadow transitions may stay under reduce.
 - Scroll entrances (`data-animate="fade-up"`, staggered children) come from one small script. Content must still print and show without it (`@media print` resets).
-- Nothing loops forever without a pause control. Hero glows and background marks play a few times after load, then rest.
+- Nothing loops forever without a pause control. Hero pictures play their entrance once after load, then rest.
 - Never animate layout properties (width, height, margin, top).
 
 ---

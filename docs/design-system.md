@@ -44,18 +44,12 @@ Kept on purpose (this site):
 The dark indigo heroes and dark site header of 27/12/2026 are gone, first on internal pages, then on the home page. To see the last
 version with a dark home hero: commit `f95b3d9`.
 
-- **Surface** (`.nv-hero-light`, plugin `common.css`): the home hero and every page header are `--color-lilac-50` with two soft corner
-  lights, gold from the top-right and lilac from the bottom-left. Indigo titles, lead text `--color-grey-700`, focus ring indigo. The
+- **Surface** (`.nv-hero-light`, plugin `common.css`): the home hero and every page header are flat `--color-lilac-50`: no gradient and
+  no background marks (the corner lights, gold rings, particles and per-page marks were removed, owner 31/12/2026). Indigo titles, lead text `--color-grey-700`, focus ring indigo. The
   product artwork sits straight on this surface with a light shadow (`--nv-art-shadow`, `--nv-art-shadow-far`). A hero picture
   should have a transparent or light background.
 - **Accent line:** the first part of the home title (`titleStrong`, "נובידאה") is violet (gold is not readable on light). Page headers take an optional short line
   above the h1 (`eyebrow` attribute, 27/12/2026), violet at h4 size; empty = nothing shown.
-- **Background marks** (`novidea_hero_orbits( $slug )`, 27/12/2026): every page shares a few small gold particles
-  (the two gold rings were removed, owner 31/12/2026); each page adds its own small set, related to its content, thin lilac lines at low opacity: home a
-  line chart (three segments) and two outline squares · /ai four-point "AI" stars (gold) · /solution three systems whose lines meet
-  in one point · /capabilities a renewal-cycle arrow and a grid of modules · /why-novidea 360° arcs and a shield · /israel a map pin
-  with a ping and a dotted route. Marks stay inside the visible area around the picture, never over the text. Nodes, particles and
-  stars glow three times after load, then rest; still with "reduce motion". Hidden from assistive technology.
 - **Buttons:** gold `btn-accent` main button and a brick red outline `btn-outline-primary` second button, as on other light surfaces.
 - **Header:** the standard white header on every page.
 - **3D artwork** (27/12/2026, owner): on the heroes the HTML artwork is one plane tilted in perspective
@@ -82,7 +76,7 @@ From the owner's "unslop UI" recommendations (six posts, merged), only what fits
 Already met (checked): no eyebrow text in use, "בקרוב" badges only on what is not available yet, layout shift 0 on home,
 /solution and the blog, whole cards clickable (link cards, blog cards), one date format (DD/MM/YYYY), action-named buttons.
 
-Not applied, on purpose: the hero's glows and gradients, the /ai stars and the AI menu sparkle (owner's choices,
+Not applied, on purpose: the AI menu sparkle (owner's choices,
 27/12/2026), bold headings and two type families (Rubik for Hebrew, Poppins for English), and product-only rules (modals,
 skeletons, table rows, empty/loading/error states). Copy changes (buzzwords) go through the Content agent with the owner's approval.
 
