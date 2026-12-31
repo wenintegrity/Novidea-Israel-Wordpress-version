@@ -112,7 +112,7 @@ Breakpoints follow Bootstrap 5.3: md 768px, lg 992px, xl 1200px, xxl 1400px. The
 
 **Every hero is light** (owner, 31/12/2026). There is no dark hero any more.
 
-- Background: flat `--color-lilac-50`. No gradient, no lines, dots or other marks behind the picture.
+- Background: plain white (`--color-white`). A white section right after the hero drops its top padding, so the two read as one band. No gradient, no lines, dots or other marks behind the picture.
 - Indigo title. The first words can be violet (`h1 strong`); gold isn't readable on light. Lead text `--color-grey-700`. Eyebrow in violet, h4 size, bold, not uppercase. Indigo focus ring.
 - The picture is an HTML/SVG product window with floating callout cards. It has a 3D edge (stacked 1px shadows toward the bottom corner, then a soft indigo shadow at 16–24%) and a white slab behind it. It rises in once on load; there's no loop. Other pictures need a transparent or light background.
 - Home buttons: gold fill (main), plus the brick red outline (second).

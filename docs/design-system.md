@@ -44,8 +44,9 @@ Kept on purpose (this site):
 The dark indigo heroes and dark site header of 27/12/2026 are gone, first on internal pages, then on the home page. To see the last
 version with a dark home hero: commit `f95b3d9`.
 
-- **Surface** (`.nv-hero-light`, plugin `common.css`): the home hero and every page header are flat `--color-lilac-50`: no gradient and
-  no background marks (the corner lights, gold rings, particles and per-page marks were removed, owner 31/12/2026). Indigo titles, lead text `--color-grey-700`, focus ring indigo. The
+- **Surface** (`.nv-hero-light`, plugin `common.css`): the home hero and every page header are plain white (`--color-white`): no gradient and
+  no background marks (the corner lights, gold rings, particles and per-page marks were removed, owner 31/12/2026). A white section right after the hero drops its top
+  padding, so the two read as one band. Indigo titles, lead text `--color-grey-700`, focus ring indigo. The
   product artwork sits straight on this surface with a light shadow (`--nv-art-shadow`, `--nv-art-shadow-far`). A hero picture
   should have a transparent or light background.
 - **Accent line:** the first part of the home title (`titleStrong`, "נובידאה") is violet (gold is not readable on light). Page headers take an optional short line

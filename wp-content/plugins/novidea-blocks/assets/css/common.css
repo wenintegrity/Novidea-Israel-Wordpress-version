@@ -284,7 +284,7 @@
 
 
 /* ---------- Light hero (owner, 31/12/2026; design-system.md §0.1, §10.19) ----------
-   The home hero and every page header: one flat colour, the palest lilac, with indigo text. No gradient
+   The home hero and every page header: plain white, with indigo text. No gradient
    and no background marks (owner, 31/12/2026). */
 .nv-hero-light {
   --focus-ring: var(--color-navy);
@@ -294,7 +294,13 @@
   isolation: isolate;
   overflow-x: clip; /* the enlarged, tilted artwork never causes sideways scrolling */
   color: var(--color-navy);
-  background-color: var(--color-lilac-50);
+  background-color: var(--color-white);
+}
+
+/* A white section right after the white hero reads as one band with it: no second gap on top (same rule
+   as two touching sections of one surface, theme brand.css) */
+.nv-hero-light + .section:is(.surface-subtle, .surface-fade) {
+  padding-block-start: 0;
 }
 
 /* The first part of the title in violet (home: "נובידאה"); gold is not readable on a light surface */
