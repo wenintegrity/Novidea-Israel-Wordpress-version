@@ -552,7 +552,6 @@ Redesigned 22/12/2026 (owner): no yellow panel and no person photo. The text sit
 - The picture is the likely LCP element: load it eagerly with `fetchpriority="high"` and explicit dimensions.
 - Only one `display` headline per page. It's the page's `<h1>`.
 - The block's old `redLine` setting is kept in saved content but no longer drawn.
-- **3D tilt on hover:** while a mouse moves over the picture it leans toward the pointer (up to 8°, scale 1.02) and settles back when the pointer leaves (`.nv-tilt`, `assets/js/tilt.js`). Only with a hovering fine pointer, never on touch, and off with "reduce motion". Decorative.
 
 ### 10.7 Audience tile
 
@@ -692,7 +691,6 @@ A smaller version of the home hero (§10.6), on a light surface since 31/12/2026
 - The picture is the likely LCP element: loaded eagerly with high priority.
 - **HTML artwork (23/12/2026, owner):** when `assets/heroes/<slug>.html` exists in the plugin for the page slug (`solution`, `capabilities`, `ai`, `why-novidea`, `israel`; and `home` in the hero, §10.6), it replaces the picture: a 2190×1250 browser-window mockup in the palette, sized in `cqw` so it scales with its column, on the same lilac glow, decorative (`aria-hidden`), hidden on phones. It enters once on load (window rises, callouts follow, under 2 s), nothing loops, and nothing moves with "reduce motion". To update one, replace its file (converted from the design export by the scratch script; px → cqw, `<h1>` → `<div>`, logo `{{LOGO}}`, lilac #CFC7FF → #EEEBFF, gold #DDA63A → #F5C131 and #FAF0DA → #FDF3D6). New designs for /solution, /capabilities, /why-novidea and home on 25/12/2026 (owner). On /why-novidea the data then flows into the 360° card: each turn one callout card and its dot "charge" (a short pull left and a spring right), a string of three gold dots runs along its line, and the 360° card glows softly gold as they arrive; the callouts take turns (1, 3, 2, 4), two rounds of about 6.4 s after the entrance, then it rests; nothing moves with "reduce motion" (owner, 25/12/2026; `.nv-art__src`, `.nv-art__flow`, `.nv-art__hub` in common.css). No hover effect (owner, 23/12/2026): the 3D tilt blurred the text. The callouts enter slowly, one every 0.5 s. The home hero picture has no tilt either.
 - Load entrance like the hero: the text rises in, staggered. Balanced title wrapping.
-- **3D tilt on hover:** while a mouse moves over the picture it leans toward the pointer (up to 8°, scale 1.02) and settles back when the pointer leaves (`.nv-tilt`, `assets/js/tilt.js`). Only with a hovering fine pointer, never on touch, and off with "reduce motion". Decorative.
 
 ### 10.20 Page link cards
 

@@ -39,6 +39,12 @@ All 17 live URLs (the sitemap, `/blog` and a 404) were compared at 1440 px, at 3
 - **Pixel diff:** identical, apart from lazy-loaded pictures that arrived at different times (in either version).
 - **Computed styles and boxes of every element:** identical. The only differences were margins reported on off-screen sections the browser hadn't laid out yet; their positions match.
 
+## Update (31/12/2026): a tighter trim
+
+- **Unread variables are dropped.** The build no longer keeps every `--bs-*` property, only those read by the trimmed CSS, our CSS, templates and scripts, or Bootstrap's JavaScript.
+- **A blocklist** drops components we don't use whose names are ordinary words in our code (`card`, `alert`, `badge`, `progress` and others). To use one of them, first remove its name from `blocklist` in `scripts/build-bootstrap.mjs`, then rebuild.
+- **Result:** 34 KB to 26 KB per file. Computed styles of every element on 11 live URLs were identical at 1440 and 390 px, and so were the open mobile menu and the cookie dialog.
+
 ## Consequences
 
 - **Good:**

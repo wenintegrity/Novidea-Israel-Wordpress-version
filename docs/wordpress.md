@@ -185,6 +185,8 @@ Only code travels this way. Content (pages, menus, Customizer text, media) is in
 
 **What the site does for speed (22/12/2026, updated 28/12/2026):** Bootstrap CSS trimmed to the rules the site uses and served from the theme (ADR 0004: run `npm run build:bootstrap` and commit when a Bootstrap class is used for the first time); brand icons as 128 px WebP (`node scripts/build-icon-webp.mjs` after adding an icon PNG); videos load nothing until played; Rubik fonts preloaded; Bootstrap CDN preconnected (for its JavaScript); scroll entrances measure once, then hide; the logo slider moves only while on screen, on its own compositor layer; interactive demos (p5.js, about 1 MB, ADR 0003) mount only near the viewport, after the load event, and then only at the visitor's first scroll, move, touch or key, or an idle moment about 3 s later; demos and hero pictures are not loaded on phones.
 
+**WordPress's own CSS (31/12/2026):** global styles, the block library and the classic theme styles load only where core blocks are used (`novidea_uses_core_blocks()` in the theme's `inc/setup.php`). Blog posts keep them. A page that gets a core block, such as a paragraph or a table, gets them back by itself.
+
 **Breeze (Cloudways' cache plugin), recommended settings** (WordPress ops; set in wp-admin → Settings → Breeze, then purge all caches and re-run `npm run speed` and click through the pages):
 
 | Tab | Setting | Value | Why |

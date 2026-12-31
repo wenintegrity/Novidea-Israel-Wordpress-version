@@ -145,7 +145,6 @@ Breakpoints follow Bootstrap 5.3: md 768px, lg 992px, xl 1200px, xxl 1400px. The
   | `btn-accent` | gold fill, indigo text: "Book a demo", one per screen |
   | `btn-primary` | brick red fill, white text |
   | `btn-outline-primary` | red border and text; filled red on hover |
-  | `btn-outline-accent` | on dark: gold border, white text; filled gold on hover |
   | `btn-outline-on-dark` | white border on indigo |
 - Focus: `outline: 2px solid var(--focus-ring); outline-offset: 2px`, no glow. The ring is indigo on light surfaces and gold on dark.
 
@@ -352,6 +351,7 @@ Steps are real `<button>`s with a visible focus state and `aria-current="step"`.
 Targets (Lighthouse, mobile): Performance ≥ 90, Accessibility 100, SEO 100, Best Practices ≥ 95, largest paint < 2.5s, layout shift < 0.1. novidea.co.il meets all of them on every page (§15).
 
 - **Unused CSS check (31/12/2026):** we tested every selector in our CSS against the live DOM of every page, on desktop and on phone. About a quarter never matched. They're hover, focus and playing states, keyframes, or options editors can pick (carousel, extra surfaces, legal-page text), so they stay. The only dead rule was one overridden duplicate, and it was removed. Run the same check after any redesign.
+- **Second check, after the hero redesign (31/12/2026):** we removed the old gold outline button, the hover tilt, two unused animations and one unused token. The trimmed Bootstrap file went from 34 to 26 KB, because it no longer keeps settings that nothing reads. WordPress's own CSS (colour presets and block library, about 15 KB inlined in every page) now loads only where core blocks are used, which means blog posts. Every element's computed style was the same before and after.
 
 What keeps it fast:
 - Classic PHP rendering with page caching. No jQuery, no page builder.

@@ -41,6 +41,32 @@ const safelist = {
 	greedy: [/^carousel-item-/],
 };
 
+// Bootstrap components the site doesn't use, but whose names are ordinary words in our code and texts
+// ("progress", "card", "alert"), so PurgeCSS would keep them. Remove a name here before using that component.
+// Not here: names that are also HTML elements in blog posts (table, figure, blockquote), whose resets are needed.
+const blocklist = ['progress', 'legend', 'card', 'breadcrumb', 'badge', 'alert', 'tooltip', 'placeholder', 'btn-check'].map((name) => new RegExp(`^\\.?${name}$`));
+
+// Custom properties nothing reads (Bootstrap's unused palette and component settings): checked against the
+// trimmed CSS itself, our CSS, templates and scripts, and Bootstrap's own JavaScript.
+const readers = [...codeGlobs, ...['theme', 'plugin'].map((k) => path.join(root, k === 'theme' ? theme : plugin, '**/*.css').replace(/\\/g, '/'))]
+	.flatMap((g) => fs.globSync(g))
+	.filter((f) => !/[\\/](vendor|build)[\\/]/.test(f))
+	.concat(path.join(root, 'node_modules/bootstrap/dist/js/bootstrap.bundle.js'))
+	.map((f) => fs.readFileSync(f, 'utf8'))
+	.join('\n');
+
+function dropUnreadVariables(css) {
+	for (;;) {
+		const next = css.replace(/(--bs-[\w-]+):[^;}]*(;|(?=\}))/g, (decl, name) =>
+			new RegExp(`${name}(?![\\w-])(?!\\s*:)`).test(css) || new RegExp(`${name}(?![\\w-])(?!\\s*:)`).test(readers) ? decl : ''
+		);
+		if (next === css) {
+			return css.replace(/[^{}]+\{\}/g, '');
+		}
+		css = next; // removing one can leave another unread
+	}
+}
+
 async function livePages() {
 	if (process.argv.includes('--no-live')) {
 		return [];
@@ -82,12 +108,13 @@ for (const [src, out] of [
 		content: [...codeGlobs, ...live],
 		css: [file],
 		safelist,
+		blocklist,
 		// Keep every custom property (our brand layer reads and overrides --bs-*), keyframe and font face.
 		variables: false,
 		keyframes: false,
 		fontFace: false,
 	});
-	const css = result.css.replace(/\/\*# sourceMappingURL=.*?\*\/\s*$/, '').trim();
+	const css = dropUnreadVariables(result.css.replace(/\/\*# sourceMappingURL=.*?\*\/\s*$/, '').trim());
 	const header = `/*! Bootstrap v5.3.9 (https://getbootstrap.com/), MIT licence, (c) The Bootstrap Authors.
  * Trimmed to the rules this site uses by scripts/build-bootstrap.mjs from dist/css/${src}. Don't edit: rebuild. */\n`;
 	fs.writeFileSync(path.join(outDir, out), header + css + '\n');
