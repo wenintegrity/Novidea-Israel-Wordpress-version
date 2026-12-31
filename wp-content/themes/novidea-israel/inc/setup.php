@@ -61,6 +61,45 @@ remove_action( 'wp_head', 'rest_output_link_wp_head' );
 // Only the CSS of blocks actually on the page (keeps the performance budget, AGENTS.md §3.4).
 add_filter( 'should_load_separate_core_block_assets', '__return_true' );
 
+/**
+ * Whether the current view shows WordPress core blocks (or classic content), so it needs core's CSS.
+ * Pages built only from Novidea blocks, the blog lists and the 404 page don't.
+ */
+function novidea_uses_core_blocks(): bool {
+	if ( ! is_singular() ) {
+		return false;
+	}
+	$content = (string) get_post_field( 'post_content', get_queried_object_id() );
+	return '' !== trim( $content ) && ( ! has_blocks( $content ) || 1 === preg_match( '/<!--\s+wp:(?!novidea\/)/', $content ) );
+}
+
+// WordPress's own CSS (color and font-size presets, block library: about 15 KB in every page) only where
+// core blocks are used. Blog lists keep the block library: their page links need .screen-reader-text.
+add_action(
+	'wp_enqueue_scripts',
+	static function (): void {
+		if ( novidea_uses_core_blocks() ) {
+			return;
+		}
+		wp_dequeue_style( 'classic-theme-styles' );
+		if ( is_page() || is_404() ) {
+			wp_dequeue_style( 'wp-block-library' );
+		}
+	},
+	100
+);
+
+// Core enqueues the global styles at wp_footer priority 1, then moves them to the head.
+add_action(
+	'wp_footer',
+	static function (): void {
+		if ( ! novidea_uses_core_blocks() ) {
+			wp_dequeue_style( 'global-styles' );
+		}
+	},
+	5
+);
+
 // No comments anywhere, the blog included (its post type has no comment support).
 add_filter( 'comments_open', '__return_false', 20 );
 add_filter( 'pings_open', '__return_false', 20 );

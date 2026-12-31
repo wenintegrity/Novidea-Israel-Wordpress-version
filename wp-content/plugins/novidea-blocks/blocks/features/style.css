@@ -8,11 +8,10 @@
   --card-b: var(--nv-feature-fill);
 }
 
-/* Light lilac section: white cards, and the bento visuals inside them in the lilac of the section */
+/* Light lilac section: white cards */
 .nv-features.surface-lilac {
   --card-a: var(--color-white);
   --card-b: var(--color-white);
-  --fv-fill: var(--color-lilac-50);
 }
 
 .nv-features.surface-navy {
@@ -1079,18 +1078,10 @@
   from { stroke-dasharray: 0 101.5; }
 }
 
-@keyframes fv-show {
-  from { opacity: 0; filter: blur(2px); translate: 0 4px; }
-}
-
 /* pathLength="1", so the dash is the whole line */
 @keyframes fv-stroke {
   from { stroke-dasharray: 1; stroke-dashoffset: 1; }
   to { stroke-dasharray: 1; stroke-dashoffset: 0; }
-}
-
-@keyframes fv-fade {
-  from { opacity: 0; }
 }
 
 @keyframes fv-pop {

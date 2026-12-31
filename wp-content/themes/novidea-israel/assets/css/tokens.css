@@ -80,7 +80,6 @@
   --leading-h4: 1.4;
   --leading-body: 1.6;
   --leading-sm: 1.5;
-  --tracking-caps: 0.01em;
   /* Minimal line (25/12/2026): semibold headings with tight letter spacing */
   --tracking-heading: -0.025em;
   --tracking-display: -0.04em;
@@ -145,7 +144,6 @@
   --leading-h4: 1.5;
   --leading-body: 1.7;
   --leading-sm: 1.6;
-  --tracking-caps: 0;
   --tracking-heading: -0.01em;
   --tracking-display: -0.015em;
   --tracking-section-title: -0.01em;

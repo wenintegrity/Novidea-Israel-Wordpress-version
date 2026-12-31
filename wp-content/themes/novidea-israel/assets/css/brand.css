@@ -50,7 +50,7 @@ h1, .h1, h2, .h2, h3, .h3, h4, .h4, .display-nv {
 h1, .h1 { font-size: var(--text-h1); line-height: var(--leading-h1); }
 h2, .h2 { font-size: var(--text-h2); line-height: var(--leading-h2); }
 h3, .h3 { font-size: var(--text-h3); line-height: var(--leading-h3); }
-h4, .h4 { font-size: var(--text-h4); line-height: var(--leading-h4); font-weight: 600; }
+h4, .h4 { font-size: var(--text-h4); line-height: var(--leading-h4); }
 .display-nv { font-size: var(--text-display); line-height: var(--leading-display); letter-spacing: var(--tracking-display); }
 .title-accent { letter-spacing: var(--tracking-section-title); }
 p { text-wrap: pretty; } /* no lone last word in paragraphs; ignored where unsupported */
@@ -176,12 +176,8 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-btn-disabled-border-color: var(--color-grey-100);
 }
 
-/* primary-on-dark and accent (the main button, header "demo", one per screen): gold / indigo (10.3:1;
-   hover 8.1:1). White text on a deeper gold was tried and undone (owner, 23/12/2026). */
-.btn-on-dark,
-/* Gold outline for the second button on dark surfaces (dark hero, owner 27/12/2026): white text,
-   gold border; filled gold with indigo text on hover. */
-.btn-outline-accent {
+/* On indigo (cookie banner): gold outline, white text; filled gold with indigo text on hover. */
+.btn-on-dark {
   --bs-btn-color: var(--color-white);
   --bs-btn-bg: transparent;
   --bs-btn-border-color: var(--color-yellow);
@@ -193,6 +189,8 @@ a:hover { text-decoration-thickness: 2px; }
   --bs-btn-active-border-color: var(--color-yellow-600);
 }
 
+/* accent (the main button, header "demo", one per screen): gold / indigo (10.3:1; hover 8.1:1). White
+   text on a deeper gold was tried and undone (owner, 23/12/2026). */
 .btn-accent {
   --bs-btn-color: var(--color-navy);
   --bs-btn-bg: var(--color-yellow);
