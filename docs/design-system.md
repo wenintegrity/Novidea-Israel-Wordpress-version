@@ -50,8 +50,8 @@ version with a dark home hero: commit `f95b3d9`.
   should have a transparent or light background.
 - **Accent line:** the first part of the home title (`titleStrong`, "נובידאה") is violet (gold is not readable on light). Page headers take an optional short line
   above the h1 (`eyebrow` attribute, 27/12/2026), violet at h4 size; empty = nothing shown.
-- **Background marks** (`novidea_hero_orbits( $slug )`, 27/12/2026): every page shares two thin tilted gold rings with glowing
-  nodes and a few gold particles; each page adds its own small set, related to its content, thin lilac lines at low opacity: home a
+- **Background marks** (`novidea_hero_orbits( $slug )`, 27/12/2026): every page shares a few small gold particles
+  (the two gold rings were removed, owner 31/12/2026); each page adds its own small set, related to its content, thin lilac lines at low opacity: home a
   line chart (three segments) and two outline squares · /ai four-point "AI" stars (gold) · /solution three systems whose lines meet
   in one point · /capabilities a renewal-cycle arrow and a grid of modules · /why-novidea 360° arcs and a shield · /israel a map pin
   with a ping and a dotted route. Marks stay inside the visible area around the picture, never over the text. Nodes, particles and

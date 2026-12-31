@@ -338,7 +338,7 @@ Steps are real `<button>`s with a visible focus state and `aria-current="step"`.
 - Every effect that moves something sits inside `@media (prefers-reduced-motion: no-preference)`, next to its rule. Don't set a global `animation-duration: 0.01ms`.
 - Colour, border and shadow transitions may stay under reduce.
 - Scroll entrances (`data-animate="fade-up"`, staggered children) come from one small script. Content must still print and show without it (`@media print` resets).
-- Nothing loops forever without a pause control. Hero glows and orbit nodes play a few times after load, then rest.
+- Nothing loops forever without a pause control. Hero glows and background marks play a few times after load, then rest.
 - Never animate layout properties (width, height, margin, top).
 
 ---
