@@ -1,6 +1,6 @@
 /* Hero (design-system.md §10.6): text on the page background, picture beside it on a soft lilac glow. */
 
-/* Light surface (owner, 31/12/2026): the background, its glows and the text colours come from .nv-hero-light (common.css) */
+/* Light surface (owner, 31/12/2026): the background and the text colours come from .nv-hero-light (common.css) */
 .hero {
   padding-block: clamp(4rem, 2rem + 6vw, 8rem);
 }
@@ -23,7 +23,6 @@
 .hero__media--picture {
   aspect-ratio: auto;
   overflow: visible;
-  isolation: isolate; /* the orbits sit under the picture, inside this box */
   background-color: transparent;
 }
 

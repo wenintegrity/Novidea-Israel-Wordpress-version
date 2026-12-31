@@ -1,7 +1,7 @@
 /* Internal page header (design-system.md §10.19): text on the page background, an optional picture
    beside it on a soft lilac glow, like the home hero (§10.6). */
 
-/* Light surface (owner, 31/12/2026): the background, its glows and the text colours come from .nv-hero-light (common.css) */
+/* Light surface (owner, 31/12/2026): the background and the text colours come from .nv-hero-light (common.css) */
 .page-header {
   padding-block: var(--space-12);
 }
@@ -14,7 +14,6 @@
 
 .page-header__media {
   position: relative;
-  isolation: isolate; /* the orbits sit under the picture, inside this box */
 }
 
 .page-header__picture {
