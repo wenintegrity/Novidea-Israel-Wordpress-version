@@ -1,12 +1,12 @@
 /* HubSpot lead form (design-system.md §10.22). Ported from LeadForm.astro. */
 
 /* White card on the subtle surface */
-.lead-card {
+.lead-card.nv-panel {
   padding: var(--space-8) var(--space-6);
   /* Background: .nv-panel (common.css) */
 }
 
-/* Corners and edge: the /solution card, site-wide (owner, 30/12/2026). Two classes, so they win over
+/* Corners and edge: the /solution card, site-wide (owner, 30/12/2026). Two classes here and for the padding, so they win over
    .nv-panel whatever order the cache plugin puts the stylesheets in. */
 .lead-card.nv-panel {
   border-color: var(--card-edge);
@@ -22,7 +22,7 @@
 }
 
 @media (min-width: 768px) {
-  .lead-card {
+  .lead-card.nv-panel {
     padding: var(--space-12);
   }
 }
