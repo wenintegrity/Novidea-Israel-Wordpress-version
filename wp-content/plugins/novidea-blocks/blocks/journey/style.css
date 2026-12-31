@@ -709,6 +709,162 @@
 }
 
 /* Phones: the two simulator plates stack, the arrow points down */
+/* ---------- AI (/ai): the client record, a question to Novi, Novi reading the objects, the answer */
+.jscene--ai-data { --scene-w: 24rem; }
+.jscene--ai-ask,
+.jscene--ai-answer { --scene-w: 28rem; }
+.jscene--ai-read { --scene-w: 30rem; }
+
+.jscene__thread {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.jscene .jscene__bubble {
+  max-inline-size: 88%;
+  padding: 0.55rem 0.85rem;
+  border-radius: 1rem;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+/* The question: indigo, at the end side, its tail corner at the bottom end */
+.jscene .jscene__bubble--me {
+  justify-self: end;
+  border-end-end-radius: 0.25rem;
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  font-weight: 500;
+}
+
+/* The answer: grey with a hairline, at the start side */
+.jscene__bubble--ai {
+  justify-self: start;
+  display: grid;
+  gap: var(--space-2);
+  border-end-start-radius: 0.25rem;
+  background-color: var(--color-grey-50);
+  box-shadow: inset 0 0 0 1px var(--color-grey-100);
+  color: var(--color-navy);
+}
+
+.jscene__answer {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.jscene__answer li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-grey-100);
+  font-weight: 600;
+}
+
+.jscene__answer .jscene__muted {
+  color: var(--color-grey-700); /* the dates, readable (7.3:1) */
+  font-weight: 500;
+}
+
+.jscene .jscene__source {
+  background-color: var(--color-white);
+}
+
+.jscene .jscene__reading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-grey-700);
+  font-size: var(--text-xs);
+}
+
+/* The message field under the thread */
+.jscene .jscene__input {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: 0.45rem;
+  padding-inline: var(--space-4) 0.45rem;
+  border-block-start: 1px solid var(--color-grey-100);
+  color: var(--color-grey-700);
+  font-size: var(--text-sm);
+}
+
+.jscene__field {
+  display: grid;
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.jscene__placeholder,
+.jscene__typed {
+  grid-area: 1 / 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.jscene__typed {
+  justify-self: start; /* as wide as the question, so the typing reveal follows the letters */
+  max-inline-size: 100%;
+  visibility: hidden; /* only while the question is typed */
+  color: var(--color-navy);
+}
+
+.jscene__send {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  border-radius: var(--radius-full);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+}
+
+.jscene__send .icon {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+}
+
+/* Insurance objects as small white tiles, wrapping */
+.jscene__objects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.jscene__obj {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;
+  padding-block: 0.4rem;
+  padding-inline: 0.6rem 0.75rem;
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+  box-shadow: inset 0 0 0 1px var(--color-grey-100), 0 1px 2px rgb(0 0 0 / 0.04);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.jscene__obj .jscene__done {
+  inline-size: 1rem;
+  block-size: 1rem;
+}
+
+.jscene__obj .jscene__done .icon {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+}
+
 @media (max-width: 575.98px) {
   .jscene__pair {
     grid-template-columns: minmax(0, 1fr);
@@ -773,6 +929,31 @@
   .is-playing .jscene__signed .jscene__muted { animation: jfade 0.3s 2.2s backwards; }
   .is-playing .jscene__email-row { animation: jslide 0.25s 3s ease-out backwards; }
   .is-playing .jscene__sent { animation: jpop 0.3s 3.35s backwards; }
+
+  /* AI 1: the record's fields tick in, then the data is ready */
+  .is-playing .jscene--ai-data .jscene__list--done li { animation-delay: calc(0.3s + var(--i) * 0.35s); }
+  .is-playing .jscene--ai-data .jscene__list--done .jscene__done { animation-delay: calc(0.6s + var(--i) * 0.35s); }
+  .is-playing .jscene__ai-ready { animation: jin 0.5s 2.2s backwards; }
+
+  /* AI 2: the question is typed, sent, lands in the thread; then Novi starts reading */
+  .is-playing .jscene__placeholder { animation: jback 2.3s backwards; }
+  .is-playing .jscene__typed { animation: jtype 1.8s 0.2s backwards; }
+  .is-playing .jscene__send { animation: jbump 0.3s 1.9s backwards; }
+  .is-playing .jscene--ai-ask .jscene__bubble--me { animation: jin 0.4s 2.1s var(--ease-flow) backwards; }
+  .is-playing .jscene__reading { animation: jfade 0.3s 2.7s backwards; }
+  .is-playing .jscene__reading .jscene__dots i { animation: jdot 0.9s calc(var(--d, 0) * 0.15s) infinite ease-in-out; }
+
+  /* AI 3: each object is read (indigo ring), then ticked; the full context shows at 3.6s */
+  .is-playing .jscene__obj { animation: jin 0.35s calc(0.2s + var(--i) * 0.45s) backwards, jring 0.7s calc(0.2s + var(--i) * 0.45s) backwards; }
+  .is-playing .jscene__obj .jscene__done { animation: jpop 0.3s calc(0.75s + var(--i) * 0.45s) backwards; }
+  .is-playing .jscene--ai-read .jscene__thinking { animation-duration: 6.4s; } /* in view until about 2.9s */
+
+  /* AI 4: the answer opens, its rows land, the source shows, then the result */
+  .is-playing .jscene__bubble--ai { animation: jshow 0.3s 0.3s var(--ease-flow) backwards; }
+  .is-playing .jscene__answer li { animation: jin 0.35s calc(0.8s + var(--i) * 0.3s) backwards; }
+  .is-playing .jscene__source { animation: jfade 0.3s 1.6s backwards; }
+  .is-playing .jscene__ai-done { animation: jin 0.5s 2.1s backwards; }
+  .is-playing .jscene__typed:dir(rtl) { animation-name: jtype-rtl; }
 }
 
 @keyframes jin {
@@ -849,4 +1030,26 @@
 
 @keyframes jpop {
   from { opacity: 0; scale: 0.4; }
+}
+
+/* The question types itself from the start side (inset on the end side shrinks), stays, then is sent */
+@keyframes jtype {
+  0% { visibility: visible; clip-path: inset(0 100% 0 0); }
+  70%, 90% { visibility: visible; clip-path: inset(0 0 0 0); }
+  100% { visibility: hidden; }
+}
+
+@keyframes jtype-rtl {
+  0% { visibility: visible; clip-path: inset(0 0 0 100%); }
+  70%, 90% { visibility: visible; clip-path: inset(0 0 0 0); }
+  100% { visibility: hidden; }
+}
+
+/* The placeholder is gone while typing and comes back once the question is sent */
+@keyframes jback {
+  0%, 95% { opacity: 0; }
+}
+
+@keyframes jbump {
+  50% { scale: 0.85; }
 }

@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 	/** Scene ids the editor can choose, in the order of the sketch. */
 	function novidea_journey_scenes(): array {
-		return array( 'meeting', 'data', 'simulator', 'quotes', 'issued' );
+		return array( 'meeting', 'data', 'simulator', 'quotes', 'issued', 'ai-data', 'ai-ask', 'ai-read', 'ai-answer' );
 	}
 
 	/**
@@ -201,6 +201,101 @@ if ( ! function_exists( 'novidea_journey_scenes' ) ) {
 						</div>
 					</li>
 				</ol>
+				<?php
+				break;
+
+			case 'ai-data':
+				// AI on /ai, step 1: the data the assistant works on is already in the client record.
+				$fields = array(
+					__( 'Policies', 'novidea-blocks' ),
+					__( 'Contacts', 'novidea-blocks' ),
+					__( 'Producers', 'novidea-blocks' ),
+					__( 'Employer', 'novidea-blocks' ),
+				);
+				?>
+				<div class="jscene__plate">
+					<p class="jscene__node-head"><span class="jscene__chip"><?php echo novidea_ui_icon( 'user' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php esc_html_e( 'Client record', 'novidea-blocks' ); ?></p>
+					<ul class="jscene__surface jscene__list jscene__list--done list-unstyled">
+						<?php foreach ( $fields as $i => $field ) : ?>
+							<li style="--i: <?php echo (int) $i; ?>"><span class="jscene__done" aria-hidden="true"><?php echo novidea_ui_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><?php echo esc_html( $field ); ?></li>
+						<?php endforeach; ?>
+					</ul>
+				</div>
+				<p class="jscene__result jscene__ai-ready"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'Clean, structured data', 'novidea-blocks' ); ?></p>
+				<?php
+				break;
+
+			case 'ai-ask':
+				// Step 2: the question is typed into Novi Assistant, sent, and lands in the thread.
+				$question = __( 'Which of the client\'s policies renew this month?', 'novidea-blocks' );
+				?>
+				<div class="jscene__plate jscene__chat">
+					<p class="jscene__node-head"><span class="jscene__chip"><?php echo novidea_ui_icon( 'spark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><bdi>Novi Assistant</bdi></p>
+					<div class="jscene__surface jscene__thread">
+						<p class="jscene__bubble jscene__bubble--me"><?php echo esc_html( $question ); ?></p>
+						<p class="jscene__reading" aria-hidden="true"><span class="jscene__dots"><i></i><i></i><i></i></span><?php esc_html_e( 'Novi is reading the client record', 'novidea-blocks' ); ?></p>
+					</div>
+					<p class="jscene__input" aria-hidden="true">
+						<span class="jscene__field">
+							<span class="jscene__placeholder"><?php esc_html_e( 'Ask Novi…', 'novidea-blocks' ); ?></span>
+							<span class="jscene__typed"><?php echo esc_html( $question ); ?></span>
+						</span>
+						<span class="jscene__send"><?php echo novidea_ui_icon( 'arrow' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+					</p>
+				</div>
+				<?php
+				break;
+
+			case 'ai-read':
+				// Step 3: Novi reads the insurance objects one by one (the same objects as the copy on /ai).
+				$objects = array(
+					array( 'user', __( 'Client record', 'novidea-blocks' ) ),
+					array( 'file', __( 'Policy', 'novidea-blocks' ) ),
+					array( 'mail', __( 'Contact', 'novidea-blocks' ) ),
+					array( 'link', __( 'Producer', 'novidea-blocks' ) ),
+					array( 'user', __( 'Employer', 'novidea-blocks' ) ),
+				);
+				?>
+				<ul class="jscene__objects list-unstyled">
+					<?php foreach ( $objects as $i => $object ) : ?>
+						<li class="jscene__obj" style="--i: <?php echo (int) $i; ?>">
+							<span class="jscene__chip"><?php echo novidea_ui_icon( $object[0] ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+							<?php echo esc_html( $object[1] ); ?>
+							<span class="jscene__done" aria-hidden="true"><?php echo novidea_ui_icon( 'check' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span>
+						</li>
+					<?php endforeach; ?>
+				</ul>
+				<p class="jscene__status jscene__status--line">
+					<span class="jscene__st jscene__thinking" aria-hidden="true"><span class="jscene__dots"><i></i><i></i><i></i></span><?php esc_html_e( 'Novi is reading the client record', 'novidea-blocks' ); ?></span>
+					<span class="jscene__st jscene__st--ok jscene__result"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'The full insurance context', 'novidea-blocks' ); ?></span>
+				</p>
+				<?php
+				break;
+
+			case 'ai-answer':
+				// Step 4: the answer comes from the record, with its source. Dates fall in the current month, so they never go stale.
+				$month = new DateTimeImmutable( 'first day of this month', wp_timezone() );
+				$rows  = array(
+					array( __( 'Car, comprehensive', 'novidea-blocks' ), $month->setDate( (int) $month->format( 'Y' ), (int) $month->format( 'n' ), 14 ) ),
+					array( __( 'Home', 'novidea-blocks' ), $month->setDate( (int) $month->format( 'Y' ), (int) $month->format( 'n' ), 22 ) ),
+				);
+				?>
+				<div class="jscene__plate jscene__chat">
+					<p class="jscene__node-head"><span class="jscene__chip"><?php echo novidea_ui_icon( 'spark' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><bdi>Novi Assistant</bdi></p>
+					<div class="jscene__surface jscene__thread">
+						<p class="jscene__bubble jscene__bubble--me"><?php esc_html_e( 'Which of the client\'s policies renew this month?', 'novidea-blocks' ); ?></p>
+						<div class="jscene__bubble jscene__bubble--ai">
+							<p><?php esc_html_e( 'Two of the client\'s policies renew this month:', 'novidea-blocks' ); ?></p>
+							<ul class="jscene__answer list-unstyled">
+								<?php foreach ( $rows as $i => $row ) : ?>
+									<li style="--i: <?php echo (int) $i; ?>"><span class="jscene__chip"><?php echo novidea_ui_icon( 'file' ); // phpcs:ignore WordPress.Security.EscapeOutput ?></span><span class="jscene__name"><?php echo esc_html( $row[0] ); ?></span><bdi class="jscene__muted"><?php echo esc_html( $row[1]->format( 'd/m' ) ); ?></bdi></li>
+								<?php endforeach; ?>
+							</ul>
+							<p><span class="jscene__pill jscene__source"><?php esc_html_e( 'Source: client record', 'novidea-blocks' ); ?></span></p>
+						</div>
+					</div>
+				</div>
+				<p class="jscene__result jscene__ai-done"><?php echo $check; // phpcs:ignore WordPress.Security.EscapeOutput ?><?php esc_html_e( 'The answer is based on the data in the system', 'novidea-blocks' ); ?></p>
 				<?php
 				break;
 		}
