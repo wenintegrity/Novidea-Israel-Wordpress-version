@@ -223,6 +223,18 @@
   }
 }
 
+/* One light grey page (owner, 31/12/2026): the contact page (body class from inc/setup.php). The hero and
+   every section share the grey of the grey heroes, so they read as one surface: no second gap between
+   them. The cards are white. */
+.has-grey-page main > :is(.page-header, .section) {
+  --nv-frame-gap-color: var(--color-white);
+  background-color: var(--color-grey-100);
+}
+
+.has-grey-page main > .section {
+  padding-block-start: 0;
+}
+
 /* ---------- Footer (design-system.md §10.13) ---------- */
 .site-footer {
   padding-block: var(--space-16) var(--space-8);

@@ -50,6 +50,8 @@ version with a dark home hero: commit `f95b3d9`.
   padding, so the two read as one band. Indigo titles, lead text `--color-grey-700`, focus ring indigo. The
   product artwork sits straight on this surface with a light shadow (`--nv-art-shadow`, `--nv-art-shadow-far`). A hero picture
   should have a transparent or light background.
+- **Contact page:** light grey (`--color-grey-100`) from top to bottom, hero and all sections, with white cards (owner, 31/12/2026;
+  `body.has-grey-page`, theme `layout.css`).
 - **Accent line:** the first part of the home title (`titleStrong`, "נובידאה") is violet (gold is not readable on light). Page headers take an optional short line
   above the h1 (`eyebrow` attribute, 27/12/2026), violet at h4 size; empty = nothing shown.
 - **Buttons:** gold `btn-accent` main button and a brick red outline `btn-outline-primary` second button, as on other light surfaces.

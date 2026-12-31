@@ -80,3 +80,14 @@ add_action(
 	},
 	5
 );
+
+// The contact page is light grey from top to bottom (owner, 31/12/2026; layout.css .has-grey-page).
+add_filter(
+	'body_class',
+	static function ( array $classes ): array {
+		if ( is_page( 'contact' ) ) {
+			$classes[] = 'has-grey-page';
+		}
+		return $classes;
+	}
+);
