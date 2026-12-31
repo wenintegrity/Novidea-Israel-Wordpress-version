@@ -15,7 +15,7 @@ $picture     = $attributes['picture'] ?? array();
 $artwork     = novidea_hero_artwork( (string) get_post_field( 'post_name', get_the_ID() ) );
 $has_picture = '' !== $artwork || novidea_has_picture( $picture );
 ?>
-<section class="page-header nv-hero-dark<?php echo $has_picture ? ' page-header--picture' : ''; ?>" aria-labelledby="page-title">
+<section class="page-header nv-hero-light<?php echo $has_picture ? ' page-header--picture' : ''; ?>" aria-labelledby="page-title">
 	<div class="container">
 		<div class="page-header__grid">
 			<div class="page-header__text">

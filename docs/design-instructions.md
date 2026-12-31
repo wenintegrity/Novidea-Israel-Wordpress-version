@@ -105,10 +105,14 @@ Breakpoints follow Bootstrap 5.3: md 768px, lg 992px, xl 1200px, xxl 1400px. The
 
 ### 3.2 Header
 - Sticky, 4.5rem tall on phones, 6rem from 992px. Logo at 44px. Menu links `--text-sm`, current page marked with `aria-current="page"`.
-- On pages with a dark hero, the header turns dark too (white wordmark, gold focus ring).
+- On the home page, which has the only dark hero, the header turns dark too (white wordmark, gold focus ring).
 - Menu actions: one gold "Book a demo" button.
 
-### 3.3 Dark hero (home) and page header (inner pages)
+### 3.3 Dark hero (home) and light page header (inner pages)
+
+**Only the home page has a dark hero** (owner, 31/12/2026).
+
+**Home:**
 - Background `#120d33` (one step deeper than indigo), with two corner lights:
   ```css
   background-image:
@@ -119,6 +123,16 @@ Breakpoints follow Bootstrap 5.3: md 768px, lg 992px, xl 1200px, xxl 1400px. The
 - White title. The first words can be gold (`h1 strong`). Lead text `--color-navy-muted`. Eyebrow in gold, h4 size, bold, not uppercase.
 - The picture is an HTML/SVG product window with floating callout cards. It has a 3D edge (stacked 1px shadows toward the bottom corner, then a soft dark shadow) and a white slab behind it. It rises in once on load; there's no loop.
 - Buttons on dark: gold fill (main), plus gold outline with white text (second).
+
+**Inner pages:**
+- Light surface: `--color-lilac-50` with the same two corner lights, much softer. Mirror them in English too:
+  ```css
+  background-image:
+    radial-gradient(60% 100% at 100% 0%, rgb(245 193 49 / .16), transparent 75%),   /* gold */
+    radial-gradient(55% 90% at 0% 100%, rgb(175 163 255 / .32), transparent 72%);  /* lilac */
+  ```
+- Indigo title, `--color-grey-700` lead text, violet eyebrow (gold isn't readable on light), indigo focus ring, white site header.
+- The picture is the same as on a dark hero, with a lighter shadow (indigo at 16–24% instead of near-black at 35–55%). Use pictures with a transparent or light background.
 - Page header: `padding-block: 3rem`, text and picture in a grid. Without a picture, the text is capped at 48rem.
 - Load entrance: the text children rise 1rem and fade in, staggered. Only with motion allowed.
 

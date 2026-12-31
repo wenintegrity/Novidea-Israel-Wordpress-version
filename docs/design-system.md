@@ -39,15 +39,22 @@ Kept on purpose (this site):
 - **Scroll progress line** under the header: removed (owner, 25/12/2026).
 - **Numbered cards:** no visually hidden "Step n:"; the list order already gives it.
 
-### 0.1 Dark heroes (27/12/2026, owner)
+### 0.1 Heroes: dark on the home page, light on internal pages (owner, 27/12/2026 and 31/12/2026)
+
+**Since 31/12/2026 only the home page has a dark hero.** Every internal page header is light (`.nv-hero-light`, plugin
+`common.css`): `--color-lilac-50` with the same two corner lights, much softer (gold top-right, lilac bottom-left), indigo title,
+`--color-grey-700` lead text, violet eyebrow, indigo focus ring, and the standard white site header above it. The pictures, their 3D
+look and the background marks are the same as on the dark hero; only the picture's shadow is lighter (`--nv-art-shadow`,
+`--nv-art-shadow-far`). A header picture should have a transparent or light background. The rest of this section describes the
+dark hero (home) and what the two share.
 
 The owner replaced the white heroes with dark ones, from a reference screenshot. Revert point: git tag `design-minimal-2026-12-27`.
 
-- **Surface** (`.nv-hero-dark`, plugin `common.css`): the home hero and every page header are deep indigo `#120d33` with two
+- **Surface** (`.nv-hero-dark`, plugin `common.css`): the home hero is deep indigo `#120d33` with two
   corner lights, as in the owner's reference: warm gold from the top-right corner and violet-blue from the bottom-left (27/12/2026).
   White titles, lead text `--color-navy-muted`, focus ring gold. The product artwork sits straight on the dark surface.
 - **Gold line:** the first part of the home title (`titleStrong`, "נובידאה") is gold. Page headers take an optional short line
-  above the h1 (`eyebrow` attribute, 27/12/2026), gold at h4 size; empty = nothing shown.
+  above the h1 (`eyebrow` attribute, 27/12/2026), violet at h4 size; empty = nothing shown.
 - **Background marks** (`novidea_hero_orbits( $slug )`, 27/12/2026): every page shares two thin tilted gold rings with glowing
   nodes and a few gold particles; each page adds its own small set, related to its content, thin lilac lines at low opacity: home a
   line chart (three segments) and two outline squares · /ai four-point "AI" stars (gold) · /solution three systems whose lines meet
@@ -56,11 +63,11 @@ The owner replaced the white heroes with dark ones, from a reference screenshot.
   stars glow three times after load, then rest; still with "reduce motion". Hidden from assistive technology.
 - **Buttons:** gold `btn-accent` main button and a gold-outline `btn-outline-accent` second button (white text; gold fill with
   indigo text on hover).
-- **Header:** on pages that open with the hero or a page header (`body.has-dark-hero`, theme `inc/setup.php`) the header is solid
+- **Header:** on pages that open with the hero, so the home page only (`body.has-dark-hero`, theme `inc/setup.php`) the header is solid
   `#120d33`, white wordmark, menu white at 78% (white on hover and for the current page), a 2px gold bar under the current page.
-  Other pages (blog, legal, 404) keep the white header. The mobile menu panel is unchanged.
+  All other pages keep the white header. The mobile menu panel is unchanged.
 - A navy section right after the dark hero gets a white 10% hairline between the two.
-- **3D artwork** (27/12/2026, owner): on the dark hero the HTML artwork is one plane tilted in perspective
+- **3D artwork** (27/12/2026, owner): on both heroes the HTML artwork is one plane tilted in perspective
   (`perspective(170cqw) rotateX(26deg) rotateY(26deg) rotateZ(-9deg) scale(1.04)`, the left side nearer), built as two layers: the
   window and one slab stepped down and to the left behind it, each with a lilac edge (thickness) drawn as stacked hard shadows.
   Callouts float on the same plane with a deeper shadow. About 25% larger than the flat version: on desktop the picture takes 7 of 12
@@ -686,7 +693,7 @@ The red panel from Novidea's 2023 and 2025 ads: a title and a checklist of the a
 
 ### 10.19 Page header (internal pages)
 
-A smaller version of the home hero (§10.6), so internal pages share its look. Redesigned 22/12/2026 (owner): no yellow panel, no red line.
+A smaller version of the home hero (§10.6), on a light surface since 31/12/2026 (owner; §0.1). Redesigned 22/12/2026 (owner): no yellow panel, no red line.
 
 **Anatomy:** the `h1` (`--text-h1`, not display size) and intro paragraphs (`--text-body-lg`) on the page background, navy text · an optional picture beside them on a soft brand-yellow radial glow (product pictures with a transparent background, like the home hero).
 
