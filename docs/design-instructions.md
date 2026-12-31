@@ -376,22 +376,22 @@ What keeps it fast:
 
 ## 15. Results on novidea.co.il
 
-Lighthouse 13, mobile (simulated slow 4G, 4× slower CPU), live site after a cache purge, 31/12/2026. Scores: Performance / Accessibility / Best Practices / SEO.
+Lighthouse 13, mobile (simulated slow 4G, 4× slower CPU), live site after the unused CSS was removed and the cache purged, 31/12/2026. Middle result of 3 runs a page (6 for Home, /ai and /blog, where blocking time varied between runs). Scores: Performance / Accessibility / Best Practices / SEO.
 
 | Page | Scores | First paint | Largest paint | Layout shift | Weight |
 |---|---|---|---|---|---|
-| Home | 100 / 100 / 100 / 100 | 1.1s | 1.1s | 0 | 212 KB |
-| /solution (bento, journey, demo) | 100 / 100 / 100 / 100 | 1.1s | 1.1s | 0 | 155 KB |
-| /capabilities | 100 / 100 / 100 / 100 | 1.1s | 1.1s | 0 | 189 KB |
-| /why-novidea | 100 / 100 / 100 / 100 | 1.1s | 1.1s | 0 | 156 KB |
-| /israel | 100 / 100 / 100 / 100 | 1.2s | 1.2s | 0 | 137 KB |
-| /ai | 100 / 100 / 100 / 100 | 1.1s | 1.1s | 0 | 141 KB |
-| /contact | 100 / 100 / 100 / 100 | 1.1s | 1.1s | 0 | 116 KB |
-| /blog | 100 / 100 / 100 / 100 | 0.9s | 1.9s | 0 | 182 KB |
-| a blog post | 99 / 100 / 100 / 100 | 1.1s | 1.9s | 0 | 155 KB |
-| a blog category | 99 / 100 / 100 / 100 | 1.1s | 1.9s | 0 | 140 KB |
+| Home | 98 / 100 / 100 / 100 | 1.4s | 1.4s | 0 | 205 KB |
+| /solution (bento, journey, demo) | 100 / 100 / 100 / 100 | 1.4s | 1.4s | 0 | 152 KB |
+| /capabilities | 99 / 100 / 100 / 100 | 1.4s | 2.0s | 0 | 182 KB |
+| /why-novidea | 100 / 100 / 100 / 100 | 1.3s | 1.3s | 0 | 150 KB |
+| /israel | 100 / 100 / 100 / 100 | 1.4s | 1.4s | 0 | 130 KB |
+| /ai | 96 / 100 / 100 / 100 | 1.4s | 1.4s | 0 | 143 KB |
+| /contact | 99 / 100 / 100 / 100 | 1.2s | 1.9s | 0 | 109 KB |
+| /blog | 97 / 100 / 100 / 100 | 1.2s | 2.0s | 0 | 178 KB |
+| a blog post | 99 / 100 / 100 / 100 | 1.3s | 2.2s | 0 | 153 KB |
+| a blog category | 99 / 100 / 100 / 100 | 1.2s | 2.0s | 0 | 137 KB |
 
-Desktop: first paint 0.3–0.5s, largest paint 0.4–1.1s, no layout shift, Accessibility, Best Practices and SEO 100 on every page.
+Desktop (measured before the hero redesign and the CSS cleanup): first paint 0.3–0.5s, largest paint 0.4–1.1s, no layout shift, Accessibility, Best Practices and SEO 100 on every page.
 
 How to read these numbers:
 - **Total blocking time varies a lot on a busy computer.** The same page measured 65 ms in one run and 2,500 ms in the next on a PC that was 55–65% busy with other apps. A browser trace of the same page showed no task longer than about 100 ms. Measure on an idle machine, or use PageSpeed Insights (pagespeed.web.dev), and run each page three times.
