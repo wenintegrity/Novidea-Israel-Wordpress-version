@@ -283,43 +283,11 @@
 }
 
 
-/* ---------- Dark hero (owner, 27/12/2026; design-system.md §10.6, §10.19) ----------
-   The home hero only (owner, 31/12/2026; page headers are light, .nv-hero-light below): deep indigo with a gold light in the top-right corner and a
-   violet-blue light in the bottom-left corner, white text, gold accents. The header above turns dark too (theme layout.css). */
-.nv-hero-dark {
-  --focus-ring: var(--color-yellow);
-  position: relative;
-  isolation: isolate;
-  overflow-x: clip; /* the enlarged, tilted artwork and its orbits never cause sideways scrolling */
-  color: var(--color-white);
-  background-color: #120d33; /* a step deeper than --color-navy, so the glows read */
-  /* Two corner lights, as in the owner's reference (27/12/2026): warm gold from the top-right corner
-     (above the title) and violet-blue from the bottom-left corner (under the picture). Physical corners
-     on purpose: they follow the reference picture; mirror them if an LTR version needs it. */
-  background-image:
-    radial-gradient(60% 100% at 100% 0%, rgb(245 193 49 / 0.26), transparent 75%),
-    radial-gradient(55% 90% at 0% 100%, rgb(96 82 214 / 0.5), transparent 72%);
-}
-
-.nv-hero-dark :is(h1, h2) {
-  color: var(--color-white);
-}
-
-/* The first part of the title in gold (home: "נובידאה") */
-.nv-hero-dark h1 strong {
-  color: var(--color-yellow);
-}
-
-/* Lead text: soft lilac-grey on indigo (navy-muted, 9.7:1 on --color-navy, more on #120d33) */
-.nv-hero-dark .lead-nv,
-.nv-hero-dark p:not(.eyebrow) {
-  color: var(--color-navy-muted);
-}
-
 /* ---------- Light hero (owner, 31/12/2026; design-system.md §0.1, §10.19) ----------
-   Every internal page header: the palest lilac with the same two corner lights as the home hero, much
-   softer, and indigo text. The picture keeps its 3D look; only its shadow is lighter, so it doesn't
-   look dirty on the light surface. Physical corners on purpose, as on the dark hero. */
+   The home hero and every page header (it replaced the dark indigo hero of 27/12/2026): the palest
+   lilac with a soft gold light in the top-right corner (above the title) and a lilac one in the
+   bottom-left (under the picture), indigo text. Physical corners on purpose: they follow the picture;
+   mirror them if an LTR version needs it. */
 .nv-hero-light {
   --focus-ring: var(--color-navy);
   --nv-art-shadow: rgb(26 20 64 / 0.16);
@@ -332,6 +300,11 @@
   background-image:
     radial-gradient(60% 100% at 100% 0%, rgb(245 193 49 / 0.16), transparent 75%),
     radial-gradient(55% 90% at 0% 100%, rgb(175 163 255 / 0.32), transparent 72%);
+}
+
+/* The first part of the title in violet (home: "נובידאה"); gold is not readable on a light surface */
+.nv-hero-light h1 strong {
+  color: var(--color-violet);
 }
 
 /* Short line above the title (page-header eyebrow), larger than a plain eyebrow. Violet: gold is not
@@ -459,21 +432,16 @@
   50% { opacity: 0.2; }
 }
 
-/* A navy section right after the dark hero: a hairline keeps the two dark bands apart */
-.nv-hero-dark + .surface-navy {
-  border-block-start: var(--border-thin) solid rgb(255 255 255 / 0.1);
-}
-
-/* ---------- 3D artwork on the heroes, dark and light (owner's reference, 27/12/2026; design-system.md §0.1) ----------
+/* ---------- 3D artwork on the heroes (owner's reference, 27/12/2026; design-system.md §0.1) ----------
    The whole artwork is one plane tilted in perspective (the left side nearer, the top leaning back),
    built as three stacked layers: the product window and two slabs behind it, each with a visible edge
    (thickness) drawn as a stack of hard shadows toward the bottom-left. The callouts float on the same
    plane with a deeper shadow. Left/top/translate values are physical on purpose: it is a picture. */
-:is(.nv-hero-dark, .nv-hero-light) .nv-art {
+.nv-hero-light .nv-art {
   padding-block: 3%; /* room for the tilt, so nothing is cut at the column edges */
 }
 
-:is(.nv-hero-dark, .nv-hero-light) .nv-art__stage {
+.nv-hero-light .nv-art__stage {
   isolation: isolate;
   /* One fixed position (owner, 30/12/2026). The skew stays close to the first version (was 26/26/-9),
      but the perspective is much deeper (400cqw, was 170cqw): the far side is barely squeezed, so the
@@ -489,18 +457,18 @@
    (was 6) and the tilted stage is scaled 1.04 (was 0.92). */
 @media (min-width: 992px) {
   /* :is() with the grid parent, so this beats the blocks' own column rules (style.css loads later) */
-  :is(.nv-hero-dark, .nv-hero-light) :is(.hero__grid, .page-header__grid) > :is(.hero__text, .page-header__text) {
+  .nv-hero-light :is(.hero__grid, .page-header__grid) > :is(.hero__text, .page-header__text) {
     grid-column: 1 / span 5;
   }
 
-  :is(.nv-hero-dark, .nv-hero-light) :is(.hero__grid, .page-header__grid) > :is(.hero__media, .page-header__media) {
+  .nv-hero-light :is(.hero__grid, .page-header__grid) > :is(.hero__media, .page-header__media) {
     grid-column: 6 / span 7;
   }
 }
 
 /* The slab behind the window (owner, 27/12/2026: two layers, the middle one removed): same size as the
    window (every artwork uses the same window box), stepped down and to the left. */
-:is(.nv-hero-dark, .nv-hero-light) .nv-art__stage::after {
+.nv-hero-light .nv-art__stage::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -515,28 +483,28 @@
   box-shadow:
     -0.15cqw 0.15cqw 0 var(--nv-edge), -0.3cqw 0.3cqw 0 var(--nv-edge), -0.45cqw 0.45cqw 0 var(--nv-edge),
     -0.6cqw 0.6cqw 0 var(--nv-edge-dark), -0.75cqw 0.75cqw 0 var(--nv-edge-dark),
-    -2cqw 3.5cqw 4cqw var(--nv-art-shadow-far, rgb(5 3 20 / 0.55));
+    -2cqw 3.5cqw 4cqw var(--nv-art-shadow-far);
 }
 
 /* The window's own edge and shadow (its inline box-shadow is the flat-page one; this replaces it here) */
-:is(.nv-hero-dark, .nv-hero-light) .nv-art__window {
+.nv-hero-light .nv-art__window {
   box-shadow:
     -0.15cqw 0.15cqw 0 var(--nv-edge), -0.3cqw 0.3cqw 0 var(--nv-edge), -0.45cqw 0.45cqw 0 var(--nv-edge),
     -0.6cqw 0.6cqw 0 var(--nv-edge-dark), -0.75cqw 0.75cqw 0 var(--nv-edge-dark),
-    -1cqw 1.8cqw 2.4cqw var(--nv-art-shadow, rgb(5 3 20 / 0.35)) !important; /* overrides the artwork's inline shadow, only in a hero */
+    -1cqw 1.8cqw 2.4cqw var(--nv-art-shadow) !important; /* overrides the artwork's inline shadow, only in a hero */
 }
 
 /* Callouts: a thinner 3D edge than the window (owner, 27/12/2026), toward the same bottom-left, and a
    soft floating shadow */
-:is(.nv-hero-dark, .nv-hero-light) .nv-art__callout:not(svg) {
+.nv-hero-light .nv-art__callout:not(svg) {
   box-shadow:
     -0.12cqw 0.12cqw 0 var(--nv-edge), -0.24cqw 0.24cqw 0 var(--nv-edge), -0.36cqw 0.36cqw 0 var(--nv-edge-dark),
-    -0.6cqw 1.4cqw 2.4cqw var(--nv-art-shadow, rgb(5 3 20 / 0.4)) !important; /* overrides the inline shadow */
+    -0.6cqw 1.4cqw 2.4cqw var(--nv-art-shadow) !important; /* overrides the inline shadow */
 }
 
 /* The icon tile in a callout looks pressed in: an inner shadow at the top, a light rim at the bottom.
    Only the first box (the icon tile), never the text, even when the text holds an inline icon (the ✨ in "עוזר AI מובנה"). */
-:is(.nv-hero-dark, .nv-hero-light) .nv-art__callout > div:first-child:has(> svg) {
+.nv-hero-light .nv-art__callout > div:first-child:has(> svg) {
   box-shadow:
     inset 0 0.3cqw 0.55cqw rgb(26 20 64 / 0.22),
     inset 0 -0.12cqw 0 rgb(255 255 255 / 0.9);

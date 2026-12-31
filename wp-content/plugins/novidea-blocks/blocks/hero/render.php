@@ -18,7 +18,7 @@ $primary   = $attributes['primaryCta'] ?? array();
 $secondary = $attributes['secondaryCta'] ?? array();
 $artwork   = novidea_hero_artwork( (string) get_post_field( 'post_name', get_the_ID() ) );
 ?>
-<section class="hero nv-hero-dark" aria-labelledby="hero-title">
+<section class="hero nv-hero-light" aria-labelledby="hero-title">
 	<div class="container">
 		<div class="hero__grid">
 			<div class="hero__text">
@@ -35,7 +35,7 @@ $artwork   = novidea_hero_artwork( (string) get_post_field( 'post_name', get_the
 							<a class="btn btn-accent" href="<?php echo esc_url( $primary['href'] ); ?>"><?php echo esc_html( $primary['label'] ); ?></a>
 						<?php endif; ?>
 						<?php if ( ! empty( $secondary['label'] ) && ! empty( $secondary['href'] ) ) : ?>
-							<a class="btn btn-outline-accent" href="<?php echo esc_url( $secondary['href'] ); ?>"><?php echo esc_html( $secondary['label'] ); ?></a>
+							<a class="btn btn-outline-primary" href="<?php echo esc_url( $secondary['href'] ); ?>"><?php echo esc_html( $secondary['label'] ); ?></a>
 						<?php endif; ?>
 					</div>
 				<?php endif; ?>

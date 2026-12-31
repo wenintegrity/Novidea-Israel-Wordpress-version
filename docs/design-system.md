@@ -39,21 +39,16 @@ Kept on purpose (this site):
 - **Scroll progress line** under the header: removed (owner, 25/12/2026).
 - **Numbered cards:** no visually hidden "Step n:"; the list order already gives it.
 
-### 0.1 Heroes: dark on the home page, light on internal pages (owner, 27/12/2026 and 31/12/2026)
+### 0.1 Heroes: light on every page (owner, 31/12/2026)
 
-**Since 31/12/2026 only the home page has a dark hero.** Every internal page header is light (`.nv-hero-light`, plugin
-`common.css`): `--color-lilac-50` with the same two corner lights, much softer (gold top-right, lilac bottom-left), indigo title,
-`--color-grey-700` lead text, violet eyebrow, indigo focus ring, and the standard white site header above it. The pictures, their 3D
-look and the background marks are the same as on the dark hero; only the picture's shadow is lighter (`--nv-art-shadow`,
-`--nv-art-shadow-far`). A header picture should have a transparent or light background. The rest of this section describes the
-dark hero (home) and what the two share.
+The dark indigo heroes and dark site header of 27/12/2026 are gone, first on internal pages, then on the home page. To see the last
+version with a dark home hero: commit `f95b3d9`.
 
-The owner replaced the white heroes with dark ones, from a reference screenshot. Revert point: git tag `design-minimal-2026-12-27`.
-
-- **Surface** (`.nv-hero-dark`, plugin `common.css`): the home hero is deep indigo `#120d33` with two
-  corner lights, as in the owner's reference: warm gold from the top-right corner and violet-blue from the bottom-left (27/12/2026).
-  White titles, lead text `--color-navy-muted`, focus ring gold. The product artwork sits straight on the dark surface.
-- **Gold line:** the first part of the home title (`titleStrong`, "נובידאה") is gold. Page headers take an optional short line
+- **Surface** (`.nv-hero-light`, plugin `common.css`): the home hero and every page header are `--color-lilac-50` with two soft corner
+  lights, gold from the top-right and lilac from the bottom-left. Indigo titles, lead text `--color-grey-700`, focus ring indigo. The
+  product artwork sits straight on this surface with a light shadow (`--nv-art-shadow`, `--nv-art-shadow-far`). A hero picture
+  should have a transparent or light background.
+- **Accent line:** the first part of the home title (`titleStrong`, "נובידאה") is violet (gold is not readable on light). Page headers take an optional short line
   above the h1 (`eyebrow` attribute, 27/12/2026), violet at h4 size; empty = nothing shown.
 - **Background marks** (`novidea_hero_orbits( $slug )`, 27/12/2026): every page shares two thin tilted gold rings with glowing
   nodes and a few gold particles; each page adds its own small set, related to its content, thin lilac lines at low opacity: home a
@@ -61,13 +56,9 @@ The owner replaced the white heroes with dark ones, from a reference screenshot.
   in one point · /capabilities a renewal-cycle arrow and a grid of modules · /why-novidea 360° arcs and a shield · /israel a map pin
   with a ping and a dotted route. Marks stay inside the visible area around the picture, never over the text. Nodes, particles and
   stars glow three times after load, then rest; still with "reduce motion". Hidden from assistive technology.
-- **Buttons:** gold `btn-accent` main button and a gold-outline `btn-outline-accent` second button (white text; gold fill with
-  indigo text on hover).
-- **Header:** on pages that open with the hero, so the home page only (`body.has-dark-hero`, theme `inc/setup.php`) the header is solid
-  `#120d33`, white wordmark, menu white at 78% (white on hover and for the current page), a 2px gold bar under the current page.
-  All other pages keep the white header. The mobile menu panel is unchanged.
-- A navy section right after the dark hero gets a white 10% hairline between the two.
-- **3D artwork** (27/12/2026, owner): on both heroes the HTML artwork is one plane tilted in perspective
+- **Buttons:** gold `btn-accent` main button and a brick red outline `btn-outline-primary` second button, as on other light surfaces.
+- **Header:** the standard white header on every page.
+- **3D artwork** (27/12/2026, owner): on the heroes the HTML artwork is one plane tilted in perspective
   (`perspective(170cqw) rotateX(26deg) rotateY(26deg) rotateZ(-9deg) scale(1.04)`, the left side nearer), built as two layers: the
   window and one slab stepped down and to the left behind it, each with a lilac edge (thickness) drawn as stacked hard shadows.
   Callouts float on the same plane with a deeper shadow. About 25% larger than the flat version: on desktop the picture takes 7 of 12
@@ -91,7 +82,7 @@ From the owner's "unslop UI" recommendations (six posts, merged), only what fits
 Already met (checked): no eyebrow text in use, "בקרוב" badges only on what is not available yet, layout shift 0 on home,
 /solution and the blog, whole cards clickable (link cards, blog cards), one date format (DD/MM/YYYY), action-named buttons.
 
-Not applied, on purpose: the dark hero's glows and gradients, the /ai stars and the AI menu sparkle (owner's choices,
+Not applied, on purpose: the hero's glows and gradients, the /ai stars and the AI menu sparkle (owner's choices,
 27/12/2026), bold headings and two type families (Rubik for Hebrew, Poppins for English), and product-only rules (modals,
 skeletons, table rows, empty/loading/error states). Copy changes (buzzwords) go through the Content agent with the owner's approval.
 
@@ -105,7 +96,7 @@ skeletons, table rows, empty/loading/error states). Copy changes (buzzwords) go 
   - 2 platform: demo bottom-right; gold tones, cream streak top-left, deep amber top-right, a cool lilac corner.
   - 3 capabilities: demo top-left; deep indigo to violet, lilac light top-right, gold bottom-right.
   - 4 ai: demo top-right; lilac and gold on the diagonal, gold top-left, violet bottom-left.
-- Not on the heroes: their artwork keeps the dark hero treatment (§0.1).
+- Not on the heroes: their artwork keeps the hero treatment (§0.1).
 - Gradient positions are physical on purpose: it is a picture, the same in both directions.
 
 ## 1. Principles
