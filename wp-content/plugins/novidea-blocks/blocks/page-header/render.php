@@ -12,10 +12,12 @@
 defined( 'ABSPATH' ) || exit;
 
 $picture     = $attributes['picture'] ?? array();
-$artwork     = novidea_hero_artwork( (string) get_post_field( 'post_name', get_the_ID() ) );
+$slug        = (string) get_post_field( 'post_name', get_the_ID() );
+$artwork     = novidea_hero_artwork( $slug );
+$is_grey     = in_array( $slug, array( 'solution', 'capabilities', 'ai' ), true ); // Light grey instead of white (owner, 31/12/2026).
 $has_picture = '' !== $artwork || novidea_has_picture( $picture );
 ?>
-<section class="page-header nv-hero-light<?php echo $has_picture ? ' page-header--picture' : ''; ?>" aria-labelledby="page-title">
+<section class="page-header nv-hero-light<?php echo $is_grey ? ' nv-hero-light--grey' : ''; ?><?php echo $has_picture ? ' page-header--picture' : ''; ?>" aria-labelledby="page-title">
 	<div class="container">
 		<div class="page-header__grid">
 			<div class="page-header__text">
