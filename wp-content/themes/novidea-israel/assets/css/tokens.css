@@ -109,7 +109,7 @@
   --radius-card: 0.75rem; /* 12px: panels, banners, inner tiles (minimal line, 25/12/2026; was 20px) */
   --radius-card-lg: 2.25rem; /* 36px: content cards site-wide, the /solution card (designer's sketch; owner, 30/12/2026) */
   --card-pad: clamp(1.75rem, 3vw, 2.5rem); /* inner space of those cards */
-  --card-edge: color-mix(in oklab, var(--color-lilac) 55%, var(--color-white)); /* about #d3cbff: a thin lilac line on every card, on any section (owner, 30/12/2026) */
+  --card-edge: #d5d6da; /* a thin grey line on every card, on any section (owner, 01/01/2027; was light lilac). Darker than grey-100, so it shows on the grey contact page */
   --border-thin: 1px;
   --shadow-sm: 0 1px 2px rgb(26 20 64 / 0.08);
   --shadow-md: 0 8px 24px rgb(26 20 64 / 0.12);

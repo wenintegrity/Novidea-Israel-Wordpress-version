@@ -21,7 +21,7 @@ Light, flat and quiet. White cards with large rounded corners and a thin grey ed
 |---|---|---|
 | `--radius-card-lg` | 2.25rem (36px) | content cards site-wide (feature, link, location, form cards) |
 | `--card-pad` | `clamp(1.75rem, 3vw, 2.5rem)` | inner space of those cards |
-| `--card-edge` | lilac 55% mixed with white (about #d3cbff) | the thin lilac line round every card, on every section background |
+| `--card-edge` | `#d5d6da` | the thin grey line round every card, on every section background |
 | `--measure` | 48ch | the longest line of running text: about 60–65 Hebrew characters at 19px (a Hebrew letter is about 0.65ch, so 68ch gave up to 94). Section intros, text blocks, feature card text |
 | `--radius-card` | 0.75rem (12px) | rows, tiles, inner panels, notices |
 | `--color-grey-50` | light grey | the panel behind a visual |
@@ -35,7 +35,7 @@ Light, flat and quiet. White cards with large rounded corners and a thin grey ed
 
 Taken from the designer's /solution sketch and applied to every card on the site:
 
-- White background, 36px corners, 1px `--card-edge` line in light lilac, on every card and every section background (owner, 30/12/2026: the card edges must be clear), padding `--card-pad`.
+- White background, 36px corners, 1px `--card-edge` line in light grey (owner, 01/01/2027; was lilac), on every card and every section background (owner, 30/12/2026: the card edges must be clear), padding `--card-pad`.
 - Title `clamp(1.375rem, 1.1rem + 0.8vw, 1.75rem)`, line-height 1.25, 0.75rem below; body in the secondary text colour.
 - Brand icon (64px) above the title when the card has one. A "בקרוב" (coming soon) badge sits in the top corner opposite the icon, out of the flow, so titles in a row stay aligned.
 - Link cards keep a hover: the edge turns light violet and a soft shadow appears. The card never rises.
@@ -97,7 +97,7 @@ It replaced a small "sent" notification at the bottom. All canvas text uses the 
 ## 7. Customer quote card
 
 - No section heading when there is one quote (the section is named "ציטוטי לקוחות" for screen readers).
-- A large white card, as wide as the container so it lines up with the cards in the next section, with the cards' 36px corners and thin lilac line, and generous padding, on the light grey page.
+- A large white card, as wide as the container so it lines up with the cards in the next section, with the cards' 36px corners and thin grey line, and generous padding, on the light grey page.
 - Lilac quotation mark, the quote at h4 size, the name in bold, then the role and company on **one line** at body size, separated by a neutral dot: "COO · WTW Israel". A comma lands on the wrong side of Latin text in RTL ("WTW Israel ,COO").
 
 ## 8. Customer logo strip

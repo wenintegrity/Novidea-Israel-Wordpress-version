@@ -10,7 +10,7 @@ novidea.co.il is a Hebrew, right-to-left (RTL) site. Your sites are English and 
 
 ## 1. The design line in one paragraph
 
-Light, flat and quiet. White cards with large rounded corners and a **thin lilac edge** sit on a light grey or white page. Inside a card, pictures of the product sit on a light grey panel with white rows and tiles. Deep indigo is for text and for "selected". Green means "done". Lilac means "on" and is used for accents. Gold is for the main call to action only. Nothing bounces: motion is short and eased, and it plays on hover, once in view, or once only. With "reduce motion" turned on, everything shows in its final state.
+Light, flat and quiet. White cards with large rounded corners and a **thin grey edge** sit on a light grey or white page. Inside a card, pictures of the product sit on a light grey panel with white rows and tiles. Deep indigo is for text and for "selected". Green means "done". Lilac means "on" and is used for accents. Gold is for the main call to action only. Nothing bounces: motion is short and eased, and it plays on hover, once in view, or once only. With "reduce motion" turned on, everything shows in its final state.
 
 ---
 
@@ -40,7 +40,7 @@ Components use tokens only, never raw hex values or pixel sizes.
 | `--color-grey-50` | `#f4f4f5` | the panel behind a visual, the journey stage | |
 | `--color-navy-200` | `#dcd8e6` | borders, joining lines | |
 | `--color-navy-muted` | `#c4bfd9` | secondary text on indigo | 9.7:1 |
-| `--card-edge` | `color-mix(in oklab, var(--color-lilac) 55%, white)` ≈ `#d3cbff` | **the thin lilac line round every card** | |
+| `--card-edge` | `#d5d6da` | **the thin grey line round every card** | |
 
 Illustration-only colours (one drawn landscape, never text): `--color-sky-bright #1a9be6`, `--color-sky-light #9ad7f7`, `--color-mountain-far #c6d6f2`, `--color-mountain #9e9cc8`, `--color-hill #8cc57a`, `--color-hill-dark #5d9c57`, `--color-lake #4fb0ea`, `--color-pine #2e6a47`.
 
@@ -159,13 +159,13 @@ Used for feature cards, link cards, location and form cards, and the quote card.
 ```css
 .card-like {
   padding: var(--card-pad);                              /* clamp(1.75rem, 3vw, 2.5rem) */
-  border: var(--border-thin) solid var(--card-edge);     /* 1px light lilac, ≈ #d3cbff */
+  border: var(--border-thin) solid var(--card-edge);     /* 1px light grey, #d5d6da */
   border-radius: var(--radius-card-lg);                  /* 36px */
   background-color: var(--color-white);
 }
 ```
 
-- **Every card has the thin lilac edge on every section background**, including the lilac band. The owner wants the card edges clearly visible (30/12/2026).
+- **Every card has the thin grey edge on every section background**, including the lilac band (owner, 01/01/2027; it was light lilac). The edge is darker than the page greys, so it stays visible.
 - Title `clamp(1.375rem, 1.1rem + .8vw, 1.75rem)`, line-height 1.25, 0.75rem below it. Body in the secondary colour, capped at `--measure`.
 - Optional brand icon (64px) above the title. A "Coming soon" badge sits in the top corner opposite the icon, outside the flow, so titles in a row stay aligned.
 - **Link cards** (cards that go somewhere): on hover or keyboard focus inside, the edge turns light violet (`color-mix(in oklab, var(--color-violet) 45%, var(--color-navy-200))`) and a faint shadow appears (`0 1px 2px rgb(26 20 64 / .04), 0 8px 24px rgb(26 20 64 / .06)`). The card **never rises**. The whole card is clickable through the title link, and it shows a visible focus ring.
@@ -314,7 +314,7 @@ Steps are real `<button>`s with a visible focus state and `aria-current="step"`.
 ## 10. Customer quote card and logo strip
 
 **Quote card**
-- A large white card as wide as the container, so it lines up with the cards around it. Same 36px corners and lilac edge as every card. Padding `clamp(2rem, 1rem + 4vw, 5rem) clamp(1.5rem, .5rem + 5vw, 6rem)`.
+- A large white card as wide as the container, so it lines up with the cards around it. Same 36px corners and grey edge as every card. Padding `clamp(2rem, 1rem + 4vw, 5rem) clamp(1.5rem, .5rem + 5vw, 6rem)`.
 - No section heading when there's only one quote; the section still has an accessible name ("Customer quotes").
 - Lilac quotation mark, the quote at h4 size, the name in bold, then the role and company on **one line** at body size, separated by a dot: "COO · WTW Israel". (A comma lands on the wrong side of Latin text in RTL.)
 - Several quotes become a carousel with arrows and dots.
